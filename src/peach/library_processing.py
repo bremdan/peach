@@ -2963,6 +2963,12 @@ _BUDGET_HEADS = {'requests': 'labels.libraryProcessing.budget.requests',
                  'bytes': 'labels.libraryProcessing.budget.bytes'}
 
 
+def _record_scraped(scraped_ids, asset_id, found):
+    """外部来源这一行给过资料就记下；收尾据此把它排除在 AI 猜文件名之外。"""
+    if found:
+        scraped_ids.add(asset_id)
+
+
 def _collect_allowed(remote, traffic, row, code, missing, allowed, cover_root, covered, *,
                      update, issue, answered, received, succeeded, gate=_NetworkGate(None), budget=None):
     """按这一行所属媒体库的处理方式问外部来源（ADR-0116），返回 (证据条目, 新落盘的封面数)。
@@ -3873,6 +3879,17 @@ def _prepare_library_scope(config, db_path, stage, asset_ids, retry_ids, databas
     return config, library_id, selected_ids
 
 
+def _guess_trigger(config, database):
+    """AI 猜文件名的收尾挂接；未配置或凭据不可用时返回不做任何事的替身。"""
+    from .ai_filename_guess_trigger import DISABLED, library_hook
+    try:
+        return library_hook(config, database)
+    except Exception:
+        logging.getLogger(__name__).warning(
+            "AI filename guess hook is unavailable", exc_info=True)
+        return DISABLED
+
+
 def process_library(config, db_path, candidate_root, cover_root, *, location='configured',
                     report=lambda state: None, provider_factory=None, job_id=None,
                     retry_ids=None, active=lambda: True, stage=ALL_STAGES,
@@ -3906,6 +3923,7 @@ def process_library(config, db_path, candidate_root, cover_root, *, location='co
         config, db_path, stage, asset_ids, retry_ids, database, library_id, resume_state, directory)
     from .repository import LedgerDatabase
     judgement_database = database if database is not None else LedgerDatabase(db_path)
+    guess_trigger = _guess_trigger(config, judgement_database)
     routes = metadata_routes.parse_route_overrides(route_overrides)
     path = Path(state_file) if state_file is not None else state_path(config)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -3964,6 +3982,8 @@ def process_library(config, db_path, candidate_root, cover_root, *, location='co
         entity_watermark = checkpoints.entity_watermark
         # 每行这一轮换上了几张封面，`(asset_id, 张数)`：换上了的作品，女优可能截得出更清楚的脸。
         covered = []
+        # 本趟外部来源确实给过资料的作品；即使同一行还有封面问题，也不算全来源失败。
+        scraped_ids = set()
         stages_of = _processing_libraries(config, stage)
         log_path = _processing_issue_log(config, path, state['job_id'], state_file is not None,
                                          resume=bool(resume_state), retrying=retrying)
@@ -4186,6 +4206,7 @@ def process_library(config, db_path, candidate_root, cover_root, *, location='co
                     budget=budget)
                 state['offline_skipped'] = gate.skipped
                 state['covers'] += covers
+                _record_scraped(scraped_ids, row['id'], found)
                 update(**stage_fields('library.saveCandidates'), current_action='writing_candidates',
                        current_started_at=time.time(), current_deadline_at=None)
                 checkpoints.queue_metadata(row, budget.checkpointed(row, local_entries + found if local_ok else []),
@@ -4203,6 +4224,10 @@ def process_library(config, db_path, candidate_root, cover_root, *, location='co
                 config, database, candidate_root, cover_root, groups, remote, asset_ids=scope_ids,
                 active=active, update=update, issue=issue, watermark=entity_watermark, covered=covered,
                 people=stage != COVERS_STAGE and _people_allowed(config), offline=gate.offline())
+            guess_trigger.finish(
+                rows, completed=checkpoints.completed['completed_metadata'],
+                blocked=set(state['retryable_asset_ids'])
+                | set(state.get('paused_asset_ids') or ()) | scraped_ids)
             finish_step('collect')
             _settle_collection_state(state, summary, rows, update)
         except Exception:

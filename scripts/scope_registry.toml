@@ -48,7 +48,7 @@ sync = [
 ]
 metadata = [
     "test_junk_visual.py", "test_custom_metadata.py", "test_scraping_access.py", "test_browser_transport.py", "test_metadata*.py",
-    "test_follow_source_browser_login.py",
+    "test_follow_source_browser_login.py", "test_ai_filename_guess_trigger.py",
     "test_genre_taxonomy.py", "test_processing_control.py", "test_processing_traffic.py",
     "test_processing_inventory.py", "test_fc2*.py", "test_local_poster.py", "test_media_io.py",
     "test_community_catalog.py", "test_babepedia_match.py", "test_western_artwork.py",
@@ -129,6 +129,10 @@ web = [
 core = [
     "test_access.py", "test_auth.py", "test_config.py", "test_field_owners.py",
     "test_ai_filename_guess.py", "test_ai_filename_guess_credentials.py",
+    "test_ai_filename_guess_prompt.py", "test_ai_filename_guess_response.py",
+    "test_ai_filename_guess_client.py", "test_ai_filename_guess_routing.py",
+    "test_ai_filename_guess_service.py", "test_ai_filename_guess_trigger.py",
+    "test_ai_filename_guess_exam.py",
     "test_entity_classification.py", "test_migrations.py", "test_ledger_revision.py", "test_platform.py",
     "test_photo_filter.py", "test_photo_filter_scoring.py", "test_photo_filter_api.py",
     "test_mount.py", "test_tray.py", "test_certs.py", "test_folder_picker.py", "test_fsutil.py",
@@ -285,6 +289,16 @@ follow = [
 # AI 猜文件名：留痕与系统凭据库。迁移、凭据与数据层测试都在 core。
 "src/peach/ai_filename_guess.py" = ["core"]
 "src/peach/ai_filename_guess_credentials.py" = ["core"]
+"src/peach/ai_filename_guess_prompt.py" = ["core"]
+"src/peach/ai_filename_guess_response.py" = ["core"]
+"src/peach/ai_filename_guess_client.py" = ["core"]
+"src/peach/ai_filename_guess_routing.py" = ["core"]
+"src/peach/ai_filename_guess_service.py" = ["core"]
+"src/peach/ai_filename_guess_exam.py" = ["core"]
+# 触发挂接接在采集收尾，改它同时要验 core 的单元测试与 metadata 的采集链回归。
+"src/peach/ai_filename_guess_trigger.py" = ["core", "metadata"]
+# 提示词 v2 正文是随包资源，改它只需重跑 core 的提示词与返回校验。
+"resources/ai_filename_guess/prompt-v2.txt" = ["core"]
 # 写真筛选：数据层与本地人脸向量。迁移与设置归 core，人脸编排归 metadata，测试两域都登记。
 "src/peach/photo_filter_references.py" = ["core", "metadata"]
 "src/peach/photo_filter_scoring.py" = ["core", "metadata"]
