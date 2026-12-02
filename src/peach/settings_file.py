@@ -184,6 +184,21 @@ class PhotoFilterSettings:
 
 
 @dataclass(frozen=True)
+class AiFilenameGuessSettings:
+    """AI 猜文件名的本机设置。
+
+    `provider` 是服务商预设（`deepseek` 官方 / `stone` 中转站），`endpoint` 是
+    OpenAI 兼容入口的 base URL，`model` 是模型名。三样都只从本机设置读，endpoint
+    永不写进代码与仓库；留空表示这项功能未配置。`timeout` 是单次调用秒数。
+    """
+
+    provider: str = ""
+    endpoint: str = ""
+    model: str = ""
+    timeout: int = 30
+
+
+@dataclass(frozen=True)
 class ReplicationSettings:
     """单写者 ledger 复制（ADR-0017、ADR-0020）的坐标。
 
@@ -246,6 +261,7 @@ class PeachConfig:
         default_factory=lambda: dict(DEFAULT_LOCATION_ROOTS))
     server: ServerSettings = ServerSettings()
     photo_filter: PhotoFilterSettings = PhotoFilterSettings()
+    ai_filename_guess: AiFilenameGuessSettings = AiFilenameGuessSettings()
     replication: ReplicationSettings = ReplicationSettings()
     tunnel: TunnelSettings = TunnelSettings()
 
@@ -417,6 +433,15 @@ def _merge(
             path, "photo_filter."),
     )
 
+    ai_table = _table(document, "ai_filename_guess", path)
+    ai_defaults = AiFilenameGuessSettings()
+    ai_filename_guess = AiFilenameGuessSettings(
+        provider=_string(ai_table, "provider", ai_defaults.provider, path, "ai_filename_guess."),
+        endpoint=_string(ai_table, "endpoint", ai_defaults.endpoint, path, "ai_filename_guess."),
+        model=_string(ai_table, "model", ai_defaults.model, path, "ai_filename_guess."),
+        timeout=_integer(ai_table, "timeout", ai_defaults.timeout, path, "ai_filename_guess."),
+    )
+
     replication_table = _table(document, "replication", path)
     defaults = ReplicationSettings()
     replication = ReplicationSettings(
@@ -457,6 +482,7 @@ def _merge(
         library_icons=_string_map(_table(media, "library_icons", path), path, "media.library_icons."),
         media_costs=media_costs,
         server=server, photo_filter=photo_filter, replication=replication, tunnel=tunnel,
+        ai_filename_guess=ai_filename_guess,
     )
     from . import media_identity
     if "storage_roots" in media or "library_catalog" in media:
@@ -489,6 +515,11 @@ _REPLICATION_ENV = {
 _PHOTO_FILTER_ENV = {
     "PEACH_PHOTO_FILTER_MODEL_ROOT": "model_root",
 }
+_AI_FILENAME_GUESS_ENV = {
+    "PEACH_AI_FILENAME_GUESS_PROVIDER": "provider",
+    "PEACH_AI_FILENAME_GUESS_ENDPOINT": "endpoint",
+    "PEACH_AI_FILENAME_GUESS_MODEL": "model",
+}
 
 
 def _apply_environment(config: PeachConfig, environ: dict[str, str]) -> PeachConfig:
@@ -504,11 +535,18 @@ def _apply_environment(config: PeachConfig, environ: dict[str, str]) -> PeachCon
         field_name: environ[name]
         for name, field_name in _PHOTO_FILTER_ENV.items() if environ.get(name)
     }
+    ai_changes = {
+        field_name: environ[name]
+        for name, field_name in _AI_FILENAME_GUESS_ENV.items() if environ.get(name)
+    }
     if server_changes:
         config = replace(config, server=replace(config.server, **server_changes))
     if photo_filter_changes:
         config = replace(
             config, photo_filter=replace(config.photo_filter, **photo_filter_changes))
+    if ai_changes:
+        config = replace(
+            config, ai_filename_guess=replace(config.ai_filename_guess, **ai_changes))
     if replication_changes:
         config = replace(
             config, replication=replace(config.replication, **replication_changes))
@@ -656,6 +694,13 @@ def render(config: PeachConfig, *, language: str | None = None) -> str:
     })
     lines += ["", "[photo_filter]"]
     lines += _render_pairs({"model_root": config.photo_filter.model_root})
+    lines += ["", "[ai_filename_guess]"]
+    lines += _render_pairs({
+        "provider": config.ai_filename_guess.provider,
+        "endpoint": config.ai_filename_guess.endpoint,
+        "model": config.ai_filename_guess.model,
+        "timeout": config.ai_filename_guess.timeout,
+    })
     lines += ["", "[replication]", *comment("replication")]
     lines += _render_pairs({
         "enabled": config.replication.enabled,

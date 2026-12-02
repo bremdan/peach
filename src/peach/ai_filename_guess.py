@@ -120,9 +120,13 @@ class FilenameGuessStore:
                raw_response: object = "", parsed_result: object = "",
                confidence: float | None = None, route: object = "",
                created_at: datetime | None = None,
-               review_status: str = STATUS_PENDING) -> GuessRecord:
-        """写一条猜测留痕，同时建立一条待复核状态。"""
-        if review_status not in REVIEW_STATUSES:
+               review_status: str | None = STATUS_PENDING) -> GuessRecord:
+        """写一条猜测留痕，默认同时建立一条待复核状态。
+
+        `review_status=None` 只写留痕、不建复核行：自动入库与未识别档不该出现在
+        复核队列里，也不该有一条永远没人裁决的 pending。
+        """
+        if review_status is not None and review_status not in REVIEW_STATUSES:
             raise ValueError(f"unknown review status: {review_status}")
         moment = _now(created_at)
         values = (
@@ -142,9 +146,10 @@ class FilenameGuessStore:
                 f"INSERT INTO ai_filename_guess({','.join(GUESS_FIELDS)}) "
                 f"VALUES({','.join('?' for _ in GUESS_FIELDS)})", values)
             guess_id = cursor.lastrowid
-            connection.execute(
-                "INSERT INTO ai_filename_guess_review(guess_id,status,note,updated_at) "
-                "VALUES(?,?,?,?)", (guess_id, review_status, "", moment))
+            if review_status is not None:
+                connection.execute(
+                    "INSERT INTO ai_filename_guess_review(guess_id,status,note,updated_at) "
+                    "VALUES(?,?,?,?)", (guess_id, review_status, "", moment))
         return GuessRecord(guess_id, *values)
 
     def get(self, guess_id: int) -> GuessRecord | None:

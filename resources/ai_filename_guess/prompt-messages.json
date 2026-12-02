@@ -1,0 +1,4 @@
+{
+  "userPrefix": "文件名：",
+  "formatReminder": "上一次回复不是合格的 JSON 对象。请重新回答：只输出一个 JSON 对象，包含 code、title、performers、confidence、basis 五个字段，不要代码块或任何解释。"
+}

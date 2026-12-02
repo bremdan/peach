@@ -3132,6 +3132,12 @@
   },
   "labels": {
     "listSeparator": "、",
+    "aiFilenameGuess": {
+      "preset": {
+        "deepseek": "DeepSeek 官方",
+        "stone": "Stone 中转站"
+      }
+    },
     "resumeAt": {
       "earlyToday": "今天凌晨 {{clock}}",
       "today": "今天 {{clock}}",

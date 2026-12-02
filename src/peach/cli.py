@@ -573,6 +573,46 @@ def _process_library(args: argparse.Namespace) -> int:
     return 0 if complete else 1
 
 
+def _ai_filename_guess(args: argparse.Namespace) -> int:
+    """把考卷或命令行文件名逐个喂给 AI 猜文件名本体，不写账本。"""
+    import json
+
+    from .ai_filename_guess_client import FilenameGuessClient, GuessClientConfig
+    from .ai_filename_guess_credentials import ApiKeyStore, CredentialStoreUnavailable
+    from .ai_filename_guess_exam import load_exam, run_exam
+    from .ai_filename_guess_service import FilenameGuessService
+    _require_readable_settings()
+    config = settings_file.active()
+    settings = GuessClientConfig.from_settings(config)
+    names = list(args.filename or ())
+    if args.exam is not None:
+        names = load_exam(args.exam) + names
+    if not names:
+        print("no filenames: pass --exam FILE or one or more filenames")
+        return 2
+    if not settings.configured:
+        print("AI filename guess endpoint is not configured")
+        return 1
+    try:
+        key = ApiKeyStore().load(provider=settings.provider)
+    except CredentialStoreUnavailable as error:
+        print(str(error))
+        return 1
+    if not key:
+        print("AI filename guess API key is not configured")
+        return 1
+    service = FilenameGuessService(
+        FilenameGuessClient(settings, key), None,
+        provider=settings.provider, model=settings.model)
+    for item in run_exam(service, names):
+        if args.json:
+            print(json.dumps(item, ensure_ascii=False))
+        else:
+            print(f"{item['filename']}\t{item['route']}\t{item.get('confidence', '')}\t"
+                  f"{item.get('code') or ''}\t{item.get('title') or ''}")
+    return 0
+
+
 def _create_data_tree(config: settings_file.PeachConfig) -> None:
     """建目录、把库迁到最新、生成本机 CA。事情由 `onboarding.create_data_tree` 做，
     这里只把它做过的事说出来——托盘的设置页调同一个函数，两条前端不会各做一套。
@@ -904,6 +944,13 @@ def build_parser() -> argparse.ArgumentParser:
     ledger_sync.add_argument("--take-ownership", action="store_true",
                              help="claim the single-writer role after both copies are in sync")
     ledger_sync.set_defaults(handler=_ledger_sync)
+
+    guess = commands.add_parser(
+        "ai-filename-guess", help="run the AI filename guess debug entry")
+    guess.add_argument("filename", nargs="*")
+    guess.add_argument("--exam", type=Path, help="exam file: JSON array or one filename per line")
+    guess.add_argument("--json", action="store_true")
+    guess.set_defaults(handler=_ai_filename_guess)
 
     return parser
 
