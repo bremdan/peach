@@ -15,23 +15,36 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from . import interface_text
 from .ai_filename_guess import DEFAULT_MODEL
 from .ai_filename_guess_prompt import guess_messages
 from .http import HttpRequest, HttpxTransport, HttpTransport, response_text
+from .project_root import PROJECT_ROOT
 from .user_agent import USER_AGENT
 
-#: 服务商预设：键是凭据库里的 provider 名，值是给人看的名字。
-PRESETS = {"deepseek": "DeepSeek 官方", "stone": "Stone 中转站"}
+#: 服务商预设 id；显示名在 `server:labels.aiFilenameGuess.preset.<id>`（ADR-0159）。
+PRESETS = ("deepseek", "stone")
 DEFAULT_PRESET = "stone"
 TEMPERATURE = 0.1
 DEFAULT_TIMEOUT = 30.0
 #: 一次返回最多读多少字节；模型输出远小于这个数，超出按不合格处理。
 MAX_RESPONSE_BYTES = 1024 * 1024
 
+#: 站内提示词是数据，不进源码（ADR-0159 第四条）；见 `resources/ai_filename_guess/error-hints.json`。
+_HINTS = json.loads(
+    (PROJECT_ROOT / "resources" / "ai_filename_guess" / "error-hints.json").read_text(encoding="utf-8"))
 #: 余额不足的站内提示词；402 之外再认这几种写法。
-_BALANCE_HINTS = ("insufficient balance", "insufficient_quota", "余额不足", "余额不够")
-_RATE_HINTS = ("rate limit", "too many requests", "请求过于频繁", "限流")
-_KEY_HINTS = ("invalid api key", "incorrect api key", "authentication", "unauthorized")
+_BALANCE_HINTS = tuple(_HINTS["balance"])
+_RATE_HINTS = tuple(_HINTS["rate"])
+_KEY_HINTS = tuple(_HINTS["key"])
+
+_PRESET_LABEL_CODES = {provider: f"labels.aiFilenameGuess.preset.{provider}" for provider in PRESETS}
+
+
+def preset_label(provider: str, language: str = interface_text.SOURCE_LANGUAGE) -> str:
+    """服务商预设的显示名；没登记的 provider 原样返回。"""
+    code = _PRESET_LABEL_CODES.get(provider)
+    return interface_text.text(f"server:{code}", None, language) if code else provider
 
 
 class GuessApiError(RuntimeError):

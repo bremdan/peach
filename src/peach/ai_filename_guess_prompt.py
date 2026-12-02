@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import json
+
 from .ai_filename_guess import PROMPT_VERSION as PROMPT_VERSION
 from .project_root import PROJECT_ROOT
 
@@ -17,11 +19,12 @@ OUTPUT_FIELDS = ("code", "title", "performers", "confidence", "basis")
 PROMPT_FILE = PROJECT_ROOT / "resources" / "ai_filename_guess" / "prompt-v2.txt"
 PROMPT_V2 = PROMPT_FILE.read_text(encoding="utf-8").strip() + "\n"
 
+#: 提示词脚手架是资源数据，不进源码（ADR-0159 第四条）；见 `prompt-messages.json`。
+_MESSAGES = json.loads(
+    (PROJECT_ROOT / "resources" / "ai_filename_guess" / "prompt-messages.json").read_text(encoding="utf-8"))
+USER_PREFIX = _MESSAGES["userPrefix"]
 #: 首次返回不合格时补发一次，重申只输出 JSON。
-FORMAT_REMINDER = (
-    "上一次回复不是合格的 JSON 对象。请重新回答：只输出一个 JSON 对象，包含 "
-    "code、title、performers、confidence、basis 五个字段，不要代码块或任何解释。"
-)
+FORMAT_REMINDER = _MESSAGES["formatReminder"]
 
 
 def basename(filename: object) -> str:
@@ -33,7 +36,7 @@ def basename(filename: object) -> str:
 def user_message(filename: object, *, format_retry: bool = False) -> str:
     """一次调用的用户消息：只给文件名，必要时附上格式重试提醒。"""
     name = basename(filename)
-    message = f"文件名：{name}"
+    message = f"{USER_PREFIX}{name}"
     if format_retry:
         message = f"{message}\n\n{FORMAT_REMINDER}"
     return message

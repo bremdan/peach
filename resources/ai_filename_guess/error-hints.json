@@ -1,0 +1,5 @@
+{
+  "balance": ["insufficient balance", "insufficient_quota", "余额不足", "余额不够"],
+  "rate": ["rate limit", "too many requests", "请求过于频繁", "限流"],
+  "key": ["invalid api key", "incorrect api key", "authentication", "unauthorized"]
+}

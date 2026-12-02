@@ -26,6 +26,7 @@ from peach.ai_filename_guess_client import (
     MissingApiKey,
     RateLimited,
     chat_completions_url,
+    preset_label,
 )
 from peach.http import HttpResponse
 from peach import settings_file
@@ -61,7 +62,10 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.timeout, DEFAULT_TIMEOUT)
         self.assertEqual(config.timeout, 30.0)
         self.assertFalse(config.configured)
-        self.assertEqual(PRESETS, {"deepseek": "DeepSeek 官方", "stone": "Stone 中转站"})
+        self.assertEqual(PRESETS, ("deepseek", "stone"))
+        self.assertEqual(preset_label("deepseek"), "DeepSeek 官方")
+        self.assertEqual(preset_label("stone"), "Stone 中转站")
+        self.assertEqual(preset_label("other"), "other")
 
     def test_unknown_preset_and_bad_endpoint_are_rejected(self):
         with self.assertRaises(ValueError):

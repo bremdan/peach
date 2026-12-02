@@ -3132,6 +3132,12 @@
   },
   "labels": {
     "listSeparator": ", ",
+    "aiFilenameGuess": {
+      "preset": {
+        "deepseek": "DeepSeek official",
+        "stone": "Stone relay"
+      }
+    },
     "resumeAt": {
       "earlyToday": "at {{clock}} today",
       "today": "at {{clock}} today",
