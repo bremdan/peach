@@ -132,7 +132,7 @@ core = [
     "test_ai_filename_guess_prompt.py", "test_ai_filename_guess_response.py",
     "test_ai_filename_guess_client.py", "test_ai_filename_guess_routing.py",
     "test_ai_filename_guess_service.py", "test_ai_filename_guess_trigger.py",
-    "test_ai_filename_guess_exam.py",
+    "test_ai_filename_guess_exam.py", "test_ai_filename_guess_settings.py",
     "test_entity_classification.py", "test_migrations.py", "test_ledger_revision.py", "test_platform.py",
     "test_photo_filter.py", "test_photo_filter_scoring.py", "test_photo_filter_api.py",
     "test_mount.py", "test_tray.py", "test_certs.py", "test_folder_picker.py", "test_fsutil.py",
