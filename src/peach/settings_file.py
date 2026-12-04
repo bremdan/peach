@@ -190,12 +190,23 @@ class AiFilenameGuessSettings:
     `provider` 是服务商预设（`deepseek` 官方 / `stone` 中转站），`endpoint` 是
     OpenAI 兼容入口的 base URL，`model` 是模型名。三样都只从本机设置读，endpoint
     永不写进代码与仓库；留空表示这项功能未配置。`timeout` 是单次调用秒数。
+
+    `enabled` 是功能总开关，默认关闭；`auto_threshold` 是高置信线（不得低于 0.8），
+    `review_threshold` 是复核线。`batch_interval` 是批量补跑的间隔秒数，`batch_limit`
+    是单批件数上限（不超过 200）。`verified_signature` 记录最近一次测试连接通过的
+    服务商坐标，只有它和当前坐标一致时才允许打开总开关；它不是凭据，不含 key。
     """
 
     provider: str = ""
     endpoint: str = ""
     model: str = ""
     timeout: int = 30
+    enabled: bool = False
+    auto_threshold: float = 0.8
+    review_threshold: float = 0.4
+    batch_interval: int = 2
+    batch_limit: int = 200
+    verified_signature: str = ""
 
 
 @dataclass(frozen=True)
@@ -344,6 +355,14 @@ def _boolean(table: dict, key: str, default: bool, path: Path, prefix: str) -> b
     return value
 
 
+def _number(table: dict, key: str, default: float, path: Path, prefix: str) -> float:
+    value = table.get(key, default)
+    # bool 是 int 的子类，阈值写成 true 必须报错而不是静默变成 1.0。
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise _fail(path, "errors.settingsFile.notNumber", key=prefix + key)
+    return float(value)
+
+
 def _string_map(table: dict, path: Path, prefix: str) -> dict[str, str]:
     result: dict[str, str] = {}
     for key, value in table.items():
@@ -440,6 +459,18 @@ def _merge(
         endpoint=_string(ai_table, "endpoint", ai_defaults.endpoint, path, "ai_filename_guess."),
         model=_string(ai_table, "model", ai_defaults.model, path, "ai_filename_guess."),
         timeout=_integer(ai_table, "timeout", ai_defaults.timeout, path, "ai_filename_guess."),
+        enabled=_boolean(ai_table, "enabled", ai_defaults.enabled, path, "ai_filename_guess."),
+        auto_threshold=_number(
+            ai_table, "auto_threshold", ai_defaults.auto_threshold, path, "ai_filename_guess."),
+        review_threshold=_number(
+            ai_table, "review_threshold", ai_defaults.review_threshold, path, "ai_filename_guess."),
+        batch_interval=_integer(
+            ai_table, "batch_interval", ai_defaults.batch_interval, path, "ai_filename_guess."),
+        batch_limit=_integer(
+            ai_table, "batch_limit", ai_defaults.batch_limit, path, "ai_filename_guess."),
+        verified_signature=_string(
+            ai_table, "verified_signature", ai_defaults.verified_signature, path,
+            "ai_filename_guess."),
     )
 
     replication_table = _table(document, "replication", path)
@@ -615,6 +646,9 @@ def reset_cache() -> None:
 def _render_value(value: object) -> str:
     if isinstance(value, bool):
         return "true" if value else "false"
+    if isinstance(value, float):
+        # 阈值是 0–1 的小数；int/float 分开判断，避免 0.8 被写成字符串 '0.8'。
+        return repr(value)
     if isinstance(value, int):
         return str(value)
     text = str(value)
@@ -700,6 +734,12 @@ def render(config: PeachConfig, *, language: str | None = None) -> str:
         "endpoint": config.ai_filename_guess.endpoint,
         "model": config.ai_filename_guess.model,
         "timeout": config.ai_filename_guess.timeout,
+        "enabled": config.ai_filename_guess.enabled,
+        "auto_threshold": config.ai_filename_guess.auto_threshold,
+        "review_threshold": config.ai_filename_guess.review_threshold,
+        "batch_interval": config.ai_filename_guess.batch_interval,
+        "batch_limit": config.ai_filename_guess.batch_limit,
+        "verified_signature": config.ai_filename_guess.verified_signature,
     })
     lines += ["", "[replication]", *comment("replication")]
     lines += _render_pairs({

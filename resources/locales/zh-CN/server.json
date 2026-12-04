@@ -966,7 +966,36 @@
       "tokenFromLaunch": "口令由启动参数 --token 或环境变量 PEACH_TOKEN 指定，请在那里更换。",
       "tokenNotUsed": "这次启动没有使用访问口令。",
       "uninstallTasksRunning": "{{tasks}}正在运行，请在任务中心等它完成或取消后再卸载",
-      "updateInstalling": "正在安装更新，请稍后重试"
+      "updateInstalling": "正在安装更新，请稍后重试",
+      "aiFilenameGuess": {
+        "fieldNotText": "{{field}} 必须是文字",
+        "fieldNotBoolean": "{{field}} 必须是 true 或 false",
+        "fieldNotInteger": "{{field}} 必须是整数",
+        "fieldNotNumber": "{{field}} 必须是数字",
+        "unknownPreset": "请选择 DeepSeek 官方或 Stone 中转站",
+        "modelRequired": "请填写模型名",
+        "timeoutInvalid": "超时必须是正数秒",
+        "endpointRequired": "请填写 API 地址",
+        "endpointInvalid": "API 地址必须是 http 或 https 链接",
+        "autoThresholdInvalid": "高档置信线不得低于 {{minimum}}",
+        "reviewThresholdInvalid": "复核置信线须在 0 与高档线之间",
+        "batchIntervalInvalid": "批量间隔须在 1 到 3600 秒之间",
+        "batchLimitInvalid": "单批件数须在 1 到 {{maximum}} 件之间，更多的作品请分批",
+        "keyRequired": "请先填写 API key",
+        "testRequired": "请先点「测试连接」并通过，再打开功能开关",
+        "saving": "设置正在保存，请稍后重试",
+        "saveFailed": "设置保存失败：{{error}}",
+        "test": {
+          "missing_key": "没有可用的 API key，请先填写",
+          "invalid_key": "API key 无效或没有权限",
+          "rate_limited": "请求过于频繁，请稍后重试",
+          "timeout": "连接超时，请检查网络或 API 地址",
+          "insufficient_balance": "账户余额不足",
+          "unavailable": "无法连接 API 服务，请检查地址与网络",
+          "invalid_api_response": "API 返回的内容不符合要求",
+          "api_error": "API 服务返回错误，请检查地址与配置"
+        }
+      }
     },
     "javBrowser": {
       "errorReportInvalid": "错误记录格式无效",
@@ -2886,6 +2915,7 @@
       "notTable": "设置文件读不出来：{{path}}：`{{key}}` 必须是一个表（[{{key}}]）",
       "notString": "设置文件读不出来：{{path}}：`{{key}}` 必须是字符串",
       "notInteger": "设置文件读不出来：{{path}}：`{{key}}` 必须是整数",
+      "notNumber": "设置文件读不出来：{{path}}：`{{key}}` 必须是数字",
       "notBoolean": "设置文件读不出来：{{path}}：`{{key}}` 必须是 true 或 false",
       "notStringOrArray": "设置文件读不出来：{{path}}：`{{key}}` 必须是字符串，或者字符串数组",
       "emptyArrayItem": "设置文件读不出来：{{path}}：`{{key}}` 的数组里不能有空串",
@@ -3230,6 +3260,7 @@
         "tunnel": "公网入口",
         "automaticUpdates": "自动更新",
         "pushDiscovery": "推送发现",
+        "aiFilenameGuess": "AI 猜文件名",
         "downloads": "下载设置"
       }
     },

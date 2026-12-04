@@ -31,6 +31,7 @@ from itsdangerous import BadData, URLSafeTimedSerializer
 from . import (access, auth, certs, data_storage, distribution, entry_links, error_reporting, folder_picker,
                ledger_backups, media_libraries, onboarding, push_discovery, settings_file, media_configuration, tunnel,
                web_downloads)
+from .ai_filename_guess_credentials import CredentialStoreUnavailable
 from .config import REPLICATION_ENABLED
 from .jobs import JobAlreadyRunning
 from .routes_auth import (FIRST_ACCESS_DENIED_CODE, login_mode, origin_allowed, require_auth, require_authenticated_client, safe_next, same_origin,
@@ -605,6 +606,48 @@ def rotate_push_discovery_secret(request: Request, _args=Depends(require_auth)):
     same_origin(request)
     try:
         return push_discovery_payload(request, request.app.state.push_discovery.rotate_secret())
+    except (ValueError, OSError) as exc:
+        raise HTTPException(400, error_detail(exc)) from exc
+
+
+@router.get("/api/configuration/ai-filename-guess")
+def read_ai_filename_guess(request: Request, _args=Depends(require_auth)):
+    """AI 猜文件名的本机设置；只回报 key 是否存在，绝不回显 key。"""
+    from . import ai_filename_guess_settings
+    local_only(request)
+    try:
+        return ai_filename_guess_settings.snapshot(settings_file.load_config())
+    except CredentialStoreUnavailable as exc:
+        raise HTTPException(exc.status_code, error_detail(exc)) from exc
+
+
+@router.post("/api/configuration/ai-filename-guess")
+def save_ai_filename_guess(request: Request, body: dict = Body(...),
+                           _args=Depends(require_auth)):
+    """保存设置与凭据；打开总开关前必须有与当前坐标一致的测试连接记录。"""
+    from . import ai_filename_guess_settings
+    local_only(request)
+    same_origin(request)
+    try:
+        return ai_filename_guess_settings.save(body, config=settings_file.load_config())
+    except CredentialStoreUnavailable as exc:
+        raise HTTPException(exc.status_code, error_detail(exc)) from exc
+    except (ValueError, OSError) as exc:
+        raise HTTPException(400, error_detail(exc)) from exc
+
+
+@router.post("/api/configuration/ai-filename-guess/test")
+def test_ai_filename_guess(request: Request, body: dict = Body(...),
+                           _args=Depends(require_auth)):
+    """按当前表单值发一次真实调用；成功才记下可打开总开关的坐标。"""
+    from . import ai_filename_guess_settings
+    local_only(request)
+    same_origin(request)
+    try:
+        return ai_filename_guess_settings.test_connection(
+            body, config=settings_file.load_config())
+    except CredentialStoreUnavailable as exc:
+        raise HTTPException(exc.status_code, error_detail(exc)) from exc
     except (ValueError, OSError) as exc:
         raise HTTPException(400, error_detail(exc)) from exc
 
