@@ -430,6 +430,25 @@ const maintenance = () => {
   </div>`;
 };
 
+/** AI 猜文件名：分区自己首次取数时画这一份。 */
+function aiFilenameGuess(): string {
+  const body = stack(
+    selectField(t('settings:aiFilenameGuess.preset'))
+    + inputField(t('settings:aiFilenameGuess.endpoint'))
+    + inputField(t('settings:aiFilenameGuess.model'))
+    + inputField(t('settings:aiFilenameGuess.apiKey'))
+    + row(t('settings:aiFilenameGuess.autoThreshold'), t('settings:aiFilenameGuess.autoThresholdHelp'), 'ui-configuration-skeleton-input')
+    + row(t('settings:aiFilenameGuess.reviewThreshold'), t('settings:aiFilenameGuess.reviewThresholdHelp'), 'ui-configuration-skeleton-input')
+    + row(t('settings:aiFilenameGuess.batchInterval'), t('settings:aiFilenameGuess.batchIntervalHelp'), 'ui-configuration-skeleton-input')
+    + row(t('settings:aiFilenameGuess.batchLimit'), t('settings:aiFilenameGuess.batchLimitHelp'), 'ui-configuration-skeleton-input')
+    + row(t('settings:aiFilenameGuess.featureSwitch'), t('settings:aiFilenameGuess.featureSwitchHelp'))
+    + help(t('settings:aiFilenameGuess.disclosure')),
+  );
+  const form = section(t('settings:aiFilenameGuess.title'), body,
+    button(t('settings:aiFilenameGuess.testConnection'), 'secondary') + button(t('settings:shared.saveSettings')));
+  return configurationGroupsSkeleton([[t('settings:aiFilenameGuess.title'), form]]);
+}
+
 /** 各分区复用正式表单的 Section、Stack 与 SettingsRow 几何。 */
 export function configurationContentSkeleton(chosen: string): string {
   switch (sectionId(chosen)) {
@@ -437,6 +456,7 @@ export function configurationContentSkeleton(chosen: string): string {
     case 'subscriptions': return subscriptions();
     case 'downloads': return downloads();
     case 'network': return network();
+    case 'ai_filename_guess': return aiFilenameGuess();
     case 'maintenance': return maintenance();
     default: return media();
   }

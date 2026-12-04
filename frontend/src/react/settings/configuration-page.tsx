@@ -16,6 +16,7 @@ import { Note } from '../components/note';
 import { SortableBoardTabs } from '../components/navigation-order';
 import { CONFIGURATION_KEY, fetchConfiguration } from './configuration';
 import { DownloadGroup } from './download-settings';
+import { AiFilenameGuessSettings } from './ai-filename-guess-settings';
 import { MaintenanceSettings } from './maintenance-settings';
 import { MediaSettings } from './media-settings';
 import { NetworkSettings } from './network-settings';
@@ -128,6 +129,10 @@ function ConfigurationGroups(
       body: (panel: ConfigurationPanel) => <DownloadGroup initial={downloads} receipt={receipt} panel={panel} issues={issues(['downloads'])} />,
     }] : []),
     ...(network ? [{ id: 'network', title: CONFIGURATION_SECTIONS.network, body: (panel: ConfigurationPanel) => <NetworkSettings {...group} panel={panel} issues={issues(networkKeys)} /> }] : []),
+    {
+      id: 'ai_filename_guess', title: CONFIGURATION_SECTIONS.ai_filename_guess,
+      body: (panel) => <div {...groupRoot(panel)}><AiFilenameGuessSettings receipt={receipt} /></div>,
+    },
     {
       id: 'maintenance', title: CONFIGURATION_SECTIONS.maintenance,
       body: (panel) => <div {...groupRoot(panel)}>

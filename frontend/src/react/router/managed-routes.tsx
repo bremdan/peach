@@ -243,6 +243,7 @@ export const MANAGED_ROUTES: ManagedRouteTable = {
   '/settings/subscriptions': configurationRoute('/settings/subscriptions'),
   '/settings/downloads': configurationRoute('/settings/downloads'),
   '/settings/network': configurationRoute('/settings/network'),
+  '/settings/ai_filename_guess': configurationRoute('/settings/ai_filename_guess'),
   '/settings/maintenance': configurationRoute('/settings/maintenance'),
   '/settings/diagnostics': configurationRoute('/settings/diagnostics'),
   /* 「应用与维护」之下的子页，不在配置页签里：页头画面包屑回到「应用与维护」；首屏数据随路由预取，等待时画路由骨架。 */
