@@ -87,10 +87,16 @@ class HookTests(unittest.TestCase):
         root = Path(self._tmp.name).resolve()
         self.ledger = LedgerDatabase(fresh_ledger(root))
 
-    def config(self, endpoint="", provider="stone"):
+    def config(self, endpoint="", provider="stone", *, enabled=True):
         from types import SimpleNamespace
         return SimpleNamespace(ai_filename_guess=SimpleNamespace(
-            provider=provider, endpoint=endpoint, model="", timeout=30))
+            provider=provider, endpoint=endpoint, model="", timeout=30,
+            enabled=enabled, auto_threshold=0.8, review_threshold=0.4))
+
+    def test_feature_switch_off_means_disabled(self):
+        self.assertIs(library_hook(
+            self.config("https://relay.example/v1", enabled=False), self.ledger,
+            key_store=FakeKeyStore("sk-key")), DISABLED)
 
     def test_no_endpoint_means_disabled(self):
         self.assertIs(library_hook(self.config(), self.ledger), DISABLED)

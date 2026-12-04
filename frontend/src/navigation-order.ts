@@ -8,7 +8,8 @@ export const NAVIGATION_GROUPS = {
   ] },
   configuration: { label: t('navigation:manage.configuration'), items: [
     ['library', t('navigation:configurationSections.library')], ['sources', t('navigation:configurationSections.feeds')], ['downloads', t('navigation:configurationSections.downloads')],
-    ['network', t('navigation:configurationSections.network')], ['maintenance', t('navigation:configurationSections.maintenance')], ['diagnostics', t('navigation:configurationSections.diagnostics')],
+    ['network', t('navigation:configurationSections.network')], ['ai_filename_guess', t('navigation:configurationSections.aiFilenameGuess')],
+    ['maintenance', t('navigation:configurationSections.maintenance')], ['diagnostics', t('navigation:configurationSections.diagnostics')],
   ] },
   favorites: { label: t('navigation:navigationGroups.favorites'), items: [
     ['all', t('navigation:shared.all')], ['filters', t('navigation:favoritesTabs.savedFilters')], ['performer', t('navigation:sidebar.performers')], ['creator', t('navigation:favoritesTabs.creators')],

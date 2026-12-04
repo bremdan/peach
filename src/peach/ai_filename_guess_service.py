@@ -23,6 +23,8 @@ from .ai_filename_guess import (
 from .ai_filename_guess_client import FilenameGuessClient, GuessApiError
 from .ai_filename_guess_prompt import basename
 from .ai_filename_guess_response import (
+    AUTO_INGEST_THRESHOLD,
+    REVIEW_THRESHOLD,
     GuessResult,
     InvalidGuessResponse,
     parse_guess,
@@ -54,12 +56,16 @@ class FilenameGuessService:
     """把客户端、返回校验、三层路由与留痕串起来。"""
 
     def __init__(self, client: FilenameGuessClient | object, store: FilenameGuessStore,
-                 *, provider: str, model: str, prompt_version: str = PROMPT_VERSION) -> None:
+                 *, provider: str, model: str, prompt_version: str = PROMPT_VERSION,
+                 auto_threshold: float = AUTO_INGEST_THRESHOLD,
+                 review_threshold: float = REVIEW_THRESHOLD) -> None:
         self.client = client
         self.store = store
         self.provider = provider
         self.model = model
         self.prompt_version = prompt_version
+        self.auto_threshold = auto_threshold
+        self.review_threshold = review_threshold
 
     def evaluate(self, filename: object) -> GuessEvaluation:
         """调用并校验；只有格式不合格才补发一次。不写账本，供考卷调试入口使用。"""
@@ -151,7 +157,8 @@ class FilenameGuessService:
             return "", error
 
     def _route(self, result: GuessResult) -> dict[str, object]:
-        return {"tier": route_of(result)}
+        return {"tier": route_of(
+            result, auto_threshold=self.auto_threshold, review_threshold=self.review_threshold)}
 
     def _matching(self, asset_id: int, filename: str) -> GuessRecord | None:
         for record in self.store.for_asset(int(asset_id)):

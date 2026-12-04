@@ -169,6 +169,36 @@ export interface AutomaticUpdateState {
 /** 媒体库中可用的直连渠道与 CloudDrive2 路径渠道。 */
 export type DownloadProviderKey = '115' | 'pikpak' | 'qbittorrent' | `clouddrive:${string}:${string}`;
 
+/** AI 猜文件名的本机设置；API key 只回报是否存在，绝不回显。 */
+export interface AiFilenameGuessThresholdChange {
+  at: string; auto_threshold: number; review_threshold: number;
+}
+
+export interface AiFilenameGuessState {
+  provider: string;
+  endpoint: string;
+  model: string;
+  timeout: number;
+  enabled: boolean;
+  auto_threshold: number;
+  review_threshold: number;
+  batch_interval: number;
+  batch_limit: number;
+  key_present: boolean;
+  credential_available: boolean;
+  connection_test_passed: boolean;
+  presets: string[];
+  defaults: {
+    provider: string; model: string; auto_threshold: number; review_threshold: number;
+    batch_interval: number; batch_limit: number;
+  };
+  min_auto_threshold: number;
+  min_batch_interval: number;
+  max_batch_interval: number;
+  max_batch_limit: number;
+  threshold_history: AiFilenameGuessThresholdChange[];
+}
+
 export interface DownloadConfig {
   clouddrive_address: string;
   targets: Record<string, string>;

@@ -15,6 +15,7 @@ import logging
 from .ai_filename_guess_client import FilenameGuessClient, GuessClientConfig
 from .ai_filename_guess_credentials import ApiKeyStore, CredentialStoreUnavailable
 from .ai_filename_guess_prompt import basename
+from .ai_filename_guess_response import AUTO_INGEST_THRESHOLD, REVIEW_THRESHOLD
 from .ai_filename_guess_service import FilenameGuessService
 from .ai_filename_guess import FilenameGuessStore
 
@@ -74,7 +75,10 @@ def _key_id(key: object) -> int:
 
 
 def library_hook(config, database, *, key_store=None, client_factory=None) -> object:
-    """按当前设置组装触发；未配置或凭据不可用时返回不做任何事的替身。"""
+    """按当前设置组装触发；总开关关闭、未配置或凭据不可用时返回不做任何事的替身。"""
+    raw = getattr(config, "ai_filename_guess", config)
+    if not bool(getattr(raw, "enabled", False)):
+        return DISABLED
     settings = GuessClientConfig.from_settings(config)
     if not settings.configured:
         return DISABLED
@@ -91,5 +95,7 @@ def library_hook(config, database, *, key_store=None, client_factory=None) -> ob
               else FilenameGuessClient(settings, key))
     service = FilenameGuessService(
         client, FilenameGuessStore(database),
-        provider=settings.provider, model=settings.model)
+        provider=settings.provider, model=settings.model,
+        auto_threshold=float(getattr(raw, "auto_threshold", AUTO_INGEST_THRESHOLD)),
+        review_threshold=float(getattr(raw, "review_threshold", REVIEW_THRESHOLD)))
     return FilenameGuessTrigger(service)
