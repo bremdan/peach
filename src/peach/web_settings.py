@@ -95,7 +95,7 @@ DEFAULT_MANAGE_ORDER = ('stats', 'taste', 'cleanup', 'follow', 'activity', 'conf
 NAVIGATION_ORDERS = {
     'review': ('metadata_fields', 'creator_tags', 'code_creators', 'western_identity', 'performer_avatars',
                'studio_logos', 'fc2_markings', 'fc2_similarity', 'video_endcards'),
-    'configuration': ('library', 'sources', 'downloads', 'network', 'maintenance', 'diagnostics'),
+    'configuration': ('library', 'sources', 'downloads', 'network', 'ai_filename_guess', 'maintenance', 'diagnostics'),
     'favorites': ('all', 'filters', 'performer', 'creator', 'tag', 'series', 'studio', 'agency'),
     'jav': ('library', 'wants', 'releases', 'discover', 'online'),
     'follow': ('list', 'add', 'tags'),

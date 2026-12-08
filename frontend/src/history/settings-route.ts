@@ -10,6 +10,7 @@ export const PREFERENCE_SECTIONS = {
 export const CONFIGURATION_SECTIONS = {
   library: t('navigation:configurationSections.library'), subscriptions: t('navigation:configurationSections.feeds'),
   downloads: t('navigation:configurationSections.downloads'), network: t('navigation:configurationSections.network'),
+  ai_filename_guess: t('navigation:configurationSections.aiFilenameGuess'),
   maintenance: t('navigation:configurationSections.maintenance'), diagnostics: t('navigation:configurationSections.diagnostics'),
 } as const;
 export type SettingsSectionId = keyof typeof PREFERENCE_SECTIONS | keyof typeof CONFIGURATION_SECTIONS;

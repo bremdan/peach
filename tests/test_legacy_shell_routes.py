@@ -28,7 +28,8 @@ FROZEN_ROUTES = frozenset({
     "/settings/diagnostics", "/jav", "/works/:code", "/settings", "/settings/appearance",
     "/settings/playback", "/settings/jav", "/settings/search", "/settings/content",
     "/settings/library", "/settings/subscriptions", "/settings/downloads",
-    "/settings/network", "/settings/maintenance", "/settings/maintenance/repairs",
+    "/settings/network", "/settings/ai_filename_guess", "/settings/maintenance",
+    "/settings/maintenance/repairs",
 })
 #: 路由树按模式登记的资料页，一个实体种类一条。
 TREE_PATTERNS = frozenset({"/performers/*", "/studios/*", "/creators/*", "/series/*", "/agencies/*", "/tags/*"})

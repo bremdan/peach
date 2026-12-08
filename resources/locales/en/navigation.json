@@ -5,7 +5,8 @@
     "feeds": "Feeds",
     "library": "Library",
     "maintenance": "Maintenance",
-    "network": "Network"
+    "network": "Network",
+    "aiFilenameGuess": "AI filename guess"
   },
   "durationFilter": {
     "invalid": "Enter a valid non-negative duration. The maximum must be greater than 0.",

@@ -966,7 +966,36 @@
       "tokenFromLaunch": "The token is set by the --token launch option or the PEACH_TOKEN environment variable. Change it there.",
       "tokenNotUsed": "This launch doesn't use an access token.",
       "uninstallTasksRunning": "{{tasks}} is running. Wait for it to finish or cancel it in Tasks before uninstalling.",
-      "updateInstalling": "An update is being installed. Try again later."
+      "updateInstalling": "An update is being installed. Try again later.",
+      "aiFilenameGuess": {
+        "fieldNotText": "{{field}} must be text.",
+        "fieldNotBoolean": "{{field}} must be true or false.",
+        "fieldNotInteger": "{{field}} must be an integer.",
+        "fieldNotNumber": "{{field}} must be a number.",
+        "unknownPreset": "Choose DeepSeek official or Stone relay.",
+        "modelRequired": "Enter a model name.",
+        "timeoutInvalid": "The timeout must be a positive number of seconds.",
+        "endpointRequired": "Enter the API address.",
+        "endpointInvalid": "The API address must be an http or https URL.",
+        "autoThresholdInvalid": "The automatic threshold can't be below {{minimum}}.",
+        "reviewThresholdInvalid": "The review threshold must be between 0 and the automatic threshold.",
+        "batchIntervalInvalid": "The batch interval must be between 1 and 3600 seconds.",
+        "batchLimitInvalid": "A batch must be between 1 and {{maximum}} items; split larger sets into batches.",
+        "keyRequired": "Enter the API key first.",
+        "testRequired": "Test the connection successfully before turning the feature on.",
+        "saving": "Settings are being saved. Try again shortly.",
+        "saveFailed": "Couldn't save settings: {{error}}",
+        "test": {
+          "missing_key": "No API key is available. Enter one first.",
+          "invalid_key": "The API key is invalid or lacks permission.",
+          "rate_limited": "Too many requests. Try again later.",
+          "timeout": "The connection timed out. Check the network or API address.",
+          "insufficient_balance": "The account balance is insufficient.",
+          "unavailable": "Can't reach the API service. Check the address and network.",
+          "invalid_api_response": "The API returned content that doesn't meet the contract.",
+          "api_error": "The API service returned an error. Check the address and settings."
+        }
+      }
     },
     "javBrowser": {
       "errorReportInvalid": "Invalid error report format.",
@@ -2886,6 +2915,7 @@
       "notTable": "Can't read the settings file {{path}}: `{{key}}` must be a table ([{{key}}])",
       "notString": "Can't read the settings file {{path}}: `{{key}}` must be a string",
       "notInteger": "Can't read the settings file {{path}}: `{{key}}` must be an integer",
+      "notNumber": "Can't read the settings file {{path}}: `{{key}}` must be a number",
       "notBoolean": "Can't read the settings file {{path}}: `{{key}}` must be true or false",
       "notStringOrArray": "Can't read the settings file {{path}}: `{{key}}` must be a string or an array of strings",
       "emptyArrayItem": "Can't read the settings file {{path}}: the `{{key}}` array can't contain empty strings",
@@ -3230,6 +3260,7 @@
         "tunnel": "Remote access",
         "automaticUpdates": "Automatic updates",
         "pushDiscovery": "Push discovery",
+        "aiFilenameGuess": "AI filename guess",
         "downloads": "Download settings"
       }
     },

@@ -111,12 +111,16 @@ def parse_guess(text: object) -> GuessResult:
     )
 
 
-def route_of(result: GuessResult) -> str:
-    """三层路由的分类结果：`auto`、`review` 或 `unrecognized`。"""
+def route_of(result: GuessResult, *, auto_threshold: float = AUTO_INGEST_THRESHOLD,
+             review_threshold: float = REVIEW_THRESHOLD) -> str:
+    """三层路由的分类结果：`auto`、`review` 或 `unrecognized`。
+
+    两条门槛可由本机设置调整；高档线不得低于 0.8，调用方负责收敛。
+    """
     if result.refused:
         return "unrecognized"
-    if result.confidence >= AUTO_INGEST_THRESHOLD:
+    if result.confidence >= auto_threshold:
         return "auto"
-    if result.confidence >= REVIEW_THRESHOLD:
+    if result.confidence >= review_threshold:
         return "review"
     return "unrecognized"
