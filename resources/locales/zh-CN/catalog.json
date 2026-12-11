@@ -175,6 +175,35 @@
     "title": "裁剪封面",
     "unreadableImage": "这张图读不出来，换一张再框。"
   },
+  "detailAiGuess": {
+    "autoIngested": "AI 自动入库",
+    "basis": "依据",
+    "confidence": "置信度",
+    "confidenceValue": "{{percent}}%",
+    "count": "{{count, number}} 条",
+    "decision": "用户决定",
+    "loading": "正在读取 AI 猜测记录…",
+    "noDecision": "未记录",
+    "parsedResult": "解析结果",
+    "rawResponse": "原始返回",
+    "rollback": "回滚到入库前",
+    "rollbackBody": "将恢复入库前的番号、标题与出演者，并记录这次回滚。作品当前的其它字段不受影响。",
+    "rollbackConfirm": "回滚",
+    "rollbackDone": "已回滚 AI 自动入库",
+    "rollbackTitle": "回滚 AI 自动入库",
+    "route": "路由结果",
+    "routeAuto": "自动入库",
+    "routeFailed": "调用失败",
+    "routeReview": "待复核",
+    "routeUnrecognized": "保持未识别",
+    "statusAccepted": "接受",
+    "statusModifiedAccepted": "修改后接受",
+    "statusPending": "待复核",
+    "statusRejected": "拒绝",
+    "statusRolledBack": "已回滚",
+    "title": "AI 文件名猜测",
+    "unknown": "未知"
+  },
   "detailCredit": {
     "openUncredited": "打开未归属：馆藏里没有署名人的作品",
     "showMore": "还有 {{count, number}} 位",
@@ -1267,7 +1296,11 @@
     "deleteMenu": "删除…",
     "deleteConfirm": "所选 {{count, number}} 项档案，名下共有 {{assets, number}} 个馆藏文件，占用 {{size}}。请选择删除范围。",
     "deleteShared": "其中 {{count, number}} 个文件也关联其他档案，永久删除后会同时从这些档案下消失。",
-    "deleteChoice": { "profile": "仅删资料", "trash": "馆藏移入回收站", "purge": "永久删除全部" },
+    "deleteChoice": {
+      "profile": "仅删资料",
+      "trash": "馆藏移入回收站",
+      "purge": "永久删除全部"
+    },
     "deleteDescription": {
       "profile": "删除档案、别名和身份关联，馆藏作品与媒体文件保留。再次扫描或刮削可能重新建立档案。",
       "trash": "删除档案，名下馆藏移入回收站，媒体文件保留。之后可从回收站还原作品。",

@@ -1,0 +1,100 @@
+/* AI filename guesses in the item detail side column.
+ *
+ * Scoped under the item detail surface so the legacy stylesheets cannot win by
+ * loading later. Collapsed rows cost one summary line; the raw response stays
+ * inside a nested disclosure so long provider payloads do not dominate. */
+.peach-react [data-item-detail] [data-item-ai-guess] {
+  margin: 8px 0 16px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+.peach-react [data-item-detail] [data-item-ai-guess] > summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.peach-react [data-item-detail] [data-item-ai-guess] > summary::-webkit-details-marker { display: none; }
+.peach-react [data-item-detail] [data-item-ai-guess] > summary:focus-visible {
+  outline: 2px solid var(--color-border-button-active);
+  outline-offset: 2px;
+}
+.peach-react [data-item-detail] [data-ai-guess-title] { font-weight: 600; }
+.peach-react [data-item-detail] [data-ai-guess-badge] {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--loupe) 16%, transparent);
+  color: var(--loupe);
+  font-size: 11px;
+  font-weight: 600;
+}
+.peach-react [data-item-detail] [data-ai-guess-count] { color: var(--muted); font-variant-numeric: tabular-nums; }
+.peach-react [data-item-detail] [data-ai-guess-chevron] {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform .16s ease;
+}
+.peach-react [data-item-detail] [data-item-ai-guess][open] [data-ai-guess-chevron] { transform: rotate(180deg); }
+.peach-react [data-item-detail] [data-ai-guess-body] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.peach-react [data-item-detail] [data-ai-guess-record] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.peach-react [data-item-detail] [data-ai-guess-meta] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.peach-react [data-item-detail] [data-ai-guess-meta] b {
+  margin-left: 4px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.peach-react [data-item-detail] [data-ai-guess-basis] {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 19px;
+}
+.peach-react [data-item-detail] [data-ai-guess-basis] b { flex: none; color: var(--muted); font-weight: 500; }
+.peach-react [data-item-detail] [data-ai-guess-details] { display: flex; flex-direction: column; gap: 6px; }
+.peach-react [data-item-detail] [data-ai-guess-details] > details { font-size: 12px; line-height: 17px; }
+.peach-react [data-item-detail] [data-ai-guess-details] > details > summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+.peach-react [data-item-detail] [data-ai-guess-details] pre {
+  max-height: 240px;
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--bg, #101014);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
