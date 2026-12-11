@@ -32,6 +32,7 @@ const ROUTE_ENTRIES = {
   ...Object.fromEntries(Object.entries(PREFERENCE_SECTIONS).map(([key, title]) => [`/settings/${key}`, { title, refresh: 'skip' }])),
   ...Object.fromEntries(Object.entries(CONFIGURATION_SECTIONS).map(([key, title]) => [`/settings/${key}`, { title, section: 'configuration', refresh: 'reopen' }])),
   [REPAIR_CENTER_PATH]: { title: t('shell:routeTitle.repair'), section: 'configuration', refresh: 'reopen' },
+  '/settings/ai_filename_guess/review': { title: t('settings:aiFilenameReview.title'), section: 'configuration', refresh: 'reopen' },
   '/jav': { nav: 'jav', title: 'JAV', refresh: 'reopen' },
   '/stats': { section: 'stats', title: t('shell:routeTitle.stats') },
   '/taste': { section: 'taste', title: t('shell:routeTitle.taste'), refresh: 'reopen' },

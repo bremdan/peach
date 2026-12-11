@@ -43,6 +43,10 @@ from .web_catalog import (
     w_item_tag,
 )
 from .web_ai_filename_guess import q_item_ai_guess, w_item_ai_guess_rollback
+from .web_ai_filename_guess_review import (
+    q_ai_filename_guess_review_queue,
+    w_ai_filename_guess_review_decide,
+)
 from .web_item_edit import w_item_edit
 from .web_entity import (
     FEED_SHAPE_TABLES,
@@ -436,6 +440,7 @@ GET_HANDLERS = {
     "/api/items": q_items,
     "/api/item": _get_item,
     "/api/item-ai-guess": q_item_ai_guess,
+    "/api/ai-filename-guess/review-queue": q_ai_filename_guess_review_queue,
     "/api/parts": q_parts,
     "/api/editions": q_editions,
     "/api/entity": q_entity,
@@ -522,6 +527,7 @@ POST_HANDLERS = {
     "/api/item-tag": w_item_tag,
     "/api/item-edit": w_item_edit,
     "/api/item-ai-guess/rollback": w_item_ai_guess_rollback,
+    "/api/ai-filename-guess/review-queue/decide": w_ai_filename_guess_review_decide,
     "/api/batch": w_batch,
     "/api/media-directory": w_file_browser,
     "/api/ads/dispose-all": w_ads_dispose_all,

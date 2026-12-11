@@ -874,6 +874,14 @@
     "faceModelsReady": "人脸模型已就绪"
   },
   "api": {
+    "aiFilenameGuessReview": {
+      "invalidRequest": "复核请求无效。",
+      "invalidGuessId": "请选择要复核的猜测。",
+      "invalidDecision": "请选择接受、修改后接受或驳回。",
+      "invalidFields": "猜测字段无效。",
+      "alreadyDecided": "这条猜测已经复核过，请刷新队列。",
+      "notInQueue": "这条猜测不在待复核队列中。"
+    },
     "fileBrowser": {
       "invalidRequest": "文件操作参数无效。",
       "invalidName": "请使用有效的文件名或文件夹名。",

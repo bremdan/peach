@@ -1,7 +1,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "79a7508b-1069-4297-a99e-ebb9631e0ccb", e._sentryDebugIdIdentifier = "sentry-dbid-79a7508b-1069-4297-a99e-ebb9631e0ccb");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "c7415416-6ba7-46ce-9c68-bc6dbdc49aac", e._sentryDebugIdIdentifier = "sentry-dbid-c7415416-6ba7-46ce-9c68-bc6dbdc49aac");
 	} catch {}
 })();
 import { $2ec61d1d4f780267$export$a8a3e93435678ff9 as e, $3a442827418ebe87$export$eb2fcfdbd7ba97d4 as t, $542a13ca2fa5b484$export$5b6b19405a83ff9d as n, $72abaeab4d80592f$export$78efe591171d7d45 as r, $bd263d78e9bf3c56$export$f5c9f3c2c4054eec as i, $ea3928288112382f$export$439d29a4e110a164 as a, $f2ff30fde7b014be$export$3ddf2d174ce01153 as o, $fe21c36db05242bb$export$a98f0dcb43a68a25 as s, $fe21c36db05242bb$export$d7b12c4107be0d61 as c, ACCENTS as l, ActivityStatus as u, AnimatedNumber as d, ApiError as f, Button as p, ButtonLink as m, CLOUD_LOCATIONS as h, CLOUD_PROXY_HELP as g, CONFIGURATION_KEY as _, CONFIGURATION_SECTIONS as v, CONFIGURATION_URL as y, CREDENTIAL_STATE as b, Checkbox as x, Chip as S, CommandSteps as C, Disclosure as w, EDITION_TONE as T, ENTRY_LINKS_HELP as E, ENTRY_LINKS_HINT as ee, EmptyState as te, ErrorText as D, Eu as O, ExternalLink as k, FOLLOW_CREDENTIALS_KEY as ne, FOLLOW_CREDENTIALS_KEY$1 as re, FOLLOW_INITIAL_RANGE_OPTIONS as ie, Fact as A, FactList as ae, FieldLabel as oe, Footer as j, Help as M, HintText as se, Input as N, L1 as ce, LIBRARY_FOLDER_HELP as le, LIBRARY_PROCESSING_KEY as ue, Label as de, LinkButton as fe, M6 as pe, MEDIA_PROCESSING_KEY as me, MEDIA_PROCESSING_URL as he, MEDIA_SOURCE_ICONS as ge, MENU_POPOVER_SURFACE as _e, NavigationOrderRows as ve, Note as P, PICK_FOLDER_URL as ye, POLICY_COLUMNS as be, POLICY_COVER_NOTE as xe, POLICY_MATRIX as Se, POLICY_SUMMARY as Ce, PathLine as we, ProcessingMode as Te, Progress as Ee, RELEASE_NOTICE_EVENT as De, REPAIR_CENTER_PATH as Oe, Rows as F, SCHEDULES as ke, SCRAPING_KEY as Ae, SCRAPING_SETTINGS_URL as je, SEGMENT as Me, SEGMENTED_TRACK as Ne, SETTINGS_KEY as Pe, SETTINGS_URL as Fe, Section as I, SectionSkeleton as Ie, SegmentedRadioGroup as Le, Select as Re, Select$1 as L, SelectItem as R, SettingsCard as ze, SettingsRow as z, SiteLabel as Be, SortableBoardTabs as Ve, SourceLabel as He, SourceMark as Ue, Stack as B, StatusLabel as We, Switch as V, THUMBNAIL_JOBS_KEY as Ge, TaskCenterLink as Ke, TaskProgress as qe, TextField as Je, TextFieldContext as Ye, Uz as Xe, __toESM as Ze, _p as Qe, activityKind as $e, apiGet as H, apiSend as U, appSettingsStore as et, bodyFieldErrors as tt, boundedPreference as nt, busyProps as W, cardClass as rt, checkClientUpdates as it, cloudProxySkeleton as at, clsx as ot, cn as st, codedText as G, confirmModal as ct, credentialDone as lt, credentialsSkeleton as ut, cx as dt, d6 as ft, devicesSkeleton as pt, editionName as mt, errorMessage as K, fetchConfiguration as ht, fetchCredentials as gt, fetchLibraryProcessing as _t, fetchMediaProcessing as vt, fetchSettings$1 as yt, fetchSources as bt, fetchThumbnailJobs as xt, fmtSize as St, i2 as Ct, indexersSkeleton as wt, interfaceLanguage as Tt, javBrowserSkeleton as Et, jobText as Dt, joinList as Ot, l1 as kt, ledgerBackupsSkeleton as At, localizedFact as jt, momentText as Mt, motion as Nt, overlayHost as Pt, peachHistory$1 as Ft, pickServerFolder as It, pollUntil as Lt, previewLibraryColor as Rt, processingActive as zt, providerIcon as Bt, queryClient as Vt, randomId as Ht, rememberShape as Ut, require_jsx_runtime as Wt, require_react as Gt, restartEffectText as Kt, saveCredential as qt, schedulePollInterval as Jt, sectionTitle as Yt, serverLabel as q, serverLabelList as Xt, serverText as Zt, settingsPath as Qt, shellNavigate as $t, sortCx as en, sourceDefaultCost as tn, stageText as nn, t as J, translateWithNodes as rn, useAction as Y, useClientUpdates as an, useLibraryTints as on, useMutation as sn, useOrderedLibraries as cn, useQuery as X, useQueryClient as ln, useRunSchedule as un, useSaveSchedule as dn, useSaveSettings as fn, useSaveThumbnailMode as pn, we as mn, z3 as hn } from "./peach-app.js";
@@ -1201,6 +1201,15 @@ function Zi({ receipt: e }) {
 						isSelected: r.enabled,
 						isDisabled: !!l.busy || !r.enabled && !m,
 						onChange: (e) => d({ enabled: e })
+					})
+				}),
+				/* @__PURE__ */ (0, Q.jsx)(z, {
+					label: J("settings:aiFilenameReview.title"),
+					description: J("settings:aiFilenameReview.openHint"),
+					children: /* @__PURE__ */ (0, Q.jsx)(fe, {
+						size: "small",
+						href: "/settings/ai_filename_guess/review",
+						children: J("settings:aiFilenameReview.openQueue")
 					})
 				})
 			] }),
@@ -7733,4 +7742,4 @@ function fu({ data: e, receipt: t, reopenTutorial: n, section: r, diagnostics: i
 }
 export { lu as ConfigurationPage };
 
-//# debugId=79a7508b-1069-4297-a99e-ebb9631e0ccb
+//# debugId=c7415416-6ba7-46ce-9c68-bc6dbdc49aac
