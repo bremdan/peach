@@ -29,6 +29,7 @@ FROZEN_ROUTES = frozenset({
     "/settings/playback", "/settings/jav", "/settings/search", "/settings/content",
     "/settings/library", "/settings/subscriptions", "/settings/downloads",
     "/settings/network", "/settings/ai_filename_guess", "/settings/ai_filename_guess/review",
+    "/settings/ai_filename_guess/pending",
     "/settings/maintenance", "/settings/maintenance/repairs",
 })
 #: 路由树按模式登记的资料页，一个实体种类一条。

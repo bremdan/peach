@@ -280,6 +280,9 @@ class WebContract:
         self.media_repair_job = self._job("PeachMediaRepairJob", "media-repair")
         # 整理（ADR-0039）：同一时间只跑一批，互斥由这个任务自己的键提供。
         self.organize_job = self._job("PeachOrganizeJob", "organize")
+        #: AI 猜文件名的批量补跑；状态与线程都在这个独立任务里。
+        from .ai_filename_guess_batch import FilenameGuessBatch
+        self.ai_filename_guess_batch = FilenameGuessBatch()
         self.follow_scheduler = None
         #: 关注卡缩略图的画面签名缓存（`follow_faces.FollowFaceIndex`），由 `api` 接上；
         #: 裸契约不联网，组里只按缩略图地址认同一张。
@@ -545,6 +548,7 @@ class WebContract:
         self.media_repair_job.stop()
         self.amane_bridge_job.stop()
         self.source_check_job.stop()
+        self.ai_filename_guess_batch.stop()
         if hasattr(self, "javdb_browser_login"):
             self.javdb_browser_login.close()
         for login in getattr(self, "source_browser_logins", {}).values():

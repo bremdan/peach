@@ -13,6 +13,7 @@ import { SettingsRow } from '@/components/application/settings/settings-rows';
 
 import { apiGet, apiSend, errorMessage } from '../../api';
 import type { AiFilenameGuessState } from '../bundle';
+import { AiFilenameBatchStatus } from '../ai-filename-guess/batch-status';
 import { Select, SelectItem } from '../components/select';
 import { serverLabel } from '../../core/server-text';
 import { ErrorText, Footer, Help, Rows, Section, Stack } from './section';
@@ -203,6 +204,7 @@ export function AiFilenameGuessSettings({ receipt }: { receipt(message: string):
             {t('settings:aiFilenameReview.openQueue')}
           </LinkButton>
         </SettingsRow>
+        <AiFilenameBatchStatus />
       </Rows>
       <Stack divided>
         <Help>{t('settings:aiFilenameGuess.disclosure')}</Help>

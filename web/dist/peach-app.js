@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "5b9dfbf7-bbc4-484a-a145-b601f5d6c97f", e._sentryDebugIdIdentifier = "sentry-dbid-5b9dfbf7-bbc4-484a-a145-b601f5d6c97f");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "9c857ac9-4052-4bfd-be0d-4c1964519e6c", e._sentryDebugIdIdentifier = "sentry-dbid-9c857ac9-4052-4bfd-be0d-4c1964519e6c");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, n) => {
@@ -6543,6 +6543,53 @@ var Ge = "peach.settings.v1", Ke = {
 		acceptChangesDone: "Edited guess accepted and written to the video",
 		rejectDone: "Guess rejected"
 	},
+	aiFilenameBatch: {
+		title: "AI filename batch",
+		description: "Guess filenames for videos still waiting in the pending list. Calls run one at a time with the configured interval; cancel only stops calls that have not been sent.",
+		openHint: "Open the pending list to run a batch.",
+		openList: "Open pending list",
+		refresh: "Refresh",
+		loading: "Loading the pending list…",
+		loadFailed: "Couldn't load the pending list",
+		actionFailed: "The batch action failed",
+		pendingTotal: "{{count, number}} videos waiting in the library pending list",
+		eligibleTotal: "{{count, number}} videos still need a guess",
+		limitLine: "Up to {{limit}} per batch · {{interval}} seconds apart",
+		start: "AI batch guess",
+		startTitle: "Run AI batch guess",
+		startBody: "Call the API once per filename for {{count}} videos, waiting {{interval}} seconds between calls. Continue?",
+		startOverLimit: "{{count}} videos need a guess, but one batch handles at most {{limit}}. This batch will take the first {{limit}}; run again for the rest. Continue?",
+		startDone: "Batch started",
+		cancel: "Cancel",
+		cancelTitle: "Cancel this batch?",
+		cancelBody: "Calls that have not been sent yet will not start. Results already returned are kept.",
+		cancelDone: "The remaining calls were canceled",
+		progress: "{{processed}} / {{total}} processed",
+		current: "Current: {{name}}",
+		summary: "{{succeeded}} succeeded · {{skipped}} already guessed · {{failed}} failed",
+		statusRunning: "Batch running",
+		statusCancelling: "Canceling the remaining calls",
+		statusComplete: "Batch complete",
+		statusCancelled: "Batch canceled",
+		statusRateLimited: "Batch stopped: rate limited",
+		statusFailed: "Batch failed",
+		listTitle: "Next in this batch",
+		listHint: "Only filenames are sent. Videos with an unchanged completed guess are skipped.",
+		emptyTitle: "No videos need a guess",
+		emptyHint: "Videos already guessed with the same filename, preset, model and prompt version stay out of the batch.",
+		backToSettings: "Back to settings",
+		errors: {
+			rateLimited: "The API rate-limited this batch. It stopped instead of retrying; try again later.",
+			insufficientBalance: "The API account has insufficient balance. The video stays pending.",
+			invalidKey: "The API key is invalid or lacks permission. The video stays pending.",
+			timeout: "The API request timed out. The video stays pending.",
+			unavailable: "The API service is unavailable. The video stays pending.",
+			invalidResponse: "The API returned an invalid response. The video stays pending.",
+			missingKey: "No API key is available. Save one in settings first.",
+			unexpected: "The batch hit an unexpected error. Check the log for details.",
+			unknown: "The batch failed with an unknown error."
+		}
+	},
 	maintenanceGroups: {
 		updates: "Updates and repairs",
 		runtime: "Runtime and storage",
@@ -8622,7 +8669,7 @@ var Ge = "peach.settings.v1", Ke = {
 		matchModelFetched: "Face matching model downloaded",
 		faceModelsReady: "Face models are ready"
 	},
-	api: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuessReview\":{\"invalidRequest\":\"The review request is invalid.\",\"invalidGuessId\":\"Choose a guess to review.\",\"invalidDecision\":\"Choose accept, accept with changes, or reject.\",\"invalidFields\":\"The suggested fields are invalid.\",\"alreadyDecided\":\"This guess has already been reviewed. Refresh the queue.\",\"notInQueue\":\"This guess is not waiting for review.\"},\"fileBrowser\":{\"invalidRequest\":\"The file operation request is invalid.\",\"invalidName\":\"Enter a valid file or folder name.\",\"invalidTarget\":\"Choose a different destination within the same media directory.\",\"configuredRoot\":\"This path overlaps a configured media directory. Open that directory directly or change the mount in Settings.\",\"catalogConflict\":\"A catalog record already uses the destination path.\",\"changed\":\"The file or catalog record changed. Refresh the directory and try again.\",\"catalogRolledBack\":\"The catalog update failed. The file was moved back. {{error}}\",\"rollbackFailed\":\"The catalog update and move back both failed. Check the source and destination paths. {{error}}\",\"targetExists\":\"An item with the same name already exists at the destination.\",\"sourceMissing\":\"The file or destination directory no longer exists. Refresh and try again.\",\"unverified\":\"The storage result could not be verified. Refresh the directory to check what changed.\",\"operationFailed\":\"The file operation failed. {{error}}\",\"trashMissing\":\"This entry is missing from the file trash.\",\"restoreInBrowser\":\"This file is in the file trash. Open it from Browse files to restore the item.\"},\"listening\":{\"outsideLan\":\"This address only accepts connections from the local network\"},\"auth\":{\"invalidRememberDays\":\"Choose a valid stay-signed-in duration.\",\"loginFormInvalid\":\"The sign-in form has too many fields.\",\"loginFormTooLarge\":\"The sign-in form is too large.\",\"sessionNotSaved\":\"Couldn't remember this device. Check that the data directory is writable, then try again.\",\"submitFromSettings\":\"Submit from the Settings page.\",\"tooManyAttempts\":\"Too many attempts. Try again in a minute.\",\"assetTokenRequired\":\"?t=<access token> required\"},\"configuration\":{\"accessAlreadySet\":\"Access is already set up. Refresh the page.\",\"invalidLibraryHealthSelection\":\"Invalid library issue selection. Refresh and try again.\",\"accessChanged\":\"Access settings have changed. Refresh, then save again.\",\"accessChangedRetry\":\"Access settings have changed. Refresh, then try again.\",\"accessSaving\":\"Access settings are being saved. Try again later.\",\"accessUnreadable\":\"Can't read access settings. Check the configuration file on this device.\",\"cannotRevokeThisDevice\":\"This device can't be revoked here.\",\"categoryNotCleanable\":\"This category can't be cleaned up here.\",\"chooseDeviceToRevoke\":\"Choose a device to revoke.\",\"chooseFirstAccess\":\"Choose to set an access password or skip sign-in.\",\"chooseSetOrDisable\":\"Choose to set or turn off the password.\",\"clientErrorInvalid\":\"Invalid error report format.\",\"clientErrorMissingMessage\":\"The error report has no reason.\",\"clientErrorRateLimited\":\"Too many error reports.\",\"clientErrorTooLong\":\"The error report is too long.\",\"cloudProxiesUnconfirmed\":\"Couldn't confirm that CloudDrive2 saved it. Reload the settings and check.\",\"cloudProxiesUnreadable\":\"Can't read the CloudDrive2 proxy settings. Check the connection and token permissions.\",\"configurationChanged\":\"Settings have changed. Refresh, then save again.\",\"configurationSaveFailed\":\"Couldn't save settings: {{error}}\",\"confirmDisablePassword\":\"Check the confirmation box before turning off the access password.\",\"confirmUninstall\":\"Confirm that you want to uninstall Peach.\",\"currentPasswordWrong\":\"The current access password is incorrect.\",\"deviceGone\":\"This device is no longer in the list.\",\"dockerUpdateOnly\":\"One-click updates are only available for the Docker image.\",\"enabledNotBoolean\":\"enabled must be true or false.\",\"errorLogUnwritable\":\"Can't write the error log.\",\"fieldNotText\":\"{{field}} must be text.\",\"fileManaged\":\"This deployment manages the service through a configuration file.\",\"hostRequired\":\"Choose who can access Peach.\",\"indexersNotSaved\":\"Indexer settings weren't saved. Check permissions on the credentials directory on this device.\",\"indexersUnreadable\":\"Can't read the indexer settings.\",\"invalidCode\":\"Enter a valid code.\",\"mdnsNameRequired\":\"Enter a LAN name.\",\"needsChanges\":\"Some fields need changes.\",\"newVersionInstalled\":\"Peach has been updated. Refresh the page.\",\"noLocalCertificate\":\"This device doesn't provide a local HTTPS certificate.\",\"noUpgradeReview\":\"No upgrade review record yet.\",\"openDiagnosticsOnHost\":\"Open system diagnostics on the device running Peach.\",\"openOnHost\":\"Open Settings on the device running Peach.\",\"passwordNotText\":\"The password must be text.\",\"passwordRequired\":\"Enter an access password.\",\"portManagedByTray\":\"The access port is managed by the tray.\",\"primaryOnly\":\"Only available when this device is the primary computer.\",\"qrExpired\":\"The QR code has expired. Scan it again from Settings.\",\"relocateBusy\":\"A migration request is already being processed.\",\"relocateRejected\":\"Can't move data to this location.\",\"repairUnknown\":\"There is no repair named {{item}}.\",\"restoreConfirmRequired\":\"Restoring replaces the current database. Confirm first.\",\"retentionBusy\":\"Retention settings are being saved. Try again shortly.\",\"serverManagedByLaunch\":\"Access scope and name are managed by the service startup configuration.\",\"sessionsWriting\":\"Device records are being written. Try again later.\",\"settingsChanged\":\"Settings have changed. Refresh, then save again.\",\"settingsSaving\":\"Settings are being saved. Try again later.\",\"settingsWriteFailed\":\"Couldn't write settings: {{error}}\",\"setupRequired\":\"Finish first-time setup first.\",\"smbAccessDenied\":\"SMB sign-in failed or read access was denied. Check the account, password, and share permissions.\",\"smbCredentialsNotText\":\"The SMB account and password must be text.\",\"smbUnreadable\":\"Can't read the SMB share. Check the address, share name, and network connection.\",\"storagePolicySaveFailed\":\"Couldn't save storage limits: {{error}}\",\"submitFromAccessPage\":\"Submit from the Peach access setup page.\",\"tokenFromLaunch\":\"The token is set by the --token launch option or the PEACH_TOKEN environment variable. Change it there.\",\"tokenNotUsed\":\"This launch doesn't use an access token.\",\"uninstallTasksRunning\":\"{{tasks}} is running. Wait for it to finish or cancel it in Tasks before uninstalling.\",\"updateInstalling\":\"An update is being installed. Try again later.\",\"aiFilenameGuess\":{\"fieldNotText\":\"{{field}} must be text.\",\"fieldNotBoolean\":\"{{field}} must be true or false.\",\"fieldNotInteger\":\"{{field}} must be an integer.\",\"fieldNotNumber\":\"{{field}} must be a number.\",\"unknownPreset\":\"Choose DeepSeek official or Stone relay.\",\"modelRequired\":\"Enter a model name.\",\"timeoutInvalid\":\"The timeout must be a positive number of seconds.\",\"endpointRequired\":\"Enter the API address.\",\"endpointInvalid\":\"The API address must be an http or https URL.\",\"autoThresholdInvalid\":\"The automatic threshold can't be below {{minimum}}.\",\"reviewThresholdInvalid\":\"The review threshold must be between 0 and the automatic threshold.\",\"batchIntervalInvalid\":\"The batch interval must be between 1 and 3600 seconds.\",\"batchLimitInvalid\":\"A batch must be between 1 and {{maximum}} items; split larger sets into batches.\",\"keyRequired\":\"Enter the API key first.\",\"testRequired\":\"Test the connection successfully before turning the feature on.\",\"saving\":\"Settings are being saved. Try again shortly.\",\"saveFailed\":\"Couldn't save settings: {{error}}\",\"test\":{\"missing_key\":\"No API key is available. Enter one first.\",\"invalid_key\":\"The API key is invalid or lacks permission.\",\"rate_limited\":\"Too many requests. Try again later.\",\"timeout\":\"The connection timed out. Check the network or API address.\",\"insufficient_balance\":\"The account balance is insufficient.\",\"unavailable\":\"Can't reach the API service. Check the address and network.\",\"invalid_api_response\":\"The API returned content that doesn't meet the contract.\",\"api_error\":\"The API service returned an error. Check the address and settings.\"}}},\"javBrowser\":{\"errorReportInvalid\":\"Invalid error report format.\",\"errorReportTooLong\":\"The error report is too long.\",\"primaryOnly\":\"Browser adding is only available on devices allowed to change the database.\",\"tokenRequired\":\"Turn on browser adding in Peach download channels and set up a dedicated token.\"},\"pages\":{\"bodyNotObject\":\"The request body must be a JSON object.\",\"librarySharingReview\":\"Refresh the page and review the current sharing rules before opting in.\",\"needsChanges\":\"Some fields need changes.\",\"openSetupLocally\":\"Open setup using this device's local address.\",\"passwordRequired\":\"Enter an access password.\",\"restoreMissingConfig\":\"This directory has no valid config.toml.\",\"restoreMissingDatabase\":\"This directory has no database. Choose the data directory that holds the original settings and database.\",\"restoreNeedsAbsolutePath\":\"Choose the absolute path of an existing data directory.\",\"restoreRejected\":\"Can't use this data directory.\",\"submitFromSetup\":\"Submit from the Peach setup page.\"},\"routes\":{\"importEmpty\":\"The export file is empty.\",\"importTooLarge\":\"The export file is larger than 1 GB.\",\"revealFailed\":\"Couldn't open the file manager. Try again.\",\"revealMissing\":\"This location no longer exists.\",\"revealOutsideDataRoot\":\"Peach doesn't manage this location. Open it yourself.\",\"revealUnreachable\":\"The drive holding this location didn't respond in time. Try again later.\",\"revealUnsupported\":\"Can't open a file manager on this device.\",\"taskAlreadyRunning\":\"{{task}} is already running. Try again after it finishes.\",\"taskCanceled\":\"Task canceled. Saved results are kept.\",\"taskChanged\":\"The task has changed. Refresh, then try again.\",\"taskOnOtherHost\":\"Do this on the primary computer running this task.\"},\"settings\":{\"choiceInvalid\":\"{{key}} only accepts {{choices}}.\",\"empty\":\"No preferences to save.\",\"interfaceLanguageInvalid\":\"interfaceLanguage only accepts {{choices}}\",\"libraryOrderInvalid\":\"Library order must use unique library IDs.\",\"navigationOrderUnknownEntry\":\"Navigation order contains invalid items.\",\"navigationOrdersInvalid\":\"Navigation order needs known groups and order arrays.\",\"performerNameLanguageInvalid\":\"performerNameLanguage only accepts zh-CN, ja, en, ja-local or local-ja.\",\"sortControlsInvalid\":\"Sort options require valid groups, order arrays and hidden option arrays.\",\"tableLayoutsInvalid\":\"Invalid table column layout settings.\",\"browsePreferencesInvalid\":\"Invalid browsing or appearance preferences.\",\"profileMissing\":\"profile {{profile}} doesn't exist.\",\"searchHistoryLimitInvalid\":\"searchHistoryLimit only accepts integers from 0 to {{max}}.\",\"switchNotBoolean\":\"{{key}} only accepts true or false.\",\"unknownKeys\":\"These preferences don't sync with the database: {{keys}}\"},\"subtitles\":{\"fileTooLarge\":\"The subtitle file is larger than 4 MiB.\",\"invalidVideo\":\"Invalid video ID.\",\"memoryTooLarge\":\"The subtitle data is too large.\",\"trackMissing\":\"The subtitle doesn't exist.\",\"videoMissing\":\"The video doesn't exist.\"},\"tasks\":{\"cursorIdInvalid\":\"before_id must be a positive integer.\",\"cursorIncomplete\":\"before_finished_at and before_id must be given together.\",\"cursorWithFilter\":\"before_finished_at/before_id only apply to the recently finished section and can't be combined with status or task_key.\",\"invalidPage\":\"Invalid task page number.\",\"noTaskTable\":\"The database is missing the task history table. Check your backups as the operations guide describes, then run peach migrate upgrade --yes.\"},\"tutorial\":{\"campaignChanged\":\"The tour has been updated. Refresh to continue.\",\"invalidIdentifier\":\"Invalid tour chapter or step ID.\",\"invalidPosition\":\"Invalid tour position.\",\"invalidSkipped\":\"Invalid tour skip state.\",\"profileMissing\":\"The current user preferences don't exist.\",\"tooManyChapters\":\"Too many tour chapters.\",\"tooManySteps\":\"Too many tour steps.\",\"unsupportedAction\":\"Unsupported tour action.\"},\"review\":{\"fieldNotInBatch\":\"The selected metadata field isn't in the current batch and can't be approved\",\"fieldNotPending\":\"Only metadata fields awaiting review can be approved\",\"candidateJsonInvalid\":\"The pending metadata has invalid JSON\",\"sourceNotPending\":\"Metadata from the selected source isn't in the current review list\",\"itemNotInBatch\":\"The selected metadata isn't in the current batch and can't be approved\",\"imageNotPassed\":\"Only candidate images that passed the quality check can be used\",\"imageChecksumMissing\":\"The selected image has no valid SHA-256 checksum\",\"imageNotCached\":\"The selected image isn't in this device's cache: {{digest}}\",\"imageContentMismatch\":\"The image content doesn't match the pending record and can't be used\",\"noLocalImage\":\"The selected metadata has no usable image on this device\",\"imageNotSaved\":\"The selected image isn't saved on this device: {{name}}\",\"labelFileNameInvalid\":\"Can't make a file name from this label name\",\"imageFormatUnsupported\":\"Unsupported image format: {{suffix}}\",\"restoreNotAllowed\":\"Only metadata marked for later or ignored can be restored; approved metadata isn't reverted\",\"restoreItemGone\":\"The selected metadata is no longer among the current candidates and wasn't restored\",\"revisionNotInteger\":\"{{field}} must be an integer\",\"sourceRequired\":\"Choose the source to use before approving a metadata field\",\"itemNotCandidate\":\"Only review items in candidate status can be approved\",\"submissionMismatch\":\"The submission doesn't match the selected metadata and wasn't saved\",\"creatorOverApproveLimit\":\"This creator has {{count}} videos, over the limit of {{limit}} per approval. Select them on the page, then approve\",\"genreEmpty\":\"The genre to add is empty\",\"tagNameInvalid\":\"Tag names must be 1 to 80 characters and can't be a performer marker\"},\"libraryProcessing\":{\"currentVideoChanged\":\"The current video changed or isn't fetching external metadata. Refresh and try again\",\"taskChanged\":\"The task changed. Refresh the page and try again\",\"archiveAfterFinish\":\"Notices can be archived only after the task finishes\",\"actionInvalid\":\"Invalid processing action\",\"taskRequired\":\"Select the running task\",\"noActiveTask\":\"No task to pause or resume\",\"waitingForStop\":\"Waiting for the task to stop. Try again shortly\",\"issuesUnavailable\":\"The full issue log wasn't found. Export a diagnostics log\",\"issuesChanged\":\"The issue log changed. Export it again\",\"originalTaskChanged\":\"The original task changed. Refresh the page and try again\",\"retryItemsInvalid\":\"Invalid retry items\",\"retryItemNotFailed\":\"A retry item isn't among the original task's failures\",\"incrementalNotBoolean\":\"The new-files scope must be on or off\",\"incrementalExclusive\":\"New-file discovery can't be combined with other processing scopes\",\"newScopeExclusive\":\"The newly imported scope can't be combined with other processing scopes\",\"noNewVideos\":\"No newly imported videos to process\",\"addMediaDirectory\":\"Add a media directory first\",\"collectionConfigMismatch\":\"The current collection doesn't match the media settings\",\"selectionInvalid\":\"Select valid videos\",\"recheckNotBoolean\":\"recheck must be true or false\",\"recheckSelectedOnly\":\"Re-collecting is only for up to {{limit}} selected videos and the metadata stage\",\"selectionRetryExclusive\":\"Selected items and retrying failures can't be used together\",\"stageInvalid\":\"Invalid processing stage\",\"incrementalStageUnsupported\":\"New-file discovery supports only scan or sync\",\"directoryOutsideLibrary\":\"Choose a valid directory within the selected library\",\"directoryUnavailable\":\"Unable to read this directory. Check its mount or permissions.\",\"directoryStageUnsupported\":\"Choose a directory only when running a scan\",\"previewsDisabled\":\"Preview generation is off. Turn it on in library settings first\",\"meteredGrantNotBoolean\":\"The data usage protection override must be on or off\",\"meteredGrantPreviewsOnly\":\"The data usage protection override applies only to filling in previews for selected videos\",\"libraryMustMatch\":\"Retry or resume must use the original task's library\",\"videoOutsideLibrary\":\"The selected videos aren't in the current library\",\"libraryNoPending\":\"The selected library has no videos to process\"},\"scraping\":{\"codeNotInCollection\":\"This code isn't in your collection\",\"sourceConnectionFailed\":\"Couldn't connect to the source. Check the source connection settings; the existing image was kept.\",\"localCoverFailed\":\"Couldn't read or save the cover on this device. Check the cover directory permissions and disk space.\",\"coverProcessingFailed\":\"Cover processing failed ({{errorType}}) and the comparison didn't finish. Check the server log.\"},\"resourceSync\":{\"addMediaDirectory\":\"Add a media directory on the Settings page first\",\"scanExpired\":\"The cleanup confirmation has expired. Run the check again.\"},\"organize\":{\"sourceMissing\":\"Unknown source: (empty)\",\"unknownSource\":\"Unknown source: {{location}}\",\"confirmRequired\":\"Organizing needs confirmation\",\"unverifiedMount\":\"Renames on the {{location}} mount can't be verified in the cloud, so only a preview is shown and nothing runs\",\"rollbackConfirmRequired\":\"Rolling back needs confirmation\",\"noBatchToRollBack\":\"No batch to roll back\"},\"autoLandings\":{\"selectionRequired\":\"Select the metadata to revert\",\"writeGone\":\"This automatic write no longer exists. Refresh and try again: {{item}}\",\"writesChanged\":\"These automatic writes have changed. Preview again\"},\"batch\":{\"quarantinePathMismatch\":\"The quarantine restore path doesn't match\",\"quarantineContentMismatch\":\"The quarantine restore content doesn't match\"},\"mediaRepair\":{\"libraryNotFound\":\"No such library\",\"repairUnavailable\":\"This server instance has no transcoding and repair components\",\"libraryRequired\":\"Select a library first\"},\"performerDelete\":{\"selectionRequired\":\"Select an actress first\",\"selectionInvalid\":\"Select a valid actress\",\"performerGone\":\"The selected actress no longer exists. Refresh the list\",\"planRequired\":\"Review the video deletion list first\",\"planChanged\":\"The video list changed. Close the confirmation and review it again\",\"nothingToDelete\":\"No videos to delete\"},\"entityBatch\":{\"previewStale\":\"Profiles or library files have changed. Close this dialog and choose the deletion scope again\",\"selectionInvalid\":\"Select valid items\",\"selectionChanged\":\"The selection changed. Refresh and try again\",\"operationInvalid\":\"This bulk action isn't supported\"},\"entityMerge\":{\"thirdParty\":\"These names also belong to another profile: {{names}}. Sort that profile out first.\"},\"media\":{\"invalidPlaybackOrigin\":\"Invalid playback address.\",\"localPlaybackUnavailable\":\"Open it on this device with the network playback address or the M3U playlist.\",\"playerLaunchFailed\":\"Couldn't open the player. Check the system file associations or choose another player.\",\"playbackLinkExpired\":\"This playback link has expired. Open it again from the video details.\",\"discNeedsExternalPlayer\":\"Open ISO disc images with an external player from the video details.\",\"coverMissing\":\"This code has no cover.\",\"coverUnreadable\":\"This cover can't be read.\",\"invalidCropBox\":\"The selected area is invalid.\",\"socialAvatarUnavailable\":\"Social media avatar not found. The source is unavailable or still waiting to retry.\",\"mediaIndexMissing\":\"This media index doesn't exist.\",\"imageSourceUnavailable\":\"The image source is unavailable.\",\"coverNotFound\":\"Cover not found.\",\"previewPlaylistTooLarge\":\"The preview playlist is too large.\",\"unrecognizedImage\":\"This isn't a recognizable image.\",\"publicHttpsRequired\":\"Only public https addresses are accepted.\",\"noImage\":\"No usable image.\",\"unrecognizedCode\":\"This code isn't recognized.\"},\"follow\":{\"itemMissing\":\"This followed item doesn't exist.\",\"itemUnavailable\":\"This followed item is no longer available.\",\"entriesNotList\":\"entries must be a list.\",\"imageDimsBatchLimit\":\"Up to {{limit}} images can be written back at once.\",\"entryNotObject\":\"Each entry must be an object.\",\"invalidImageDims\":\"width/height must be positive integers.\",\"sourceMissing\":\"This follow source doesn't exist.\",\"addedPendingCheck\":\"Added. Waiting to check for updates.\",\"addedCheckBusy\":\"Added. Another check is running, so this one will be checked later.\",\"creatorBindingIncomplete\":\"Both entity_id and key are required.\",\"aliasGroupSpansProfiles\":\"These aliases are linked to more than one creator profile. Confirm which profile they belong to first.\",\"creatorNameRequired\":\"Enter a valid creator name.\",\"nothingToResolve\":\"Nothing to look up.\",\"resolveLineLimit\":\"Up to {{limit}} lines can be looked up at once; received {{count}}.\",\"credentialsNotAccepted\":\"{{provider}} doesn't accept credentials.\",\"credentialsProviderMissing\":\"(empty) doesn't accept credentials.\",\"unknownCredentialFields\":\"{{provider}} doesn't recognize these fields: {{fields}}\"},\"feeds\":{\"javdbLoginRequired\":\"JavDB returned its sign-in page. Set a valid JavDB cookie in Sources, then try again.\",\"pageUnparsable\":\"No entries could be read from this page.\",\"publicHttpsRequired\":\"The subscription address must be an HTTPS address that resolves to the public internet.\",\"sourceHttpStatus\":\"The source returned HTTP {{status}}.\",\"scheduleDisabled\":\"Subscription fetching isn't enabled.\",\"noSourceIds\":\"This person has no ID on JavDB or DMM.\",\"performerMissing\":\"This actress can't be found.\",\"nameRequired\":\"Enter an actress name first.\",\"javdbSearchFailed\":\"JavDB search failed: {{error}}\",\"javdbHttpStatus\":\"JavDB returned HTTP {{status}}.\",\"javdbSearchLogin\":\"JavDB returned its sign-in page, so this search can't run. Try again later.\",\"nameEmpty\":\"Actress name can't be empty.\",\"cardRequired\":\"Select at least one source page.\",\"cardsSpanPeople\":\"These pages belong to different people in the database: {{names}}\",\"dmmPagesNotLinked\":\"The selected DMM pages aren't linked to this performer. Search again and select the pages from the results.\",\"dmmSearchFailed\":\"DMM search request failed ({{error}})\",\"catalogDateInvalid\":\"Choose a valid release date\",\"catalogFacetInvalid\":\"Choose a valid studio or tag\",\"catalogUnavailable\":\"DMM catalog request failed ({{error}})\",\"invalidActorId\":\"A selected JavDB page has an invalid ID.\",\"pageLinkedElsewhere\":\"A selected page is already subscribed under another performer.\"},\"catalog\":{\"invalidReleaseYear\":\"Release year must be a four-digit year or unknown.\",\"invalidColumnFilters\":\"Invalid column filters. Select the filters again.\",\"tagNotInVocabulary\":\"This tag isn't in the current vocabulary.\"},\"links\":{\"noCompletedCheck\":\"No completed check results.\",\"checkExpired\":\"The check results are out of date. Run the check again.\",\"nothingToRetry\":\"No links to retry.\",\"selectionRequired\":\"Select the broken links.\",\"selectionOutsideCheck\":\"The selected links aren't in this check's broken-link list.\",\"confirmRequired\":\"confirm is required.\"},\"entry\":{\"invalidDataKey\":\"Invalid data-* key name: {{key}}\"},\"downloads\":{\"disabled\":\"Cloud download isn't enabled.\",\"invalidCursor\":\"Invalid page position for download tasks.\",\"invalidPage\":\"Invalid page number for download tasks.\",\"bodyNotObject\":\"The request body must be an object.\",\"missingTaskId\":\"Missing task ID.\",\"settingsNotObject\":\"Settings must be an object.\",\"writableDeviceOnly\":\"Cloud download is only available on a device that can change the database.\",\"browserLoginDisabled\":\"Browser sign-in isn't enabled.\"},\"javDiscovery\":{\"invalidMetadataAction\":\"action must be start, refresh, or cancel.\",\"invalidReleaseMetadataAction\":\"action must be start or cancel.\"},\"libraryShortcuts\":{\"filterMissing\":\"This filter no longer exists. Choose another saved filter.\",\"invalidFilterHref\":\"The filter URL is too long or malformed.\",\"collectionFiltersOnly\":\"Only collection filters can be saved.\",\"unsupportedFilterCondition\":\"The filter contains an unsupported condition.\",\"filtersChanged\":\"The filter list has changed. Reopen it, then reorder.\",\"invalidFavorite\":\"The favorite doesn't exist or its state is invalid.\",\"onlineTagMissing\":\"The online tag doesn't exist. Refresh and try again.\",\"favoritesLimit\":\"You can have up to 1000 favorites.\",\"filterNameLength\":\"Filter names must be 1 to 80 characters.\",\"filtersLimit\":\"You can save up to 100 filters.\",\"unsupportedAction\":\"Unsupported favorites action.\",\"profileMissing\":\"The current user's preferences don't exist.\"},\"javBrowserPerformer\":{\"invalidName\":\"Invalid actress name.\",\"invalidSourceUrl\":\"Invalid source page URL.\",\"unsupportedPage\":\"This page isn't a supported actress page.\",\"dmmLookupFailed\":\"DMM didn't return this actress: {{error}}\",\"nameMissing\":\"Couldn't read this actress's name.\",\"javdbUnconfirmed\":\"Couldn't confirm the same actress on JavDB by \\\"{{name}}\\\". Subscribe from her JavDB actor page.\",\"invalidEnabled\":\"enabled must be true or false.\",\"notInLibrary\":\"This actress isn't in Peach.\"},\"playlists\":{\"nameRequired\":\"Playlist name can't be empty.\",\"nameTooLong\":\"Playlist names can be up to 80 characters.\",\"itemsRequired\":\"A playlist needs at least one video.\",\"tooManyItems\":\"A playlist can have up to {{limit}} videos.\",\"unavailableVideo\":\"The playlist contains an unavailable video: {{assetId}}\",\"mixSeedMissing\":\"The Mix seed must be in the playlist.\",\"reorderIncomplete\":\"The new order must include every video in the playlist.\",\"progressOutsidePlaylist\":\"The resume position isn't in this playlist.\"},\"tasteSignals\":{\"chooseSubject\":\"Give either a code or a performer id, not both.\"},\"javBrowserPeople\":{\"snapshotTooLarge\":\"The local people snapshot is too large.\",\"snapshotInvalid\":\"The local people snapshot is malformed.\",\"snapshotUnavailable\":\"Local people snapshot not found.\",\"performersLimit\":\"Up to 10 performers, each up to 60 characters.\",\"codesLimit\":\"You can look up at most 50 codes at a time.\",\"performersNeedSingleCode\":\"Performers can only be looked up with a single code.\"},\"folders\":{\"folderMissing\":\"The directory doesn't exist or was removed from the library.\",\"unsupportedAction\":\"Unsupported directory rule action.\"},\"javDetail\":{\"invalidCode\":\"A valid video code is required.\",\"previewImageMissing\":\"The preview image doesn't exist.\",\"officialCoverMissing\":\"No usable official cover found.\"},\"tags\":{\"unknownScope\":\"Unknown tag vocabulary.\",\"unknownState\":\"Unknown tag state.\",\"unknownView\":\"Unknown tag view.\",\"tagsChanged\":\"Tags have changed. Preview the scope again.\"},\"wants\":{\"missingId\":\"Missing Want item ID.\"},\"resourceSearch\":{\"downloadsDisabled\":\"Cloud download service isn't enabled.\",\"invalidSizeRange\":\"The size range must be in bytes.\"},\"timelineThumbnails\":{\"invalidMode\":\"Invalid capture density.\",\"previewsDisabled\":\"Preview generation is off. Turn it on in library preferences first.\",\"ffmpegMissing\":\"ffmpeg not found, so thumbnails can't be captured.\"},\"mediaTools\":{\"installed\":\"Installed {{label}} ({{version}})\",\"alreadyInstalled\":\"{{label}} is already installed ({{version}}). No download needed.\"},\"ledger\":{\"migrating\":\"Updating the local database. Refresh the page when it's done.\",\"migrationFailed\":\"The local database couldn't be updated, so background tasks didn't start: {{error}}\"}}"),
+	api: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuessReview\":{\"invalidRequest\":\"The review request is invalid.\",\"invalidGuessId\":\"Choose a guess to review.\",\"invalidDecision\":\"Choose accept, accept with changes, or reject.\",\"invalidFields\":\"The suggested fields are invalid.\",\"alreadyDecided\":\"This guess has already been reviewed. Refresh the queue.\",\"notInQueue\":\"This guess is not waiting for review.\"},\"fileBrowser\":{\"invalidRequest\":\"The file operation request is invalid.\",\"invalidName\":\"Enter a valid file or folder name.\",\"invalidTarget\":\"Choose a different destination within the same media directory.\",\"configuredRoot\":\"This path overlaps a configured media directory. Open that directory directly or change the mount in Settings.\",\"catalogConflict\":\"A catalog record already uses the destination path.\",\"changed\":\"The file or catalog record changed. Refresh the directory and try again.\",\"catalogRolledBack\":\"The catalog update failed. The file was moved back. {{error}}\",\"rollbackFailed\":\"The catalog update and move back both failed. Check the source and destination paths. {{error}}\",\"targetExists\":\"An item with the same name already exists at the destination.\",\"sourceMissing\":\"The file or destination directory no longer exists. Refresh and try again.\",\"unverified\":\"The storage result could not be verified. Refresh the directory to check what changed.\",\"operationFailed\":\"The file operation failed. {{error}}\",\"trashMissing\":\"This entry is missing from the file trash.\",\"restoreInBrowser\":\"This file is in the file trash. Open it from Browse files to restore the item.\"},\"listening\":{\"outsideLan\":\"This address only accepts connections from the local network\"},\"auth\":{\"invalidRememberDays\":\"Choose a valid stay-signed-in duration.\",\"loginFormInvalid\":\"The sign-in form has too many fields.\",\"loginFormTooLarge\":\"The sign-in form is too large.\",\"sessionNotSaved\":\"Couldn't remember this device. Check that the data directory is writable, then try again.\",\"submitFromSettings\":\"Submit from the Settings page.\",\"tooManyAttempts\":\"Too many attempts. Try again in a minute.\",\"assetTokenRequired\":\"?t=<access token> required\"},\"configuration\":{\"accessAlreadySet\":\"Access is already set up. Refresh the page.\",\"invalidLibraryHealthSelection\":\"Invalid library issue selection. Refresh and try again.\",\"accessChanged\":\"Access settings have changed. Refresh, then save again.\",\"accessChangedRetry\":\"Access settings have changed. Refresh, then try again.\",\"accessSaving\":\"Access settings are being saved. Try again later.\",\"accessUnreadable\":\"Can't read access settings. Check the configuration file on this device.\",\"cannotRevokeThisDevice\":\"This device can't be revoked here.\",\"categoryNotCleanable\":\"This category can't be cleaned up here.\",\"chooseDeviceToRevoke\":\"Choose a device to revoke.\",\"chooseFirstAccess\":\"Choose to set an access password or skip sign-in.\",\"chooseSetOrDisable\":\"Choose to set or turn off the password.\",\"clientErrorInvalid\":\"Invalid error report format.\",\"clientErrorMissingMessage\":\"The error report has no reason.\",\"clientErrorRateLimited\":\"Too many error reports.\",\"clientErrorTooLong\":\"The error report is too long.\",\"cloudProxiesUnconfirmed\":\"Couldn't confirm that CloudDrive2 saved it. Reload the settings and check.\",\"cloudProxiesUnreadable\":\"Can't read the CloudDrive2 proxy settings. Check the connection and token permissions.\",\"configurationChanged\":\"Settings have changed. Refresh, then save again.\",\"configurationSaveFailed\":\"Couldn't save settings: {{error}}\",\"confirmDisablePassword\":\"Check the confirmation box before turning off the access password.\",\"confirmUninstall\":\"Confirm that you want to uninstall Peach.\",\"currentPasswordWrong\":\"The current access password is incorrect.\",\"deviceGone\":\"This device is no longer in the list.\",\"dockerUpdateOnly\":\"One-click updates are only available for the Docker image.\",\"enabledNotBoolean\":\"enabled must be true or false.\",\"errorLogUnwritable\":\"Can't write the error log.\",\"fieldNotText\":\"{{field}} must be text.\",\"fileManaged\":\"This deployment manages the service through a configuration file.\",\"hostRequired\":\"Choose who can access Peach.\",\"indexersNotSaved\":\"Indexer settings weren't saved. Check permissions on the credentials directory on this device.\",\"indexersUnreadable\":\"Can't read the indexer settings.\",\"invalidCode\":\"Enter a valid code.\",\"mdnsNameRequired\":\"Enter a LAN name.\",\"needsChanges\":\"Some fields need changes.\",\"newVersionInstalled\":\"Peach has been updated. Refresh the page.\",\"noLocalCertificate\":\"This device doesn't provide a local HTTPS certificate.\",\"noUpgradeReview\":\"No upgrade review record yet.\",\"openDiagnosticsOnHost\":\"Open system diagnostics on the device running Peach.\",\"openOnHost\":\"Open Settings on the device running Peach.\",\"passwordNotText\":\"The password must be text.\",\"passwordRequired\":\"Enter an access password.\",\"portManagedByTray\":\"The access port is managed by the tray.\",\"primaryOnly\":\"Only available when this device is the primary computer.\",\"qrExpired\":\"The QR code has expired. Scan it again from Settings.\",\"relocateBusy\":\"A migration request is already being processed.\",\"relocateRejected\":\"Can't move data to this location.\",\"repairUnknown\":\"There is no repair named {{item}}.\",\"restoreConfirmRequired\":\"Restoring replaces the current database. Confirm first.\",\"retentionBusy\":\"Retention settings are being saved. Try again shortly.\",\"serverManagedByLaunch\":\"Access scope and name are managed by the service startup configuration.\",\"sessionsWriting\":\"Device records are being written. Try again later.\",\"settingsChanged\":\"Settings have changed. Refresh, then save again.\",\"settingsSaving\":\"Settings are being saved. Try again later.\",\"settingsWriteFailed\":\"Couldn't write settings: {{error}}\",\"setupRequired\":\"Finish first-time setup first.\",\"smbAccessDenied\":\"SMB sign-in failed or read access was denied. Check the account, password, and share permissions.\",\"smbCredentialsNotText\":\"The SMB account and password must be text.\",\"smbUnreadable\":\"Can't read the SMB share. Check the address, share name, and network connection.\",\"storagePolicySaveFailed\":\"Couldn't save storage limits: {{error}}\",\"submitFromAccessPage\":\"Submit from the Peach access setup page.\",\"tokenFromLaunch\":\"The token is set by the --token launch option or the PEACH_TOKEN environment variable. Change it there.\",\"tokenNotUsed\":\"This launch doesn't use an access token.\",\"uninstallTasksRunning\":\"{{tasks}} is running. Wait for it to finish or cancel it in Tasks before uninstalling.\",\"updateInstalling\":\"An update is being installed. Try again later.\",\"aiFilenameGuess\":{\"fieldNotText\":\"{{field}} must be text.\",\"fieldNotBoolean\":\"{{field}} must be true or false.\",\"fieldNotInteger\":\"{{field}} must be an integer.\",\"fieldNotNumber\":\"{{field}} must be a number.\",\"unknownPreset\":\"Choose DeepSeek official or Stone relay.\",\"modelRequired\":\"Enter a model name.\",\"timeoutInvalid\":\"The timeout must be a positive number of seconds.\",\"endpointRequired\":\"Enter the API address.\",\"endpointInvalid\":\"The API address must be an http or https URL.\",\"autoThresholdInvalid\":\"The automatic threshold can't be below {{minimum}}.\",\"reviewThresholdInvalid\":\"The review threshold must be between 0 and the automatic threshold.\",\"batchIntervalInvalid\":\"The batch interval must be between 1 and 3600 seconds.\",\"batchLimitInvalid\":\"A batch must be between 1 and {{maximum}} items; split larger sets into batches.\",\"keyRequired\":\"Enter the API key first.\",\"testRequired\":\"Test the connection successfully before turning the feature on.\",\"saving\":\"Settings are being saved. Try again shortly.\",\"saveFailed\":\"Couldn't save settings: {{error}}\",\"test\":{\"missing_key\":\"No API key is available. Enter one first.\",\"invalid_key\":\"The API key is invalid or lacks permission.\",\"rate_limited\":\"Too many requests. Try again later.\",\"timeout\":\"The connection timed out. Check the network or API address.\",\"insufficient_balance\":\"The account balance is insufficient.\",\"unavailable\":\"Can't reach the API service. Check the address and network.\",\"invalid_api_response\":\"The API returned content that doesn't meet the contract.\",\"api_error\":\"The API service returned an error. Check the address and settings.\"}}},\"javBrowser\":{\"errorReportInvalid\":\"Invalid error report format.\",\"errorReportTooLong\":\"The error report is too long.\",\"primaryOnly\":\"Browser adding is only available on devices allowed to change the database.\",\"tokenRequired\":\"Turn on browser adding in Peach download channels and set up a dedicated token.\"},\"pages\":{\"bodyNotObject\":\"The request body must be a JSON object.\",\"librarySharingReview\":\"Refresh the page and review the current sharing rules before opting in.\",\"needsChanges\":\"Some fields need changes.\",\"openSetupLocally\":\"Open setup using this device's local address.\",\"passwordRequired\":\"Enter an access password.\",\"restoreMissingConfig\":\"This directory has no valid config.toml.\",\"restoreMissingDatabase\":\"This directory has no database. Choose the data directory that holds the original settings and database.\",\"restoreNeedsAbsolutePath\":\"Choose the absolute path of an existing data directory.\",\"restoreRejected\":\"Can't use this data directory.\",\"submitFromSetup\":\"Submit from the Peach setup page.\"},\"routes\":{\"importEmpty\":\"The export file is empty.\",\"importTooLarge\":\"The export file is larger than 1 GB.\",\"revealFailed\":\"Couldn't open the file manager. Try again.\",\"revealMissing\":\"This location no longer exists.\",\"revealOutsideDataRoot\":\"Peach doesn't manage this location. Open it yourself.\",\"revealUnreachable\":\"The drive holding this location didn't respond in time. Try again later.\",\"revealUnsupported\":\"Can't open a file manager on this device.\",\"taskAlreadyRunning\":\"{{task}} is already running. Try again after it finishes.\",\"taskCanceled\":\"Task canceled. Saved results are kept.\",\"taskChanged\":\"The task has changed. Refresh, then try again.\",\"taskOnOtherHost\":\"Do this on the primary computer running this task.\"},\"settings\":{\"choiceInvalid\":\"{{key}} only accepts {{choices}}.\",\"empty\":\"No preferences to save.\",\"interfaceLanguageInvalid\":\"interfaceLanguage only accepts {{choices}}\",\"libraryOrderInvalid\":\"Library order must use unique library IDs.\",\"navigationOrderUnknownEntry\":\"Navigation order contains invalid items.\",\"navigationOrdersInvalid\":\"Navigation order needs known groups and order arrays.\",\"performerNameLanguageInvalid\":\"performerNameLanguage only accepts zh-CN, ja, en, ja-local or local-ja.\",\"sortControlsInvalid\":\"Sort options require valid groups, order arrays and hidden option arrays.\",\"tableLayoutsInvalid\":\"Invalid table column layout settings.\",\"browsePreferencesInvalid\":\"Invalid browsing or appearance preferences.\",\"profileMissing\":\"profile {{profile}} doesn't exist.\",\"searchHistoryLimitInvalid\":\"searchHistoryLimit only accepts integers from 0 to {{max}}.\",\"switchNotBoolean\":\"{{key}} only accepts true or false.\",\"unknownKeys\":\"These preferences don't sync with the database: {{keys}}\"},\"subtitles\":{\"fileTooLarge\":\"The subtitle file is larger than 4 MiB.\",\"invalidVideo\":\"Invalid video ID.\",\"memoryTooLarge\":\"The subtitle data is too large.\",\"trackMissing\":\"The subtitle doesn't exist.\",\"videoMissing\":\"The video doesn't exist.\"},\"tasks\":{\"cursorIdInvalid\":\"before_id must be a positive integer.\",\"cursorIncomplete\":\"before_finished_at and before_id must be given together.\",\"cursorWithFilter\":\"before_finished_at/before_id only apply to the recently finished section and can't be combined with status or task_key.\",\"invalidPage\":\"Invalid task page number.\",\"noTaskTable\":\"The database is missing the task history table. Check your backups as the operations guide describes, then run peach migrate upgrade --yes.\"},\"tutorial\":{\"campaignChanged\":\"The tour has been updated. Refresh to continue.\",\"invalidIdentifier\":\"Invalid tour chapter or step ID.\",\"invalidPosition\":\"Invalid tour position.\",\"invalidSkipped\":\"Invalid tour skip state.\",\"profileMissing\":\"The current user preferences don't exist.\",\"tooManyChapters\":\"Too many tour chapters.\",\"tooManySteps\":\"Too many tour steps.\",\"unsupportedAction\":\"Unsupported tour action.\"},\"review\":{\"fieldNotInBatch\":\"The selected metadata field isn't in the current batch and can't be approved\",\"fieldNotPending\":\"Only metadata fields awaiting review can be approved\",\"candidateJsonInvalid\":\"The pending metadata has invalid JSON\",\"sourceNotPending\":\"Metadata from the selected source isn't in the current review list\",\"itemNotInBatch\":\"The selected metadata isn't in the current batch and can't be approved\",\"imageNotPassed\":\"Only candidate images that passed the quality check can be used\",\"imageChecksumMissing\":\"The selected image has no valid SHA-256 checksum\",\"imageNotCached\":\"The selected image isn't in this device's cache: {{digest}}\",\"imageContentMismatch\":\"The image content doesn't match the pending record and can't be used\",\"noLocalImage\":\"The selected metadata has no usable image on this device\",\"imageNotSaved\":\"The selected image isn't saved on this device: {{name}}\",\"labelFileNameInvalid\":\"Can't make a file name from this label name\",\"imageFormatUnsupported\":\"Unsupported image format: {{suffix}}\",\"restoreNotAllowed\":\"Only metadata marked for later or ignored can be restored; approved metadata isn't reverted\",\"restoreItemGone\":\"The selected metadata is no longer among the current candidates and wasn't restored\",\"revisionNotInteger\":\"{{field}} must be an integer\",\"sourceRequired\":\"Choose the source to use before approving a metadata field\",\"itemNotCandidate\":\"Only review items in candidate status can be approved\",\"submissionMismatch\":\"The submission doesn't match the selected metadata and wasn't saved\",\"creatorOverApproveLimit\":\"This creator has {{count}} videos, over the limit of {{limit}} per approval. Select them on the page, then approve\",\"genreEmpty\":\"The genre to add is empty\",\"tagNameInvalid\":\"Tag names must be 1 to 80 characters and can't be a performer marker\"},\"libraryProcessing\":{\"currentVideoChanged\":\"The current video changed or isn't fetching external metadata. Refresh and try again\",\"taskChanged\":\"The task changed. Refresh the page and try again\",\"archiveAfterFinish\":\"Notices can be archived only after the task finishes\",\"actionInvalid\":\"Invalid processing action\",\"taskRequired\":\"Select the running task\",\"noActiveTask\":\"No task to pause or resume\",\"waitingForStop\":\"Waiting for the task to stop. Try again shortly\",\"issuesUnavailable\":\"The full issue log wasn't found. Export a diagnostics log\",\"issuesChanged\":\"The issue log changed. Export it again\",\"originalTaskChanged\":\"The original task changed. Refresh the page and try again\",\"retryItemsInvalid\":\"Invalid retry items\",\"retryItemNotFailed\":\"A retry item isn't among the original task's failures\",\"incrementalNotBoolean\":\"The new-files scope must be on or off\",\"incrementalExclusive\":\"New-file discovery can't be combined with other processing scopes\",\"newScopeExclusive\":\"The newly imported scope can't be combined with other processing scopes\",\"noNewVideos\":\"No newly imported videos to process\",\"addMediaDirectory\":\"Add a media directory first\",\"collectionConfigMismatch\":\"The current collection doesn't match the media settings\",\"selectionInvalid\":\"Select valid videos\",\"recheckNotBoolean\":\"recheck must be true or false\",\"recheckSelectedOnly\":\"Re-collecting is only for up to {{limit}} selected videos and the metadata stage\",\"selectionRetryExclusive\":\"Selected items and retrying failures can't be used together\",\"stageInvalid\":\"Invalid processing stage\",\"incrementalStageUnsupported\":\"New-file discovery supports only scan or sync\",\"directoryOutsideLibrary\":\"Choose a valid directory within the selected library\",\"directoryUnavailable\":\"Unable to read this directory. Check its mount or permissions.\",\"directoryStageUnsupported\":\"Choose a directory only when running a scan\",\"previewsDisabled\":\"Preview generation is off. Turn it on in library settings first\",\"meteredGrantNotBoolean\":\"The data usage protection override must be on or off\",\"meteredGrantPreviewsOnly\":\"The data usage protection override applies only to filling in previews for selected videos\",\"libraryMustMatch\":\"Retry or resume must use the original task's library\",\"videoOutsideLibrary\":\"The selected videos aren't in the current library\",\"libraryNoPending\":\"The selected library has no videos to process\"},\"scraping\":{\"codeNotInCollection\":\"This code isn't in your collection\",\"sourceConnectionFailed\":\"Couldn't connect to the source. Check the source connection settings; the existing image was kept.\",\"localCoverFailed\":\"Couldn't read or save the cover on this device. Check the cover directory permissions and disk space.\",\"coverProcessingFailed\":\"Cover processing failed ({{errorType}}) and the comparison didn't finish. Check the server log.\"},\"resourceSync\":{\"addMediaDirectory\":\"Add a media directory on the Settings page first\",\"scanExpired\":\"The cleanup confirmation has expired. Run the check again.\"},\"organize\":{\"sourceMissing\":\"Unknown source: (empty)\",\"unknownSource\":\"Unknown source: {{location}}\",\"confirmRequired\":\"Organizing needs confirmation\",\"unverifiedMount\":\"Renames on the {{location}} mount can't be verified in the cloud, so only a preview is shown and nothing runs\",\"rollbackConfirmRequired\":\"Rolling back needs confirmation\",\"noBatchToRollBack\":\"No batch to roll back\"},\"autoLandings\":{\"selectionRequired\":\"Select the metadata to revert\",\"writeGone\":\"This automatic write no longer exists. Refresh and try again: {{item}}\",\"writesChanged\":\"These automatic writes have changed. Preview again\"},\"batch\":{\"quarantinePathMismatch\":\"The quarantine restore path doesn't match\",\"quarantineContentMismatch\":\"The quarantine restore content doesn't match\"},\"mediaRepair\":{\"libraryNotFound\":\"No such library\",\"repairUnavailable\":\"This server instance has no transcoding and repair components\",\"libraryRequired\":\"Select a library first\"},\"performerDelete\":{\"selectionRequired\":\"Select an actress first\",\"selectionInvalid\":\"Select a valid actress\",\"performerGone\":\"The selected actress no longer exists. Refresh the list\",\"planRequired\":\"Review the video deletion list first\",\"planChanged\":\"The video list changed. Close the confirmation and review it again\",\"nothingToDelete\":\"No videos to delete\"},\"entityBatch\":{\"previewStale\":\"Profiles or library files have changed. Close this dialog and choose the deletion scope again\",\"selectionInvalid\":\"Select valid items\",\"selectionChanged\":\"The selection changed. Refresh and try again\",\"operationInvalid\":\"This bulk action isn't supported\"},\"entityMerge\":{\"thirdParty\":\"These names also belong to another profile: {{names}}. Sort that profile out first.\"},\"media\":{\"invalidPlaybackOrigin\":\"Invalid playback address.\",\"localPlaybackUnavailable\":\"Open it on this device with the network playback address or the M3U playlist.\",\"playerLaunchFailed\":\"Couldn't open the player. Check the system file associations or choose another player.\",\"playbackLinkExpired\":\"This playback link has expired. Open it again from the video details.\",\"discNeedsExternalPlayer\":\"Open ISO disc images with an external player from the video details.\",\"coverMissing\":\"This code has no cover.\",\"coverUnreadable\":\"This cover can't be read.\",\"invalidCropBox\":\"The selected area is invalid.\",\"socialAvatarUnavailable\":\"Social media avatar not found. The source is unavailable or still waiting to retry.\",\"mediaIndexMissing\":\"This media index doesn't exist.\",\"imageSourceUnavailable\":\"The image source is unavailable.\",\"coverNotFound\":\"Cover not found.\",\"previewPlaylistTooLarge\":\"The preview playlist is too large.\",\"unrecognizedImage\":\"This isn't a recognizable image.\",\"publicHttpsRequired\":\"Only public https addresses are accepted.\",\"noImage\":\"No usable image.\",\"unrecognizedCode\":\"This code isn't recognized.\"},\"follow\":{\"itemMissing\":\"This followed item doesn't exist.\",\"itemUnavailable\":\"This followed item is no longer available.\",\"entriesNotList\":\"entries must be a list.\",\"imageDimsBatchLimit\":\"Up to {{limit}} images can be written back at once.\",\"entryNotObject\":\"Each entry must be an object.\",\"invalidImageDims\":\"width/height must be positive integers.\",\"sourceMissing\":\"This follow source doesn't exist.\",\"addedPendingCheck\":\"Added. Waiting to check for updates.\",\"addedCheckBusy\":\"Added. Another check is running, so this one will be checked later.\",\"creatorBindingIncomplete\":\"Both entity_id and key are required.\",\"aliasGroupSpansProfiles\":\"These aliases are linked to more than one creator profile. Confirm which profile they belong to first.\",\"creatorNameRequired\":\"Enter a valid creator name.\",\"nothingToResolve\":\"Nothing to look up.\",\"resolveLineLimit\":\"Up to {{limit}} lines can be looked up at once; received {{count}}.\",\"credentialsNotAccepted\":\"{{provider}} doesn't accept credentials.\",\"credentialsProviderMissing\":\"(empty) doesn't accept credentials.\",\"unknownCredentialFields\":\"{{provider}} doesn't recognize these fields: {{fields}}\"},\"feeds\":{\"javdbLoginRequired\":\"JavDB returned its sign-in page. Set a valid JavDB cookie in Sources, then try again.\",\"pageUnparsable\":\"No entries could be read from this page.\",\"publicHttpsRequired\":\"The subscription address must be an HTTPS address that resolves to the public internet.\",\"sourceHttpStatus\":\"The source returned HTTP {{status}}.\",\"scheduleDisabled\":\"Subscription fetching isn't enabled.\",\"noSourceIds\":\"This person has no ID on JavDB or DMM.\",\"performerMissing\":\"This actress can't be found.\",\"nameRequired\":\"Enter an actress name first.\",\"javdbSearchFailed\":\"JavDB search failed: {{error}}\",\"javdbHttpStatus\":\"JavDB returned HTTP {{status}}.\",\"javdbSearchLogin\":\"JavDB returned its sign-in page, so this search can't run. Try again later.\",\"nameEmpty\":\"Actress name can't be empty.\",\"cardRequired\":\"Select at least one source page.\",\"cardsSpanPeople\":\"These pages belong to different people in the database: {{names}}\",\"dmmPagesNotLinked\":\"The selected DMM pages aren't linked to this performer. Search again and select the pages from the results.\",\"dmmSearchFailed\":\"DMM search request failed ({{error}})\",\"catalogDateInvalid\":\"Choose a valid release date\",\"catalogFacetInvalid\":\"Choose a valid studio or tag\",\"catalogUnavailable\":\"DMM catalog request failed ({{error}})\",\"invalidActorId\":\"A selected JavDB page has an invalid ID.\",\"pageLinkedElsewhere\":\"A selected page is already subscribed under another performer.\"},\"catalog\":{\"invalidReleaseYear\":\"Release year must be a four-digit year or unknown.\",\"invalidColumnFilters\":\"Invalid column filters. Select the filters again.\",\"tagNotInVocabulary\":\"This tag isn't in the current vocabulary.\"},\"links\":{\"noCompletedCheck\":\"No completed check results.\",\"checkExpired\":\"The check results are out of date. Run the check again.\",\"nothingToRetry\":\"No links to retry.\",\"selectionRequired\":\"Select the broken links.\",\"selectionOutsideCheck\":\"The selected links aren't in this check's broken-link list.\",\"confirmRequired\":\"confirm is required.\"},\"entry\":{\"invalidDataKey\":\"Invalid data-* key name: {{key}}\"},\"downloads\":{\"disabled\":\"Cloud download isn't enabled.\",\"invalidCursor\":\"Invalid page position for download tasks.\",\"invalidPage\":\"Invalid page number for download tasks.\",\"bodyNotObject\":\"The request body must be an object.\",\"missingTaskId\":\"Missing task ID.\",\"settingsNotObject\":\"Settings must be an object.\",\"writableDeviceOnly\":\"Cloud download is only available on a device that can change the database.\",\"browserLoginDisabled\":\"Browser sign-in isn't enabled.\"},\"javDiscovery\":{\"invalidMetadataAction\":\"action must be start, refresh, or cancel.\",\"invalidReleaseMetadataAction\":\"action must be start or cancel.\"},\"libraryShortcuts\":{\"filterMissing\":\"This filter no longer exists. Choose another saved filter.\",\"invalidFilterHref\":\"The filter URL is too long or malformed.\",\"collectionFiltersOnly\":\"Only collection filters can be saved.\",\"unsupportedFilterCondition\":\"The filter contains an unsupported condition.\",\"filtersChanged\":\"The filter list has changed. Reopen it, then reorder.\",\"invalidFavorite\":\"The favorite doesn't exist or its state is invalid.\",\"onlineTagMissing\":\"The online tag doesn't exist. Refresh and try again.\",\"favoritesLimit\":\"You can have up to 1000 favorites.\",\"filterNameLength\":\"Filter names must be 1 to 80 characters.\",\"filtersLimit\":\"You can save up to 100 filters.\",\"unsupportedAction\":\"Unsupported favorites action.\",\"profileMissing\":\"The current user's preferences don't exist.\"},\"javBrowserPerformer\":{\"invalidName\":\"Invalid actress name.\",\"invalidSourceUrl\":\"Invalid source page URL.\",\"unsupportedPage\":\"This page isn't a supported actress page.\",\"dmmLookupFailed\":\"DMM didn't return this actress: {{error}}\",\"nameMissing\":\"Couldn't read this actress's name.\",\"javdbUnconfirmed\":\"Couldn't confirm the same actress on JavDB by \\\"{{name}}\\\". Subscribe from her JavDB actor page.\",\"invalidEnabled\":\"enabled must be true or false.\",\"notInLibrary\":\"This actress isn't in Peach.\"},\"playlists\":{\"nameRequired\":\"Playlist name can't be empty.\",\"nameTooLong\":\"Playlist names can be up to 80 characters.\",\"itemsRequired\":\"A playlist needs at least one video.\",\"tooManyItems\":\"A playlist can have up to {{limit}} videos.\",\"unavailableVideo\":\"The playlist contains an unavailable video: {{assetId}}\",\"mixSeedMissing\":\"The Mix seed must be in the playlist.\",\"reorderIncomplete\":\"The new order must include every video in the playlist.\",\"progressOutsidePlaylist\":\"The resume position isn't in this playlist.\"},\"tasteSignals\":{\"chooseSubject\":\"Give either a code or a performer id, not both.\"},\"javBrowserPeople\":{\"snapshotTooLarge\":\"The local people snapshot is too large.\",\"snapshotInvalid\":\"The local people snapshot is malformed.\",\"snapshotUnavailable\":\"Local people snapshot not found.\",\"performersLimit\":\"Up to 10 performers, each up to 60 characters.\",\"codesLimit\":\"You can look up at most 50 codes at a time.\",\"performersNeedSingleCode\":\"Performers can only be looked up with a single code.\"},\"folders\":{\"folderMissing\":\"The directory doesn't exist or was removed from the library.\",\"unsupportedAction\":\"Unsupported directory rule action.\"},\"javDetail\":{\"invalidCode\":\"A valid video code is required.\",\"previewImageMissing\":\"The preview image doesn't exist.\",\"officialCoverMissing\":\"No usable official cover found.\"},\"tags\":{\"unknownScope\":\"Unknown tag vocabulary.\",\"unknownState\":\"Unknown tag state.\",\"unknownView\":\"Unknown tag view.\",\"tagsChanged\":\"Tags have changed. Preview the scope again.\"},\"wants\":{\"missingId\":\"Missing Want item ID.\"},\"resourceSearch\":{\"downloadsDisabled\":\"Cloud download service isn't enabled.\",\"invalidSizeRange\":\"The size range must be in bytes.\"},\"timelineThumbnails\":{\"invalidMode\":\"Invalid capture density.\",\"previewsDisabled\":\"Preview generation is off. Turn it on in library preferences first.\",\"ffmpegMissing\":\"ffmpeg not found, so thumbnails can't be captured.\"},\"mediaTools\":{\"installed\":\"Installed {{label}} ({{version}})\",\"alreadyInstalled\":\"{{label}} is already installed ({{version}}). No download needed.\"},\"ledger\":{\"migrating\":\"Updating the local database. Refresh the page when it's done.\",\"migrationFailed\":\"The local database couldn't be updated, so background tasks didn't start: {{error}}\"},\"aiFilenameGuessBatch\":{\"disabled\":\"Turn on AI filename guess before running a batch.\",\"notConfigured\":\"Configure the provider, API address and model first.\",\"keyMissing\":\"Save an API key before running a batch.\",\"invalidRequest\":\"The batch request is invalid.\",\"invalidAction\":\"Choose start or cancel for this batch.\"}}"),
 	errors: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuess\":{\"credentialStoreUnavailable\":\"The system credential store is unavailable. Try again later or check your sign-in.\"},\"seedSharing\":{\"invalidChoice\":\"Choose whether to enable public metadata contributions.\",\"previewFirst\":\"Preview the local metadata and confirm the sharing scope first.\",\"tooLarge\":\"Metadata exceeds the per-send limit. No sendable preview was created.\",\"noPerformer\":\"The performer profile was not found.\",\"noIdentity\":\"A verifiable public identity or original Japanese name is missing.\",\"invalidName\":\"Enter a valid Chinese name.\",\"invalidEvidence\":\"Use a public HTTPS link and remove any account or tracking parameters.\"},\"ledger\":{\"writeBusy\":\"The local database is busy: this write waited more than {{seconds}} s and was not saved. Try again later.\",\"writeCorrupt\":\"The local database is damaged. Restore a verified copy in Settings → App & Maintenance → Database backups.\"},\"hardwareTranscode\":{\"backendInvalid\":\"PEACH_TRANSCODE_BACKEND must be one of {{backends}}\"},\"processingInventory\":{\"previewEnded\":\"The directory pre-check has ended. Reopen the sync dialog.\"},\"gfriends\":{\"indexHttpStatus\":\"Gfriends index returned HTTP {{status}}\",\"indexTooLarge\":\"Gfriends index exceeds the size limit\"},\"researchParticipation\":{\"stateTooLarge\":\"Research participation state exceeds the size limit on this device\",\"stateInvalid\":\"Research participation state is malformed\"},\"trayDetached\":{\"venvHomeMissing\":\"The virtual environment does not name a base interpreter directory: {{path}}\",\"desktopProcessMissing\":\"Could not find the Windows desktop process for this session. Make sure you are signed in to the Windows desktop.\"},\"entities\":{\"tagAliasConflict\":\"Tag aliases conflict. Merge the duplicate tags first.\",\"mergeIntoSelf\":\"Cannot merge a profile into itself\",\"mergeTargetMissing\":\"Merge target profile {{id}} does not exist\"},\"strm\":{\"urlInvalid\":\"STRM needs an HTTP or HTTPS playback URL without an account or password\",\"fileTooLarge\":\"STRM file exceeds 64 KiB\",\"fileUnreadable\":\"STRM file could not be read or is not UTF-8 text\",\"singleUrlRequired\":\"STRM file must contain exactly one playback URL\",\"contentUnparsable\":\"Can't parse the STRM content. Check the playback URL and list format\",\"mediaUnavailable\":\"Couldn't get the STRM media. Check the playback URL or update the STRM in the tool that made it\"},\"feeds\":{\"dmmActressIdDigits\":\"DMM actress IDs must be numeric\",\"httpsRequired\":\"Subscription URL must start with https://\",\"duplicateUrl\":\"This subscription URL is already in the list\"},\"mp4recover\":{\"stagedSizeMismatch\":\"The copy written to the original directory has the wrong size\",\"noDecodableReference\":\"No reference produced a decodable cut\",\"backupExists\":\"A backup already exists in the same directory: {{name}}\"},\"javdbPublic\":{\"budgetExceeded\":\"The metadata request budget for this run is used up\",\"imageSourcePaused\":\"The image source is temporarily unavailable. Try again later.\",\"sourcePaused\":\"The metadata source is temporarily unavailable. Try again later.\",\"notFound\":\"No metadata found for this code\",\"identityAmbiguous\":\"Several videos share this code. Check the source identity: {{identities}}\",\"reviewPageOutOfRange\":\"Comment page must be between 1 and 8\",\"performerAvatarMissing\":\"Performer avatar does not exist\",\"previewImageMissing\":\"Preview image does not exist\",\"unavailable\":\"Metadata not found. Try again later\",\"unrecognizedFormat\":\"The metadata source's format wasn't recognized\",\"identityMismatch\":\"The source's video identity doesn't match\",\"imageUnavailable\":\"Image not found\"},\"storageBudget\":{\"unsupportedField\":\"Capacity settings contain an unsupported field\",\"gibOutOfRange\":\"{{key}} must be a whole number of GiB from {{minimum}} to 1048576\",\"switchRequired\":\"{{key}} must be on or off\",\"externalPathNotString\":\"External cache directory must be a path\",\"externalPathNotAbsoluteDirectory\":\"External cache directory must be an absolute directory readable on this device\",\"policyUnreadable\":\"Could not read capacity settings: {{error}}\",\"externalPathOverlaps\":\"External cache directory must be separate from Peach data and every configured directory\",\"hardLinkIdentityMissing\":\"The file system does not report hard link identity, so allocated size is unknown\",\"externalPathForeign\":\"The external cache path does not apply to this system. Update the path.\",\"externalDirectoryInaccessible\":\"External cache directory is not accessible\",\"cacheLayoutChanged\":\"Cache directories changed during the count. Count again.\",\"dataLayoutChanged\":\"Data directories changed during the count. Count again.\",\"capacityLayoutChanged\":\"Capacity directories changed during the count. Count again.\",\"externalDirectoryMoved\":\"External cache directory is not accessible. If you moved it, update the path in capacity settings.\",\"usageUnavailable\":\"Capacity usage unavailable: {{errors}}\",\"scanPaused\":\"Free disk space hit the limit during the scan, so current writes are paused. Free up space or try again: {{reasons}}\",\"cacheWritesStopped\":\"{{reasons}}. Not enough disk space, so cache writes have stopped. Free up space and try again\",\"intakeStopped\":\"{{reasons}}. Stopped picking up new items. Adjust the capacity settings or free up space and try again\",\"checkUnavailable\":\"The capacity protection check returned no result, so work is paused: {{error}}\"},\"mediaConfiguration\":{\"smbAddressRequired\":\"Enter smb://server/share/directory\",\"smbCredentialsNotText\":\"SMB account and password must be text\",\"smbOptionsInvalid\":\"SMB connection options are invalid\",\"smbRootInvalid\":\"The internal path of the SMB directory is invalid\",\"controlCharacters\":\"Paths cannot contain control characters\",\"rootMappingMissing\":\"Cannot configure the media directory automatically. Check the directory mapping in the configuration file.\",\"driveLetterRequired\":\"Media path must include a drive letter, for example B:\\\\. Map a network share to a Windows drive letter first.\",\"mappingFormatInvalid\":\"A path in [media.locations] in the configuration file is invalid. Use Windows format, for example R:\\\\media\",\"fullPathRequiredWindows\":\"Enter the full path of the media directory, for example D:\\\\Movies\",\"fullPathRequiredPosix\":\"Enter the full path of the media directory, for example /media\",\"parentSegment\":\"Media directory path cannot contain the parent directory ..\",\"rowInvalid\":\"Storage entry is malformed\",\"locationRequired\":\"Choose a storage from the list\",\"costRequired\":\"Choose a proxy data usage protection setting\",\"pathOverlaps\":\"Media path duplicates or overlaps another folder\",\"mappingOverlaps\":\"Directory mappings in the configuration file duplicate or overlap each other\",\"directoryOverlaps\":\"Media directory duplicates or overlaps another row\",\"rowCount\":\"Add 1 to 100 library directories\"},\"smbMedia\":{\"addressInvalid\":\"SMB address or port is invalid\",\"addressFormat\":\"Enter smb://server/share/directory. Enter the account and password separately.\",\"sharePathInvalid\":\"SMB address needs a share name, and the directory cannot contain parent directories or path separators\",\"rootIdentityInvalid\":\"SMB media directory identity is invalid\",\"credentialsNotText\":\"SMB account and password must be text\",\"outsideRoot\":\"Path is outside the media directory\",\"rootNotWritable\":\"Cannot write to a declared media root directory\",\"rootNotRenamable\":\"Cannot modify a declared media root directory\",\"rootNotDeletable\":\"Cannot delete a declared media root directory\",\"rootNotReplaceable\":\"Cannot create or replace a declared media root directory\",\"renameAcrossRoots\":\"SMB rename only works within the same media root directory\"},\"jobs\":{\"meteredSourceDenied\":\"Proxy data usage protection is on for {{location}} directories. Confirm the budget, then add --allow-metered.\",\"runInProgress\":\"{{task}} already has a run in progress\",\"freeSpaceUnreadable\":\"Can't read the free disk space on {{path}}\",\"freeSpaceLow\":\"{{path}} has only {{free}} GiB free (threshold {{minimum}} GiB)\",\"freeSpaceLowWhileRunning\":\"{{path}} dropped to {{free}} GiB free while running (threshold {{minimum}} GiB), so the task was stopped. Check third-party cache directories; this task's output directory may not be what is using the space\",\"alreadyRunning\":\"Another instance is already running (PID {{pid}})\",\"startFailed\":\"The task couldn't start\",\"serviceStopped\":\"The server shut down before this run finished\",\"superseded\":\"A newer run replaced this one\",\"failed\":\"The task failed\"},\"organizeTemplates\":{\"unclosedPlaceholder\":\"A placeholder `{` has no matching `}`\",\"unknownPlaceholder\":\"Unknown placeholder `{{placeholder}}`. Available: {{available}}\",\"unopenedGroup\":\"An optional group `]` has no matching `[`\",\"unclosedGroup\":\"An optional group `[` has no matching `]`\",\"tooLong\":\"Template is too long\",\"driveLetter\":\"Templates cannot include a drive letter. They describe a location relative to the storage root.\",\"leadingSeparator\":\"Templates cannot start with a separator. They describe a location relative to the storage root.\",\"separatorInFilename\":\"File name templates cannot contain directory separators. Put levels in the directory template.\",\"dotSegment\":\"Templates cannot contain `.` or `..`\",\"emptyLevel\":\"The directory template has an empty level\"},\"desktopUninstall\":{\"deleteDataChoiceRequired\":\"Choose whether to delete Peach data\",\"sourceInstall\":\"For a source install, quit the tray first, then remove the project manually. Data directories are listed below.\",\"programDirectoryUnsuitable\":\"This program directory is not suitable for automatic uninstall\",\"programDataOverlap\":\"Program and data directories overlap. Uninstall manually.\",\"externalDataDirectories\":\"Data uses external or nested directories. Keep data when uninstalling, then clean up manually using the directory list.\",\"mediaOverlap\":\"Uninstall directories overlap media directories. Check manually.\",\"sourceInstallStartup\":\"For a source install, turn off launch at startup and quit the tray first, then remove the project and data directories manually.\",\"updateRunning\":\"An update is still running. Uninstall after it finishes.\",\"configChanged\":\"Configuration changed. Confirm the uninstall again.\"},\"scrapingDiagnostics\":{\"codesInvalid\":\"Enter valid codes, up to {{limit}} at a time\"},\"tasteBrowsers\":{\"historyFormatUnsupported\":\"This browser history format is not supported. Choose a history file that contains page visits.\",\"historyExUnsupported\":\"HistoryEx has no recognizable page visits. 115 download records cannot be used as browsing history. Choose the History file.\",\"historyLocked\":\"The history file is in use. Quit the browser, then add it.\",\"historyUnreadable\":\"Could not read the browser history file. Check the profile directory.\",\"nameAndPathRequired\":\"Enter a browser name and profile directory\",\"noHistoryFiles\":\"No browser history or bookmark files found in the directory\",\"browserMissing\":\"Browser source does not exist\",\"operationInvalid\":\"Invalid browser operation\"},\"taskControl\":{\"actionInvalid\":\"Choose pause, resume, cancel, or change speed\",\"otherHost\":\"Do this on the primary computer that is running this task\",\"runFinished\":\"This task run has already finished\",\"cancelling\":\"The task is being canceled and can no longer be paused or resumed\",\"shuttingDown\":\"The service is shutting down. Saved progress will resume later\",\"runMissing\":\"Could not get the task. Refresh and try again.\"},\"tasteHistory\":{\"snapshotTimeout\":\"Could not take a browser history snapshot. Quit the browser and read it again.\",\"takeoutNoActivity\":\"Takeout has no recognizable browsing or search activity\",\"takeoutHistoryListMissing\":\"Takeout Chrome History is missing the Browser History list\",\"takeoutHistoryRowInvalid\":\"Takeout Chrome History contains an invalid record\",\"takeoutActivityUnparsed\":\"{{profile}} has activity records that could not be parsed: {{count}}\",\"historyInUse\":\"The history file is in use. Quit that browser and read it again.\",\"historyNotRead\":\"Browser history not found. Check the profile directory, or quit the browser and try again.\"},\"localPoster\":{\"unreadable\":\"Could not read the companion image\",\"tooLarge\":\"Companion image size is out of range\"},\"seedPack\":{\"duplicateField\":\"Duplicate field in seed JSON: {{key}}\",\"previousNameTaken\":\"The previous canonical name is used by another entity, so the Chinese name was not reverted\"},\"organizeClouddrive\":{\"pikpakRootInvalid\":\"The PikPak root must be a declared absolute Windows path\",\"cloudDirectoryInvalid\":\"The PikPak cloud directory format is invalid\",\"cloudPrefixIsRoot\":\"The PikPak cloud prefix cannot be the CloudDrive top-level root directory\",\"pathOutsideSource\":\"The path is outside the declared PikPak source\",\"sampleOutsideRoot\":\"The authentication sample is not under a declared PikPak root\",\"prefixNotUnique\":\"Set a single CloudDrive path prefix for this PikPak root in push discovery\",\"webdavResponseTooLarge\":\"The WebDAV response is over the size limit\",\"webdavNoResponse\":\"No network response from WebDAV\",\"webdavTreeTooLarge\":\"The WebDAV directory walk is over the limit or loops\",\"webdavTooManyFiles\":\"The WebDAV directory has too many files\",\"targetParentNotDirectory\":\"The target parent path is not a directory\",\"webdavMkcolFailed\":\"WebDAV could not create the parent directory: HTTP {{status}}\",\"crossParentRename\":\"The official API only accepts a rename in the same parent or a move that keeps the name; split a cross-directory rename into two steps\",\"moveNotExecuted\":\"The official API rejected or did not run the move; the original is confirmed to still be in place\",\"cloudPathTooDeep\":\"The official directory path is too deep\",\"cloudListingInvalid\":\"The official directory listing has out-of-bounds entries, duplicate names, or invalid sizes\",\"cloudListingTooLarge\":\"The official directory listing has too many entries\",\"moveMismatch\":\"The official move source, parent directory, or file name does not match\",\"renameOutsideParent\":\"The official rename only works within the same parent directory in a declared source\",\"refreshFailed\":\"Could not refresh the directory cache: {{status}}\",\"directLinkAuthMissing\":\"Could not get the existing CloudDrive direct-link authentication\",\"directLinkMismatch\":\"The existing direct link source or path does not match\",\"webdavAuthMissing\":\"Could not get the existing WebDAV authentication\",\"authSampleMissing\":\"Could not get an existing CloudDrive authentication sample\",\"tokenMissing\":\"Could not get the existing CloudDrive token\",\"webdavSourceMissing\":\"Could not find the existing PikPak WebDAV source\",\"tokenRootRestricted\":\"Cloud organizing needs a CloudDrive2 token whose root directory is /. This token can only access {{root}}\",\"accountRootMissing\":\"CloudDrive did not return the WebDAV account root directory\",\"prefixOutsideAccountRoot\":\"The CloudDrive path prefix is not under the returned account root directory\",\"webdavUnavailable\":\"WebDAV is temporarily unavailable: {{status}}\",\"cloudListingUnavailable\":\"Couldn't get the full official directory listing: {{status}}\",\"webdavSourceNotFound\":\"WebDAV source not found\",\"webdavTargetExists\":\"The WebDAV target already exists\",\"cloudParentMissing\":\"The official parent directory doesn't list the required directory\",\"moveUnconfirmed\":\"Couldn't confirm the move. Kept the intent receipt and stopped; nothing is repeated or written to the database\"},\"downloads\":{\"infohashInvalid\":\"The infohash in the magnet link is not 40 hex characters or 32 base32 characters\",\"magnetRequired\":\"Paste a magnet link\",\"magnetNotBittorrent\":\"The magnet link has no urn:btih; Peach only accepts BitTorrent magnet links\",\"targetIsRoot\":\"The target directory must be a specific directory in the cloud drive, not its root\",\"addressFormat\":\"Enter only the scheme, host, and port for the {{label}} address, for example http://127.0.0.1:19798\",\"addressPortInvalidIpv6\":\"The {{label}} port must be an integer from 1 to 65535; put IPv6 addresses in square brackets\",\"addressPortInvalid\":\"The {{label}} port must be an integer from 1 to 65535\",\"notPikpakRoot\":\"{{root}} is not a declared PikPak root; known roots: {{known}}\",\"notPikpakRootNoneDeclared\":\"{{root}} is not a declared PikPak root; the settings file has no pikpak storage\",\"invalidEditionPreferences\":\"Choose distinct editions in priority order\",\"waitHoursNotNumber\":\"Enter the wait limit in hours\",\"waitHoursOutOfRange\":\"The wait limit must be between 1 and {{max}} hours\",\"writerOnly\":\"Cloud download is only available on a device that can modify the database\",\"channelUnavailable\":\"Choose a cloud download channel available in the library\",\"targetOutsideLibrary\":\"The download target directory must be inside the selected library\",\"taskNotFound\":\"This download task does not exist\",\"taskFinished\":\"This task has already finished and cannot be canceled\",\"cancelFailed\":\"The remote did not cancel the task: {{detail}}\",\"nothingToRetry\":\"This task has no failed post-processing to retry\",\"remoteRejectedNoReason\":\"The remote side rejected this task without giving a reason\",\"remoteBlocked\":\"115 blocked this resource (prohibited content, 50038), so it will not be retried: {{text}}\",\"remoteQuota\":\"Not enough cloud download quota: {{text}}\",\"remoteStorageFull\":\"Free up space on the cloud drive or upgrade it, then submit again\",\"remoteDuplicate\":\"The same task already exists on the remote side: {{text}}\",\"remoteInvalidLink\":\"The remote side does not accept this link: {{text}}\",\"remoteRejected\":\"The remote side rejected this task: {{text}}\",\"retriesExhausted\":\"{{detail}} (still not submitted after {{checks}} automatic retries)\",\"noSeeders\":\"Still not finished on the remote side after {{hours}} hours, most likely because nobody is seeding. Cancel it or try another magnet link\",\"notAccepted\":\"The cloud drive did not accept this task: it never appeared in the cloud download list after submission, and there are no files in the target directory\",\"remoteRemoved\":\"This task disappeared from the cloud drive: it is not in the cloud download list, and there are no files in the target directory\",\"targetNotMapped\":\"The target directory does not map to a library directory. Check the library mounts and the cloud path mapping\",\"notLanded\":\"Finished on the remote side, but {{path}} never appeared in the mounted directory\",\"localNotAccepted\":\"The downloader did not accept this task: it never appeared in the list after submission\",\"localRemoved\":\"The task was removed before Peach confirmed completion; remaining files will not be imported as a completed download\",\"localTargetInvalid\":\"Enter a specific directory in the downloader as the save path, for example /vol1/media/Peach\",\"notLocalRoot\":\"{{root}} is not a declared local media root; known roots: {{known}}\",\"notLocalRootNoneDeclared\":\"{{root}} is not a declared local media root; the settings file has no local storage\",\"localTargetMismatch\":\"qBittorrent already has this magnet, saved at {{target}}, outside the current download root {{root}}. Delete it in qBittorrent first, then submit again.\"},\"followStore\":{\"aliasNamesRequired\":\"Both the canonical creator name and the platform alias are required\",\"aliasSameAsName\":\"These two names are the same after normalization; no alias is needed\",\"nameRequired\":\"The unified name is required\",\"aliasGroupMissing\":\"This creator alias group no longer exists; refresh the list\",\"nameTaken\":\"This name already belongs to another creator; check whether they should be merged first\",\"aliasRequired\":\"The alias is required\",\"aliasMissing\":\"This creator alias does not exist\",\"canonicalNotRemovable\":\"The canonical name cannot be removed as an alias\",\"itemMissing\":\"Follow item doesn't exist: {{id}}\",\"itemNotFound\":\"Follow item {{id}} doesn't exist\",\"noWorkUrl\":\"This candidate has no video page URL, so it can't be saved as an online video\"},\"followCreators\":{\"holdGone\":\"This group of followed creators is no longer waiting for confirmation; refresh and check again\"},\"onlineTagManagement\":{\"nameInvalid\":\"Tag names must be 1 to 80 characters with no commas or control characters\",\"nameTaken\":\"\\\"{{name}}\\\" already belongs to the tag \\\"{{tag}}\\\"; use Merge tags instead\",\"selectionInvalid\":\"Select valid online tags, up to 2000 at a time\",\"tagsChanged\":\"The tags have changed; refresh and try again\",\"mergeSelection\":\"Select at least two tags and choose the one to keep\",\"mergeSameType\":\"Select tags of the same source type to merge\",\"previewStale\":\"The tags have changed; preview the affected items again\",\"itemTagLimit\":\"Each item can have at most 100 manual tags\"},\"tagManagement\":{\"selectionInvalid\":\"Select valid tags, up to 2000 at a time\",\"nameInvalid\":\"Tag names must be 1 to 80 characters\",\"nameTaken\":\"\\\"{{name}}\\\" already belongs to the tag \\\"{{tag}}\\\"; use Merge tags instead\",\"tagsChanged\":\"The tags have changed; refresh and try again\",\"mergeSelection\":\"Select at least two tags and choose the one to keep\",\"previewStale\":\"The tags have changed; preview the affected items again\"},\"reviewMirror\":{\"notWriter\":\"The target instance is not currently the primary computer\",\"readFailed\":\"Could not read from the primary computer: {{type}}: {{error}}\",\"readFailedWithCurl\":\"Could not read from the primary computer: {{type}}: {{error}}; system network channel: {{curl}}\",\"responseTooLarge\":\"The review response from the primary computer is over the 8 MiB limit\",\"invalidJson\":\"The primary computer did not return valid JSON\",\"notObject\":\"The primary computer did not return a JSON object\",\"curlStartFailed\":\"curl failed to start: {{type}}: {{error}}\",\"curlExit\":\"curl exited with {{code}}: {{detail}}\",\"curlExitNoDetail\":\"curl exited with {{code}}: no error details\",\"responseMissingKey\":\"The review response from the primary computer is missing {{key}}\",\"queuesMissing\":\"The primary computer did not provide review state; update Peach on the primary computer\",\"queueMissing\":\"Review state {{key}} from the primary computer was not found\",\"strictHttpsMissing\":\"No primary computer HTTPS address that can be strictly verified is set\"},\"subtitleSearch\":{\"urlUnsupported\":\"This subtitle download URL is not supported\",\"responseTooLarge\":\"The subtitle response is larger than 4 MiB\",\"unreachable\":\"Cannot reach SubtitleCat right now; try again later\",\"tooManyRedirects\":\"The subtitle download redirected too many times\",\"idInvalid\":\"The subtitle ID is invalid\",\"queryInvalid\":\"Search terms must be 3 to 200 characters; if the page position is invalid, search again\",\"searchPageMissing\":\"Could not load the SubtitleCat search page; try again later\",\"fileMissing\":\"The subtitle file does not exist\",\"fileTooLarge\":\"The subtitle file is larger than 4 MiB\",\"formatUnsupported\":\"Choose an SRT, ASS, SSA, or VTT text subtitle\",\"noTimeline\":\"The subtitle file has no playable timeline\"},\"devCopy\":{\"placeholdersChanged\":\"Keep the existing placeholders and change only the text; write literal braces as {{open}} and {{close}}\",\"placeholdersIncomplete\":\"Keep every placeholder, each exactly once\",\"textTooLong\":\"Select text of no more than 2000 characters\",\"replacementInvalid\":\"The new text must be a string of no more than 2000 characters\",\"sourceChanged\":\"The source file has changed; select the text again\",\"fileNotEditable\":\"This file cannot be edited\"},\"dockerUpdate\":{\"watchtowerMissing\":\"Watchtower was not detected; start it with the compose watchtower profile\",\"unreachable\":\"Cannot reach Watchtower ({{error}}); try again later\",\"tokenMismatch\":\"The token Watchtower read does not match Peach; run docker compose restart watchtower in the directory that contains compose.yaml, then try again\",\"busy\":\"Watchtower is running another update; try again later\",\"httpStatus\":\"Watchtower returned HTTP {{status}}\"},\"updatePackages\":{\"toolPathInvalid\":\"A path in the tool manifest is invalid\",\"toolPathEscapes\":\"A path in the tool manifest is outside the package or contains a link\",\"manifestInvalid\":\"The update package tool manifest is invalid\",\"fileListInvalid\":\"The update package tool file list is invalid\",\"requiredFileMissing\":\"The update package tool manifest is missing required files\",\"downloadInfoInvalid\":\"The update package tool download information is invalid\"},\"feedFollowup\":{\"noMetadata\":\"No source in the chain {{chain}} has metadata for this code\",\"chainTimedOut\":\"The source chain {{chain}} didn't respond within {{seconds}} seconds\"},\"westernCatalog\":{\"http\":\"{{source}} returned HTTP {{status}}\",\"invalid\":\"{{source}} did not return usable metadata\",\"invalidKey\":\"Enter a valid API key\",\"keyMissing\":\"Configure a {{source}} API key first\",\"keyRejected\":\"{{source}} did not accept this API key\",\"redirect\":\"The {{source}} request redirected to a different site and was stopped\"},\"westernArtwork\":{\"babepediaUrlMismatch\":\"Babepedia not found: the profile URL does not match\",\"babepediaHttp\":\"Babepedia not found: HTTP {{status}}\",\"babepediaIdentityMismatch\":\"Babepedia not found: the profile identity does not match\",\"babepediaHostMismatch\":\"Babepedia not found: the source domain does not match\",\"officialCoverHttp\":\"Official cover not found: HTTP {{status}}\",\"officialCoverInvalid\":\"Official cover not found: the API did not return valid metadata\"},\"peachProxy\":{\"modeRequired\":\"Choose a connection mode for the Peach proxy\",\"addressInvalid\":\"Enter an HTTP or SOCKS proxy address with a port\",\"conflict\":\"The source proxy settings differ; choose the Peach proxy in Settings first\",\"requestFailed\":\"External request failed ({{kind}})\"},\"wants\":{\"codeEmpty\":\"Cannot recognize a code: (empty)\",\"codeUnrecognized\":\"Cannot recognize a code: {{text}}\",\"alreadyInLibrary\":\"{{code}} is already in the library\",\"feedItemMissing\":\"Cannot find this new release\",\"followItemMissing\":\"Cannot find this followed item\",\"wantMissing\":\"Cannot find this want\"},\"mediaProcessingPolicy\":{\"previewStateRequired\":\"Choose whether to generate previews\",\"accelerationModeRequired\":\"Choose automatic or software-only mode\",\"choiceRequired\":\"Choose a media processing mode\",\"qualityRequired\":\"Quality limit only accepts {{choices}}\"},\"retentionSettings\":{\"choiceInvalid\":\"{{key}} only accepts {{choices}}.\",\"empty\":\"No retention settings to save.\"},\"server\":{\"databaseMissing\":\"Settings exist but the database is missing; restore the database, then start Peach\",\"migrateFailed\":\"The database upgrade failed with exit code {{code}}; the service did not start\",\"settingsMissing\":\"The database exists but the settings file is missing; restore config.toml, then start Peach\",\"initFailed\":\"Initialization failed with exit code {{code}}\"},\"entryLinks\":{\"sitesRequired\":\"Submit an address for each site\",\"siteMissing\":\"Settings for {{site}} are missing\",\"hostNotText\":\"The address for {{site}} must be text\",\"hostTooLong\":\"Keep the address for {{site}} within {{limit}} characters\",\"hostShape\":\"For {{site}}, enter only the domain name, like {{example}}\"},\"gpuLinux\":{\"clientIdMissing\":\"The GPU driver did not provide a DRM client ID for deduplication\",\"engineFormatInvalid\":\"The GPU engine time or capacity format is invalid\",\"engineTimeMissing\":\"The GPU driver did not provide DRM engine busy time\"},\"remoteMediaCache\":{\"capacityDenied\":\"{{detail}}\",\"incompleteResponse\":\"The media response length is incomplete\",\"unavailable\":\"Media not found\"},\"supportBundle\":{\"notWritable\":\"Could not write the diagnostics report to the data directory or the temporary directory\"},\"smbTransport\":{\"hostShareNotComponent\":\"SMB host and share name must each be a single path component\",\"invalidPort\":\"Invalid SMB port\",\"invalidTimeout\":\"SMB request timeout must be a finite positive number\",\"pathNotRelative\":\"SMB path must be relative to the share root\",\"invalidPathComponent\":\"SMB path contains an invalid component\",\"authenticationFailed\":\"SMB authentication failed\",\"accessDenied\":\"SMB access denied\",\"connectionUnavailable\":\"SMB connection unavailable\",\"requestTimedOut\":\"SMB request timed out\",\"transportClosed\":\"SMB transport is closed\",\"disconnected\":\"SMB connection was lost\",\"connectionClosed\":\"SMB connection is closed\",\"dfsNotAllowed\":\"SMB DFS shares can't be redirected\",\"reparsePoint\":\"SMB reparse points can't be accessed\",\"rootNotModifiable\":\"Can't modify the share root directory\",\"rootNotReplaceable\":\"Can't replace the share root directory\",\"rootNotWritable\":\"Can't write to the share root directory\",\"readNoCredits\":\"SMB read has no credits available\",\"unexpectedEnd\":\"SMB file ended before its declared end\",\"writeNoCredits\":\"SMB write has no credits available\",\"writeIncomplete\":\"SMB write didn't complete\",\"requestFailed\":\"SMB request failed\"},\"resourceSearch\":{\"invalidEndpoint\":\"Indexer address is not valid\",\"endpointFormat\":\"Enter an HTTP or HTTPS API address; enter the API key separately and leave query parameters out of the address\",\"unreadableConfig\":\"Indexer settings can't be read. Save them again in Settings → Downloads on this device\",\"tooManyIndexers\":\"You can configure at most {{max}} indexers\",\"indexerNotObject\":\"Each indexer setting must be an object\",\"invalidIndexerKey\":\"Indexer ID is empty or duplicated\",\"invalidIndexerName\":\"Indexer name must be 1 to 80 characters\",\"invalidApiKey\":\"API key is not valid\",\"invalidSizeRange\":\"Size range must be between 0 and 1 TiB, and the minimum can't exceed the maximum\",\"invalidGoal\":\"Quality goal must be HD, Chinese subtitles or uncensored\",\"responseTooLarge\":\"Indexer response is larger than 2 MiB\",\"xmlEntities\":\"Indexer XML contains unsupported entity declarations\",\"notTorznab\":\"Indexer didn't return Torznab XML\",\"invalidCode\":\"Enter a recognizable code\",\"indexerLimitExceeded\":\"Too many indexers\",\"noCodeSearch\":\"Indexer doesn't declare code search support\"},\"scrapingAccess\":{\"unknownSource\":\"Unknown fetch source\",\"cookieFileFormat\":\"Cookie file must be in Netscape text format\",\"cookieOneLine\":\"Paste a single-line Cookie header\",\"invalidCookieHeader\":\"Cookie header is not valid\",\"chooseNetwork\":\"Choose how to connect to this source\",\"cookieNotAccepted\":\"This source doesn't accept sign-in cookies\",\"cookieOneMethod\":\"Either paste cookies or import a cookie file, not both\",\"cookieTooLarge\":\"Cookie text is larger than 256 KiB\",\"noValidCookie\":\"No unexpired cookies for this source were found\",\"redirectNotHttps\":\"Fetch redirects must use HTTPS\",\"redirectOutsideSource\":\"The source request redirected to another site\",\"tooManyRedirects\":\"Too many fetch redirects\",\"accountSuspended\":\"{{label}} temporarily suspended the account for browsing too fast. It resumes {{time}}; the account is blocked, not the exit, so Peach pauses requests to it until then\",\"geoRestricted\":\"{{label}} isn't available in the region of your current exit. In your proxy, route it through an exit in a region it accepts; requests to it are paused for {{minutes}} minutes\",\"ipBanned\":\"{{label}} has banned your current exit IP. Requests to it are paused for a while; you can also route it through a different exit in your proxy\",\"requestBudgetSpent\":\"This run's fetch request limit is used up. Run it again to continue; existing images are kept\",\"timeBudgetSpent\":\"This run's fetch time limit is used up. Run it again to continue; existing images are kept\",\"downloadBudgetSpent\":\"This run's download limit is used up. Run it again to continue; existing images are kept\",\"coolingDown\":\"The source is cooling down. Try again later; existing images are kept\",\"challengeTimedOut\":\"Verification timed out. Existing images are kept. Retry after the source recovers. For manual verification, select Keep window and switch to the scraping browser on the computer running Peach\",\"rateLimited\":\"The source is rate limiting requests; the cooldown has been recorded. Existing images are kept\",\"coolingDownNamed\":\"{{label}} is paused. Try again in about {{minutes}} min\",\"rateLimitedNamed\":\"{{label}} is rate limiting. Try again in about {{minutes}} min\",\"refusedNamed\":\"{{label}} refused requests from the current exit, most likely too many requests or a blocked exit. Paused for about {{minutes}} min; you can also give it another exit in the proxy\",\"refusedCookieNamed\":\"{{label}} refused the request: too many requests, a blocked exit, or the saved cookie has expired. Paused for about {{minutes}} min; try another exit or paste a fresh cookie\",\"refused\":\"The source refused access, so requests to it are paused for a while. Existing images are kept\",\"browserModeInvalid\":\"The collection browser mode must be one of {{choices}}\"},\"downloadPostprocess\":{\"noLandingPath\":\"The download task has no landing path\",\"noVideoInLanding\":\"No recognizable video in the landing directory\",\"mainBoundToOtherCode\":\"The full video is already linked to another code: {{code}}\",\"configMismatchProbe\":\"The current collection doesn't match the storage settings, so downloaded media can't be probed\",\"configMismatchCollect\":\"The current collection doesn't match the storage settings, so metadata for the download can't be fetched\",\"collectFailed\":\"Fetching metadata failed\",\"organizeIncomplete\":\"Organizing files didn't finish: {{reasons}}\",\"integrityBefore\":\"Database check failed before organizing: integrity={{integrity}}\",\"integrityAfter\":\"Database check failed after organizing: integrity={{integrity}} new_foreign_keys={{count}}\",\"notIngested\":\"The cloud download hasn't been imported yet\"},\"subtitleMemory\":{\"invalidFields\":\"Invalid playback memory fields\",\"chooseSubtitle\":\"Choose subtitles or turn them off\",\"invalidRotation\":\"Invalid rotation\",\"invalidRate\":\"Invalid playback speed\",\"invalidCaptionStyle\":\"Invalid subtitle appearance\",\"invalidPosition\":\"Invalid playback position\",\"invalidOffsets\":\"Invalid subtitle timing offsets.\",\"invalidQuality\":\"Invalid playback quality.\",\"invalidSelection\":\"Invalid subtitle selection\",\"invalidVideoKey\":\"Invalid video ID\",\"invalidTrack\":\"Invalid subtitle track\",\"invalidTrackContent\":\"Invalid subtitle content or name\",\"selectionNotSaved\":\"The selected subtitles haven't been saved\"},\"entityIdentityResearch\":{\"nameMismatch\":\"The identity list doesn't match the entity name\",\"performerNeedsOccupation\":\"Moving to performers needs a fetched public occupation source\",\"planExpired\":\"The identity plan is out of date\",\"multiplePublishers\":\"The video has several publishers and needs review\",\"recordChanged\":\"The identity repair records have changed since\",\"newIdentityChanged\":\"The new identity has changed since\",\"newIdentityHasVideos\":\"The new identity has extra video links\",\"newIdentityHasData\":\"The new identity has extra metadata\"},\"updateTasks\":{\"gateBusy\":\"The task gate is busy. It will retry automatically.\",\"stateUnreadable\":\"Can't read the task protection state. Check the data directory and try again.\",\"stateInvalid\":\"The task protection state is invalid. Check the data directory and try again.\",\"preparingInstall\":\"An update is being prepared for installation, so new tasks can't start right now. Wait for the installation to finish.\",\"installInProgress\":\"An update is already being installed. Wait for it to finish.\",\"reservedBusy\":\"{{message}}\",\"pausedForInstall\":\"Task paused. It resumes automatically after the installation finishes.\",\"batchStateUnknown\":\"Couldn't confirm the state of a batch process, so the installation was canceled.\",\"reservationExpired\":\"The update installation reservation has expired. Prepare the update again.\"},\"avatarProvider\":{\"unsupportedFormat\":\"{{format}} images aren't supported yet. Use a JPEG, PNG, WebP or AVIF image\",\"unsupportedFormatUnknown\":\"This image format isn't supported yet. Use a JPEG, PNG, WebP or AVIF image\",\"imageTooLarge\":\"The image has too many pixels. Make it smaller and choose it again\",\"unrecognizedImage\":\"Can't recognize the image. The file may be damaged or in an unsupported format; export the image again\",\"incompleteImage\":\"The image data is incomplete or can't be decoded. Download or export the image again\"},\"processingControl\":{\"invalidMode\":\"Choose low, standard or high intensity mode\",\"jobChanged\":\"The task has changed. Refresh the page and try again\",\"stopped\":\"The processing task stopped\",\"userStopped\":\"Stopped by the user\"},\"avatarWatermark\":{\"modelMissing\":\"The text detection model isn't at {{path}}, and downloading isn't allowed\",\"downloadFailed\":\"Couldn't get the text detection model: {{error}}\",\"checksumMismatch\":\"The text detection model failed verification: expected {{expected}}, got {{actual}}\"},\"junkVisual\":{\"ocrUnavailable\":\"Visual promotion analysis unavailable ({{reason}})\"},\"previewCache\":{\"playlistNotFetched\":\"Playlist not found\",\"contentSteering\":\"Content Steering playlists aren't supported yet\",\"sourceUnavailable\":\"The preview source is unavailable\",\"objectMissing\":\"The preview object doesn't exist\",\"manifestNotFetched\":\"Preview manifest not found\"},\"metadataRoutes\":{\"overrideFormat\":\"Source chain overrides must be written as `type=source,source`\",\"unknownContentType\":\"Unknown content type: {{type}}\",\"unknownSources\":\"Unknown sources: {{sources}}\"},\"libraryNfo\":{\"tooLargeOrEntities\":\"The NFO file is too large or contains entity declarations\",\"notVideo\":\"The NFO isn't video or episode metadata\",\"multipleCodes\":\"The NFO contains several different codes\"},\"remoteReporting\":{\"notBoolean\":\"Telemetry and automatic error diagnostics must be true or false\",\"mustMatch\":\"Version stats and error diagnostics must be turned on or off together\"},\"studioIcons\":{\"hashMismatch\":\"The candidate file's hash doesn't match the review record, so it wasn't installed: {{name}}\",\"notSquare\":\"Couldn't make a usable square image, so it wasn't installed: {{name}}\"},\"fileIdentity\":{\"invalidCache\":\"The local file identity cache is invalid\"},\"releaseUpdates\":{\"toolPackageNotFound\":\"Couldn't get tool package details from the releases page. Check your network and the Peach proxy, then try again\"},\"sourcePreflight\":{\"unknownSource\":\"Choose a supported metadata source ID\"},\"libraryProcessingScope\":{\"libraryGone\":\"The selected library no longer exists. Choose again\",\"noDirectories\":\"The selected library has no directories to process\"},\"access\":{\"passwordMismatch\":\"The passwords don't match\",\"passwordLength\":\"The access password must be 8–256 characters\",\"invalidRememberDays\":\"Choose a valid stay-signed-in duration\"},\"downloadsPikpak\":{\"missingCredentials\":\"Enter your PikPak account and password\",\"captchaRequired\":\"PikPak requires verification first: complete it on the verification page, then come back to Settings and sign in again\",\"shapeNotJson\":\"PikPak returned an unexpected response (HTTP {{status}} is not JSON); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeNotObject\":\"PikPak returned an unexpected response (the response is not an object); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeHttpStatus\":\"PikPak returned an unexpected response (HTTP {{status}}); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeNoCaptchaToken\":\"PikPak returned an unexpected response (no captcha_token); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeNoLoginToken\":\"PikPak returned an unexpected response (no token in the sign-in response); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeAuthAfterRefresh\":\"PikPak returned an unexpected response (still not authenticated after refreshing the token); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeFileList\":\"PikPak returned an unexpected response (file list); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeNoTask\":\"PikPak returned an unexpected response (no task in the submit response); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeTaskList\":\"PikPak returned an unexpected response (task list); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeTaskPhase\":\"PikPak returned an unexpected response (task phase {{phase}}); its API may have changed. You can copy the magnet link and add it manually for now\",\"shapeTaskPhaseEmpty\":\"PikPak returned an unexpected response (empty task phase); its API may have changed. You can copy the magnet link and add it manually for now\",\"unreachable\":\"Cannot reach PikPak: {{error}}\",\"serverUnavailable\":\"PikPak is temporarily unavailable (HTTP {{status}})\",\"unknownWebClient\":\"PikPak's web client ID is {{client}}, and Peach has no signing constants for it, so it cannot submit cloud download tasks. You can copy the magnet link and add it manually for now\",\"webSignatureRejected\":\"PikPak rejected the web client's request signature: {{description}} ({{code}}). The web signing constants may have changed. You can copy the magnet link and add it manually for now\",\"notSignedIn\":\"Not signed in to PikPak yet\",\"signInExpired\":\"PikPak sign-in has expired. Sign in again in Settings: {{description}} ({{code}})\",\"webRefreshRejected\":\"PikPak refused to refresh the web sign-in token: {{description}} ({{code}}). In Settings, click Sign in with browser to sign in again\",\"folderMissing\":\"There is no {{path}} directory in PikPak\",\"targetNeedsFolder\":\"The target directory must be a specific directory in PikPak\",\"signInInvalid\":\"PikPak sign-in is no longer valid. Sign in again in Settings: {{description}} ({{code}})\",\"captchaDemanded\":\"PikPak requires verification. Sign in again in Settings: {{description}} ({{code}})\",\"quotaExceeded\":\"Not enough PikPak cloud download quota or storage space: {{description}} ({{code}})\",\"linkRejected\":\"PikPak does not accept this link: {{description}} ({{code}})\",\"taskRejected\":\"PikPak rejected this task: {{description}} ({{code}})\",\"noRemoteId\":\"This task has no PikPak task ID yet, so it cannot be canceled\",\"signInFailed\":\"PikPak sign-in failed: {{description}} ({{code}})\",\"offlineFailed\":\"The remote side rejected this task: PikPak reported that the cloud download failed\"},\"upgradeRepairs\":{\"invalidReceipt\":\"The post-update processing record is invalid\",\"noDanglingReceipt\":\"No receipt for the dangling candidate repair\",\"integrityFailed\":\"The database integrity check failed while updating existing metadata\",\"foreignKeyFailed\":\"The relationship check failed while updating existing metadata\",\"receiptNeedsPrepare\":\"The post-update processing record needs to be prepared again. Try again\",\"primaryOnly\":\"Post-update processing is only available when this device is the primary computer\",\"displayRepairNotReady\":\"Display size re-measurement isn't ready yet. Try again later\",\"mediaRepairIncomplete\":\"The video upgrade fill-in didn't finish. Check Tasks, then try again\",\"resumeAfterRestart\":\"Continues after the service restarts\",\"displayBackupNoSpace\":\"Not enough space for the backup before re-measuring display sizes, so this batch of media is paused\",\"mediaPaused\":\"{{message}}\",\"malformedPath\":\"Unrecognized video path: {{path}}\",\"malformedPathReason\":\"Unrecognized video path ({{reason}}): {{path}}\"},\"tunnel\":{\"standalonePortInvalid\":\"The standalone package's Tunnel HTTP port is invalid: {{port}}\",\"lanAddressUnknown\":\"Can't determine the LAN address of the source-checkout server\",\"lanAddressNotIp\":\"The source-checkout Tunnel's LAN address isn't an IP: {{address}}\",\"mdnsMissing\":\"The source-checkout server has no mDNS name configured\",\"caMissing\":\"The source-checkout Tunnel needs the project CA: {{path}}\",\"httpsPortInvalid\":\"The source-checkout Tunnel's HTTPS port is invalid: {{port}}\",\"accessLocked\":\"Access settings are damaged, so the public Tunnel can't start\",\"passwordRequired\":\"Set an access password before starting the public Tunnel\",\"unsupportedAccessMode\":\"Access settings aren't in a supported password mode\",\"internalTokenMissing\":\"The Peach internal access token is missing, so the public Tunnel can't start\",\"invalidMode\":\"tunnel.mode must be quick or named: {{value}}\",\"hostnameRequired\":\"A named tunnel needs a public hostname\",\"invalidHostname\":\"The public hostname isn't a valid domain: {{value}}\",\"standaloneQuickOnly\":\"The standalone package only supports temporary links\",\"tokenRequired\":\"A named tunnel needs a Cloudflare tunnel token\",\"httpsRequired\":\"The source-checkout Tunnel needs a running HTTPS server\",\"cloudflaredMissing\":\"cloudflared not found: install the official cloudflared, or set its path with tunnel.binary in the settings file or PEACH_CLOUDFLARED\",\"exitedBeforeEntry\":\"cloudflared exited before getting an address\",\"startFailed\":\"cloudflared failed to start: {{error}}\",\"noOutput\":\"cloudflared has no output channel\",\"stateFailed\":\"Couldn't record the Tunnel start state: {{error}}\",\"noEntry\":\"cloudflared didn't get an address in time\",\"notConnected\":\"cloudflared didn't connect to the Cloudflare edge in time\",\"stateWriteFailed\":\"Couldn't write the Tunnel state: {{error}}\"},\"automaticUpdates\":{\"chooseInterval\":\"Choose how often to check\",\"chooseMode\":\"Choose an automatic update mode\",\"downloadUnsupported\":\"Automatic download only works with the standalone Windows test package\",\"needsTray\":\"Automatic updates need a service managed by the tray\",\"unreadable\":\"Can't read the automatic update settings. Save them again.\"},\"certs\":{\"opensslFailed\":\"openssl {{command}} failed: {{detail}}\",\"opensslMissing\":\"OpenSSL not found. Install it, add it to PATH, then try again.\"},\"clouddriveProxy\":{\"accountChanged\":\"The cloud drive account has changed. Reload it.\",\"chooseMode\":\"Choose direct, system, HTTP, or SOCKS5\",\"chooseSettings\":\"Choose the proxy settings to save\",\"clearPasswordNotBoolean\":\"Clear password must be a boolean\",\"configChanged\":\"CloudDrive2 settings have changed. Reload them before saving.\",\"hostOnly\":\"Enter only a host name or IP for the proxy address\",\"hostUserNotText\":\"Proxy address and username must be text\",\"invalidCredentials\":\"Invalid proxy credentials format\",\"libraryChanged\":\"The library has changed. Reload it.\",\"needsModifyPermission\":\"The CloudDrive2 API token needs the “Modify cloud drives” permission\",\"needsViewPermission\":\"The CloudDrive2 API token needs the “View cloud drives” permission\",\"notConfigured\":\"Enter the CloudDrive2 address and API token in download settings first\",\"portRange\":\"Proxy port must be between 1 and 65535\",\"tokenUnreadable\":\"The CloudDrive2 API token can't be read. Enter it again in download settings.\"},\"customMetadata\":{\"chooseNetwork\":\"Choose direct connection or Peach proxy\",\"chooseSource\":\"Choose a source\",\"codeMismatch\":\"The code returned by the source doesn't match the requested code\",\"codePathRequired\":\"Enter the path of the code field in the response\",\"configNotObject\":\"Source settings must be an object\",\"connectionFailed\":\"Couldn't connect to the source\",\"contentTypeRequired\":\"Choose at least one valid content type\",\"enabledNotBoolean\":\"The enabled state must be a boolean\",\"endpointNeedsCode\":\"The endpoint URL must contain exactly one {code}\",\"endpointNotPublicHttps\":\"The endpoint must be an HTTPS URL on a fixed public domain using port 443\",\"fieldNeedsText\":\"The {{field}} field must be text or a number\",\"fieldNeedsTextArray\":\"The {{field}} field must be an array of text\",\"hostNotPublic\":\"The source domain must resolve to a public address\",\"httpStatus\":\"Source responded with HTTP {{status}}\",\"invalidCodeFormat\":\"Invalid code format\",\"invalidFieldPath\":\"Field mappings only accept dot paths made of object keys or array indexes\",\"invalidJson\":\"The source response isn't valid JSON\",\"invalidSavedConfig\":\"Custom source settings are invalid\",\"nameLength\":\"Source name must be 1–80 characters\",\"proxyConfigMissing\":\"Peach proxy settings not found\",\"responseTooLarge\":\"The source response is larger than 1 MiB\",\"sourceMissing\":\"The source doesn't exist. Refresh the page.\",\"timedOut\":\"The source query timed out\",\"tooManySources\":\"You can save up to {{max}} sources\"},\"dataStorage\":{\"backupNotCleaned\":\"Database backups weren't cleaned up: {{reason}}\",\"busy\":\"Measuring or cleaning up. Please wait.\",\"busyBeforeMigration\":\"Measuring or cleaning up. Wait for it to finish before migrating.\",\"categoryNotCleanable\":\"This category can't be cleaned up here\",\"chooseTarget\":\"Choose a new data directory\",\"copyIncomplete\":\"Copy didn't finish (code 0x{{code}})\",\"copyMismatch\":\"Copy is incomplete: the original directory has {{sourceFiles}} files ({{sourceSize}}), the new location has {{targetFiles}} files ({{targetSize}})\",\"databaseCheckFailed\":\"Database check failed\",\"driveRootNotAllowed\":\"Choose or create a dedicated directory instead of using the root of a disk\",\"fileExists\":\"A file with this name already exists at this location\",\"folderNotEmpty\":\"Choose an empty folder or create a new one\",\"fullPathRequired\":\"Enter the full path\",\"layoutChanged\":\"Storage directories changed while measuring. Measure again.\",\"localDiskRequired\":\"Choose a folder on a disk of this device, for example D:\\\\Peach\\\\peach-data\",\"measureFirst\":\"Measure storage usage first\",\"measureStopped\":\"Measuring stopped\",\"migrationCanceled\":\"Migration canceled\",\"notEnoughSpace\":\"The disk at the new location has {{free}} free; migration needs about {{needed}}\",\"notWritable\":\"The current user can't write to this location\",\"overlapsCurrent\":\"The new location can't be the current data directory, inside it, or contain it\",\"overlapsMedia\":\"The new location can't overlap a media directory\",\"overlapsProgram\":\"The new location can't overlap the program directory\",\"pathsNotRewritten\":\"Preview image paths couldn't be updated ({{error}}). They'll be added again the next time the collection is processed.\",\"sourceChanged\":\"The data directory has changed. Choose again.\",\"trayStillRunning\":\"The tray hasn't exited yet\",\"updateRunning\":\"An update is still in progress. Finish it before migrating.\"},\"desktopInstaller\":{\"cachedToolInvalid\":\"Local tool package failed verification: {{name}}. Download it again or move this file away, then try again.\",\"peachStillRunning\":\"Peach hasn't exited yet, so the installation didn't finish. Try again later.\"},\"devCopyRuntime\":{\"applying\":\"Copy changes are being applied. Edit again later.\",\"buildFailed\":\"Build failed: {{detail}}\",\"buildIncomplete\":\"Build output is incomplete. See build/copy-editor/build.log for details.\",\"nothingToRetry\":\"No apply task to retry\",\"npmMissing\":\"npm not found. Install the Node.js version the project needs.\",\"saving\":\"Other copy is being saved. Try again later.\",\"serviceNotRecovered\":\"The service hasn't recovered. Check the tray log.\"},\"entityClassification\":{\"classificationConflict\":\"Classification sources conflict. Review them first.\",\"identityLinkConflict\":\"Identity link sources conflict. Review them first.\",\"reviewedClaim\":\"Can't overwrite a reviewed claim\"},\"fieldOwners\":{\"revisionConflict\":\"The asset has changed: expected revision {{expected}}, current value in the database {{current}}\"},\"coverArtwork\":{\"userCoverKept\":\"This video uses a cover you set, so automatic collection won't replace it\"},\"itemCover\":{\"tooLarge\":\"The image is too large, 32 MB at most\",\"empty\":\"No image was received\",\"unreadable\":\"Couldn't read this image. Use a JPEG, PNG or WebP\",\"tooSmall\":\"The image is too small, at least 200 × 200\",\"nothingToRestore\":\"This video doesn't use a cover you set, so there's nothing to restore\"},\"itemEdit\":{\"assetMissing\":\"This video is no longer in the library\",\"malformed\":\"The submitted edit is malformed\",\"unknownField\":\"These fields can't be edited: {{fields}}\",\"restoreAndEdit\":\"A field can't be both edited and handed back to automatic collection: {{fields}}\",\"controlCharacters\":\"Line breaks and control characters aren't allowed\",\"tooLong\":\"Too long, 1000 characters at most\",\"releaseDateFormat\":\"Write the release date like 2025-11-04\",\"regionUnknown\":\"Unrecognized region\",\"entityMissing\":\"The selected profile no longer exists. Choose it again\",\"entityNameInvalid\":\"Names can't be empty or longer than 200 characters\"},\"applicationPicker\":{\"busy\":\"A system picker is already open.\",\"cannotOpen\":\"Could not start the system application picker.\",\"failed\":\"Could not open the application picker.\",\"unsupportedSystem\":\"This system does not support choosing a local player.\",\"headless\":\"This deployment does not support choosing a local player.\"},\"folderPicker\":{\"busy\":\"A folder selection window is already open\",\"cannotOpen\":\"The system folder dialog can't be opened on this device\",\"failed\":\"Couldn't open the folder dialog\",\"unsupportedSystem\":\"No folder dialog is available on this system\",\"headless\":\"On a server without a desktop, choose the media directory in the web page.\"},\"followEvidence\":{\"estimating\":\"Still counting files that can be cleaned up. Try again later.\",\"running\":\"Cleaning up. Wait for this run to finish.\"},\"javBrowser\":{\"channelNotConfigured\":\"Set up a cloud drive account and target directory in download channels first\",\"chooseAction\":\"Choose to turn on, renew the token, or turn off\",\"codeNotRecognized\":\"No video code recognized. Select the full code on the page, then add it to Peach.\",\"codeProductMismatch\":\"The code on the page doesn't match the product ID. Check the video details.\",\"codeRequired\":\"Provide a specific JAV code\",\"deviceNotAllowed\":\"Browser adding is only available on devices allowed to change the database.\",\"invalidDismiss\":\"Invalid acknowledgment parameters\",\"invalidEdition\":\"Invalid edition parameter\",\"invalidSwitch\":\"Invalid switch magnet link parameter\",\"manualRejectsSource\":\"Manual adding doesn't accept a source page URL\",\"notEnabled\":\"Turn on browser adding first\",\"nothingToRetry\":\"This code has no failed organizing to retry\",\"queueFull\":\"The adding queue is full. Wait for current tasks to finish.\",\"unsupportedPage\":\"Add from a supported JAV video detail page\",\"searchUnavailable\":\"Torrent search is unavailable right now. Check the sources in Peach and try again\"},\"librarySharing\":{\"choiceNotBoolean\":\"The collection and taste upload option must be a boolean\",\"compressedTooLarge\":\"Collection and taste details exceed 18 MiB after compression, so nothing was sent\",\"previewFirst\":\"Review the field and data preview first, then explicitly agree to upload\",\"tooLarge\":\"Collection and taste details exceed 100 MiB, so nothing was sent\"},\"localPlayback\":{\"invalidCustomPlayer\":\"The selected player is unavailable. Choose another application.\",\"deploymentUnsupported\":\"For this deployment, use the network playback URL or an M3U playlist\",\"fileUnsupported\":\"For this file, use the network playback URL or an M3U playlist\",\"playerMissing\":\"The player isn't installed. Choose again.\"},\"mediaFolders\":{\"folderMissing\":\"The directory doesn't exist or was moved out of the library\"},\"mediaTools\":{\"checksumFailed\":\"{{label}} tool package files failed verification\",\"digestMismatch\":\"The {{label}} tool package doesn't match the release checksum. The download was discarded. Try again.\",\"downloadFailed\":\"{{label}} tool package download failed: {{error}}\",\"installing\":\"{{label}} is being installed. Please wait.\",\"manifestMissing\":\"The {{label}} tool package is missing a valid file manifest\",\"unknownTool\":\"Unknown media tool\",\"unsupportedPlatform\":\"Releases only include the {{label}} tool package for Windows x64. Download it from the official site and add it to PATH.\"},\"metadataAutoApply\":{\"codeMismatch\":\"The source didn't return {{code}}: id={{providerId}} content_id={{contentId}}\",\"confidenceOutOfRange\":\"Candidate confidence is out of range\",\"invalidConfidence\":\"Invalid candidate confidence\",\"invalidPerformer\":\"Invalid performer candidate entry\",\"invalidReleaseDate\":\"Invalid release date candidate\",\"invalidSource\":\"Invalid candidate source\",\"invalidTitle\":\"The title candidate is empty, too long, or has control characters\",\"noMatchingAsset\":\"No matching available asset in the current database\",\"performersEmpty\":\"Performer candidate is empty\",\"performersNotArray\":\"Performer candidates must be an array\",\"r18TitleEvidenceMissing\":\"r18 original title evidence not found. Fetch the metadata again.\",\"releaseDateFormat\":\"The release date candidate must be YYYY-MM-DD\",\"tagsEmpty\":\"Tag candidate is empty\",\"tagsNotArray\":\"Tag candidates must be an array\",\"tooManyAssets\":\"{{count}} assets share this code, more than the limit of {{limit}} per approval\",\"undecodableText\":\"Source text has characters that can't be decoded. Fetch the metadata again.\",\"unmappedField\":\"This metadata field has no Peach write mapping\",\"unnormalizedName\":\"The candidate still has a duplicated or unnormalized name, so it wasn't written\"},\"metadataCreatorAttributions\":{\"assetChanged\":\"Asset {{asset}} has changed since, so the batch wasn't rolled back\",\"creatorLinkExists\":\"The creator link already exists, so the batch wasn't rolled back\",\"creatorLinksChanged\":\"Creator links have changed since, so the batch wasn't rolled back\",\"creatorWriteRefused\":\"The creator field of asset {{asset}} wasn't written\",\"labelLinksChanged\":\"Label links have changed since, so the batch wasn't rolled back\",\"multipleCreators\":\"Asset {{asset}} has several remaining creators. Review its compatibility projection.\",\"newLabelChanged\":\"The new label's metadata has changed since\",\"newLabelHasExtra\":\"The new label has additional metadata, so the batch wasn't rolled back\",\"planOutdated\":\"The audit plan doesn't match the current database. Preview again.\",\"plannedAccountMissing\":\"The planned account identity doesn't exist\",\"plannedLabelMissing\":\"The planned label identity doesn't exist\",\"profileMissing\":\"The profile no longer exists, so the batch wasn't rolled back\"},\"metadataTextRepair\":{\"entityTaken\":\"The id or name of entity {{id}} “{{name}}” is already taken, so the batch wasn't restored\"},\"recordRehome\":{\"batchMissing\":\"No batch {{batch}} to revert\",\"oldNotVanished\":\"Only a vanished row can be reconnected\",\"oldRowTaken\":\"The id or path of old row {{row}} is already taken, so it can't be reverted\",\"targetNotPresent\":\"Can only reconnect to another row that's in the collection\"},\"seedCorrections\":{\"contentChanged\":\"Seed content for this version differs from the imported history\",\"legacyVersionBack\":\"Legacy seed version can't go back\",\"revisionReused\":\"Seed revision can't go back or be reused\",\"withdrawalsMissing\":\"Seed must carry over every previous withdrawal unchanged\"},\"standaloneUpdate\":{\"checksumFailed\":\"The update package failed verification. Download it again.\",\"dataInsideProgram\":\"The data directory is inside the program directory, so it can't be replaced automatically\",\"databaseRestoreCheckFailed\":\"Database restore check failed\",\"databaseUpgradeFailed\":\"Database update failed\",\"expandedTooLarge\":\"The update package is too large when extracted\",\"inAppUnsupported\":\"This installation doesn't support in-app updates. Download the new version from the release page.\",\"invalidPath\":\"The update package contains an invalid path\",\"invalidSize\":\"{{label}} size is invalid\",\"invalidUpdateDirectory\":\"The update directory is invalid\",\"missingChecksum\":\"{{label}} is missing SHA-256 checksum information\",\"newVersionNotReady\":\"The new version didn't become ready\",\"notReady\":\"The update isn't ready yet\",\"notStandalone\":\"The update package isn't the standalone Windows version\",\"pathConflict\":\"The update package has duplicate or out-of-bounds paths\",\"recoveryPathOutside\":\"A task recovery path is outside the allowed directory\",\"secondaryCannotMigrate\":\"A secondary computer can't migrate the database\",\"secondaryNeedsPrimary\":\"This device can't migrate the database: {{reason}}. Migrate on the primary computer first, then sync.\",\"signatureFailed\":\"Release signature verification failed, so the update was stopped. Download the new version from the release page.\",\"sizeMismatch\":\"The download size doesn't match the release record\",\"stateFileMismatch\":\"The update state file doesn't match\",\"toolChecksumFailed\":\"{{tool}} tool package files failed verification\",\"toolReuseFailed\":\"Reused {{tool}} tool failed verification\",\"trayStillRunning\":\"The tray hasn't exited, so the installation was canceled\",\"unlistedToolFile\":\"The tool package contains files not in its manifest\",\"versionMismatch\":\"The package version doesn't match the release version\"},\"subtitles\":{\"encodingUnknown\":\"Encoding not recognized\",\"imageSubtitle\":\"Image-based subtitles can't be played as a text track\"},\"westernProfiles\":{\"identityChanged\":\"The performer identity has changed. Preview again.\"},\"libraryProcessing\":{\"stopped\":\"Processing task stopped.\",\"companionImageChangedOnSave\":\"The companion image changed while being saved.\",\"readOnlyDevice\":\"This device is read-only. Scan and import metadata on the primary computer.\",\"evidenceNotSaved\":\"Couldn't save metadata evidence: {{error}}\",\"invalidSelection\":\"Select valid videos.\",\"selectionGone\":\"The selected videos no longer exist or were moved to the trash. Refresh and try again.\",\"previewNotGenerated\":\"The preview image wasn't generated. Check the media file and try again.\",\"previewUnreadable\":\"Couldn't read the preview image. Try again.\",\"previewNotSaved\":\"Couldn't save the preview image: {{error}}\",\"progressNotSaved\":\"Couldn't save processing progress: {{error}}\",\"invalidStage\":\"Invalid processing stage.\",\"previewsDisabled\":\"Preview generation is turned off. Turn it on in library preferences first.\",\"selectionWithRetry\":\"Selected items and failed-item retries can't be used together.\",\"previewsNeedWriter\":\"Generating preview images requires a write connection to the shared collection.\",\"nfoCodeConflict\":\"The file name and NFO code conflict. Review it.\",\"notInLibrary\":\"The selected videos don't belong to the current library.\",\"deadlineRetryLater\":\"External metadata wasn't found within the time limit. You can try again later\",\"deadline\":\"External metadata wasn't found within the time limit\",\"noAmaneSites\":\"This code's source chain has no sites queried through the amane bridge\",\"amaneBridgeFailed\":\"amane bridge: {{error}}\",\"amaneSitesSaidNo\":\"None of the sites queried through the amane bridge have this code\",\"communitySaidNo\":\"None of the community sources have this code\",\"fc2ArchivesSaidNo\":\"Neither FC2 nor the archive sites have this item\",\"noCover\":\"Neither official nor community sources have a cover for this video\",\"ffmpegMissing\":\"FFmpeg wasn't found, so previews can't be generated. Check the tool status in Diagnostics\",\"mediaInaccessible\":\"The media file can't be accessed\",\"ffprobeMissing\":\"ffprobe wasn't found, so the video duration can't be read\",\"durationUnavailable\":\"The video duration wasn't found. Check the media file and try again\",\"sourceProblem\":\"{{source}}: {{problem}}\",\"coverNotImproved\":\"The source cover ({{width}}x{{height}}) is no better than the local cover\",\"problems\":\"{{first}}; {{rest}}\",\"sourceReturned\":\"Source returned {{status}}\",\"processingError\":\"Processing error ({{type}})\",\"missMetadata\":\"No source has metadata for this video. Won't ask again for 7 days\",\"missCover\":\"No source has a cover for this video. Won't ask again for 7 days\",\"offline\":\"Metadata not found: can't reach the internet\",\"interrupted\":\"Processing was interrupted. You can retry the unfinished items.\",\"interruptedCheckFolders\":\"Processing was interrupted. Check the library directories and try again.\",\"companionImageTimeout\":\"Reading the companion image timed out. Try again later\",\"companionImageUnreadable\":\"Couldn't read the companion image\",\"metadataPaused\":\"Metadata skipped this run: {{problems}}\",\"metadataUnfetched\":\"Metadata not found: {{problems}}\",\"javdbTagsDeadline\":\"JavDB tags not found within the time budget\",\"javdbTagsUnfetched\":\"JavDB tags not found: {{problem}}\",\"coverDeadline\":\"Cover not found within the time budget. Try again later\",\"coverPaused\":\"Cover skipped this run: {{problem}}\",\"coverUnfetched\":\"Cover not found: {{problem}}\",\"sourceRootUnreadable\":\"Couldn't read the {{source}} storage directory: {{error}}\",\"sourceRootOffline\":\"{{source}} storage is offline\",\"itemSkipped\":\"Skipped this video. You can retry it after the task finishes\",\"captureTimeout\":\"Frame extraction timed out. Try again; to report a problem, export a diagnostics report\",\"captureFfmpegFailed\":\"FFmpeg frame extraction failed. To report a problem, export a diagnostics report\",\"captureNoFrame\":\"No frame at the sample position. To report a problem, export a diagnostics report\",\"captureUnfetched\":\"Frame extraction failed. To report a problem, export a diagnostics report\",\"previewTimeout\":\"Generating the preview timed out. Try again\",\"previewFailed\":\"Couldn't generate the preview. Check FFmpeg and directory permissions, then try again\",\"toolsNotPrepared\":\"Couldn't prepare the fetch tools: {{error}}\",\"someSourcesUnfetched\":\"Got metadata from other sources; these did not answer: {{problems}}\",\"someCoverSourcesUnfetched\":\"A cover is in place; these image sources did not answer: {{problems}}\"},\"followStream\":{\"coolingDown\":\"{{provider}} is cooling down after rate limiting. Try again in {{seconds}} seconds.\",\"recentMiss\":\"The source media wasn't found just now. Try again later.\",\"noSuchMedia\":\"This media index doesn't exist.\",\"badMediaEntry\":\"The media entry has an unexpected format.\",\"gofileUntrustedUrl\":\"Gofile returned an untrusted media URL.\",\"gofileTokenMissing\":\"The Gofile API token isn't set up.\",\"fanboxUntrustedUrl\":\"FANBOX returned an untrusted image URL.\",\"f95UntrustedUrl\":\"F95 returned an untrusted image URL.\",\"f95NeedsSession\":\"F95 attachments need a signed-in session.\",\"mediaUrlUnavailable\":\"The source media URL is unavailable.\",\"unsupportedProvider\":\"This media provider isn't supported.\",\"needsSession\":\"This media needs a signed-in session for its source.\",\"rule34videoDetailUrlUnavailable\":\"The Rule34Video detail URL is unavailable.\",\"iwaraUrlUnavailable\":\"The Iwara video URL is unavailable.\",\"sourceFailed\":\"{{reason}}\",\"rule34videoDetailNotFetched\":\"Couldn't get the Rule34Video detail page.\",\"rule34videoVideoUrlNotFetched\":\"Couldn't get the Rule34Video full video URL.\"},\"mediaIdentity\":{\"libraryNameInvalid\":\"Library names must be 1 to 80 visible characters.\",\"libraryIconInvalid\":\"Choose a library icon from the list.\",\"libraryColorInvalid\":\"Choose a source color from the list.\",\"libraryPolicyInvalid\":\"Choose a processing mode from the list.\",\"stagesInvalid\":\"Invalid processing steps.\",\"rootLibraryMissing\":\"The library for this storage root directory doesn't exist.\",\"rootPathNotWindows\":\"Storage root directories must use a full Windows path.\",\"rootSourceInvalid\":\"The storage root directory has an invalid source or read policy.\",\"rootOverlap\":\"This media path duplicates or contains another directory.\",\"transportInvalid\":\"Invalid media connection type.\",\"mountNotAbsolute\":\"Mount directories must use a full path.\",\"mountOverlap\":\"This media directory duplicates or contains another row.\",\"mountOverlapsRoot\":\"The mount directory overlaps a database path. Use a separate directory.\",\"rootChanged\":\"Storage root directories have changed. Refresh the settings.\",\"rootIdentityFixed\":\"The source and database path of an existing root directory can't be changed. Add another directory instead.\",\"relocateOrAdd\":\"Choose to relocate this directory, or add another directory.\",\"rootDuplicate\":\"The same storage root directory can't be added more than once.\",\"libraryMismatch\":\"Name, icon, source color and processing mode must match within the same library.\"},\"ledgerBackups\":{\"ledgerMissing\":\"The database doesn't exist.\",\"backupIntegrityFailed\":\"The backup failed the integrity check: {{check}}\",\"chooseBackup\":\"Choose a backup from the list.\",\"backupGone\":\"This backup no longer exists. Refresh the list.\",\"thisBackupIntegrityFailed\":\"This backup failed the integrity check: {{check}}\",\"schemaMismatch\":\"This backup's schema doesn't match this version of Peach: {{error}}\",\"migratedIntegrityFailed\":\"The backup failed the integrity check after migrating to the current schema: {{check}}\",\"pageSizeMismatch\":\"This backup's page size differs from the current database, so it can't be restored while the server is running.\",\"savedCopyIntegrityFailed\":\"The saved copy of the current database failed the integrity check. Nothing was restored.\",\"restoredIntegrityFailed\":\"The restored database failed the integrity check: {{check}}\",\"restoreSettled\":\"{{message}}\",\"busy\":\"A backup or restore is in progress. Wait for it to finish.\",\"writerOnly\":\"Only the primary computer can restore the database: {{reason}}\",\"tasksRunning\":\"Background tasks are still running: {{tasks}}. Wait for them to finish or stop them, then restore.\",\"tasksRunningNotRestored\":\"Background tasks are still running: {{tasks}}. Nothing was restored.\",\"restoringBusy\":\"Restoring the database from a backup. New tasks can't start until it's done.\"},\"onboarding\":{\"dataRootEmpty\":\"The Peach data directory can't be empty.\",\"dataRootIsFile\":\"{{path}} is a file. The Peach data directory must be a directory.\",\"mediaDirEmpty\":\"The media directory can't be empty.\",\"mediaDirMissing\":\"The directory doesn't exist or isn't a directory: {{path}}. Create it first.\",\"mediaDirNotDrive\":\"{{path}} isn't a drive-letter path. Map network locations to a drive letter first.\",\"hostChoice\":\"Enter 1 (this device only) or 2 (devices on the same LAN)\",\"portInvalid\":\"The port must be a whole number from 1 to 65535.\",\"portInUse\":\"This port is already in use. Choose another port.\",\"mdnsNameInvalid\":\"Names can only use letters, digits and hyphens, and can't start or end with a hyphen.\",\"yesNo\":\"Enter y or n.\",\"tooManyAttempts\":\"No valid answer for \\\"{{prompt}}\\\" after {{attempts}} attempts.\",\"inputEnded\":\"Input ended.\",\"mediaDirDuplicate\":\"Duplicates {{other}} above\",\"mediaDirNested\":\"Already inside {{other}}; no need to add it\"},\"pushDiscovery\":{\"badSegment\":\"✗ The cloud path has an unacceptable segment: {{segment}}\",\"nothingAfterPrefix\":\"✗ The cloud path has nothing after the prefix.\",\"noCloudPath\":\"✗ The request has no cloud path.\",\"pathIsPrefix\":\"✗ The cloud path is the prefix itself, with no file.\",\"noPrefixes\":\"✗ {{path}} isn't under any configured prefix. Known: (none configured)\",\"notUnderPrefix\":\"✗ {{path}} isn't under any configured prefix. Known: {{known}}\",\"noDeclaredRoots\":\"{{root}} isn't a declared media root. Known: (none in the settings file)\",\"undeclaredRoot\":\"{{root}} isn't a declared media root. Known: {{known}}\",\"duplicatePrefix\":\"Prefix {{prefix}} is added more than once.\",\"cloudChannelOff\":\"✗ The cloud channel isn't turned on.\",\"notUnderStorage\":\"✗ {{path}} isn't under any directory configured in storage.\",\"writerOnly\":\"Push discovery is only available on devices allowed to change the database.\"},\"organize\":{\"unverifiedBatch\":\"Renames on the mounted {{locations}} can't be verified in the cloud, so the whole batch was not run. Use the official verified channel (for example organize_library_dirs.py --pikpak-webdav)\",\"scopeNotDirectory\":\"The organize path must be a directory path.\",\"scopeTraversal\":\"The organize path can't contain parent-directory jumps or null characters.\",\"scopeNotAbsolute\":\"The organize path must be an absolute directory path inside the selected location, without parent-directory jumps.\",\"scopeOutsideLocation\":\"The organize path isn't inside the selected location.\",\"unverifiedRename\":\"Renames on the mounted {{location}} can't be verified in the cloud. Use the official verified channel.\",\"smbSameRootOnly\":\"SMB organizing only works within the same media root directory.\",\"rowChanged\":\"This row has changed in the database.\"},\"desktopStartup\":{\"shortcutTimeout\":\"The Windows shortcut operation timed out (waited {{seconds}} seconds). Try again later.\",\"shortcutNotSaved\":\"Couldn't save the startup entry. Check permissions on the current user's Startup folder (PowerShell: {{reason}})\",\"desktopShortcutForeign\":\"The desktop shortcut belongs to another Peach installation.\",\"startupEntryForeign\":\"The startup entry belongs to another Peach installation.\",\"optionsNotBoolean\":\"Startup options must be on or off.\",\"desktopShortcutUnsupported\":\"This system doesn't offer desktop shortcuts.\",\"trayMissing\":\"The tray app wasn't found on this device.\",\"platformUnsupported\":\"This system doesn't offer a start-at-sign-in entry.\"},\"folderRules\":{\"settingsInvalid\":\"User settings have an invalid format.\",\"rulesInvalid\":\"Directory rules have an invalid format.\",\"choosePurpose\":\"Choose what this directory is for.\",\"scopeRequired\":\"Choose the directory scope and the setting for new files.\",\"nameTooLong\":\"Linked names can be up to 200 characters.\",\"nameRequired\":\"Enter a linked name.\",\"nameAmbiguous\":\"This name matches several identities or spellings. Use the canonical name from the profile page.\",\"settingsMissing\":\"The current user settings don't exist.\",\"planChanged\":\"The directory contents or credits have changed. Preview again.\"},\"diagnosticExports\":{\"chooseKind\":\"Choose a diagnostics report or scraping records.\",\"alreadyRunning\":\"A diagnostics export is already running. Wait for it to finish or cancel it.\",\"jobChanged\":\"The export task has changed. Refresh and try again.\",\"jobNotFound\":\"Export task not found\",\"fileNotReady\":\"The export file isn't ready. Generate it again\"},\"migrations\":{\"unsupportedMigrations\":\"The database contains migrations this version of Peach doesn't support. Use a matching version or the backup from before the upgrade.\",\"checksumChanged\":\"The checksum of applied migration {{version}} has changed.\"},\"followScheduler\":{\"autoRunOff\":\"Automatic runs aren't turned on.\",\"feedWriterOnly\":\"Fetching feeds is available only on the primary computer\"},\"tasteBookmarks\":{\"tooLarge\":\"The bookmarks file is larger than 64 MB.\",\"missingRoots\":\"The bookmarks JSON is missing Chromium roots.\",\"invalidNode\":\"The bookmarks JSON contains an invalid node.\",\"invalidFolder\":\"The bookmarks JSON contains an invalid folder.\",\"unsupportedFile\":\"Choose an HTML bookmarks file exported from a browser, or a Chromium Bookmarks file.\",\"unreadable\":\"Couldn't read the bookmarks file. Check the file format and import it again.\",\"browserBookmarksNotRead\":\"Browser bookmarks not found. Check the profile directory, or quit the browser and try again.\"},\"displayDimensionsRepair\":{\"notPrepared\":\"The display dimension re-measure record isn't ready yet.\",\"ffprobeMissing\":\"ffprobe wasn't found for re-measuring display dimensions.\",\"notMeasured\":\"Couldn't get the display dimensions. The existing measurement was kept.\",\"changedDuringRepair\":\"The video or its measurement changed while re-measuring. Try again.\"},\"fanbox\":{\"emptyPostType\":\"Unsupported FANBOX post type: empty.\",\"unsupportedPostType\":\"Unsupported FANBOX post type: {{type}}\",\"missingBody\":\"The public FANBOX post is missing its body.\"},\"storageExternalCache\":{\"remoteNeedsManualPath\":\"For a remote CloudDrive, enter a cache mapping directory that Peach can reach.\",\"tokenNeedsPermission\":\"Reading it automatically needs the “View system settings” permission on the CloudDrive API token.\",\"noCacheDirectory\":\"CloudDrive didn't return a cache directory. Enter it manually.\"},\"downloadsPikpakBrowser\":{\"browserMissing\":\"Chrome or Edge wasn't found on this device, so browser sign-in isn't available. Expand the section below to sign in with an account and password.\",\"proxyWithCredentials\":\"Browser sign-in does not support proxy addresses with credentials. Choose the system proxy or a proxy on this device that needs no authentication\"},\"taskResources\":{\"ownersUnavailable\":\"Couldn't get the resource ownership record for this task run.\",\"ownersInvalid\":\"The resource ownership record for this task run is invalid.\"},\"genreDecisions\":{\"emptyGenre\":\"The genre to add is empty.\"},\"mediaProbe\":{\"strmIsoNotProbed\":\"STRM and ISO files aren't probed.\"},\"platform\":{\"windowsDirectoryUnavailable\":\"Couldn't get the Windows system directory.\"},\"seedFollowup\":{\"digestMismatch\":\"The seed contents don't match the queued task's digest. Dispatch it again.\"},\"follow\":{\"internal\":\"{{detail}}\",\"historyEnd\":\"No more history\"},\"followSecrets\":{\"missingFields\":\"{{provider}} credentials are missing fields: {{fields}}\",\"invalidProvider\":\"Invalid provider name\",\"unreadable\":\"Couldn't parse the {{provider}} credentials file\",\"notObject\":\"The {{provider}} credentials file must be a JSON object\"},\"followGofile\":{\"notPremium\":\"The Gofile file list API requires a Premium account. The token is valid, but the current plan doesn't support this endpoint\",\"tokenRejected\":\"Gofile rejected the API token\",\"httpStatus\":\"Gofile returned HTTP {{status}}\",\"listUnavailable\":\"Gofile file list not found\",\"requestFailed\":\"Gofile request failed\",\"responseTooLarge\":\"Gofile response exceeds the size limit\"},\"followAvatar\":{\"unsupportedProfile\":\"This social profile isn't supported\",\"litlinkHttpStatus\":\"lit.link profile page returned HTTP {{status}}\",\"litlinkNoAvatar\":\"The lit.link profile page has no avatar of this person\",\"xHttpStatus\":\"X profile page returned HTTP {{status}}\",\"xNoAvatar\":\"The X profile page has no avatar of this person\",\"patreonHttpStatus\":\"Patreon profile returned HTTP {{status}}\",\"patreonCreatorMissing\":\"This creator isn't in the Patreon profile data\",\"patreonNoTrustedAvatar\":\"The Patreon profile has no trusted avatar URL\",\"unsupportedOfficialSource\":\"This official avatar source isn't supported\",\"fanboxProfileHttpStatus\":\"FANBOX official profile returned HTTP {{status}}\",\"fanboxProfileMalformed\":\"The FANBOX official profile has an unexpected format\",\"fanboxProfileNoTrustedAvatar\":\"The FANBOX official profile has no trusted avatar URL\",\"fanboxPageHttpStatus\":\"FANBOX official page returned HTTP {{status}}\",\"fanboxPageNoProfile\":\"The FANBOX official page has no usable creator profile\",\"fanboxPageNoCreatorId\":\"The FANBOX official page has no usable creator id\"},\"followDiscovery\":{\"creatorListMalformed\":\"The {{provider}} creator list has an unexpected format\",\"termRequired\":\"Enter a name or id to look up first\",\"termTooLong\":\"A name or id can be at most {{limit}} characters\",\"termForbiddenCharacters\":\"A name or id can't contain / \\\\ ? # & < > quotes or control characters\"},\"followSources\":{\"requestFailedAfterRetries\":\"{{provider}} request failed (tried {{attempts}} times): {{detail}}\",\"requestFailed\":\"{{provider}} request failed: {{detail}}\",\"responseTooLarge\":\"{{provider}} response exceeds the size limit\",\"accessDenied\":\"{{provider}} denied access (HTTP {{status}}): valid credentials are required, or the site added bot verification\",\"httpStatus\":\"{{provider}} returned HTTP {{status}}\",\"rateLimited\":\"{{provider}} returned HTTP 429: too many requests, try again later\",\"rateLimitBody\":\"{{provider}} rate limit reached: at most {{count}} requests every {{seconds}} seconds. Try again later\",\"notJson\":\"{{provider}} didn't return valid JSON\",\"notJsonWithSnippet\":\"{{provider}} didn't return valid JSON: {{snippet}}\",\"urlNotSupported\":\"{{provider}} can't be added from a link yet\",\"iwaraUrlShape\":\"For Iwara, paste the author's profile page, e.g. https://www.iwara.tv/profile/username\",\"iwaraAccessDenied\":\"Iwara denied access (HTTP {{status}}): the sign-in credentials may have expired, or the site requires browser verification. Check the feeds settings\",\"iwaraNotFound\":\"Iwara author or video not found: it may have been deleted, or it needs an account with access\",\"iwaraResponseMalformed\":\"The Iwara API response has an unexpected format\",\"iwaraContentUnavailable\":\"Iwara content not found: make sure the account has access and update the sign-in credentials\",\"iwaraRequestRejected\":\"The Iwara API rejected the request. Check the content status on the source page\",\"iwaraRefInvalid\":\"An Iwara ref must be an author username\",\"iwaraNegativePage\":\"The Iwara page number can't be less than 0\",\"iwaraProfileMalformed\":\"The Iwara author profile has an unexpected format\",\"iwaraUserIdUnavailable\":\"Iwara author ID not found\",\"iwaraVideoListMalformed\":\"The Iwara video list has an unexpected format\",\"iwaraVideoEntryNoId\":\"An Iwara video entry has no valid ID\",\"iwaraVideoIdInvalid\":\"Invalid Iwara video ID\",\"iwaraFileUrlUnavailable\":\"Iwara full video URL not found. Open the source page to check access\",\"iwaraUntrustedFileUrl\":\"Iwara returned an untrusted file API URL\",\"iwaraFileNoExpiry\":\"The Iwara file API has no valid expiry\",\"iwaraFormatListMalformed\":\"The Iwara playback format list has an unexpected format\",\"iwaraNoFormats\":\"Iwara full video formats not found\",\"kemonoUrlShape\":\"A {{host}} link must point to a creator, like https://{{host}}/fanbox/user/30917150\",\"kemonoUnknownProvider\":\"Unknown kemono-family source: {{provider}}\",\"kemonoRefInvalid\":\"A {{provider}} ref must look like `service/user_id`, got: {{ref}}\",\"postListMalformed\":\"The {{provider}} post list has an unexpected format\",\"rule34videoUrlShape\":\"A rule34video link must point to an author page, like https://rule34video.com/models/lazyprocrastinator/\",\"rule34videoRefInvalid\":\"A rule34video ref must be an author slug, got: {{ref}}\",\"rule34videoNoWorks\":\"No videos found on the rule34video creator page: the page structure may have changed, or the slug doesn't exist\",\"rule34xxxUrlShape\":\"A rule34.xxx link must include tags, like https://rule34.xxx/index.php?page=post&s=list&tags=lazyprocrastinator\",\"rule34xxxCredentialsRequired\":\"rule34xxx needs user_id and api_key. Put them in peach-data/secrets/follow/rule34xxx.json\",\"rule34xxxCredentialsRejected\":\"rule34xxx rejected the user_id/api_key\",\"rule34xxxRefInvalid\":\"A rule34xxx ref must be a single tag, got: {{ref}}\",\"rule34xxxAutocompleteMalformed\":\"The rule34xxx tag autocomplete has an unexpected format\",\"pahealUrlShape\":\"A rule34.paheal link must include a search tag, like https://rule34.paheal.net/post/view/7428820#search=InitialA\",\"pahealRefInvalid\":\"A rule34.paheal ref must be a single tag, got: {{ref}}\",\"pahealNoWorks\":\"No videos found on the rule34.paheal tag page\",\"xenforoNoToken\":\"The {{provider}} search form has no _xfToken: the cookie may have expired\",\"f95UrlShape\":\"An f95zone link must point to a thread, like https://f95zone.to/threads/xxx.50685/\",\"f95RefInvalid\":\"An f95zone ref must be a thread id, got: {{ref}}\",\"f95NoReplies\":\"No replies found on the f95zone thread page: sign-in may be required, or the page structure changed\",\"f95UnknownCategory\":\"Unknown f95zone category: {{category}}\",\"f95SearchNeedsCookie\":\"f95zone site search needs a sign-in cookie. Put it in peach-data/secrets/follow/f95zone.json\",\"f95ProfileNeedsCookie\":\"Reading the author profile links in the first f95zone post needs a sign-in cookie. Put it in peach-data/secrets/follow/f95zone.json\",\"fanboxUrlShape\":\"A FANBOX link must point to a creator page, like https://creator.fanbox.cc/\",\"fanboxRefInvalid\":\"A fanbox ref must be a creator id, got: {{ref}}\",\"fanboxPostListMalformed\":\"The post list fanbox returned has an unexpected format\",\"fanboxPageListNotModified\":\"The fanbox history page list unexpectedly returned 304\",\"fanboxPageListMalformed\":\"The fanbox history page list has an unexpected format\",\"fanboxRequestFailed\":\"fanbox request failed\",\"fanboxPostError\":\"fanbox post details returned an error: {{error}}\",\"fanboxPostMalformed\":\"fanbox post details have an unexpected format\",\"fanboxPostNotPublic\":\"This fanbox post isn't public and free\",\"subscribestarUrlShape\":\"A SubscribeStar link must point to a creator page, like https://subscribestar.adult/creator\",\"subscribestarRefInvalid\":\"A subscribestar ref must look like subscribestar.adult/creator\",\"subscribestarNoBackfill\":\"The SubscribeStar official source can't load older pages yet\",\"pageNotUtf8\":\"The page {{provider}} returned isn't UTF-8\",\"patreonUrlShape\":\"A Patreon link must point to a creator page, like https://patreon.com/cw/creator\",\"patreonRefInvalid\":\"A patreon ref must be a creator vanity name, got: {{ref}}\",\"patreonNoBackfill\":\"The Patreon official source can't load older pages yet\",\"simpcityUrlShape\":\"A simpcity link must point to a thread, like https://simpcity.cr/threads/xxx.21229/\",\"simpcityNeedsCookie\":\"simpcity needs a sign-in cookie: the site doesn't let guests read threads. After signing in, put the whole Cookie request header for simpcity.cr from your browser into the cookie field of the credentials file.\",\"simpcityAccessDenied\":\"simpcity denied access (HTTP 403): the site doesn't let guests read threads, and the cookie may have expired or be incomplete. Sign in again and update the credentials file\",\"simpcityRefInvalid\":\"A simpcity ref must be a thread id, got: {{ref}}\",\"simpcityNoPosts\":\"No posts found on the simpcity thread page: the page structure may have changed\",\"simpcityCookieNotRecognized\":\"simpcity didn't recognize this cookie (the page is still in guest mode). Sign in again and copy the whole Cookie request header\",\"urlRequired\":\"Paste a source link first\",\"urlInvalid\":\"This isn't a valid link\",\"urlSchemeUnsupported\":\"Only http(s) links are accepted\",\"urlHasCredentials\":\"Links can't contain a username or password\",\"hostUnknown\":\"{{host}} isn't recognized. Supported: {{hosts}}.\",\"unknownProvider\":\"Unknown follow source: {{provider}}\"},\"mp4repair\":{\"sttsLengthMismatch\":\"The stts length does not match its declared entry count\",\"probeIdle\":\"ffprobe produced no decoded output for {{seconds}} seconds\",\"probeIncomplete\":\"ffprobe did not finish: {{error}}\",\"probeExitCode\":\"ffprobe exited with code {{code}}\",\"duplicateDts\":\"Duplicate DTS values, so frames cannot be told apart\",\"frameWithoutTimestamp\":\"A frame has no timestamp\",\"timestampNotInStts\":\"The decoder reported a timestamp that is not in stts\",\"frameOutputTwice\":\"The same frame was output twice\",\"frameCountMismatch\":\"Decoded {{decoded}} frames, but the sample table has {{samples}}\",\"trackDurationUnknown\":\"Cannot work out the track duration\",\"zeroTimescale\":\"The media timescale is 0\",\"offsetNeedsCo64\":\"Offsets exceed 32 bits; this video needs co64 to be repaired\",\"missingMoovOrMdat\":\"The top level is missing moov or mdat\",\"needsSingleMoovAndMdat\":\"The top level must have exactly one moov and one mdat\",\"moovTooLargeOrMdatEmpty\":\"moov is too large or mdat is empty\",\"leadingIndexTooLarge\":\"The index before the media is too large\",\"boxesAfterMdat\":\"There are boxes after mdat; this layout is not supported yet\",\"trailingIndexTooLarge\":\"The index after the media is too large\",\"videoSampleTableMissing\":\"Cannot find the video track's sample table\",\"cttsPresent\":\"This video already has ctts\",\"videoSttsMissing\":\"The video track has no stts\",\"nothingToRepair\":\"Display order already matches decode order; nothing to repair\",\"editStartAmbiguous\":\"The edit start in the trailing index cannot tell pre-roll from trimming\",\"rebuiltHeaderLengthMismatch\":\"The rebuilt header length does not match\",\"legacyTimetableVersion\":\"The old sidecar's timetable version is invalid\",\"legacyTimetableLength\":\"The old sidecar's timetable length does not match\",\"legacySampleCount\":\"The old sidecar's sample count does not match\",\"legacyShiftIncomplete\":\"The old sidecar's overall shift is incomplete\",\"legacyNoMoov\":\"The old sidecar has no moov\",\"legacyNoTimetable\":\"The old sidecar is missing its repair timetable\",\"legacyEditListInvalid\":\"The old sidecar's edit list is invalid\",\"legacyHeaderLength\":\"The old sidecar's rebuilt header length does not match\",\"headerNotRepaired\":\"Could not repair the playback header\"},\"avatarOnline\":{\"notThisCreator\":\"This image candidate does not belong to this creator\",\"imageNotFound\":\"This image was not found. Try again later\",\"imageOverLimit\":\"The image exceeds the size limit\"},\"avatarPicker\":{\"coverChanged\":\"This cover was just replaced. Go back to the candidates and crop again\",\"codeUnrecognized\":\"This code is not recognized\",\"codeCoverUnrecognized\":\"The cover for this code is not a recognizable image\",\"addressUnusable\":\"No usable image found at this address: {{reason}}\",\"notCached\":\"This image is no longer in the cache on this device\",\"fetchFailed\":\"Cannot get this image: {{error}}\",\"fetchNoResponse\":\"Cannot get this image: no response\",\"fetchHttpStatus\":\"Cannot get this image: HTTP {{status}}\",\"imageOver16Mib\":\"The image is over 16 MiB. Shrink it and choose it again\",\"convertedOver16Mib\":\"The image is over 16 MiB after conversion. Shrink it and choose it again\",\"imageTooLarge\":\"The image is too large\",\"imageIncomplete\":\"The image could not be read completely. Choose the image again\",\"artworkUnavailable\":\"Video frames are not available this time\",\"choiceUnrecognized\":\"This image candidate is not recognized\",\"assetNotOwned\":\"This video is not credited to this person\",\"assetCoverNotLocal\":\"This video's cover is not on this device yet\",\"assetCellNotLocal\":\"Tile {{cell}} of this video is not on this device yet\",\"assetCoverUnreadable\":\"Cannot read this video's cover\",\"assetCellUnreadable\":\"Cannot read tile {{cell}} of this video\",\"onlineUnavailable\":\"Online avatar candidates not found\",\"codeCoverNotFetched\":\"The cover for this code has not been downloaded yet\",\"addressNotFetched\":\"The image at this address has not been downloaded yet\",\"notInIndex\":\"This image candidate is not in the current index\",\"offlineNotDownloaded\":\"This image has not been downloaded, and network access is not allowed this time\",\"invalidCropBox\":\"The selected crop area is invalid\",\"cropFailed\":\"Cannot crop this area\"},\"browserTransport\":{\"notStarted\":\"The browser did not start: {{error}}\",\"debugPortNotConnected\":\"Could not connect to the browser's debugging port: {{error}}\",\"exitedAtStart\":\"The browser exited right after starting ({{code}})\",\"debugPortMissing\":\"The browser did not report a debugging port\"},\"downloadsClouddrive\":{\"addressEmpty\":\"The CloudDrive2 address is empty\",\"noLocalAnswer\":\"No CloudDrive2 address is set, and nothing answered at {{tried}} on this device. Make sure CloudDrive2 is running, or enter its actual address\",\"unreachable\":\"Cannot reach CloudDrive2 while {{action}}: {{details}}\",\"tokenRejected\":\"CloudDrive2 rejected this API token while {{action}}: {{details}}\",\"pathNotFound\":\"Path not found in CloudDrive2 while {{action}}\",\"callFailed\":\"Failed while {{action}}: {{details}}\",\"tokenMissing\":\"No CloudDrive2 API token is set yet\",\"folderMissing\":\"There is no {{path}} directory in CloudDrive2\",\"outsideTokenRoot\":\"The CloudDrive2 token can only access {{root}}, and {{path}} is not inside it. Choose a target directory under it\",\"folderNotCreated\":\"CloudDrive2 did not create {{path}}: {{reason}}\",\"folderNotCreatedNoReason\":\"CloudDrive2 did not create {{path}} and gave no reason\",\"cancelRefused\":\"CloudDrive2 did not cancel this task: {{reason}}\",\"addressMissing\":\"No CloudDrive2 address is set yet. Use Check in Settings to detect the port on this device, then save\",\"offlineUnsupported\":\"The cloud drive that holds {{target}} does not support cloud downloads\",\"quotaUsedUp\":\"Cloud download quota used up ({{used}}/{{total}})\",\"cancelUnsupported\":\"This cloud drive does not support canceling cloud downloads from Peach. Handle it in the cloud drive\",\"offlineFailed\":\"The remote side rejected this task: 115 reported that the cloud download failed, most likely because nobody is seeding or the resource was refused\"},\"routesMedia\":{\"imageTimedOut\":\"This image was not found: the request timed out\",\"coverAddressUnusable\":\"The cover address is not usable\",\"avatarSourcesFailed\":\"{{reasons}}\",\"onlineImageNotFound\":\"Online image not found\",\"missingEntityId\":\"Missing entity ID\",\"mibNotJav\":\"Korean MIB codes do not use JAV cover sources\",\"codeCoverNotFound\":\"Official sources have no cover for this code\",\"codeCoverUnavailable\":\"Cannot get the cover for this code: {{error}}\",\"codeCoverTimedOut\":\"Could not get the cover for this code within {{seconds}} seconds. Try again later\",\"sourcePaused\":\"{{reason}}\",\"sourceConnectionFailed\":\"Could not connect to the source. Check the source connection settings\",\"avatarSourceUnavailable\":\"The avatar source is temporarily unavailable\"},\"webDownloads\":{\"credentialsUnreadable\":\"Cannot read the credentials file on this device. Enter them again in Settings: {{error}}\",\"unknownChannel\":\"Unknown cloud download channel: {{key}}\"},\"metadata\":{\"relayed\":\"{{detail}}\",\"authRequired\":\"{{source}} requires sign-in or refused access: {{reason}}\"},\"javCoverFetch\":{\"officialNoImage\":\"None of the official cover URLs returned an image\",\"officialTooSmall\":\"The official covers are only thumbnails or placeholders\",\"placeholder\":\"The source returned a \\\"coming soon\\\" placeholder image\",\"officialPlaceholderOnly\":\"The official cover URLs only return a \\\"coming soon\\\" placeholder: unreleased videos don't have official images yet, and older ones have most likely been taken down\",\"mibNotJav\":\"JAV cover sources don't apply to Korean MIB codes\",\"noCandidates\":\"No source has a candidate\",\"hostsUnreachable\":\"Can't connect to any official image host\",\"deadline\":\"The time limit for this step is used up\",\"dmmFailed\":\"DMM: {{error}}\",\"coolingDown\":\"The cover source is cooling down. Try again later; existing images are kept\",\"catalogUnfinished\":\"The official catalog lookup didn't finish, so no cover candidates were found yet\",\"allAnimated\":\"All official candidates are animated images\",\"downloadsFailed\":\"Every usable candidate failed to download in full\",\"sizeChanged\":\"Size changed: log says {{expectedWidth}}x{{expectedHeight}}, now {{width}}x{{height}}\",\"stoppedEarly\":\"Stopped early with exit code {{exitCode}}\"},\"communityCatalog\":{\"animatedOrSmall\":\"The covers from community sources are all animated or too small\",\"animatedOrSmallPartlyMissed\":\"The covers from community sources are all animated or too small; {{count}} more covers weren't downloaded\",\"downloadFailed\":\"Couldn't download the covers from community sources\",\"mismatch\":\"The covers from {{origins}} aren't the same image, so they can't confirm each other\",\"mismatchPartlyMissed\":\"The covers from {{origins}} aren't the same image, so they can't confirm each other; {{count}} more covers weren't downloaded\",\"noUnwatermarked\":\"No cover without a JavDB watermark was found\",\"noUnwatermarkedPartlyMissed\":\"No cover without a JavDB watermark was found; {{count}} more covers weren't downloaded\",\"noCovers\":\"Community sources have no cover for this video\"},\"javOfficialPreview\":{\"dmmUnavailable\":\"DMM preview not found. Try again later\",\"dmmUnrecognized\":\"DMM returned a preview address Peach doesn't recognize ({{host}}); retrying won't help\",\"javdbUnavailable\":\"JavDB preview not found. Try again later\",\"officialUnavailable\":\"Official preview not found. Try again later\"},\"avbase\":{\"unrecognized\":\"The AVBase page structure wasn't recognized; it may be showing a verification check\",\"notFound\":\"AVBase doesn't have this code\"},\"dmm\":{\"unrecognizedCode\":\"Couldn't recognize a code that can be looked up on DMM\",\"notFound\":\"DMM doesn't have this code\",\"notWorkJson\":\"DMM didn't return video JSON\",\"notListJson\":\"DMM didn't return a video list JSON\",\"refused\":\"DMM refused this query\",\"refusedWithMessage\":\"DMM refused this query: {{message}}\"},\"base\":{\"codeMismatch\":\"The code returned by the source doesn't match\",\"itemNotListed\":\"{{label}} doesn't list this item\",\"cloudflareUpdateCookie\":\"{{label}} requires Cloudflare verification. Update the cookie in fetch settings\"},\"r18dev\":{\"notWorkJson\":\"r18.dev didn't return video JSON\"},\"fc2\":{\"unrecognizedCode\":\"Couldn't recognize an FC2 item number in this code\"},\"fc2ppvdb\":{\"ageGate\":\"{{label}} redirected to the age check page, and the browser didn't get past it\"},\"javten\":{\"translatedPage\":\"{{label}} returned a translated page; only the original Japanese page is accepted\"},\"javbus\":{\"notFound\":\"JavBus doesn't have this code\",\"ageGate\":\"JavBus didn't return a video page; it's most likely the age check page. Paste the cookie from your browser for JavBus in fetch settings\"},\"javdb\":{\"notFound\":\"javdb doesn't have this code\",\"loginRequired\":\"javdb requires sign-in\",\"identityAmbiguous\":\"javdb has several videos with this code. Check the source identity: {{identities}}\",\"detailCodeMismatch\":\"The code on the javdb detail page doesn't match the search result\",\"budgetExceeded\":\"javdb metadata wasn't found within this run's limit\"},\"onepondo\":{\"unrecognizedCode\":\"This code isn't in {{label}} format\",\"notFound\":\"{{label}} doesn't have this video\",\"notWorkJson\":\"{{label}} didn't return video JSON\",\"movieIdMismatch\":\"The video ID returned by {{label}} doesn't match this code\"},\"seesaa\":{\"notInSearch\":\"No exact video table row was found in the wiki search results\",\"notInEntries\":\"No video entry with this exact code was found in the wiki search results\",\"conflictingRows\":\"The wiki has conflicting rows for this exact code; review the original page\",\"budgetStopped\":\"Wiki requests for this batch stopped or reached the limit\",\"networkFailed\":\"The wiki network request failed\",\"httpFailed\":\"The wiki HTTP request failed\",\"pageTooLarge\":\"The wiki page exceeds the read limit\",\"redirectUnverified\":\"The wiki redirect page couldn't be verified\",\"botCheckFailed\":\"The wiki bot check wasn't passed\"},\"metadataAmane\":{\"refused\":\"{{message}} ({{reason}})\",\"refusedWithStatus\":\"{{message}} ({{reason}}, HTTP {{status}})\",\"notFound\":\"{{label}} doesn't have this code ({{reason}})\",\"unavailable\":\"Metadata not found on {{label}} ({{reason}})\",\"unavailableWithStatus\":\"Metadata not found on {{label}} ({{reason}}, HTTP {{status}})\",\"unavailableDetail\":\"Metadata not found on {{label}} ({{reason}}): {{detail}}\",\"unavailableWithStatusDetail\":\"Metadata not found on {{label}} ({{reason}}, HTTP {{status}}): {{detail}}\",\"runtimeUnavailable\":\"The amane runtime isn't available\",\"packagedRuntimeProblem\":\"The fetch tool in the installer is missing or the wrong version. Reinstall Peach\",\"bridgeMissing\":\"The amane bridge isn't installed. Rebuild it on the Sources page, or place it at {{python}}\",\"bridgeScriptMissing\":\"The amane bridge script is missing: {{path}}\",\"stdioDecode\":\"amane bridge encoding error (bridge_stdio_decode, {{code}}, {{sites}}, runtime={{runtime}}, expected=utf-8, bytes={{bytes}}, offset={{start}}:{{end}}, sha256={{sha256}})\",\"bridgeTimeout\":\"The amane bridge query timed out\",\"bridgeStartFailed\":\"Couldn't start the amane bridge: {{error}}\",\"bridgeNotJson\":\"The amane bridge returned non-JSON output: {{detail}}\",\"bridgeFailed\":\"The amane bridge query failed (exit {{exitCode}})\",\"dateIdentityUnconfirmed\":\"Could not confirm that date-based code {{code}} from {{label}} matches the local video. Check the release code and studio.\",\"productMismatch\":\"The item returned by {{label}} isn't {{code}}: content_id={{contentId}}\",\"preparing\":\"The amane runtime is being prepared. Try again later\",\"installDirUnwritable\":\"Can't read or write the amane install directory: {{error}}\",\"bundleFileMissing\":\"The installer is missing an amane bridge file: {{path}}. Reinstall Peach to use it\",\"manifestUnreadable\":\"Can't read the amane bridge manifest: {{error}}\",\"uvMissing\":\"uv wasn't found. Install uv, then rebuild the amane bridge\",\"rebuildTimeout\":\"Rebuilding the amane bridge didn't finish within {{timeout}} seconds\",\"uvStartFailed\":\"Couldn't start uv: {{error}}\",\"uvSyncFailed\":\"uv sync failed (exit {{exitCode}}): {{detail}}\",\"installIncomplete\":\"The amane install is incomplete: the runtime has no usable package metadata\",\"selfCheckFailed\":\"The amane runtime failed its self-check. Reinstall it on the Sources page\",\"selfCheckUnfinished\":\"The amane runtime self-check didn't finish. Try again on the Sources page\"},\"performerAliasFollowup\":{\"coolingDown\":\"The source is cooling down\",\"requestsUsedUp\":\"This item's request limit is used up\",\"networkFailed\":\"Network request failed: {{type}}\",\"rateLimited\":\"The source is rate limiting requests (429)\",\"refused\":\"The source refused access or requires a bot check\",\"pageMissing\":\"The site doesn't have this page\"},\"settingsFile\":{\"locatorUnreadable\":\"Can't read the data directory location {{locator}}: {{error}}\",\"locatorInvalid\":\"The data directory location is invalid or loops back: {{locator}}\",\"locatorTooDeep\":\"The data directory location redirects more than eight times\",\"unreadable\":\"Can't read the settings file {{path}}: {{error}}\",\"notUtf8\":\"Can't read the settings file {{path}}: not UTF-8 encoded ({{error}})\",\"tomlSyntax\":\"Can't read the settings file {{path}}: TOML syntax error: {{error}}\",\"notTable\":\"Can't read the settings file {{path}}: `{{key}}` must be a table ([{{key}}])\",\"notString\":\"Can't read the settings file {{path}}: `{{key}}` must be a string\",\"notInteger\":\"Can't read the settings file {{path}}: `{{key}}` must be an integer\",\"notNumber\":\"Can't read the settings file {{path}}: `{{key}}` must be a number\",\"notBoolean\":\"Can't read the settings file {{path}}: `{{key}}` must be true or false\",\"notStringOrArray\":\"Can't read the settings file {{path}}: `{{key}}` must be a string or an array of strings\",\"emptyArrayItem\":\"Can't read the settings file {{path}}: the `{{key}}` array can't contain empty strings\",\"duplicatePaths\":\"Can't read the settings file {{path}}: the `{{key}}` array has duplicate paths\",\"unknownDirectories\":\"Can't read the settings file {{path}}: unknown keys in `directories`: {{keys}}\",\"driveLetterKeys\":\"Can't read the settings file {{path}}: `[media]` no longer accepts drive letter keys: {{keys}}. Rewrite them as `[media.mounts] <location-id> = <path on this device>`, where the ID is a storage key configured in `[media.locations]` and the path is that storage's media directory on this device, for example `local = '/mnt/media'`\",\"locationsWithoutPrefix\":\"Can't read the settings file {{path}}: these storage entries in `[media.locations]` have no directory prefix: {{keys}}\",\"undeclaredMounts\":\"Can't read the settings file {{path}}: `[media.mounts]` has storage not declared in `[media.locations]`: {{keys}}\",\"mountCountMismatch\":\"Can't read the settings file {{path}}: `[media.mounts] {{key}}` lists {{mounts}} media directories, but `[media.locations] {{key}}` lists {{prefixes}} database path prefixes. They pair up in order, so either use the same count or leave the entry empty\",\"costInvalid\":\"Can't read the settings file {{path}}: `[media.costs]` only accepts free or metered\",\"identityInvalid\":\"Can't read the settings file {{path}}: invalid library identity settings: {{error}}\",\"identityInvalidOnSave\":\"Invalid library identity settings: {{error}}\",\"fileExists\":\"The settings file already exists. Add --force to overwrite it: {{path}}\"},\"scan\":{\"pathConflict\":\"Several file records share the same normalized path (records {{ids}}): {{path}}. All records were kept; please review them. Other files continue processing\",\"unknownSource\":\"✗ Undeclared storage {{location}}; known in [media.locations]: {{known}}\",\"unknownSourceNoneDeclared\":\"✗ Undeclared storage {{location}}; known in [media.locations]: (none in the settings file)\",\"rootBelongsElsewhere\":\"✗ The scan directory doesn't match the storage: the database path prefixes of {{location}} are {{prefixes}}, but the directory to scan is {{root}} (it belongs to {{actual}})\",\"rootOutsideMedia\":\"✗ The scan directory doesn't match the storage: the database path prefixes of {{location}} are {{prefixes}}, but the directory to scan is {{root}} (not under any configured media directory)\",\"noMounts\":\"✗ Storage {{location}} has no directory on this device, so the path {{path}} can't be converted. Configure the media directory in [media.mounts] first\",\"outsideMounts\":\"✗ {{path}} isn't under the mount points {{mounts}} of storage {{location}}\",\"smbNotSaved\":\"The SMB directory hasn't been saved to the library settings yet\",\"prefixWithoutMount\":\"✗ Database path prefix {{index}} of storage {{location}} has no matching directory on this device. Configure the media directories in [media.mounts] in the same order first\",\"checkpointMismatch\":\"The scan directory doesn't match the saved checkpoint. Check the mount settings\",\"rootUnreadable\":\"✗ Can't list the scan directory {{root}} ({{error}}). Nothing was scanned, and no files were counted as missing\"},\"faceDetect\":{\"faceModelMissing\":\"Face model is missing: {{path}}\",\"faceModelFetchFailed\":\"Couldn't download the face model: {{error}}\",\"faceModelChecksum\":\"Face model checksum mismatch: expected {{expected}}, got {{actual}}\",\"matchModelMissing\":\"Face matching model is missing: {{path}}\",\"matchModelFetchFailed\":\"Couldn't download the face matching model: {{error}}\",\"matchModelChecksum\":\"Face matching model checksum mismatch: expected {{expected}}, got {{actual}}\",\"detectorUnsupported\":\"This OpenCV build has no FaceDetectorYN; version 4.5.4 or later is required\"},\"faceMatch\":{\"recognizerUnsupported\":\"This OpenCV build has no FaceRecognizerSF; version 4.5.4 or later is required\"},\"taskRetry\":{\"relayed\":\"{{message}}\"},\"catalogRules\":{\"codePatternsNotList\":\"Code recognition rules must be a list of regular expressions\",\"codePatternsTooMany\":\"At most {{limit}} code recognition rules are allowed\",\"codePatternTooLong\":\"Rule {{index}} is longer than {{limit}} characters\",\"codePatternInvalid\":\"Rule {{index}} isn't a valid regular expression: {{error}}\"},\"reviewCsv\":{\"readFailed\":\"Couldn't read the review CSV {{path}} at line {{line}}: {{error}}\"},\"mediaIo\":{\"deadlinePassed\":\"The media read passed its deadline\",\"readTimedOut\":\"Reading the media directory or sidecar files timed out and was skipped. You can retry\",\"readerFailed\":\"The media reader process didn't finish\"},\"webStats\":{\"tasteNotFound\":\"Taste analysis not found\",\"tasteReadStopped\":\"Taste reading stopped\"},\"webBatch\":{\"changedDuringQuarantine\":\"The file changed while it was being backed up\",\"pathUnmapped\":\"The media path is not mapped to an accessible mount directory\",\"storageOffline\":\"The storage is not mounted or cannot be read\",\"purgingCannotRestore\":\"Items being permanently deleted can't be restored\"},\"webFeeds\":{\"checkStopped\":\"Subscription check stopped\"},\"webFollow\":{\"checkStopped\":\"Follow check stopped\",\"resolveStopped\":\"Follow source search stopped\"},\"webLibraryProcessing\":{\"recoveryFailed\":\"The task could not resume automatically: {{reason}}\",\"recoveryFailedRestart\":\"The task could not resume automatically: start it again\"},\"webLinks\":{\"checkStopped\":\"Link check stopped\",\"pruneStopped\":\"Link cleanup stopped\"},\"webMediaRepair\":{\"repairStopped\":\"Media repair stopped\",\"scanStopped\":\"Media check stopped\"},\"webOrganize\":{\"rollbackStopped\":\"Organize rollback stopped\",\"stopped\":\"Organizing stopped\"},\"webResourceSync\":{\"cacheCleanupStopped\":\"Cache cleanup stopped\",\"cleanupStopped\":\"Resource cleanup stopped\",\"scanStopped\":\"Resource check stopped\"},\"webScraping\":{\"candidateChecksFailed\":\"The candidate covers failed the checks.\",\"downloadFailed\":\"Downloading or verifying the candidate cover failed; no image could be saved.\",\"noCoverCandidates\":\"The source returned no cover candidates for this code, so it can't tell whether an HD version exists.\",\"sourceAccessDenied\":\"The source denied access (HTTP {{status}}). Check the sign-in or source verification status.\",\"sourceConnectionFailed\":\"Couldn't connect to the source, so the cover comparison didn't finish. Check the source connection settings.\",\"sourceServerError\":\"The source had a server error (HTTP 5xx). Try again later.\",\"unusableCandidate\":\"The candidate covers failed the checks: the image wasn't found, couldn't be decoded, or is narrower than 700px.\"},\"webWants\":{\"scrapeStopped\":\"Want metadata task stopped\",\"searchStopped\":\"Want resource search stopped\"},\"webFolders\":{\"rulesChanged\":\"The directory rules have changed. Open the settings again.\"},\"webTasks\":{\"runMissing\":\"Task run {{run_id}} does not exist\"},\"previews\":{\"snapshotUnavailable\":\"Preview frame files are missing\",\"snapshotChanged\":\"Preview frames changed while generating the preview. Try again\",\"avatarFailed\":\"Couldn't generate the avatar\",\"snapshotTooDark\":\"Preview frames are too dark for an avatar\",\"avatarSnapshotChanged\":\"Preview frames changed while generating the avatar. Try again\",\"emptyStudio\":\"Label name is empty\",\"logoUnavailable\":\"This label has no logo\",\"invalidEntityKind\":\"Invalid entity type\",\"entityImageUnavailable\":\"No cached profile image\",\"ffmpegUnavailable\":\"FFmpeg not found\",\"ffmpegFailed\":\"Couldn't generate preview images\",\"photoChanged\":\"The image changed while generating the thumbnail. Try again\",\"photoThumbnailFailed\":\"Couldn't generate the image thumbnail\"},\"metadataPerformerProfiles\":{\"avatarUnfetched\":\"Avatar for {{name}} not found: {{reason}}\"},\"cli\":{\"processingIncomplete\":\"Metadata processing didn't finish\"},\"jobRecovery\":{\"unreadable\":\"Can't read the task recovery record. Start the task again.\"},\"nasDirectories\":{\"invalidOrder\":\"The directory sort, search, or page size is invalid.\",\"invalidPurpose\":\"Choose a media directory or a data directory.\",\"invalidOffset\":\"The directory page position is invalid. Read the directory again.\",\"outsideRoots\":\"Only mounted media directories can be browsed. Type a newly mounted path into the media directory field.\",\"timedOut\":\"Reading the media directory timed out. Try again later or type the path.\",\"unreadable\":\"The media directory can't be read. Check the mount and the directory permissions.\"},\"followBackfill\":{\"credentialMissing\":\"Add your rule34.xxx API credentials in the followed sources first.\",\"running\":\"Backfilling. Wait for this run to finish.\"},\"downloadsQbittorrent\":{\"addressMissing\":\"Enter the qBittorrent address first\",\"credentialsMissing\":\"Enter the qBittorrent username and password first\",\"unreachable\":\"Could not connect to qBittorrent while {{action}}: {{details}}\",\"forbidden\":\"qBittorrent refused the request while {{action}}. Check the sign-in state\",\"apiNotFound\":\"The qBittorrent Web API was not found while {{action}}. Check the address and port\",\"serverError\":\"qBittorrent returned HTTP {{status}} while {{action}}\",\"rejected\":\"HTTP {{status}} while {{action}}: {{details}}\",\"badJson\":\"qBittorrent returned unparseable data while {{action}}\",\"loginFailed\":\"qBittorrent sign-in failed. Check the username and password\",\"addRejected\":\"qBittorrent did not accept this magnet. Check the resource or the download directory permissions\",\"cancelNoInfohash\":\"This task has no infohash, so it cannot be canceled\",\"taskFailed\":\"qBittorrent reported the task as failed ({{state}})\"}}"),
 	jobMessage: {
 		tasteHistory: {
@@ -14483,6 +14530,53 @@ var Ge = "peach.settings.v1", Ke = {
 		acceptChangesDone: "已接受修改后的猜测并写入作品",
 		rejectDone: "已驳回猜测"
 	},
+	aiFilenameBatch: {
+		title: "AI 批量猜测",
+		description: "为仍在待补全列表里的作品猜文件名。调用按设置的间隔逐件串行；取消只停尚未发出的调用。",
+		openHint: "打开待补全列表发起批量补跑。",
+		openList: "打开待补全列表",
+		refresh: "刷新",
+		loading: "正在读取待补全列表…",
+		loadFailed: "未取得待补全列表",
+		actionFailed: "批量操作未能完成",
+		pendingTotal: "媒体库待补全列表中有 {{count, number}} 部作品",
+		eligibleTotal: "{{count, number}} 部作品仍需要猜测",
+		limitLine: "单批最多 {{limit}} 件 · 每件间隔 {{interval}} 秒",
+		start: "AI 批量猜测",
+		startTitle: "发起 AI 批量猜测",
+		startBody: "将对 {{count}} 部作品逐件调用 API，每次只发一个文件名，调用之间等待 {{interval}} 秒。继续吗？",
+		startOverLimit: "有 {{count}} 部作品需要猜测，但单批最多处理 {{limit}} 件。这一批先处理前 {{limit}} 件，其余请再次发起。继续吗？",
+		startDone: "批量猜测已开始",
+		cancel: "取消",
+		cancelTitle: "取消这批补跑？",
+		cancelBody: "尚未发出的调用不会再开始；已经返回的结果会保留。",
+		cancelDone: "已取消后续调用",
+		progress: "已处理 {{processed}} / {{total}}",
+		current: "当前：{{name}}",
+		summary: "成功 {{succeeded}} 件 · 已猜过 {{skipped}} 件 · 失败 {{failed}} 件",
+		statusRunning: "批量猜测进行中",
+		statusCancelling: "正在取消后续调用",
+		statusComplete: "批量猜测已完成",
+		statusCancelled: "批量猜测已取消",
+		statusRateLimited: "批量已停止：触发限流",
+		statusFailed: "批量猜测失败",
+		listTitle: "本批将处理",
+		listHint: "只发送文件名；文件名、预设、model 与提示词版本都未变的已完成件会跳过。",
+		emptyTitle: "没有需要猜测的作品",
+		emptyHint: "同一文件名、预设、model 与提示词版本已有完成留痕的作品不会进入本批。",
+		backToSettings: "返回设置",
+		errors: {
+			rateLimited: "API 已限流，本批停在这里，没有继续硬闯；请稍后再试。",
+			insufficientBalance: "API 账户余额不足，该作品保持待补全。",
+			invalidKey: "API key 无效或权限不足，该作品保持待补全。",
+			timeout: "API 请求超时，该作品保持待补全。",
+			unavailable: "API 服务不可用，该作品保持待补全。",
+			invalidResponse: "API 返回了无效响应，该作品保持待补全。",
+			missingKey: "没有可用的 API key，请先在设置里保存。",
+			unexpected: "批量补跑遇到意外错误，请查看日志。",
+			unknown: "批量补跑失败，原因未知。"
+		}
+	},
 	maintenanceGroups: {
 		updates: "更新与修复",
 		runtime: "运行与存储",
@@ -16534,7 +16628,7 @@ var Ge = "peach.settings.v1", Ke = {
 		matchModelFetched: "已取得人脸比对模型",
 		faceModelsReady: "人脸模型已就绪"
 	},
-	api: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuessReview\":{\"invalidRequest\":\"复核请求无效。\",\"invalidGuessId\":\"请选择要复核的猜测。\",\"invalidDecision\":\"请选择接受、修改后接受或驳回。\",\"invalidFields\":\"猜测字段无效。\",\"alreadyDecided\":\"这条猜测已经复核过，请刷新队列。\",\"notInQueue\":\"这条猜测不在待复核队列中。\"},\"fileBrowser\":{\"invalidRequest\":\"文件操作参数无效。\",\"invalidName\":\"请使用有效的文件名或文件夹名。\",\"invalidTarget\":\"请选择同一媒体目录中不同的目标文件夹。\",\"configuredRoot\":\"所选路径涉及已配置的媒体目录，请从对应的媒体目录进入，或在设置中调整挂载。\",\"catalogConflict\":\"目标路径已存在馆藏记录。\",\"changed\":\"文件或馆藏记录已变化，请刷新目录后再试。\",\"catalogRolledBack\":\"馆藏路径更新失败，文件已移回原处。{{error}}\",\"rollbackFailed\":\"馆藏路径更新失败，文件未能移回原处。请核对源路径和目标路径。{{error}}\",\"targetExists\":\"目标位置已存在同名项。\",\"sourceMissing\":\"文件或目标目录已不存在，请刷新后再试。\",\"unverified\":\"未能确认存储端的操作结果，请刷新目录核对。\",\"operationFailed\":\"文件操作失败。{{error}}\",\"trashMissing\":\"文件回收站中没有这条记录。\",\"restoreInBrowser\":\"此文件在文件回收站中，请从浏览文件打开文件回收站并还原。\"},\"listening\":{\"outsideLan\":\"这个地址只接受局域网内的连接\"},\"auth\":{\"invalidRememberDays\":\"请选择有效的保持登录时间\",\"loginFormInvalid\":\"登录表单字段过多\",\"loginFormTooLarge\":\"登录表单过大\",\"sessionNotSaved\":\"登录设备未能记下，请检查数据目录能否写入后重试\",\"submitFromSettings\":\"请从 Peach 配置页提交\",\"tooManyAttempts\":\"尝试次数较多，请一分钟后重试\",\"assetTokenRequired\":\"需要 ?t=口令\"},\"configuration\":{\"accessAlreadySet\":\"访问设置已完成，请刷新页面\",\"invalidLibraryHealthSelection\":\"馆藏问题选择无效，请刷新后重试\",\"accessChanged\":\"访问设置已变更，请刷新后再保存\",\"accessChangedRetry\":\"访问设置已变更，请刷新后再操作\",\"accessSaving\":\"访问设置正在保存，请稍后重试\",\"accessUnreadable\":\"访问设置无法读取，请在本机检查配置文件\",\"cannotRevokeThisDevice\":\"不能在这里撤销本机\",\"categoryNotCleanable\":\"这一类不能在这里清理\",\"chooseDeviceToRevoke\":\"请选择要撤销的设备\",\"chooseFirstAccess\":\"请选择设置访问密码或免登录\",\"chooseSetOrDisable\":\"请选择设置或关闭密码\",\"clientErrorInvalid\":\"错误记录格式无效\",\"clientErrorMissingMessage\":\"错误记录缺少原因\",\"clientErrorRateLimited\":\"错误记录过于频繁\",\"clientErrorTooLong\":\"错误记录过长\",\"cloudProxiesUnconfirmed\":\"未能确认 CloudDrive2 已保存，请重新读取配置后核对\",\"cloudProxiesUnreadable\":\"无法读取 CloudDrive2 代理配置，请检查连接和令牌权限\",\"configurationChanged\":\"配置已变更，请刷新后再保存\",\"configurationSaveFailed\":\"配置保存失败：{{error}}\",\"confirmDisablePassword\":\"关闭访问密码前先勾选确认\",\"confirmUninstall\":\"请确认卸载 Peach\",\"currentPasswordWrong\":\"当前访问密码不正确\",\"deviceGone\":\"这台设备已经不在列表里了\",\"dockerUpdateOnly\":\"只有 Docker 镜像有一键更新\",\"enabledNotBoolean\":\"enabled 必须是 true 或 false\",\"errorLogUnwritable\":\"错误日志无法写入\",\"fieldNotText\":\"{{field}} 必须是文字\",\"fileManaged\":\"此部署通过配置文件管理服务\",\"hostRequired\":\"请选择访问范围\",\"indexersNotSaved\":\"索引器配置没有保存，请检查本机凭据目录权限\",\"indexersUnreadable\":\"索引器配置读不出来\",\"invalidCode\":\"请填写有效番号\",\"mdnsNameRequired\":\"请填写局域网名称\",\"needsChanges\":\"有几项需要修改\",\"newVersionInstalled\":\"已更新到新版本，请刷新页面\",\"noLocalCertificate\":\"这台电脑没有提供 HTTPS 的本机证书\",\"noUpgradeReview\":\"暂无升级复核记录\",\"openDiagnosticsOnHost\":\"请在运行 Peach 的电脑上打开系统诊断\",\"openOnHost\":\"请在运行 Peach 的电脑上打开配置\",\"passwordNotText\":\"密码需要是文字\",\"passwordRequired\":\"请输入访问密码\",\"portManagedByTray\":\"访问端口由托盘管理\",\"primaryOnly\":\"只在本机写入端可用\",\"qrExpired\":\"二维码已过期，请在配置页重新扫码\",\"relocateBusy\":\"迁移请求正在处理\",\"relocateRejected\":\"无法迁移到这个位置\",\"repairUnknown\":\"没有名为 {{item}} 的修复。\",\"restoreConfirmRequired\":\"恢复会替换当前账本，请先确认\",\"retentionBusy\":\"保留期限正在保存，请稍后再试\",\"serverManagedByLaunch\":\"访问范围与名称由服务启动配置管理\",\"sessionsWriting\":\"设备记录正在写入，请稍后重试\",\"settingsChanged\":\"设置已变更，请刷新后再保存\",\"settingsSaving\":\"设置正在保存，请稍后重试\",\"settingsWriteFailed\":\"设置写入失败：{{error}}\",\"setupRequired\":\"请先完成首次设置\",\"smbAccessDenied\":\"SMB 登录失败或没有读取权限，请检查账号、密码和共享权限\",\"smbCredentialsNotText\":\"SMB 账号和密码必须是文字\",\"smbUnreadable\":\"SMB 共享无法读取，请检查地址、共享名和网络连接\",\"storagePolicySaveFailed\":\"容量设置保存失败：{{error}}\",\"submitFromAccessPage\":\"请从 Peach 访问设置页提交\",\"tokenFromLaunch\":\"口令由启动参数 --token 或环境变量 PEACH_TOKEN 指定，请在那里更换。\",\"tokenNotUsed\":\"这次启动没有使用访问口令。\",\"uninstallTasksRunning\":\"{{tasks}}正在运行，请在任务中心等它完成或取消后再卸载\",\"updateInstalling\":\"正在安装更新，请稍后重试\",\"aiFilenameGuess\":{\"fieldNotText\":\"{{field}} 必须是文字\",\"fieldNotBoolean\":\"{{field}} 必须是 true 或 false\",\"fieldNotInteger\":\"{{field}} 必须是整数\",\"fieldNotNumber\":\"{{field}} 必须是数字\",\"unknownPreset\":\"请选择 DeepSeek 官方或 Stone 中转站\",\"modelRequired\":\"请填写模型名\",\"timeoutInvalid\":\"超时必须是正数秒\",\"endpointRequired\":\"请填写 API 地址\",\"endpointInvalid\":\"API 地址必须是 http 或 https 链接\",\"autoThresholdInvalid\":\"高档置信线不得低于 {{minimum}}\",\"reviewThresholdInvalid\":\"复核置信线须在 0 与高档线之间\",\"batchIntervalInvalid\":\"批量间隔须在 1 到 3600 秒之间\",\"batchLimitInvalid\":\"单批件数须在 1 到 {{maximum}} 件之间，更多的作品请分批\",\"keyRequired\":\"请先填写 API key\",\"testRequired\":\"请先点「测试连接」并通过，再打开功能开关\",\"saving\":\"设置正在保存，请稍后重试\",\"saveFailed\":\"设置保存失败：{{error}}\",\"test\":{\"missing_key\":\"没有可用的 API key，请先填写\",\"invalid_key\":\"API key 无效或没有权限\",\"rate_limited\":\"请求过于频繁，请稍后重试\",\"timeout\":\"连接超时，请检查网络或 API 地址\",\"insufficient_balance\":\"账户余额不足\",\"unavailable\":\"无法连接 API 服务，请检查地址与网络\",\"invalid_api_response\":\"API 返回的内容不符合要求\",\"api_error\":\"API 服务返回错误，请检查地址与配置\"}}},\"javBrowser\":{\"errorReportInvalid\":\"错误记录格式无效\",\"errorReportTooLong\":\"错误记录过长\",\"primaryOnly\":\"浏览器添加只在允许修改数据库的设备上可用\",\"tokenRequired\":\"请在 Peach 下载渠道启用浏览器添加并配置专用令牌\"},\"pages\":{\"bodyNotObject\":\"请求正文要是 JSON 对象\",\"librarySharingReview\":\"请刷新页面，查看当前发送规则后再同意上传。\",\"needsChanges\":\"有几项需要修改\",\"openSetupLocally\":\"请使用本机地址打开设置\",\"passwordRequired\":\"请输入访问密码\",\"restoreMissingConfig\":\"此目录中没有有效的 config.toml\",\"restoreMissingDatabase\":\"此目录中没有数据库，请选择保存原配置和数据库的数据目录\",\"restoreNeedsAbsolutePath\":\"请选择已有数据目录的绝对路径\",\"restoreRejected\":\"无法使用此数据目录\",\"submitFromSetup\":\"请从 Peach 设置页提交\"},\"routes\":{\"importEmpty\":\"导出文件为空\",\"importTooLarge\":\"导出文件超过 1 GB\",\"revealFailed\":\"打开文件管理器失败，请重试\",\"revealMissing\":\"这个位置已经不在了\",\"revealOutsideDataRoot\":\"这个位置不归 Peach 管，只能自己打开\",\"revealUnreachable\":\"这个位置所在的盘没有及时响应，请稍后再试\",\"revealUnsupported\":\"这台机器上打不开文件管理器\",\"taskAlreadyRunning\":\"{{task}}已有一轮在进行，等它跑完再试\",\"taskCanceled\":\"任务已取消，已保存的结果保留\",\"taskChanged\":\"任务已变化，请刷新后重试\",\"taskOnOtherHost\":\"请在执行这轮任务的写入端操作\"},\"settings\":{\"choiceInvalid\":\"{{key}} 只收 {{choices}}\",\"empty\":\"没有要写入的设置\",\"interfaceLanguageInvalid\":\"interfaceLanguage 只收 {{choices}}\",\"libraryOrderInvalid\":\"媒体库顺序须使用不重复的媒体库 ID\",\"navigationOrderUnknownEntry\":\"导航顺序包含无效项目\",\"navigationOrdersInvalid\":\"导航排序需要已知分组与顺序数组\",\"performerNameLanguageInvalid\":\"performerNameLanguage 只收 zh-CN、ja、en、ja-local 或 local-ja\",\"sortControlsInvalid\":\"排序项设置需要有效分组、顺序和隐藏项数组\",\"tableLayoutsInvalid\":\"表格列布局设置无效\",\"browsePreferencesInvalid\":\"浏览或外观偏好无效\",\"profileMissing\":\"profile {{profile}} 不存在\",\"searchHistoryLimitInvalid\":\"searchHistoryLimit 只收 0 到 {{max}} 的整数\",\"switchNotBoolean\":\"{{key}} 只收 true 或 false\",\"unknownKeys\":\"这些设置不跟数据库同步：{{keys}}\"},\"subtitles\":{\"fileTooLarge\":\"字幕文件超过 4 MiB\",\"invalidVideo\":\"视频标识无效\",\"memoryTooLarge\":\"字幕内容过大\",\"trackMissing\":\"字幕不存在\",\"videoMissing\":\"视频不存在\"},\"tasks\":{\"cursorIdInvalid\":\"before_id 必须是正整数\",\"cursorIncomplete\":\"before_finished_at 与 before_id 要一起给\",\"cursorWithFilter\":\"before_finished_at／before_id 只用于最近完成那一段，不和 status、task_key 同用\",\"invalidPage\":\"任务页码无效\",\"noTaskTable\":\"数据库缺少任务记录表，请按运行文档检查备份后执行 peach migrate upgrade --yes\"},\"tutorial\":{\"campaignChanged\":\"教程已更新，请刷新后继续\",\"invalidIdentifier\":\"教程章节或步骤标识无效\",\"invalidPosition\":\"教程位置无效\",\"invalidSkipped\":\"教程跳过状态无效\",\"profileMissing\":\"当前用户设置不存在\",\"tooManyChapters\":\"教程章节数量超出范围\",\"tooManySteps\":\"教程步骤数量超出范围\",\"unsupportedAction\":\"不支持的教程操作\"},\"review\":{\"fieldNotInBatch\":\"所选字段资料不在当前批次，无法批准\",\"fieldNotPending\":\"只有待确认的资料字段可以批准\",\"candidateJsonInvalid\":\"待确认资料的 JSON 格式无效\",\"sourceNotPending\":\"所选来源的资料不在当前待确认列表中\",\"itemNotInBatch\":\"所选资料不在当前批次，无法批准\",\"imageNotPassed\":\"只有通过图片质量检查的备选图片可以使用\",\"imageChecksumMissing\":\"所选图片缺少有效的 SHA-256 校验值\",\"imageNotCached\":\"所选图片不在本机缓存：{{digest}}\",\"imageContentMismatch\":\"图片内容与待确认记录不一致，无法使用\",\"noLocalImage\":\"所选资料中没有可用的本机图片，无法使用\",\"imageNotSaved\":\"所选图片未保存在本机：{{name}}\",\"labelFileNameInvalid\":\"厂牌名无法生成存盘文件名\",\"imageFormatUnsupported\":\"不支持的图片格式：{{suffix}}\",\"restoreNotAllowed\":\"只有稍后处理或已忽略的资料可以恢复，已批准的资料不会撤回\",\"restoreItemGone\":\"所选资料已不在当前候选中，未恢复\",\"revisionNotInteger\":\"{{field}} 必须是整数\",\"sourceRequired\":\"批准资料字段时，请先选择要采用的来源\",\"itemNotCandidate\":\"只有 candidate 状态的复核项可以批准\",\"submissionMismatch\":\"提交内容与所选资料不一致，未保存\",\"creatorOverApproveLimit\":\"该创作者有 {{count}} 条作品，超过单次批准上限 {{limit}}，请在页面上显式勾选后再通过\",\"genreEmpty\":\"要收录的 genre 是空的\",\"tagNameInvalid\":\"标签名须为 1 到 80 个字符，且不能是出演者标记\"},\"libraryProcessing\":{\"currentVideoChanged\":\"当前影片已变化或不在采集外部资料，请刷新后重试\",\"taskChanged\":\"任务已变化，请刷新页面后重试\",\"archiveAfterFinish\":\"任务结束后才能归档提示\",\"actionInvalid\":\"处理动作无效\",\"taskRequired\":\"请选择正在处理的任务\",\"noActiveTask\":\"当前没有可暂停或继续的任务\",\"waitingForStop\":\"正在等待任务停止，请稍后重试\",\"issuesUnavailable\":\"未取得完整问题记录，请导出诊断日志\",\"issuesChanged\":\"问题记录已变化，请重新导出\",\"originalTaskChanged\":\"原任务已变化，请刷新页面后重试\",\"retryItemsInvalid\":\"重试项目格式无效\",\"retryItemNotFailed\":\"重试项目不属于原任务的失败集合\",\"incrementalNotBoolean\":\"新增文件范围必须为开关值\",\"incrementalExclusive\":\"新增文件发现不能与其他处理范围同时使用\",\"newScopeExclusive\":\"新入库范围不能与其他处理范围同时使用\",\"noNewVideos\":\"暂无待处理的新入库影片\",\"addMediaDirectory\":\"请先添加媒体目录\",\"collectionConfigMismatch\":\"当前馆藏与媒体配置不一致\",\"selectionInvalid\":\"请选择有效的视频项目\",\"recheckNotBoolean\":\"recheck 只能是 true 或 false\",\"recheckSelectedOnly\":\"重新采集只用于点名的至多 {{limit}} 部影片与资料阶段\",\"selectionRetryExclusive\":\"选择项目与失败重试不能同时使用\",\"stageInvalid\":\"处理阶段无效\",\"incrementalStageUnsupported\":\"新增文件发现只支持扫描或同步\",\"directoryOutsideLibrary\":\"请选择媒体库内的有效目录\",\"directoryUnavailable\":\"无法读取该目录，请检查挂载或权限\",\"directoryStageUnsupported\":\"目录范围只能用于单独扫描\",\"previewsDisabled\":\"视频预览生成已关闭，请先在媒体库设置中开启\",\"meteredGrantNotBoolean\":\"流量保护授权必须为开关值\",\"meteredGrantPreviewsOnly\":\"流量保护授权只用于指定影片的补全预览\",\"libraryMustMatch\":\"重试或恢复必须沿用原任务的媒体库\",\"videoOutsideLibrary\":\"所选影片不属于当前媒体库\",\"libraryNoPending\":\"所选媒体库暂无待处理影片\"},\"scraping\":{\"codeNotInCollection\":\"馆藏未找到这个番号\",\"sourceConnectionFailed\":\"来源连接失败，请检查来源连接设置；已有图片保留。\",\"localCoverFailed\":\"本机封面读取或保存失败，请检查封面目录权限与磁盘空间。\",\"coverProcessingFailed\":\"封面处理失败（{{errorType}}），未能完成比较；请查看服务日志。\"},\"resourceSync\":{\"addMediaDirectory\":\"请先在配置页添加媒体目录\",\"scanExpired\":\"清理确认已过期，请重新检查\"},\"organize\":{\"sourceMissing\":\"不认识的来源：(空)\",\"unknownSource\":\"不认识的来源：{{location}}\",\"confirmRequired\":\"整理需要确认\",\"unverifiedMount\":\"{{location}} 挂载上的改名无法核验云端结果，界面只出预览，不执行\",\"rollbackConfirmRequired\":\"回滚需要确认\",\"noBatchToRollBack\":\"没有可以回滚的批次\"},\"autoLandings\":{\"selectionRequired\":\"请选择要撤回的资料\",\"writeGone\":\"这条自动写入已不在，请刷新后重试：{{item}}\",\"writesChanged\":\"这几条自动写入已有变化，请重新预览\"},\"batch\":{\"quarantinePathMismatch\":\"隔离恢复路径不符\",\"quarantineContentMismatch\":\"隔离恢复内容不符\"},\"mediaRepair\":{\"libraryNotFound\":\"没有这个媒体库\",\"repairUnavailable\":\"这个服务实例没有接上转码与修复组件\",\"libraryRequired\":\"先选一个媒体库\"},\"performerDelete\":{\"selectionRequired\":\"请先选择女优\",\"selectionInvalid\":\"请选择有效的女优\",\"performerGone\":\"所选女优不存在，请刷新列表\",\"planRequired\":\"请先查看影片删除清单\",\"planChanged\":\"影片清单已变化，请关闭确认窗口后重新查看\",\"nothingToDelete\":\"没有可删除的影片\"},\"entityBatch\":{\"previewStale\":\"档案或馆藏已变化，请关闭确认框后重新选择删除范围\",\"selectionInvalid\":\"请选择有效的条目\",\"selectionChanged\":\"所选条目已变化，请刷新后重试\",\"operationInvalid\":\"不支持这项批量操作\"},\"entityMerge\":{\"thirdParty\":\"这些名字还属于另一份档案：{{names}}；请先处理那份档案\"},\"media\":{\"invalidPlaybackOrigin\":\"播放地址无效\",\"localPlaybackUnavailable\":\"请使用网络播放地址或 M3U 播放列表在此设备打开\",\"playerLaunchFailed\":\"无法打开播放器，请检查系统文件关联或选择其他播放器\",\"playbackLinkExpired\":\"播放链接已失效，请在作品详情重新打开\",\"discNeedsExternalPlayer\":\"ISO 原盘请使用作品详情中的外部播放器打开\",\"coverMissing\":\"这个番号没有封面\",\"coverUnreadable\":\"这张封面读不出来\",\"invalidCropBox\":\"框选的区域不成立\",\"socialAvatarUnavailable\":\"社媒头像未取得，来源暂不可用或仍在重试等待中\",\"mediaIndexMissing\":\"媒体序号不存在\",\"imageSourceUnavailable\":\"图片来源不可用\",\"coverNotFound\":\"封面未取得\",\"previewPlaylistTooLarge\":\"预览清单过大\",\"unrecognizedImage\":\"这不是一张能识别的图片\",\"publicHttpsRequired\":\"只接受指向公网的 https 地址\",\"noImage\":\"没有可用的图片\",\"unrecognizedCode\":\"认不出这个番号\"},\"follow\":{\"itemMissing\":\"关注内容不存在\",\"itemUnavailable\":\"关注内容已不可用\",\"entriesNotList\":\"entries 必须是列表\",\"imageDimsBatchLimit\":\"一次最多回写 {{limit}} 张\",\"entryNotObject\":\"每一项必须是对象\",\"invalidImageDims\":\"width/height 必须是正整数\",\"sourceMissing\":\"这个关注来源不存在\",\"addedPendingCheck\":\"已登记，等待检查更新\",\"addedCheckBusy\":\"已登记，另一次检查正在进行，这条稍后再查\",\"creatorBindingIncomplete\":\"entity_id 与 key 都要给\",\"aliasGroupSpansProfiles\":\"这组别名关联了多份创作者档案，请先确认档案归属\",\"creatorNameRequired\":\"请填写有效的创作者名称\",\"nothingToResolve\":\"没有可解析的内容\",\"resolveLineLimit\":\"一次最多解析 {{limit}} 行，收到 {{count}} 行\",\"credentialsNotAccepted\":\"{{provider}} 不接受凭据\",\"credentialsProviderMissing\":\"(空) 不接受凭据\",\"unknownCredentialFields\":\"{{provider}} 不认识这些字段：{{fields}}\"},\"feeds\":{\"javdbLoginRequired\":\"JavDB 返回登入页，请在「来源和凭证」为 JavDB 配置有效 Cookie 后重试\",\"pageUnparsable\":\"这一页解不出任何条目\",\"publicHttpsRequired\":\"订阅地址必须是解析到公网的 HTTPS 地址\",\"sourceHttpStatus\":\"来源回了 HTTP {{status}}\",\"scheduleDisabled\":\"订阅源拉取没有启用\",\"noSourceIds\":\"这位在 JavDB 与 DMM 上都没有编号\",\"performerMissing\":\"找不到这位女优\",\"nameRequired\":\"要先给一个女优名\",\"javdbSearchFailed\":\"JavDB 没有搜成：{{error}}\",\"javdbHttpStatus\":\"JavDB 回了 HTTP {{status}}\",\"javdbSearchLogin\":\"JavDB 回的是登入页，这一趟搜不了；稍后再试\",\"nameEmpty\":\"女优名不能为空\",\"cardRequired\":\"请至少勾选一个来源页\",\"cardsSpanPeople\":\"所选页面分属数据库里不同的人：{{names}}\",\"dmmPagesNotLinked\":\"所选 DMM 页面未关联到这位艺人，请重新搜索后选择\",\"dmmSearchFailed\":\"DMM 搜索请求失败（{{error}}）\",\"catalogDateInvalid\":\"请选择有效的发行日期\",\"catalogFacetInvalid\":\"请选择有效的厂牌或标签\",\"catalogUnavailable\":\"DMM 目录请求失败（{{error}}）\",\"invalidActorId\":\"所选 JavDB 页面编号无效\",\"pageLinkedElsewhere\":\"所选页面已订阅到其他艺人名下\"},\"catalog\":{\"invalidReleaseYear\":\"发行年份须为四位年份或未知年份\",\"invalidColumnFilters\":\"列筛选格式无效，请重新选择\",\"tagNotInVocabulary\":\"该标签不在当前词表中\"},\"links\":{\"noCompletedCheck\":\"没有已完成的检查结果\",\"checkExpired\":\"检查结果已过期，请重新检查\",\"nothingToRetry\":\"没有可重试的链接\",\"selectionRequired\":\"请选择失效链接\",\"selectionOutsideCheck\":\"所选链接不在本次失效清单中\",\"confirmRequired\":\"需要 confirm\"},\"entry\":{\"invalidDataKey\":\"data-* 键名不合法：{{key}}\"},\"downloads\":{\"disabled\":\"云下载没有启用\",\"invalidCursor\":\"下载任务分页位置无效\",\"invalidPage\":\"下载任务页码无效\",\"bodyNotObject\":\"请求体必须是一个对象\",\"missingTaskId\":\"缺少任务编号\",\"settingsNotObject\":\"设置必须是一个对象\",\"writableDeviceOnly\":\"云下载只在允许修改数据库的设备上可用\",\"browserLoginDisabled\":\"浏览器登录没有启用\"},\"javDiscovery\":{\"invalidMetadataAction\":\"action 只能是 start、refresh 或 cancel\",\"invalidReleaseMetadataAction\":\"action 只能是 start 或 cancel\"},\"libraryShortcuts\":{\"filterMissing\":\"此筛选已不存在，请从已保存的筛选重新选择\",\"invalidFilterHref\":\"筛选地址过长或格式不正确\",\"collectionFiltersOnly\":\"只能保存馆藏筛选\",\"unsupportedFilterCondition\":\"筛选包含不支持的条件\",\"filtersChanged\":\"筛选列表已变化，请重新打开后排序\",\"invalidFavorite\":\"收藏对象不存在或状态不正确\",\"onlineTagMissing\":\"在线标签不存在，请刷新后重试\",\"favoritesLimit\":\"最多收藏 1000 项\",\"filterNameLength\":\"筛选名称须为 1 到 80 个字符\",\"filtersLimit\":\"最多保存 100 个筛选\",\"unsupportedAction\":\"不支持的收藏操作\",\"profileMissing\":\"当前用户设置不存在\"},\"javBrowserPerformer\":{\"invalidName\":\"女优名无效\",\"invalidSourceUrl\":\"来源网页地址无效\",\"unsupportedPage\":\"这一页不是支持的女优页\",\"dmmLookupFailed\":\"DMM 没有取到这位女优：{{error}}\",\"nameMissing\":\"没有读到这位女优的名字\",\"javdbUnconfirmed\":\"JavDB 上按「{{name}}」没能确认是同一位女优，请到她的 JavDB 演员页订阅\",\"invalidEnabled\":\"enabled 只能是 true 或 false\",\"notInLibrary\":\"Peach 里没有这位女优\"},\"playlists\":{\"nameRequired\":\"播放列表名称不能为空\",\"nameTooLong\":\"播放列表名称最多 80 个字符\",\"itemsRequired\":\"播放列表至少需要一个视频\",\"tooManyItems\":\"播放列表最多 {{limit}} 个视频\",\"unavailableVideo\":\"播放列表含不可用视频：{{assetId}}\",\"mixSeedMissing\":\"Mix 种子必须在播放列表中\",\"reorderIncomplete\":\"排序必须完整包含当前播放列表的所有视频\",\"progressOutsidePlaylist\":\"续播位置不在这个播放列表中\"},\"tasteSignals\":{\"chooseSubject\":\"请只给番号或女优 id 其中一个\"},\"javBrowserPeople\":{\"snapshotTooLarge\":\"本地人物快照过大\",\"snapshotInvalid\":\"本地人物快照格式无效\",\"snapshotUnavailable\":\"本地人物快照未取得\",\"performersLimit\":\"出演者最多 10 位，每位不超过 60 个字符\",\"codesLimit\":\"每次最多查询 50 个番号\",\"performersNeedSingleCode\":\"出演者只能随单个番号查询\"},\"folders\":{\"folderMissing\":\"目录不存在或已移出媒体库\",\"unsupportedAction\":\"不支持的目录规则操作\"},\"javDetail\":{\"invalidCode\":\"需要有效的作品番号\",\"previewImageMissing\":\"预览图不存在\",\"officialCoverMissing\":\"没有找到可用的官方封面\"},\"tags\":{\"unknownScope\":\"未知的标签词表\",\"unknownState\":\"未知的标签状态\",\"unknownView\":\"未知的标签视图\",\"tagsChanged\":\"标签已变化，请重新预览操作范围\"},\"wants\":{\"missingId\":\"缺少想要条目编号\"},\"resourceSearch\":{\"downloadsDisabled\":\"云下载服务没有启用\",\"invalidSizeRange\":\"体积区间必须是字节数\"},\"timelineThumbnails\":{\"invalidMode\":\"采集密度无效\",\"previewsDisabled\":\"视频预览生成已关闭，请先在媒体库设置中开启\",\"ffmpegMissing\":\"未找到 ffmpeg，无法采集缩略图\"},\"mediaTools\":{\"installed\":\"已安装 {{label}}（{{version}}）\",\"alreadyInstalled\":\"{{label}} 已安装（{{version}}），无需重新下载\"},\"ledger\":{\"migrating\":\"正在更新本地数据库，完成后刷新页面即可使用。\",\"migrationFailed\":\"本地数据库更新失败，后台任务没有启动：{{error}}\"}}"),
+	api: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuessReview\":{\"invalidRequest\":\"复核请求无效。\",\"invalidGuessId\":\"请选择要复核的猜测。\",\"invalidDecision\":\"请选择接受、修改后接受或驳回。\",\"invalidFields\":\"猜测字段无效。\",\"alreadyDecided\":\"这条猜测已经复核过，请刷新队列。\",\"notInQueue\":\"这条猜测不在待复核队列中。\"},\"fileBrowser\":{\"invalidRequest\":\"文件操作参数无效。\",\"invalidName\":\"请使用有效的文件名或文件夹名。\",\"invalidTarget\":\"请选择同一媒体目录中不同的目标文件夹。\",\"configuredRoot\":\"所选路径涉及已配置的媒体目录，请从对应的媒体目录进入，或在设置中调整挂载。\",\"catalogConflict\":\"目标路径已存在馆藏记录。\",\"changed\":\"文件或馆藏记录已变化，请刷新目录后再试。\",\"catalogRolledBack\":\"馆藏路径更新失败，文件已移回原处。{{error}}\",\"rollbackFailed\":\"馆藏路径更新失败，文件未能移回原处。请核对源路径和目标路径。{{error}}\",\"targetExists\":\"目标位置已存在同名项。\",\"sourceMissing\":\"文件或目标目录已不存在，请刷新后再试。\",\"unverified\":\"未能确认存储端的操作结果，请刷新目录核对。\",\"operationFailed\":\"文件操作失败。{{error}}\",\"trashMissing\":\"文件回收站中没有这条记录。\",\"restoreInBrowser\":\"此文件在文件回收站中，请从浏览文件打开文件回收站并还原。\"},\"listening\":{\"outsideLan\":\"这个地址只接受局域网内的连接\"},\"auth\":{\"invalidRememberDays\":\"请选择有效的保持登录时间\",\"loginFormInvalid\":\"登录表单字段过多\",\"loginFormTooLarge\":\"登录表单过大\",\"sessionNotSaved\":\"登录设备未能记下，请检查数据目录能否写入后重试\",\"submitFromSettings\":\"请从 Peach 配置页提交\",\"tooManyAttempts\":\"尝试次数较多，请一分钟后重试\",\"assetTokenRequired\":\"需要 ?t=口令\"},\"configuration\":{\"accessAlreadySet\":\"访问设置已完成，请刷新页面\",\"invalidLibraryHealthSelection\":\"馆藏问题选择无效，请刷新后重试\",\"accessChanged\":\"访问设置已变更，请刷新后再保存\",\"accessChangedRetry\":\"访问设置已变更，请刷新后再操作\",\"accessSaving\":\"访问设置正在保存，请稍后重试\",\"accessUnreadable\":\"访问设置无法读取，请在本机检查配置文件\",\"cannotRevokeThisDevice\":\"不能在这里撤销本机\",\"categoryNotCleanable\":\"这一类不能在这里清理\",\"chooseDeviceToRevoke\":\"请选择要撤销的设备\",\"chooseFirstAccess\":\"请选择设置访问密码或免登录\",\"chooseSetOrDisable\":\"请选择设置或关闭密码\",\"clientErrorInvalid\":\"错误记录格式无效\",\"clientErrorMissingMessage\":\"错误记录缺少原因\",\"clientErrorRateLimited\":\"错误记录过于频繁\",\"clientErrorTooLong\":\"错误记录过长\",\"cloudProxiesUnconfirmed\":\"未能确认 CloudDrive2 已保存，请重新读取配置后核对\",\"cloudProxiesUnreadable\":\"无法读取 CloudDrive2 代理配置，请检查连接和令牌权限\",\"configurationChanged\":\"配置已变更，请刷新后再保存\",\"configurationSaveFailed\":\"配置保存失败：{{error}}\",\"confirmDisablePassword\":\"关闭访问密码前先勾选确认\",\"confirmUninstall\":\"请确认卸载 Peach\",\"currentPasswordWrong\":\"当前访问密码不正确\",\"deviceGone\":\"这台设备已经不在列表里了\",\"dockerUpdateOnly\":\"只有 Docker 镜像有一键更新\",\"enabledNotBoolean\":\"enabled 必须是 true 或 false\",\"errorLogUnwritable\":\"错误日志无法写入\",\"fieldNotText\":\"{{field}} 必须是文字\",\"fileManaged\":\"此部署通过配置文件管理服务\",\"hostRequired\":\"请选择访问范围\",\"indexersNotSaved\":\"索引器配置没有保存，请检查本机凭据目录权限\",\"indexersUnreadable\":\"索引器配置读不出来\",\"invalidCode\":\"请填写有效番号\",\"mdnsNameRequired\":\"请填写局域网名称\",\"needsChanges\":\"有几项需要修改\",\"newVersionInstalled\":\"已更新到新版本，请刷新页面\",\"noLocalCertificate\":\"这台电脑没有提供 HTTPS 的本机证书\",\"noUpgradeReview\":\"暂无升级复核记录\",\"openDiagnosticsOnHost\":\"请在运行 Peach 的电脑上打开系统诊断\",\"openOnHost\":\"请在运行 Peach 的电脑上打开配置\",\"passwordNotText\":\"密码需要是文字\",\"passwordRequired\":\"请输入访问密码\",\"portManagedByTray\":\"访问端口由托盘管理\",\"primaryOnly\":\"只在本机写入端可用\",\"qrExpired\":\"二维码已过期，请在配置页重新扫码\",\"relocateBusy\":\"迁移请求正在处理\",\"relocateRejected\":\"无法迁移到这个位置\",\"repairUnknown\":\"没有名为 {{item}} 的修复。\",\"restoreConfirmRequired\":\"恢复会替换当前账本，请先确认\",\"retentionBusy\":\"保留期限正在保存，请稍后再试\",\"serverManagedByLaunch\":\"访问范围与名称由服务启动配置管理\",\"sessionsWriting\":\"设备记录正在写入，请稍后重试\",\"settingsChanged\":\"设置已变更，请刷新后再保存\",\"settingsSaving\":\"设置正在保存，请稍后重试\",\"settingsWriteFailed\":\"设置写入失败：{{error}}\",\"setupRequired\":\"请先完成首次设置\",\"smbAccessDenied\":\"SMB 登录失败或没有读取权限，请检查账号、密码和共享权限\",\"smbCredentialsNotText\":\"SMB 账号和密码必须是文字\",\"smbUnreadable\":\"SMB 共享无法读取，请检查地址、共享名和网络连接\",\"storagePolicySaveFailed\":\"容量设置保存失败：{{error}}\",\"submitFromAccessPage\":\"请从 Peach 访问设置页提交\",\"tokenFromLaunch\":\"口令由启动参数 --token 或环境变量 PEACH_TOKEN 指定，请在那里更换。\",\"tokenNotUsed\":\"这次启动没有使用访问口令。\",\"uninstallTasksRunning\":\"{{tasks}}正在运行，请在任务中心等它完成或取消后再卸载\",\"updateInstalling\":\"正在安装更新，请稍后重试\",\"aiFilenameGuess\":{\"fieldNotText\":\"{{field}} 必须是文字\",\"fieldNotBoolean\":\"{{field}} 必须是 true 或 false\",\"fieldNotInteger\":\"{{field}} 必须是整数\",\"fieldNotNumber\":\"{{field}} 必须是数字\",\"unknownPreset\":\"请选择 DeepSeek 官方或 Stone 中转站\",\"modelRequired\":\"请填写模型名\",\"timeoutInvalid\":\"超时必须是正数秒\",\"endpointRequired\":\"请填写 API 地址\",\"endpointInvalid\":\"API 地址必须是 http 或 https 链接\",\"autoThresholdInvalid\":\"高档置信线不得低于 {{minimum}}\",\"reviewThresholdInvalid\":\"复核置信线须在 0 与高档线之间\",\"batchIntervalInvalid\":\"批量间隔须在 1 到 3600 秒之间\",\"batchLimitInvalid\":\"单批件数须在 1 到 {{maximum}} 件之间，更多的作品请分批\",\"keyRequired\":\"请先填写 API key\",\"testRequired\":\"请先点「测试连接」并通过，再打开功能开关\",\"saving\":\"设置正在保存，请稍后重试\",\"saveFailed\":\"设置保存失败：{{error}}\",\"test\":{\"missing_key\":\"没有可用的 API key，请先填写\",\"invalid_key\":\"API key 无效或没有权限\",\"rate_limited\":\"请求过于频繁，请稍后重试\",\"timeout\":\"连接超时，请检查网络或 API 地址\",\"insufficient_balance\":\"账户余额不足\",\"unavailable\":\"无法连接 API 服务，请检查地址与网络\",\"invalid_api_response\":\"API 返回的内容不符合要求\",\"api_error\":\"API 服务返回错误，请检查地址与配置\"}}},\"javBrowser\":{\"errorReportInvalid\":\"错误记录格式无效\",\"errorReportTooLong\":\"错误记录过长\",\"primaryOnly\":\"浏览器添加只在允许修改数据库的设备上可用\",\"tokenRequired\":\"请在 Peach 下载渠道启用浏览器添加并配置专用令牌\"},\"pages\":{\"bodyNotObject\":\"请求正文要是 JSON 对象\",\"librarySharingReview\":\"请刷新页面，查看当前发送规则后再同意上传。\",\"needsChanges\":\"有几项需要修改\",\"openSetupLocally\":\"请使用本机地址打开设置\",\"passwordRequired\":\"请输入访问密码\",\"restoreMissingConfig\":\"此目录中没有有效的 config.toml\",\"restoreMissingDatabase\":\"此目录中没有数据库，请选择保存原配置和数据库的数据目录\",\"restoreNeedsAbsolutePath\":\"请选择已有数据目录的绝对路径\",\"restoreRejected\":\"无法使用此数据目录\",\"submitFromSetup\":\"请从 Peach 设置页提交\"},\"routes\":{\"importEmpty\":\"导出文件为空\",\"importTooLarge\":\"导出文件超过 1 GB\",\"revealFailed\":\"打开文件管理器失败，请重试\",\"revealMissing\":\"这个位置已经不在了\",\"revealOutsideDataRoot\":\"这个位置不归 Peach 管，只能自己打开\",\"revealUnreachable\":\"这个位置所在的盘没有及时响应，请稍后再试\",\"revealUnsupported\":\"这台机器上打不开文件管理器\",\"taskAlreadyRunning\":\"{{task}}已有一轮在进行，等它跑完再试\",\"taskCanceled\":\"任务已取消，已保存的结果保留\",\"taskChanged\":\"任务已变化，请刷新后重试\",\"taskOnOtherHost\":\"请在执行这轮任务的写入端操作\"},\"settings\":{\"choiceInvalid\":\"{{key}} 只收 {{choices}}\",\"empty\":\"没有要写入的设置\",\"interfaceLanguageInvalid\":\"interfaceLanguage 只收 {{choices}}\",\"libraryOrderInvalid\":\"媒体库顺序须使用不重复的媒体库 ID\",\"navigationOrderUnknownEntry\":\"导航顺序包含无效项目\",\"navigationOrdersInvalid\":\"导航排序需要已知分组与顺序数组\",\"performerNameLanguageInvalid\":\"performerNameLanguage 只收 zh-CN、ja、en、ja-local 或 local-ja\",\"sortControlsInvalid\":\"排序项设置需要有效分组、顺序和隐藏项数组\",\"tableLayoutsInvalid\":\"表格列布局设置无效\",\"browsePreferencesInvalid\":\"浏览或外观偏好无效\",\"profileMissing\":\"profile {{profile}} 不存在\",\"searchHistoryLimitInvalid\":\"searchHistoryLimit 只收 0 到 {{max}} 的整数\",\"switchNotBoolean\":\"{{key}} 只收 true 或 false\",\"unknownKeys\":\"这些设置不跟数据库同步：{{keys}}\"},\"subtitles\":{\"fileTooLarge\":\"字幕文件超过 4 MiB\",\"invalidVideo\":\"视频标识无效\",\"memoryTooLarge\":\"字幕内容过大\",\"trackMissing\":\"字幕不存在\",\"videoMissing\":\"视频不存在\"},\"tasks\":{\"cursorIdInvalid\":\"before_id 必须是正整数\",\"cursorIncomplete\":\"before_finished_at 与 before_id 要一起给\",\"cursorWithFilter\":\"before_finished_at／before_id 只用于最近完成那一段，不和 status、task_key 同用\",\"invalidPage\":\"任务页码无效\",\"noTaskTable\":\"数据库缺少任务记录表，请按运行文档检查备份后执行 peach migrate upgrade --yes\"},\"tutorial\":{\"campaignChanged\":\"教程已更新，请刷新后继续\",\"invalidIdentifier\":\"教程章节或步骤标识无效\",\"invalidPosition\":\"教程位置无效\",\"invalidSkipped\":\"教程跳过状态无效\",\"profileMissing\":\"当前用户设置不存在\",\"tooManyChapters\":\"教程章节数量超出范围\",\"tooManySteps\":\"教程步骤数量超出范围\",\"unsupportedAction\":\"不支持的教程操作\"},\"review\":{\"fieldNotInBatch\":\"所选字段资料不在当前批次，无法批准\",\"fieldNotPending\":\"只有待确认的资料字段可以批准\",\"candidateJsonInvalid\":\"待确认资料的 JSON 格式无效\",\"sourceNotPending\":\"所选来源的资料不在当前待确认列表中\",\"itemNotInBatch\":\"所选资料不在当前批次，无法批准\",\"imageNotPassed\":\"只有通过图片质量检查的备选图片可以使用\",\"imageChecksumMissing\":\"所选图片缺少有效的 SHA-256 校验值\",\"imageNotCached\":\"所选图片不在本机缓存：{{digest}}\",\"imageContentMismatch\":\"图片内容与待确认记录不一致，无法使用\",\"noLocalImage\":\"所选资料中没有可用的本机图片，无法使用\",\"imageNotSaved\":\"所选图片未保存在本机：{{name}}\",\"labelFileNameInvalid\":\"厂牌名无法生成存盘文件名\",\"imageFormatUnsupported\":\"不支持的图片格式：{{suffix}}\",\"restoreNotAllowed\":\"只有稍后处理或已忽略的资料可以恢复，已批准的资料不会撤回\",\"restoreItemGone\":\"所选资料已不在当前候选中，未恢复\",\"revisionNotInteger\":\"{{field}} 必须是整数\",\"sourceRequired\":\"批准资料字段时，请先选择要采用的来源\",\"itemNotCandidate\":\"只有 candidate 状态的复核项可以批准\",\"submissionMismatch\":\"提交内容与所选资料不一致，未保存\",\"creatorOverApproveLimit\":\"该创作者有 {{count}} 条作品，超过单次批准上限 {{limit}}，请在页面上显式勾选后再通过\",\"genreEmpty\":\"要收录的 genre 是空的\",\"tagNameInvalid\":\"标签名须为 1 到 80 个字符，且不能是出演者标记\"},\"libraryProcessing\":{\"currentVideoChanged\":\"当前影片已变化或不在采集外部资料，请刷新后重试\",\"taskChanged\":\"任务已变化，请刷新页面后重试\",\"archiveAfterFinish\":\"任务结束后才能归档提示\",\"actionInvalid\":\"处理动作无效\",\"taskRequired\":\"请选择正在处理的任务\",\"noActiveTask\":\"当前没有可暂停或继续的任务\",\"waitingForStop\":\"正在等待任务停止，请稍后重试\",\"issuesUnavailable\":\"未取得完整问题记录，请导出诊断日志\",\"issuesChanged\":\"问题记录已变化，请重新导出\",\"originalTaskChanged\":\"原任务已变化，请刷新页面后重试\",\"retryItemsInvalid\":\"重试项目格式无效\",\"retryItemNotFailed\":\"重试项目不属于原任务的失败集合\",\"incrementalNotBoolean\":\"新增文件范围必须为开关值\",\"incrementalExclusive\":\"新增文件发现不能与其他处理范围同时使用\",\"newScopeExclusive\":\"新入库范围不能与其他处理范围同时使用\",\"noNewVideos\":\"暂无待处理的新入库影片\",\"addMediaDirectory\":\"请先添加媒体目录\",\"collectionConfigMismatch\":\"当前馆藏与媒体配置不一致\",\"selectionInvalid\":\"请选择有效的视频项目\",\"recheckNotBoolean\":\"recheck 只能是 true 或 false\",\"recheckSelectedOnly\":\"重新采集只用于点名的至多 {{limit}} 部影片与资料阶段\",\"selectionRetryExclusive\":\"选择项目与失败重试不能同时使用\",\"stageInvalid\":\"处理阶段无效\",\"incrementalStageUnsupported\":\"新增文件发现只支持扫描或同步\",\"directoryOutsideLibrary\":\"请选择媒体库内的有效目录\",\"directoryUnavailable\":\"无法读取该目录，请检查挂载或权限\",\"directoryStageUnsupported\":\"目录范围只能用于单独扫描\",\"previewsDisabled\":\"视频预览生成已关闭，请先在媒体库设置中开启\",\"meteredGrantNotBoolean\":\"流量保护授权必须为开关值\",\"meteredGrantPreviewsOnly\":\"流量保护授权只用于指定影片的补全预览\",\"libraryMustMatch\":\"重试或恢复必须沿用原任务的媒体库\",\"videoOutsideLibrary\":\"所选影片不属于当前媒体库\",\"libraryNoPending\":\"所选媒体库暂无待处理影片\"},\"scraping\":{\"codeNotInCollection\":\"馆藏未找到这个番号\",\"sourceConnectionFailed\":\"来源连接失败，请检查来源连接设置；已有图片保留。\",\"localCoverFailed\":\"本机封面读取或保存失败，请检查封面目录权限与磁盘空间。\",\"coverProcessingFailed\":\"封面处理失败（{{errorType}}），未能完成比较；请查看服务日志。\"},\"resourceSync\":{\"addMediaDirectory\":\"请先在配置页添加媒体目录\",\"scanExpired\":\"清理确认已过期，请重新检查\"},\"organize\":{\"sourceMissing\":\"不认识的来源：(空)\",\"unknownSource\":\"不认识的来源：{{location}}\",\"confirmRequired\":\"整理需要确认\",\"unverifiedMount\":\"{{location}} 挂载上的改名无法核验云端结果，界面只出预览，不执行\",\"rollbackConfirmRequired\":\"回滚需要确认\",\"noBatchToRollBack\":\"没有可以回滚的批次\"},\"autoLandings\":{\"selectionRequired\":\"请选择要撤回的资料\",\"writeGone\":\"这条自动写入已不在，请刷新后重试：{{item}}\",\"writesChanged\":\"这几条自动写入已有变化，请重新预览\"},\"batch\":{\"quarantinePathMismatch\":\"隔离恢复路径不符\",\"quarantineContentMismatch\":\"隔离恢复内容不符\"},\"mediaRepair\":{\"libraryNotFound\":\"没有这个媒体库\",\"repairUnavailable\":\"这个服务实例没有接上转码与修复组件\",\"libraryRequired\":\"先选一个媒体库\"},\"performerDelete\":{\"selectionRequired\":\"请先选择女优\",\"selectionInvalid\":\"请选择有效的女优\",\"performerGone\":\"所选女优不存在，请刷新列表\",\"planRequired\":\"请先查看影片删除清单\",\"planChanged\":\"影片清单已变化，请关闭确认窗口后重新查看\",\"nothingToDelete\":\"没有可删除的影片\"},\"entityBatch\":{\"previewStale\":\"档案或馆藏已变化，请关闭确认框后重新选择删除范围\",\"selectionInvalid\":\"请选择有效的条目\",\"selectionChanged\":\"所选条目已变化，请刷新后重试\",\"operationInvalid\":\"不支持这项批量操作\"},\"entityMerge\":{\"thirdParty\":\"这些名字还属于另一份档案：{{names}}；请先处理那份档案\"},\"media\":{\"invalidPlaybackOrigin\":\"播放地址无效\",\"localPlaybackUnavailable\":\"请使用网络播放地址或 M3U 播放列表在此设备打开\",\"playerLaunchFailed\":\"无法打开播放器，请检查系统文件关联或选择其他播放器\",\"playbackLinkExpired\":\"播放链接已失效，请在作品详情重新打开\",\"discNeedsExternalPlayer\":\"ISO 原盘请使用作品详情中的外部播放器打开\",\"coverMissing\":\"这个番号没有封面\",\"coverUnreadable\":\"这张封面读不出来\",\"invalidCropBox\":\"框选的区域不成立\",\"socialAvatarUnavailable\":\"社媒头像未取得，来源暂不可用或仍在重试等待中\",\"mediaIndexMissing\":\"媒体序号不存在\",\"imageSourceUnavailable\":\"图片来源不可用\",\"coverNotFound\":\"封面未取得\",\"previewPlaylistTooLarge\":\"预览清单过大\",\"unrecognizedImage\":\"这不是一张能识别的图片\",\"publicHttpsRequired\":\"只接受指向公网的 https 地址\",\"noImage\":\"没有可用的图片\",\"unrecognizedCode\":\"认不出这个番号\"},\"follow\":{\"itemMissing\":\"关注内容不存在\",\"itemUnavailable\":\"关注内容已不可用\",\"entriesNotList\":\"entries 必须是列表\",\"imageDimsBatchLimit\":\"一次最多回写 {{limit}} 张\",\"entryNotObject\":\"每一项必须是对象\",\"invalidImageDims\":\"width/height 必须是正整数\",\"sourceMissing\":\"这个关注来源不存在\",\"addedPendingCheck\":\"已登记，等待检查更新\",\"addedCheckBusy\":\"已登记，另一次检查正在进行，这条稍后再查\",\"creatorBindingIncomplete\":\"entity_id 与 key 都要给\",\"aliasGroupSpansProfiles\":\"这组别名关联了多份创作者档案，请先确认档案归属\",\"creatorNameRequired\":\"请填写有效的创作者名称\",\"nothingToResolve\":\"没有可解析的内容\",\"resolveLineLimit\":\"一次最多解析 {{limit}} 行，收到 {{count}} 行\",\"credentialsNotAccepted\":\"{{provider}} 不接受凭据\",\"credentialsProviderMissing\":\"(空) 不接受凭据\",\"unknownCredentialFields\":\"{{provider}} 不认识这些字段：{{fields}}\"},\"feeds\":{\"javdbLoginRequired\":\"JavDB 返回登入页，请在「来源和凭证」为 JavDB 配置有效 Cookie 后重试\",\"pageUnparsable\":\"这一页解不出任何条目\",\"publicHttpsRequired\":\"订阅地址必须是解析到公网的 HTTPS 地址\",\"sourceHttpStatus\":\"来源回了 HTTP {{status}}\",\"scheduleDisabled\":\"订阅源拉取没有启用\",\"noSourceIds\":\"这位在 JavDB 与 DMM 上都没有编号\",\"performerMissing\":\"找不到这位女优\",\"nameRequired\":\"要先给一个女优名\",\"javdbSearchFailed\":\"JavDB 没有搜成：{{error}}\",\"javdbHttpStatus\":\"JavDB 回了 HTTP {{status}}\",\"javdbSearchLogin\":\"JavDB 回的是登入页，这一趟搜不了；稍后再试\",\"nameEmpty\":\"女优名不能为空\",\"cardRequired\":\"请至少勾选一个来源页\",\"cardsSpanPeople\":\"所选页面分属数据库里不同的人：{{names}}\",\"dmmPagesNotLinked\":\"所选 DMM 页面未关联到这位艺人，请重新搜索后选择\",\"dmmSearchFailed\":\"DMM 搜索请求失败（{{error}}）\",\"catalogDateInvalid\":\"请选择有效的发行日期\",\"catalogFacetInvalid\":\"请选择有效的厂牌或标签\",\"catalogUnavailable\":\"DMM 目录请求失败（{{error}}）\",\"invalidActorId\":\"所选 JavDB 页面编号无效\",\"pageLinkedElsewhere\":\"所选页面已订阅到其他艺人名下\"},\"catalog\":{\"invalidReleaseYear\":\"发行年份须为四位年份或未知年份\",\"invalidColumnFilters\":\"列筛选格式无效，请重新选择\",\"tagNotInVocabulary\":\"该标签不在当前词表中\"},\"links\":{\"noCompletedCheck\":\"没有已完成的检查结果\",\"checkExpired\":\"检查结果已过期，请重新检查\",\"nothingToRetry\":\"没有可重试的链接\",\"selectionRequired\":\"请选择失效链接\",\"selectionOutsideCheck\":\"所选链接不在本次失效清单中\",\"confirmRequired\":\"需要 confirm\"},\"entry\":{\"invalidDataKey\":\"data-* 键名不合法：{{key}}\"},\"downloads\":{\"disabled\":\"云下载没有启用\",\"invalidCursor\":\"下载任务分页位置无效\",\"invalidPage\":\"下载任务页码无效\",\"bodyNotObject\":\"请求体必须是一个对象\",\"missingTaskId\":\"缺少任务编号\",\"settingsNotObject\":\"设置必须是一个对象\",\"writableDeviceOnly\":\"云下载只在允许修改数据库的设备上可用\",\"browserLoginDisabled\":\"浏览器登录没有启用\"},\"javDiscovery\":{\"invalidMetadataAction\":\"action 只能是 start、refresh 或 cancel\",\"invalidReleaseMetadataAction\":\"action 只能是 start 或 cancel\"},\"libraryShortcuts\":{\"filterMissing\":\"此筛选已不存在，请从已保存的筛选重新选择\",\"invalidFilterHref\":\"筛选地址过长或格式不正确\",\"collectionFiltersOnly\":\"只能保存馆藏筛选\",\"unsupportedFilterCondition\":\"筛选包含不支持的条件\",\"filtersChanged\":\"筛选列表已变化，请重新打开后排序\",\"invalidFavorite\":\"收藏对象不存在或状态不正确\",\"onlineTagMissing\":\"在线标签不存在，请刷新后重试\",\"favoritesLimit\":\"最多收藏 1000 项\",\"filterNameLength\":\"筛选名称须为 1 到 80 个字符\",\"filtersLimit\":\"最多保存 100 个筛选\",\"unsupportedAction\":\"不支持的收藏操作\",\"profileMissing\":\"当前用户设置不存在\"},\"javBrowserPerformer\":{\"invalidName\":\"女优名无效\",\"invalidSourceUrl\":\"来源网页地址无效\",\"unsupportedPage\":\"这一页不是支持的女优页\",\"dmmLookupFailed\":\"DMM 没有取到这位女优：{{error}}\",\"nameMissing\":\"没有读到这位女优的名字\",\"javdbUnconfirmed\":\"JavDB 上按「{{name}}」没能确认是同一位女优，请到她的 JavDB 演员页订阅\",\"invalidEnabled\":\"enabled 只能是 true 或 false\",\"notInLibrary\":\"Peach 里没有这位女优\"},\"playlists\":{\"nameRequired\":\"播放列表名称不能为空\",\"nameTooLong\":\"播放列表名称最多 80 个字符\",\"itemsRequired\":\"播放列表至少需要一个视频\",\"tooManyItems\":\"播放列表最多 {{limit}} 个视频\",\"unavailableVideo\":\"播放列表含不可用视频：{{assetId}}\",\"mixSeedMissing\":\"Mix 种子必须在播放列表中\",\"reorderIncomplete\":\"排序必须完整包含当前播放列表的所有视频\",\"progressOutsidePlaylist\":\"续播位置不在这个播放列表中\"},\"tasteSignals\":{\"chooseSubject\":\"请只给番号或女优 id 其中一个\"},\"javBrowserPeople\":{\"snapshotTooLarge\":\"本地人物快照过大\",\"snapshotInvalid\":\"本地人物快照格式无效\",\"snapshotUnavailable\":\"本地人物快照未取得\",\"performersLimit\":\"出演者最多 10 位，每位不超过 60 个字符\",\"codesLimit\":\"每次最多查询 50 个番号\",\"performersNeedSingleCode\":\"出演者只能随单个番号查询\"},\"folders\":{\"folderMissing\":\"目录不存在或已移出媒体库\",\"unsupportedAction\":\"不支持的目录规则操作\"},\"javDetail\":{\"invalidCode\":\"需要有效的作品番号\",\"previewImageMissing\":\"预览图不存在\",\"officialCoverMissing\":\"没有找到可用的官方封面\"},\"tags\":{\"unknownScope\":\"未知的标签词表\",\"unknownState\":\"未知的标签状态\",\"unknownView\":\"未知的标签视图\",\"tagsChanged\":\"标签已变化，请重新预览操作范围\"},\"wants\":{\"missingId\":\"缺少想要条目编号\"},\"resourceSearch\":{\"downloadsDisabled\":\"云下载服务没有启用\",\"invalidSizeRange\":\"体积区间必须是字节数\"},\"timelineThumbnails\":{\"invalidMode\":\"采集密度无效\",\"previewsDisabled\":\"视频预览生成已关闭，请先在媒体库设置中开启\",\"ffmpegMissing\":\"未找到 ffmpeg，无法采集缩略图\"},\"mediaTools\":{\"installed\":\"已安装 {{label}}（{{version}}）\",\"alreadyInstalled\":\"{{label}} 已安装（{{version}}），无需重新下载\"},\"ledger\":{\"migrating\":\"正在更新本地数据库，完成后刷新页面即可使用。\",\"migrationFailed\":\"本地数据库更新失败，后台任务没有启动：{{error}}\"},\"aiFilenameGuessBatch\":{\"disabled\":\"请先打开 AI 猜文件名功能开关。\",\"notConfigured\":\"请先填写服务商、API 地址和模型。\",\"keyMissing\":\"请先保存 API key，再发起批量补跑。\",\"invalidRequest\":\"批量补跑请求无效。\",\"invalidAction\":\"请选择开始或取消这批补跑。\"}}"),
 	errors: /* @__PURE__ */ JSON.parse("{\"aiFilenameGuess\":{\"credentialStoreUnavailable\":\"系统凭据库暂时不可用，请稍后重试或检查系统登录状态。\"},\"seedSharing\":{\"invalidChoice\":\"请选择是否参与公开资料共建。\",\"previewFirst\":\"请先预览本机资料并确认分享范围。\",\"tooLarge\":\"资料超过单次发送上限，未生成可发送的预览。\",\"noPerformer\":\"未找到当前女优资料。\",\"noIdentity\":\"缺少可核对的公开身份或日文原名。\",\"invalidName\":\"请填写有效的中文名。\",\"invalidEvidence\":\"请使用公开的 HTTPS 链接，移除账号或跟踪参数后再提交。\"},\"ledger\":{\"writeBusy\":\"本地数据库正忙：这次写入排队超过 {{seconds}} 秒，没有保存，请稍后重试。\",\"writeCorrupt\":\"本地数据库已损坏。请在「设置 → 应用与维护 → 账本备份」恢复经过校验的备份。\"},\"hardwareTranscode\":{\"backendInvalid\":\"PEACH_TRANSCODE_BACKEND 必须为 {{backends}}\"},\"processingInventory\":{\"previewEnded\":\"目录预检已结束，请重新打开同步弹窗\"},\"gfriends\":{\"indexHttpStatus\":\"Gfriends 索引 HTTP {{status}}\",\"indexTooLarge\":\"Gfriends 索引超过大小上限\"},\"researchParticipation\":{\"stateTooLarge\":\"研究联系状态超过本机记录上限\",\"stateInvalid\":\"研究联系状态格式无效\"},\"trayDetached\":{\"venvHomeMissing\":\"虚拟环境缺少基础解释器目录：{{path}}\",\"desktopProcessMissing\":\"未取得当前会话的 Windows 桌面进程，请确认已登录 Windows 桌面\"},\"entities\":{\"tagAliasConflict\":\"标签别名存在冲突，请先合并重复标签\",\"mergeIntoSelf\":\"不能合并到同一份档案\",\"mergeTargetMissing\":\"合并目标档案 {{id}} 不存在\"},\"strm\":{\"urlInvalid\":\"STRM 需要不含账号密码的 HTTP 或 HTTPS 播放地址\",\"fileTooLarge\":\"STRM 文件超过 64 KiB\",\"fileUnreadable\":\"STRM 文件未取得或不是 UTF-8 文本\",\"singleUrlRequired\":\"STRM 文件需要且只能包含一个播放地址\",\"contentUnparsable\":\"STRM 内容无法解析，请检查播放地址和列表格式\",\"mediaUnavailable\":\"STRM 媒体未取得，请检查播放地址或在生成工具中更新 STRM\"},\"feeds\":{\"dmmActressIdDigits\":\"DMM 女优编号只认数字\",\"httpsRequired\":\"订阅地址必须以 https:// 开头\",\"duplicateUrl\":\"这个订阅地址已经在列表里了\"},\"mp4recover\":{\"stagedSizeMismatch\":\"写到原目录的副本大小不对\",\"noDecodableReference\":\"没有一个参照切得出能解码的片子\",\"backupExists\":\"同目录已有一份留档：{{name}}\"},\"javdbPublic\":{\"budgetExceeded\":\"本轮作品资料预算已用完\",\"imageSourcePaused\":\"图片来源暂时不可用，请稍后重试\",\"sourcePaused\":\"作品资料来源暂时不可用，请稍后重试\",\"notFound\":\"未取得这个番号的作品资料\",\"identityAmbiguous\":\"同番号对应多个作品，请核对来源身份：{{identities}}\",\"reviewPageOutOfRange\":\"评论页码必须在 1 至 8 之间\",\"performerAvatarMissing\":\"出演者头像不存在\",\"previewImageMissing\":\"预览图不存在\",\"unavailable\":\"作品资料未取得，请稍后重试\",\"unrecognizedFormat\":\"作品资料来源格式未识别\",\"identityMismatch\":\"来源作品身份不匹配\",\"imageUnavailable\":\"图片未取得\"},\"storageBudget\":{\"unsupportedField\":\"容量设置包含不支持的字段\",\"gibOutOfRange\":\"{{key}} 必须是 {{minimum}} 到 1048576 之间的整数 GiB\",\"switchRequired\":\"{{key}} 必须是开关值\",\"externalPathNotString\":\"外部缓存目录必须是路径\",\"externalPathNotAbsoluteDirectory\":\"外部缓存目录必须是本机可读取的绝对目录\",\"policyUnreadable\":\"容量设置未取得：{{error}}\",\"externalPathOverlaps\":\"外部缓存目录必须独立于 Peach 数据及各配置目录\",\"hardLinkIdentityMissing\":\"文件系统未提供硬链接身份，分配量未取得\",\"externalPathForeign\":\"外部缓存路径不适用于当前系统，请更新路径\",\"externalDirectoryInaccessible\":\"外部缓存目录不可访问\",\"cacheLayoutChanged\":\"缓存目录在统计期间发生变化，请重新统计\",\"dataLayoutChanged\":\"数据目录在统计期间发生变化，请重新统计\",\"capacityLayoutChanged\":\"容量目录在统计期间发生变化，请重新统计\",\"externalDirectoryMoved\":\"外部缓存目录不可访问，迁移后请更新容量设置中的路径\",\"usageUnavailable\":\"容量统计未取得：{{errors}}\",\"scanPaused\":\"扫描期间磁盘余量触线，已暂停当前写入，请清理或重试：{{reasons}}\",\"cacheWritesStopped\":\"{{reasons}}；磁盘空间不足，已停止写入缓存，请清理后重试\",\"intakeStopped\":\"{{reasons}}；已停止领取新项，请调整容量或清理后重试\",\"checkUnavailable\":\"容量保护检查未取得，已暂停：{{error}}\"},\"mediaConfiguration\":{\"smbAddressRequired\":\"请填写 smb://服务器/共享/目录\",\"smbCredentialsNotText\":\"SMB 账号和密码必须是文字\",\"smbOptionsInvalid\":\"SMB 连接选项无效\",\"smbRootInvalid\":\"SMB 目录的内部路径无效\",\"controlCharacters\":\"路径不能包含控制字符\",\"rootMappingMissing\":\"无法自动配置媒体目录，请检查配置文件中的目录对应关系\",\"driveLetterRequired\":\"媒体路径必须包含盘符，例如 B:\\\\；网络共享请先映射为 Windows 盘符\",\"mappingFormatInvalid\":\"配置文件中 [media.locations] 的路径格式无效；请使用 Windows 格式，例如 R:\\\\media\",\"fullPathRequiredWindows\":\"请填写媒体目录的完整路径，例如 D:\\\\Movies\",\"fullPathRequiredPosix\":\"请填写媒体目录的完整路径，例如 /media\",\"parentSegment\":\"媒体目录路径不能包含上级目录 ..\",\"rowInvalid\":\"媒体来源格式不正确\",\"locationRequired\":\"请选择列表中的媒体来源\",\"costRequired\":\"请选择代理流量保护设置\",\"pathOverlaps\":\"媒体路径与另一文件夹重复或互相包含\",\"mappingOverlaps\":\"配置文件中的目录对应关系重复或互相包含\",\"directoryOverlaps\":\"媒体目录与另一行重复或互相包含\",\"rowCount\":\"请添加 1 到 100 个媒体目录\"},\"smbMedia\":{\"addressInvalid\":\"SMB 地址或端口无效\",\"addressFormat\":\"请填写 smb://服务器/共享/目录，账号和密码单独填写\",\"sharePathInvalid\":\"SMB 地址需要共享名，目录不能包含上级目录或路径分隔符\",\"rootIdentityInvalid\":\"SMB 媒体目录身份无效\",\"credentialsNotText\":\"SMB 账号和密码必须是文字\",\"outsideRoot\":\"媒体目录越界\",\"rootNotWritable\":\"不能写入声明的媒体根目录\",\"rootNotRenamable\":\"不能修改声明的媒体根目录\",\"rootNotDeletable\":\"不能删除声明的媒体根目录\",\"rootNotReplaceable\":\"不能创建或替换声明的媒体根目录\",\"renameAcrossRoots\":\"SMB 改名仅支持同一媒体根目录\"},\"jobs\":{\"meteredSourceDenied\":\"{{location}} 的目录已开启代理流量保护；确认预算后显式加 --allow-metered\",\"runInProgress\":\"{{task}} 已有一轮在进行\",\"freeSpaceUnreadable\":\"无法读取 {{path}} 的磁盘余量\",\"freeSpaceLow\":\"{{path}} 仅剩 {{free}} GiB（阈值 {{minimum}} GiB）\",\"freeSpaceLowWhileRunning\":\"运行中 {{path}} 仅剩 {{free}} GiB（阈值 {{minimum}} GiB）；已停止任务。检查第三方缓存目录，本任务的产物目录未必是消耗方\",\"alreadyRunning\":\"已有实例在跑（PID {{pid}}）\",\"startFailed\":\"任务未能启动\",\"serviceStopped\":\"服务关停，这一轮没有跑完\",\"superseded\":\"这一轮已被新的任务顶替\",\"failed\":\"任务失败\"},\"organizeTemplates\":{\"unclosedPlaceholder\":\"占位符的 `{` 没有配对的 `}`\",\"unknownPlaceholder\":\"不认识的占位符 `{{placeholder}}`；可用的是 {{available}}\",\"unopenedGroup\":\"可选分组的 `]` 没有配对的 `[`\",\"unclosedGroup\":\"可选分组的 `[` 没有配对的 `]`\",\"tooLong\":\"模板太长\",\"driveLetter\":\"模板不能带盘符；它只描述来源根下面的相对位置\",\"leadingSeparator\":\"模板不能以分隔符开头；它只描述来源根下面的相对位置\",\"separatorInFilename\":\"文件名模板不能带目录分隔符；分层写在目录模板里\",\"dotSegment\":\"模板不能包含 `.` 或 `..`\",\"emptyLevel\":\"目录模板里有空的一层\"},\"desktopUninstall\":{\"deleteDataChoiceRequired\":\"请选择是否删除 Peach 数据\",\"sourceInstall\":\"源码安装请先退出托盘，再手动移除项目；数据目录见下方\",\"programDirectoryUnsuitable\":\"程序目录不适合自动卸载\",\"programDataOverlap\":\"程序与数据目录重叠，请手动卸载\",\"externalDataDirectories\":\"数据使用了外部或嵌套目录，请保留数据卸载后按目录清单手动清理\",\"mediaOverlap\":\"卸载目录与媒体目录重叠，请手动检查\",\"sourceInstallStartup\":\"源码安装请先关闭开机自启并退出托盘，再手动移除项目与数据目录\",\"updateRunning\":\"更新任务尚未结束，请完成后卸载\",\"configChanged\":\"配置已变更，请重新确认卸载\"},\"scrapingDiagnostics\":{\"codesInvalid\":\"请填写有效番号，单次最多 {{limit}} 个\"},\"tasteBrowsers\":{\"historyFormatUnsupported\":\"浏览器历史格式不受支持，请选择包含网页访问记录的历史文件\",\"historyExUnsupported\":\"HistoryEx 未包含可识别的网页访问记录；115 下载记录不能用于浏览历史，请选择 History 文件\",\"historyLocked\":\"历史文件正在使用，请退出该浏览器后添加\",\"historyUnreadable\":\"浏览器历史文件未取得，请检查资料目录\",\"nameAndPathRequired\":\"请填写浏览器名称和资料目录\",\"noHistoryFiles\":\"目录中未找到浏览器历史或书签文件\",\"browserMissing\":\"浏览器来源不存在\",\"operationInvalid\":\"浏览器操作无效\"},\"taskControl\":{\"actionInvalid\":\"请选择暂停、继续、取消或调整速度\",\"otherHost\":\"请在执行这轮任务的写入端操作\",\"runFinished\":\"这轮任务已经结束\",\"cancelling\":\"任务正在取消，不能再暂停或继续\",\"shuttingDown\":\"服务正在关闭，已保存的进度留待恢复\",\"runMissing\":\"任务未取得，请刷新后重试\"},\"tasteHistory\":{\"snapshotTimeout\":\"浏览器历史快照未取得，请退出该浏览器后重新读取\",\"takeoutNoActivity\":\"Takeout 未包含可识别的浏览或搜索活动\",\"takeoutHistoryListMissing\":\"Takeout Chrome History 缺少 Browser History 列表\",\"takeoutHistoryRowInvalid\":\"Takeout Chrome History 含无效记录\",\"takeoutActivityUnparsed\":\"{{profile}} 含无法解析的活动记录：{{count}}\",\"historyInUse\":\"历史文件正在使用，请退出该浏览器后重新读取\",\"historyNotRead\":\"浏览器历史未取得，请检查资料目录或退出浏览器后重试\"},\"localPoster\":{\"unreadable\":\"配套图片无法读取\",\"tooLarge\":\"配套图片体积超出范围\"},\"seedPack\":{\"duplicateField\":\"种子 JSON 字段重复：{{key}}\",\"previousNameTaken\":\"原规范名已被其他实体占用，未撤回中文名\"},\"organizeClouddrive\":{\"pikpakRootInvalid\":\"PikPak 媒体根必须是已声明的 Windows 格式绝对路径\",\"cloudDirectoryInvalid\":\"PikPak 云端目录格式无效\",\"cloudPrefixIsRoot\":\"PikPak 云端前缀不能是 CloudDrive 总根目录\",\"pathOutsideSource\":\"路径越出已声明的 PikPak 来源\",\"sampleOutsideRoot\":\"认证样本不属于已声明的 PikPak 媒体根\",\"prefixNotUnique\":\"请在推送发现中为该 PikPak 媒体根配置唯一的 CloudDrive 路径前缀\",\"webdavResponseTooLarge\":\"WebDAV 响应超过预算\",\"webdavNoResponse\":\"WebDAV 网络应答未取得\",\"webdavTreeTooLarge\":\"WebDAV 目录遍历超过预算或循环\",\"webdavTooManyFiles\":\"WebDAV 文件成员超过预算\",\"targetParentNotDirectory\":\"目标父路径不是目录\",\"webdavMkcolFailed\":\"WebDAV 创建父目录失败：HTTP {{status}}\",\"crossParentRename\":\"官方接口只接受同父改名或保留名称的移动；跨父改名须先拆成两步\",\"moveNotExecuted\":\"官方接口拒绝或未执行移动，原件已确认留在原处\",\"cloudPathTooDeep\":\"官方目录路径超过层级预算\",\"cloudListingInvalid\":\"官方目录成员越界、重名或体积无效\",\"cloudListingTooLarge\":\"官方目录成员超过预算\",\"moveMismatch\":\"官方移动来源、父目录或文件名不符\",\"renameOutsideParent\":\"官方改名只支持已声明来源内的同父目录\",\"refreshFailed\":\"目录缓存刷新未取得：{{status}}\",\"directLinkAuthMissing\":\"既有 CloudDrive 直链认证未取得\",\"directLinkMismatch\":\"既有直链来源或路径不符\",\"webdavAuthMissing\":\"既有 WebDAV 认证未取得\",\"authSampleMissing\":\"既有 CloudDrive 认证样本未取得\",\"tokenMissing\":\"既有 CloudDrive 令牌未取得\",\"webdavSourceMissing\":\"既有 PikPak WebDAV 来源未取得\",\"tokenRootRestricted\":\"网盘整理要用根目录为 / 的 CloudDrive2 令牌，当前令牌只能访问 {{root}}\",\"accountRootMissing\":\"CloudDrive 未返回 WebDAV 账号根目录\",\"prefixOutsideAccountRoot\":\"CloudDrive 路径前缀不属于返回的账号根目录\",\"webdavUnavailable\":\"WebDAV 暂时不可用：{{status}}\",\"cloudListingUnavailable\":\"官方完整目录未取得：{{status}}\",\"webdavSourceNotFound\":\"WebDAV 来源未取得\",\"webdavTargetExists\":\"WebDAV 目标已存在\",\"cloudParentMissing\":\"官方父目录未列出所需目录\",\"moveUnconfirmed\":\"移动状态未确认，保留意图回执并停止；不重复操作、不写数据库\"},\"downloads\":{\"infohashInvalid\":\"磁力链接里的 infohash 不是 40 位十六进制或 32 位 base32\",\"magnetRequired\":\"请粘贴磁力链接\",\"magnetNotBittorrent\":\"磁力链接里没有 urn:btih，Peach 只接受 BitTorrent 磁力\",\"targetIsRoot\":\"目标目录要写成网盘里的一个具体文件夹，不能是网盘根目录\",\"addressFormat\":\"{{label}} 地址只写协议、主机和端口，例如 http://127.0.0.1:19798\",\"addressPortInvalidIpv6\":\"{{label}} 地址的端口必须是 1–65535 的整数，IPv6 地址须放在方括号内\",\"addressPortInvalid\":\"{{label}} 地址的端口必须是 1–65535 的整数\",\"notPikpakRoot\":\"{{root}} 不是已声明的 PikPak 媒体根；已知：{{known}}\",\"notPikpakRootNoneDeclared\":\"{{root}} 不是已声明的 PikPak 媒体根；已知：（设置文件里没有 pikpak 来源）\",\"invalidEditionPreferences\":\"下载版本顺序有重复或包含不支持的版本\",\"waitHoursNotNumber\":\"等待上限要写成小时数\",\"waitHoursOutOfRange\":\"等待上限在 1 到 {{max}} 小时之间\",\"writerOnly\":\"云下载只在允许修改数据库的设备上可用\",\"channelUnavailable\":\"请选择媒体库中可用的云下载渠道\",\"targetOutsideLibrary\":\"下载目标目录必须位于所选媒体库内\",\"taskNotFound\":\"没有这个下载任务\",\"taskFinished\":\"这个任务已经结束，不能取消\",\"cancelFailed\":\"远端没有取消成功：{{detail}}\",\"nothingToRetry\":\"这个任务没有失败的后处理可以重试\",\"remoteRejectedNoReason\":\"远端拒绝了这个任务：远端没有给出原因\",\"remoteBlocked\":\"115 拦截了这个资源（违规内容，50038），不会重试：{{text}}\",\"remoteQuota\":\"离线配额不够：{{text}}\",\"remoteStorageFull\":\"扩容或清理网盘空间后再提交\",\"remoteDuplicate\":\"远端已有同一个任务：{{text}}\",\"remoteInvalidLink\":\"远端不认这个链接：{{text}}\",\"remoteRejected\":\"远端拒绝了这个任务：{{text}}\",\"retriesExhausted\":\"{{detail}}（自动重试 {{checks}} 次后仍未提交）\",\"noSeeders\":\"等了 {{hours}} 小时远端还没完成，多半是没有人做种。可以取消，或换一个磁力\",\"notAccepted\":\"网盘没有收下这个任务：提交后离线列表里始终没有它，目标目录里也没有文件\",\"remoteRemoved\":\"网盘里的这个任务不见了：离线列表里找不到它，目标目录里也没有文件\",\"targetNotMapped\":\"目标目录对应不到媒体目录，请检查媒体库挂载和云端路径前缀关联\",\"notLanded\":\"远端已完成，但挂载目录里一直没有出现 {{path}}\",\"localNotAccepted\":\"下载器没有收下这个任务：提交后列表里始终没有它\",\"localRemoved\":\"下载器里的任务已删除，Peach 尚未确认下载完成；残留文件不会按完成任务入库\",\"localTargetInvalid\":\"保存目录要写成下载器里的一个具体文件夹，例如 /vol1/media/Peach\",\"notLocalRoot\":\"{{root}} 不是已声明的本地媒体根；已知：{{known}}\",\"notLocalRootNoneDeclared\":\"{{root}} 不是已声明的本地媒体根；已知：（设置文件里没有 local 来源）\",\"localTargetMismatch\":\"qBittorrent 里已有这个磁力，但保存在 {{target}}，不在当前下载目录 {{root}} 内；请先在 qBittorrent 里删除它再提交\"},\"followStore\":{\"aliasNamesRequired\":\"规范创作者名和平台别名都不能为空\",\"aliasSameAsName\":\"这两个名字归一化后相同，不需要维护别名\",\"nameRequired\":\"统一名称不能为空\",\"aliasGroupMissing\":\"这个创作者别名组不存在，请刷新列表\",\"nameTaken\":\"这个名称已属于另一位创作者，请先确认是否需要合并\",\"aliasRequired\":\"别名不能为空\",\"aliasMissing\":\"这个创作者别名不存在\",\"canonicalNotRemovable\":\"规范名不能作为别名移除\",\"itemMissing\":\"追更条目不存在：{{id}}\",\"itemNotFound\":\"追更条目 {{id}} 不存在\",\"noWorkUrl\":\"候选没有作品页 URL，无法作为在线作品保存\"},\"followCreators\":{\"holdGone\":\"这组关注作者已经不在等确认了，刷新后再看\"},\"onlineTagManagement\":{\"nameInvalid\":\"标签名须为 1 至 80 个字符，不含逗号或控制字符\",\"nameTaken\":\"「{{name}}」已属于标签「{{tag}}」，请使用合并标签\",\"selectionInvalid\":\"请选择有效的在线标签，单次最多 2000 个\",\"tagsChanged\":\"标签已变化，请刷新后重试\",\"mergeSelection\":\"请选择至少两个标签，并从中选择保留的标签\",\"mergeSameType\":\"请选择相同来源类型的标签合并\",\"previewStale\":\"标签已变化，请重新预览操作范围\",\"itemTagLimit\":\"每条内容最多添加 100 个手动标签\"},\"tagManagement\":{\"selectionInvalid\":\"请选择有效的标签，单次最多 2000 个\",\"nameInvalid\":\"标签名须为 1 至 80 个字符\",\"nameTaken\":\"「{{name}}」已属于标签「{{tag}}」，请使用合并标签\",\"tagsChanged\":\"标签已变化，请刷新后重试\",\"mergeSelection\":\"请选择至少两个标签，并从中选择保留的标签\",\"previewStale\":\"标签已变化，请重新预览操作范围\"},\"reviewMirror\":{\"notWriter\":\"目标实例当前不是 ledger writer\",\"readFailed\":\"无法读取写入端：{{type}}: {{error}}\",\"readFailedWithCurl\":\"无法读取写入端：{{type}}: {{error}}；系统网络通道：{{curl}}\",\"responseTooLarge\":\"写入端复核响应超过 8 MiB 上限\",\"invalidJson\":\"写入端返回的不是有效 JSON\",\"notObject\":\"写入端返回的不是 JSON 对象\",\"curlStartFailed\":\"curl 启动失败：{{type}}: {{error}}\",\"curlExit\":\"curl 退出 {{code}}：{{detail}}\",\"curlExitNoDetail\":\"curl 退出 {{code}}：未取得错误详情\",\"responseMissingKey\":\"写入端复核响应缺少 {{key}}\",\"queuesMissing\":\"写入端未提供复核状态，请更新写入端\",\"queueMissing\":\"写入端的复核状态 {{key}} 未取得\",\"strictHttpsMissing\":\"未配置可严格校验的写入端 HTTPS\"},\"subtitleSearch\":{\"urlUnsupported\":\"字幕下载地址不受支持\",\"responseTooLarge\":\"字幕响应超过 4 MiB\",\"unreachable\":\"SubtitleCat 暂时无法连接，请稍后重试\",\"tooManyRedirects\":\"字幕下载重定向次数过多\",\"idInvalid\":\"字幕编号无效\",\"queryInvalid\":\"搜索词需为 3–200 个字符，分页位置无效时请重新搜索\",\"searchPageMissing\":\"SubtitleCat 搜索页面未取得，请稍后重试\",\"fileMissing\":\"字幕文件不存在\",\"fileTooLarge\":\"字幕文件超过 4 MiB\",\"formatUnsupported\":\"请选择 SRT、ASS、SSA 或 VTT 文本字幕\",\"noTimeline\":\"字幕文件中没有可播放的时间轴\"},\"devCopy\":{\"placeholdersChanged\":\"请保留原有占位符，只修改文字；字面花括号写成 {{open}} 和 {{close}}\",\"placeholdersIncomplete\":\"请保留全部占位符，各出现一次\",\"textTooLong\":\"请选择不超过 2000 字的文案\",\"replacementInvalid\":\"新文案必须是文字，且不能超过 2000 字\",\"sourceChanged\":\"源文件已变化，请重新选择文字\",\"fileNotEditable\":\"不能修改这个文件\"},\"dockerUpdate\":{\"watchtowerMissing\":\"没有检测到 Watchtower，请用 compose 的 watchtower profile 启动\",\"unreachable\":\"连不上 Watchtower（{{error}}），请稍后重试\",\"tokenMismatch\":\"Watchtower 读到的令牌与 Peach 不一致；在 compose.yaml 所在目录运行 docker compose restart watchtower 后重试\",\"busy\":\"Watchtower 正在执行另一次更新，请稍后再试\",\"httpStatus\":\"Watchtower 返回 HTTP {{status}}\"},\"updatePackages\":{\"toolPathInvalid\":\"工具清单路径无效\",\"toolPathEscapes\":\"工具清单路径越界或包含链接\",\"manifestInvalid\":\"更新包工具清单无效\",\"fileListInvalid\":\"更新包工具文件清单无效\",\"requiredFileMissing\":\"更新包工具清单缺少必需文件\",\"downloadInfoInvalid\":\"更新包工具下载信息无效\"},\"feedFollowup\":{\"noMetadata\":\"来源链 {{chain}} 上都没有这个番号的资料\",\"chainTimedOut\":\"来源链 {{chain}} 在 {{seconds}} 秒内没有答复\"},\"westernCatalog\":{\"http\":\"{{source}} 返回 HTTP {{status}}\",\"invalid\":\"{{source}} 未返回可用的作品资料\",\"invalidKey\":\"请输入有效的 API 密钥\",\"keyMissing\":\"请先配置 {{source}} API 密钥\",\"keyRejected\":\"{{source}} 未接受此 API 密钥\",\"redirect\":\"{{source}} 请求跳转到其他网站，连接已停止\"},\"westernArtwork\":{\"babepediaUrlMismatch\":\"Babepedia 未取得：档案地址不一致\",\"babepediaHttp\":\"Babepedia 未取得：HTTP {{status}}\",\"babepediaIdentityMismatch\":\"Babepedia 未取得：档案身份不一致\",\"babepediaHostMismatch\":\"Babepedia 未取得：来源域名不一致\",\"officialCoverHttp\":\"官方封面未取得：HTTP {{status}}\",\"officialCoverInvalid\":\"官方封面未取得：接口没有返回有效资料\"},\"peachProxy\":{\"modeRequired\":\"请选择 Peach 代理的连接方式\",\"addressInvalid\":\"请填写带端口的 HTTP 或 SOCKS 代理地址\",\"conflict\":\"来源代理设置不同，请先在配置页选择 Peach 代理\",\"requestFailed\":\"外部请求未取得（{{kind}}）\"},\"wants\":{\"codeEmpty\":\"认不出番号：（空）\",\"codeUnrecognized\":\"认不出番号：{{text}}\",\"alreadyInLibrary\":\"{{code}} 已经在库里\",\"feedItemMissing\":\"找不到这条新作\",\"followItemMissing\":\"找不到这条关注条目\",\"wantMissing\":\"找不到这条想要\"},\"mediaProcessingPolicy\":{\"previewStateRequired\":\"请选择视频预览生成状态\",\"accelerationModeRequired\":\"请选择自动或仅软件模式\",\"choiceRequired\":\"请选择媒体处理方式\",\"qualityRequired\":\"画质上限只收 {{choices}}\"},\"retentionSettings\":{\"choiceInvalid\":\"{{key}} 只收 {{choices}}\",\"empty\":\"没有要保存的保留期限\"},\"server\":{\"databaseMissing\":\"已有配置但缺少数据库，请恢复数据库后启动\",\"migrateFailed\":\"数据库升级失败，退出码 {{code}}；服务未启动\",\"settingsMissing\":\"已有数据库但缺少配置文件，请恢复 config.toml 后启动\",\"initFailed\":\"初始化失败，退出码 {{code}}\"},\"entryLinks\":{\"sitesRequired\":\"请提交每个站点的地址\",\"siteMissing\":\"缺少 {{site}} 的设置\",\"hostNotText\":\"{{site}} 的地址必须是文字\",\"hostTooLong\":\"{{site}} 的地址请控制在 {{limit}} 个字符以内\",\"hostShape\":\"{{site}} 这里只写域名本身，像 {{example}}\"},\"gpuLinux\":{\"clientIdMissing\":\"GPU 驱动未提供可去重的 DRM 客户端编号\",\"engineFormatInvalid\":\"GPU 引擎时间或容量格式无效\",\"engineTimeMissing\":\"GPU 驱动未提供 DRM 引擎忙碌时间\"},\"remoteMediaCache\":{\"capacityDenied\":\"{{detail}}\",\"incompleteResponse\":\"媒体响应长度不完整\",\"unavailable\":\"媒体未取得\"},\"supportBundle\":{\"notWritable\":\"诊断报告无法写入数据目录或临时目录\"},\"smbTransport\":{\"hostShareNotComponent\":\"SMB 主机和共享名必须是单独的路径分量\",\"invalidPort\":\"SMB 端口无效\",\"invalidTimeout\":\"SMB 请求期限必须是有限正数\",\"pathNotRelative\":\"SMB 路径必须相对共享根\",\"invalidPathComponent\":\"SMB 路径含无效分量\",\"authenticationFailed\":\"SMB 身份验证失败\",\"accessDenied\":\"SMB 访问被拒绝\",\"connectionUnavailable\":\"SMB 连接不可用\",\"requestTimedOut\":\"SMB 请求超时\",\"transportClosed\":\"SMB 传输已关闭\",\"disconnected\":\"SMB 连接已断开\",\"connectionClosed\":\"SMB 连接已关闭\",\"dfsNotAllowed\":\"SMB DFS 共享不允许重解析\",\"reparsePoint\":\"SMB 重解析点不可访问\",\"rootNotModifiable\":\"不能修改共享根目录\",\"rootNotReplaceable\":\"不能替换共享根目录\",\"rootNotWritable\":\"不能写入共享根目录\",\"readNoCredits\":\"SMB 读取没有可用额度\",\"unexpectedEnd\":\"SMB 文件在声明的结尾之前结束\",\"writeNoCredits\":\"SMB 写入没有可用额度\",\"writeIncomplete\":\"SMB 写入未完成\",\"requestFailed\":\"SMB 请求失败\"},\"resourceSearch\":{\"invalidEndpoint\":\"索引器地址格式不正确\",\"endpointFormat\":\"填写 HTTP 或 HTTPS API 地址；API key 单独填写，地址不带查询参数\",\"unreadableConfig\":\"索引器配置读不出来，请在本机「配置 → 下载」中重新保存\",\"tooManyIndexers\":\"最多配置 {{max}} 个索引器\",\"indexerNotObject\":\"索引器配置必须是对象\",\"invalidIndexerKey\":\"索引器编号为空或重复\",\"invalidIndexerName\":\"索引器名称须为 1 到 80 个字符\",\"invalidApiKey\":\"API key 格式不正确\",\"invalidSizeRange\":\"体积区间须在 0 到 1 TiB 之间，下限不能大于上限\",\"invalidGoal\":\"质量目标只能是高清、中字或无码\",\"responseTooLarge\":\"索引器响应超过 2 MiB\",\"xmlEntities\":\"索引器 XML 含不支持的实体声明\",\"notTorznab\":\"索引器没有返回 Torznab XML\",\"invalidCode\":\"请输入可识别的作品番号\",\"indexerLimitExceeded\":\"索引器数量超过上限\",\"noCodeSearch\":\"索引器没有声明番号搜索能力\"},\"scrapingAccess\":{\"unknownSource\":\"未知采集来源\",\"cookieFileFormat\":\"Cookie 文件须为 Netscape 文本格式\",\"cookieOneLine\":\"请粘贴一行 Cookie 请求头\",\"invalidCookieHeader\":\"Cookie 请求头格式无效\",\"chooseNetwork\":\"请选择来源连接方式\",\"cookieNotAccepted\":\"此来源不接受登录 Cookie\",\"cookieOneMethod\":\"Cookie 粘贴与文件导入只选一种\",\"cookieTooLarge\":\"Cookie 文本超过 256 KiB\",\"noValidCookie\":\"未找到该来源尚未过期的 Cookie\",\"redirectNotHttps\":\"采集重定向必须使用 HTTPS\",\"redirectOutsideSource\":\"来源请求重定向到了其他站点\",\"tooManyRedirects\":\"采集重定向次数超过上限\",\"accountSuspended\":\"{{label}} 账号被临时停用（站方判定浏览太快），{{time}} 自动恢复；停的是账号，换出口没用，Peach 先暂停向它请求\",\"geoRestricted\":\"{{label}} 不对当前出口所在的地区开放，请在代理里给它换一个它接受的地区的出口；暂停向它请求 {{minutes}} 分钟\",\"ipBanned\":\"{{label}} 封禁了当前出口 IP，暂停向它请求一段时间，也可以在代理里给它换一个出口\",\"requestBudgetSpent\":\"本趟采集次数已用完，再跑一次接着采；已有图片保留\",\"timeBudgetSpent\":\"本趟采集时间已用完，再跑一次接着采；已有图片保留\",\"downloadBudgetSpent\":\"本趟下载量已用完，再跑一次接着采；已有图片保留\",\"coolingDown\":\"来源正在冷却，请稍后重试；已有图片保留\",\"challengeTimedOut\":\"来源的人机验证超时，已有图片保留。等来源恢复后再试。若需手动验证，请先选「保留窗口」，再在运行 Peach 的电脑上切换到采集浏览器\",\"rateLimited\":\"来源限流，已记录冷却时间；已有图片保留\",\"coolingDownNamed\":\"{{label}} 暂停中，约 {{minutes}} 分钟后再试\",\"rateLimitedNamed\":\"{{label}} 限流，约 {{minutes}} 分钟后再试\",\"refusedNamed\":\"{{label}} 拒绝了当前出口的请求，多半是请求太频繁或出口被拦；暂停约 {{minutes}} 分钟，也可以在代理里给它换一个出口\",\"refusedCookieNamed\":\"{{label}} 拒绝了请求：可能是请求太频繁、出口被拦，或贴过的 Cookie 已过期；暂停约 {{minutes}} 分钟，可以换个出口或重贴 Cookie\",\"refused\":\"来源拒绝访问，暂停向它请求一段时间；已有图片保留\",\"browserModeInvalid\":\"采集浏览器模式只收 {{choices}}\"},\"downloadPostprocess\":{\"noLandingPath\":\"下载任务没有落地路径\",\"noVideoInLanding\":\"落地目录里没有可识别的视频\",\"mainBoundToOtherCode\":\"正片已绑定其他番号：{{code}}\",\"configMismatchProbe\":\"当前馆藏与媒体配置不一致，不能探测下载媒体\",\"configMismatchCollect\":\"当前馆藏与媒体配置不一致，不能采集下载资料\",\"collectFailed\":\"资料采集失败\",\"organizeIncomplete\":\"文件整理未完成：{{reasons}}\",\"integrityBefore\":\"整理前 ledger 校验失败：integrity={{integrity}}\",\"integrityAfter\":\"整理后 ledger 校验失败：integrity={{integrity}} new_foreign_keys={{count}}\",\"notIngested\":\"云下载任务尚未入库\"},\"subtitleMemory\":{\"invalidFields\":\"播放记忆字段无效\",\"chooseSubtitle\":\"请选择字幕或关闭字幕\",\"invalidRotation\":\"旋转角度无效\",\"invalidRate\":\"播放速度无效\",\"invalidCaptionStyle\":\"字幕外观无效\",\"invalidPosition\":\"续播位置无效\",\"invalidOffsets\":\"字幕时间偏移无效\",\"invalidQuality\":\"播放清晰度无效\",\"invalidSelection\":\"字幕选择无效\",\"invalidVideoKey\":\"视频标识无效\",\"invalidTrack\":\"字幕轨道无效\",\"invalidTrackContent\":\"字幕内容或名称无效\",\"selectionNotSaved\":\"选择的字幕尚未保存\"},\"entityIdentityResearch\":{\"nameMismatch\":\"身份清单与实体名称不一致\",\"performerNeedsOccupation\":\"出演者迁移需要已取得的公开职业来源\",\"planExpired\":\"身份计划已过期\",\"multiplePublishers\":\"作品存在多个发布者，需复核\",\"recordChanged\":\"身份修复记录已发生后续改动\",\"newIdentityChanged\":\"新身份已发生后续改动\",\"newIdentityHasVideos\":\"新身份出现额外作品关系\",\"newIdentityHasData\":\"新身份出现额外资料\"},\"updateTasks\":{\"gateBusy\":\"任务闸门正忙，稍后自动重试。\",\"stateUnreadable\":\"任务保护状态无法读取，请检查数据目录后重试。\",\"stateInvalid\":\"任务保护状态无效，请检查数据目录后重试。\",\"preparingInstall\":\"正在准备安装更新，暂时不能启动新任务。请等待安装完成。\",\"installInProgress\":\"已有更新安装正在进行，请等待完成。\",\"reservedBusy\":\"{{message}}\",\"pausedForInstall\":\"任务已暂停，安装完成后自动继续。\",\"batchStateUnknown\":\"批处理进程状态无法确认，安装已取消。\",\"reservationExpired\":\"更新安装预约已失效，请重新准备更新。\"},\"avatarProvider\":{\"unsupportedFormat\":\"暂不支持 {{format}} 图片格式，请换用 JPEG、PNG、WebP 或 AVIF 图片\",\"unsupportedFormatUnknown\":\"暂不支持 这种 图片格式，请换用 JPEG、PNG、WebP 或 AVIF 图片\",\"imageTooLarge\":\"图片像素尺寸过大，请缩小后重新选择\",\"unrecognizedImage\":\"无法识别图片内容，文件可能损坏或格式未支持，请重新导出图片\",\"incompleteImage\":\"图片数据不完整或无法解码，请重新下载或导出图片\"},\"processingControl\":{\"invalidMode\":\"请选择低占用、标准或高强度模式\",\"jobChanged\":\"任务已变化，请刷新页面后重试\",\"stopped\":\"处理任务已停止\",\"userStopped\":\"用户停止任务\"},\"avatarWatermark\":{\"modelMissing\":\"文字检测模型不在 {{path}}，且不允许下载\",\"downloadFailed\":\"取文字检测模型失败：{{error}}\",\"checksumMismatch\":\"文字检测模型校验不符：期望 {{expected}}，实际 {{actual}}\"},\"junkVisual\":{\"ocrUnavailable\":\"画面推广识别未取得结果（{{reason}}）\"},\"previewCache\":{\"playlistNotFetched\":\"播放列表未取得\",\"contentSteering\":\"暂不支持 Content Steering 播放列表\",\"sourceUnavailable\":\"预览来源不可用\",\"objectMissing\":\"预览对象不存在\",\"manifestNotFetched\":\"预览清单未取得\"},\"metadataRoutes\":{\"overrideFormat\":\"来源链覆盖要写成 `类型=来源,来源`\",\"unknownContentType\":\"未知内容类型：{{type}}\",\"unknownSources\":\"未知来源：{{sources}}\"},\"libraryNfo\":{\"tooLargeOrEntities\":\"NFO 文件过大或包含实体声明\",\"notVideo\":\"NFO 不是影片或单集资料\",\"multipleCodes\":\"NFO 包含多个不同番号\"},\"remoteReporting\":{\"notBoolean\":\"遥测和自动错误诊断必须是布尔值\",\"mustMatch\":\"版本统计与错误诊断须同时开启或关闭\"},\"studioIcons\":{\"hashMismatch\":\"候选文件与复核记录哈希不一致，拒绝安装：{{name}}\",\"notSquare\":\"无法生成可用的方形图片，未安装：{{name}}\"},\"fileIdentity\":{\"invalidCache\":\"本地文件身份缓存格式无效\"},\"releaseUpdates\":{\"toolPackageNotFound\":\"未能从发布页取得工具包信息，请检查网络与 Peach 代理后重试\"},\"sourcePreflight\":{\"unknownSource\":\"请选择已登记的资料源 ID\"},\"libraryProcessingScope\":{\"libraryGone\":\"所选媒体库已不存在，请重新选择\",\"noDirectories\":\"所选媒体库没有可处理的目录\"},\"access\":{\"passwordMismatch\":\"两次输入的密码不一致\",\"passwordLength\":\"访问密码需为 8–256 个字符\",\"invalidRememberDays\":\"请选择有效的保持登录时间\"},\"downloadsPikpak\":{\"missingCredentials\":\"请填写 PikPak 账号和密码\",\"captchaRequired\":\"PikPak 要求先完成人机验证：打开验证页完成后，回到设置页再点一次登录\",\"shapeNotJson\":\"PikPak 接口回包形状不对（HTTP {{status}} 不是 JSON），接口可能已经变了。可以先复制磁力手动添加\",\"shapeNotObject\":\"PikPak 接口回包形状不对（回包不是对象），接口可能已经变了。可以先复制磁力手动添加\",\"shapeHttpStatus\":\"PikPak 接口回包形状不对（HTTP {{status}}），接口可能已经变了。可以先复制磁力手动添加\",\"shapeNoCaptchaToken\":\"PikPak 接口回包形状不对（没有 captcha_token），接口可能已经变了。可以先复制磁力手动添加\",\"shapeNoLoginToken\":\"PikPak 接口回包形状不对（登录回包里没有 token），接口可能已经变了。可以先复制磁力手动添加\",\"shapeAuthAfterRefresh\":\"PikPak 接口回包形状不对（刷新 token 之后仍未通过认证），接口可能已经变了。可以先复制磁力手动添加\",\"shapeFileList\":\"PikPak 接口回包形状不对（文件列表），接口可能已经变了。可以先复制磁力手动添加\",\"shapeNoTask\":\"PikPak 接口回包形状不对（提交回包里没有 task），接口可能已经变了。可以先复制磁力手动添加\",\"shapeTaskList\":\"PikPak 接口回包形状不对（任务列表），接口可能已经变了。可以先复制磁力手动添加\",\"shapeTaskPhase\":\"PikPak 接口回包形状不对（任务状态 {{phase}}），接口可能已经变了。可以先复制磁力手动添加\",\"shapeTaskPhaseEmpty\":\"PikPak 接口回包形状不对（任务状态 为空），接口可能已经变了。可以先复制磁力手动添加\",\"unreachable\":\"连不上 PikPak：{{error}}\",\"serverUnavailable\":\"PikPak 暂时不可用（HTTP {{status}}）\",\"unknownWebClient\":\"PikPak 网页端的客户端标识是 {{client}}，Peach 没有它的签名常量，提交不了离线任务。可以先复制磁力手动添加\",\"webSignatureRejected\":\"PikPak 拒绝了网页端的请求签名：{{description}}（{{code}}）。网页端的签名常量可能已经更新，可以先复制磁力手动添加\",\"notSignedIn\":\"还没有登录 PikPak\",\"signInExpired\":\"PikPak 登录已过期，请在设置页重新登录：{{description}}（{{code}}）\",\"webRefreshRejected\":\"PikPak 拒绝刷新网页登录的令牌：{{description}}（{{code}}）。请在设置页点「用浏览器登录」重新登录\",\"folderMissing\":\"PikPak 里没有 {{path}} 这个文件夹\",\"targetNeedsFolder\":\"目标目录要写成 PikPak 里的一个具体文件夹\",\"signInInvalid\":\"PikPak 登录已失效，请在设置页重新登录：{{description}}（{{code}}）\",\"captchaDemanded\":\"PikPak 要求人机验证，请在设置页重新登录：{{description}}（{{code}}）\",\"quotaExceeded\":\"PikPak 离线次数或空间不够：{{description}}（{{code}}）\",\"linkRejected\":\"PikPak 不认这个链接：{{description}}（{{code}}）\",\"taskRejected\":\"PikPak 拒绝了这个任务：{{description}}（{{code}}）\",\"noRemoteId\":\"这个任务还没有 PikPak 任务号，无法取消\",\"signInFailed\":\"PikPak 登录失败：{{description}}（{{code}}）\",\"offlineFailed\":\"远端拒绝了这个任务：PikPak 报告离线失败\"},\"upgradeRepairs\":{\"invalidReceipt\":\"更新后的处理记录格式无效\",\"noDanglingReceipt\":\"没有悬空候选补修的回执\",\"integrityFailed\":\"更新已有资料时账本完整性校验失败\",\"foreignKeyFailed\":\"更新已有资料时关联校验失败\",\"receiptNeedsPrepare\":\"更新后的处理记录需要重新准备，请重试\",\"primaryOnly\":\"更新后自动处理只在本机写入端可用\",\"displayRepairNotReady\":\"显示尺寸补测还没准备好，请稍后再试\",\"mediaRepairIncomplete\":\"影片升级补全未完成，请在任务中心查看后重试\",\"resumeAfterRestart\":\"服务重启后继续\",\"displayBackupNoSpace\":\"显示尺寸补测备份空间不足，已暂停本批媒体\",\"mediaPaused\":\"{{message}}\",\"malformedPath\":\"影片路径写法无法识别：{{path}}\",\"malformedPathReason\":\"影片路径写法无法识别（{{reason}}）：{{path}}\"},\"tunnel\":{\"standalonePortInvalid\":\"独立包 Tunnel 的 HTTP 端口无效：{{port}}\",\"lanAddressUnknown\":\"无法确定源码服务的局域网地址\",\"lanAddressNotIp\":\"源码 Tunnel 的局域网地址不是 IP：{{address}}\",\"mdnsMissing\":\"源码服务没有配置 mDNS 名称\",\"caMissing\":\"源码 Tunnel 需要项目 CA：{{path}}\",\"httpsPortInvalid\":\"源码 Tunnel 的 HTTPS 端口无效：{{port}}\",\"accessLocked\":\"访问设置损坏，不能启动公网 Tunnel\",\"passwordRequired\":\"启动公网 Tunnel 前必须先设置访问密码\",\"unsupportedAccessMode\":\"访问设置不是受支持的密码模式\",\"internalTokenMissing\":\"缺少 Peach 内部访问令牌，不能启动公网 Tunnel\",\"invalidMode\":\"tunnel.mode 只能是 quick 或 named：{{value}}\",\"hostnameRequired\":\"命名隧道需要填写公开主机名\",\"invalidHostname\":\"公开主机名不是有效的域名：{{value}}\",\"standaloneQuickOnly\":\"独立包只支持临时链接\",\"tokenRequired\":\"命名隧道需要填写 Cloudflare 隧道令牌\",\"httpsRequired\":\"源码 Tunnel 需要正在运行的 HTTPS 服务\",\"cloudflaredMissing\":\"找不到 cloudflared：安装官方 cloudflared，或用设置文件的 tunnel.binary 与 PEACH_CLOUDFLARED 指定路径\",\"exitedBeforeEntry\":\"cloudflared 在取得入口前退出\",\"startFailed\":\"cloudflared 启动失败：{{error}}\",\"noOutput\":\"cloudflared 没有输出通道\",\"stateFailed\":\"Tunnel 启动状态失败：{{error}}\",\"noEntry\":\"cloudflared 未在限定时间内取得入口\",\"notConnected\":\"cloudflared 未在限定时间内连接到 Cloudflare 边缘\",\"stateWriteFailed\":\"Tunnel 状态写入失败：{{error}}\"},\"automaticUpdates\":{\"chooseInterval\":\"请选择检查频率\",\"chooseMode\":\"请选择自动更新方式\",\"downloadUnsupported\":\"自动下载仅适用于 Windows 独立测试包\",\"needsTray\":\"自动更新需要由托盘管理的服务\",\"unreadable\":\"自动更新设置无法读取，请重新保存。\"},\"certs\":{\"opensslFailed\":\"openssl {{command}} 失败：{{detail}}\",\"opensslMissing\":\"未找到 OpenSSL，请安装并加入 PATH 后重试\"},\"clouddriveProxy\":{\"accountChanged\":\"网盘账号已变化，请重新读取\",\"chooseMode\":\"请选择直连、跟随系统、HTTP 或 SOCKS5\",\"chooseSettings\":\"请选择需要保存的代理设置\",\"clearPasswordNotBoolean\":\"清除密码需要是布尔值\",\"configChanged\":\"CloudDrive2 配置已变化，请重新读取后保存\",\"hostOnly\":\"代理地址只填主机名或 IP\",\"hostUserNotText\":\"代理地址和用户名需要是文字\",\"invalidCredentials\":\"代理凭据格式无效\",\"libraryChanged\":\"媒体库已变化，请重新读取\",\"needsModifyPermission\":\"CloudDrive2 API 令牌需要“修改云盘”权限\",\"needsViewPermission\":\"CloudDrive2 API 令牌需要“查看云盘”权限\",\"notConfigured\":\"请先在下载设置中填写 CloudDrive2 地址和 API 令牌\",\"portRange\":\"代理端口需要在 1–65535 之间\",\"tokenUnreadable\":\"CloudDrive2 API 令牌无法读取，请在下载设置中重新填写\"},\"customMetadata\":{\"chooseNetwork\":\"请选择直连或 Peach 代理\",\"chooseSource\":\"请选择来源\",\"codeMismatch\":\"来源返回的番号与查询番号不一致\",\"codePathRequired\":\"请填写响应中番号字段的路径\",\"configNotObject\":\"来源配置必须是对象\",\"connectionFailed\":\"来源连接失败\",\"contentTypeRequired\":\"至少选择一种有效内容类型\",\"enabledNotBoolean\":\"启用状态必须为布尔值\",\"endpointNeedsCode\":\"接口地址需要包含一个 {code}\",\"endpointNotPublicHttps\":\"接口需要使用固定公网域名的 HTTPS 地址，端口为 443\",\"fieldNeedsText\":\"{{field}} 字段需要文本或数值\",\"fieldNeedsTextArray\":\"{{field}} 字段需要文本数组\",\"hostNotPublic\":\"来源域名必须解析到公网地址\",\"httpStatus\":\"来源响应 HTTP {{status}}\",\"invalidCodeFormat\":\"番号格式无效\",\"invalidFieldPath\":\"字段映射只接受对象键或数组下标组成的点路径\",\"invalidJson\":\"来源响应不是有效 JSON\",\"invalidSavedConfig\":\"自定义来源配置无效\",\"nameLength\":\"来源名称需要 1–80 个字符\",\"proxyConfigMissing\":\"Peach 代理配置未取得\",\"responseTooLarge\":\"来源响应超过 1 MiB\",\"sourceMissing\":\"来源不存在，请刷新\",\"timedOut\":\"来源查询已超时\",\"tooManySources\":\"最多保存 {{max}} 个来源\"},\"dataStorage\":{\"backupNotCleaned\":\"数据库备份未清理：{{reason}}\",\"busy\":\"正在统计或清理，请稍候\",\"busyBeforeMigration\":\"正在统计或清理，请完成后再迁移\",\"categoryNotCleanable\":\"这一类不能在这里清理\",\"chooseTarget\":\"请选择新的数据目录\",\"copyIncomplete\":\"复制没有完成（代码 0x{{code}}）\",\"copyMismatch\":\"复制结果不完整：原目录 {{sourceFiles}} 个文件、{{sourceSize}}，新位置 {{targetFiles}} 个文件、{{targetSize}}\",\"databaseCheckFailed\":\"数据库检查未通过\",\"driveRootNotAllowed\":\"请选择或新建一个专用文件夹，不要直接使用磁盘根目录\",\"fileExists\":\"这个位置已有同名文件\",\"folderNotEmpty\":\"请选择空文件夹，或新建一个文件夹\",\"fullPathRequired\":\"请填写完整路径\",\"layoutChanged\":\"容量目录在统计期间发生变化，请重新统计\",\"localDiskRequired\":\"请选择本机磁盘上的文件夹，例如 D:\\\\Peach\\\\peach-data\",\"measureFirst\":\"请先统计占用空间\",\"measureStopped\":\"统计已停止\",\"migrationCanceled\":\"迁移已取消\",\"notEnoughSpace\":\"新位置所在磁盘剩余 {{free}}，迁移需要约 {{needed}}\",\"notWritable\":\"当前用户无法写入这个位置\",\"overlapsCurrent\":\"新位置不能与当前数据目录相同或互相包含\",\"overlapsMedia\":\"新位置不能与媒体目录重叠\",\"overlapsProgram\":\"新位置不能与程序目录重叠\",\"pathsNotRewritten\":\"预览图路径未能改写（{{error}}），下次处理馆藏时会重新登记\",\"sourceChanged\":\"数据目录已变更，请重新选择\",\"trayStillRunning\":\"托盘尚未退出\",\"updateRunning\":\"更新任务尚未结束，请完成后再迁移\"},\"desktopInstaller\":{\"cachedToolInvalid\":\"本地工具包校验失败：{{name}}。请重新下载或移走此文件后重试。\",\"peachStillRunning\":\"Peach 尚未退出，安装未完成。请稍后重试。\"},\"devCopyRuntime\":{\"applying\":\"文案正在生效，请稍后再编辑\",\"buildFailed\":\"构建失败：{{detail}}\",\"buildIncomplete\":\"构建产物不完整，详情见 build/copy-editor/build.log\",\"nothingToRetry\":\"没有可重试的生效任务\",\"npmMissing\":\"未找到 npm，请安装项目所需的 Node.js\",\"saving\":\"正在保存其他文案，请稍后重试\",\"serviceNotRecovered\":\"服务尚未恢复，请查看托盘日志\"},\"entityClassification\":{\"classificationConflict\":\"实体分类来源冲突，需先复核\",\"identityLinkConflict\":\"身份关联来源冲突，需先复核\",\"reviewedClaim\":\"不能覆盖已复核断言\"},\"fieldOwners\":{\"revisionConflict\":\"资产已被改过：期望 revision {{expected}}，数据库现值 {{current}}\"},\"coverArtwork\":{\"userCoverKept\":\"这部片用的是你换上的封面，自动采集不替换\"},\"itemCover\":{\"tooLarge\":\"图片太大，最多 32 MB\",\"empty\":\"没有收到图片\",\"unreadable\":\"读不出这张图片，请换一张 JPEG、PNG 或 WebP\",\"tooSmall\":\"图片太小，至少要 200 × 200\",\"nothingToRestore\":\"这部片用的不是换上的封面，没有可恢复的\"},\"itemEdit\":{\"assetMissing\":\"这部影片已经不在馆藏里\",\"malformed\":\"提交的编辑内容格式不对\",\"unknownField\":\"不能编辑这些字段：{{fields}}\",\"restoreAndEdit\":\"同一个字段不能既修改又恢复自动：{{fields}}\",\"controlCharacters\":\"内容里不能有换行或控制字符\",\"tooLong\":\"内容太长，最多 1000 个字\",\"releaseDateFormat\":\"发行日期要写成 2025-11-04 这样的格式\",\"regionUnknown\":\"认不出这个产地\",\"entityMissing\":\"选中的档案已经不在了，请重新选择\",\"entityNameInvalid\":\"名称不能为空，也不能超过 200 个字\"},\"applicationPicker\":{\"busy\":\"已有一个系统选择窗口打开\",\"cannotOpen\":\"这台电脑无法启动系统应用程序选择器\",\"failed\":\"无法打开应用程序选择器\",\"unsupportedSystem\":\"当前系统不支持选择本机播放器\",\"headless\":\"此部署不支持选择本机播放器\"},\"folderPicker\":{\"busy\":\"已经有一个选择文件夹的窗口开着\",\"cannotOpen\":\"这台电脑上打不开系统文件夹对话框\",\"failed\":\"没能打开文件夹对话框\",\"unsupportedSystem\":\"这个系统上没有可用的文件夹对话框\",\"headless\":\"无桌面部署请在网页中选择媒体挂载目录\"},\"followEvidence\":{\"estimating\":\"还在统计能清理的文件，请稍后再试\",\"running\":\"正在清理，请等这一次做完\"},\"javBrowser\":{\"channelNotConfigured\":\"请先在下载渠道配置网盘账号和目标目录\",\"chooseAction\":\"请选择启用、更新令牌或关闭\",\"codeNotRecognized\":\"未识别到作品番号，请选中页面的完整番号后加入 Peach\",\"codeProductMismatch\":\"页面番号与商品号不一致，请核对作品详情\",\"codeRequired\":\"请提供一个明确的 JAV 番号\",\"deviceNotAllowed\":\"浏览器添加只在允许修改数据库的设备上可用\",\"invalidDismiss\":\"确认参数无效\",\"invalidEdition\":\"版本参数无效\",\"invalidSwitch\":\"换磁力参数无效\",\"manualRejectsSource\":\"手动添加不接受来源网页地址\",\"notEnabled\":\"请先启用浏览器添加\",\"nothingToRetry\":\"这个番号没有失败的整理可以重试\",\"queueFull\":\"添加队列已满，请等待当前任务结束\",\"unsupportedPage\":\"请从支持的 JAV 影片详情页添加\",\"searchUnavailable\":\"资源搜索暂不可用，请在 Peach 检查来源后重试\"},\"librarySharing\":{\"choiceNotBoolean\":\"馆藏与口味上传选项必须是布尔值\",\"compressedTooLarge\":\"馆藏与口味明细压缩后超过 18 MiB，整份未发送\",\"previewFirst\":\"请先查看字段与数据预览，再明确同意上传\",\"tooLarge\":\"馆藏与口味明细超过 100 MiB，整份未发送\"},\"localPlayback\":{\"deploymentUnsupported\":\"此部署请使用网络播放地址或 M3U 播放列表\",\"fileUnsupported\":\"此文件请使用网络播放地址或 M3U 播放列表\",\"playerMissing\":\"播放器未安装，请重新选择\",\"invalidCustomPlayer\":\"所选播放器不可用，请重新选择\"},\"mediaFolders\":{\"folderMissing\":\"目录不存在或已移出媒体库\"},\"mediaTools\":{\"checksumFailed\":\"{{label}} 工具包文件校验失败\",\"digestMismatch\":\"{{label}} 工具包与发布摘要不符，已丢弃这次下载，请重试\",\"downloadFailed\":\"{{label}} 工具包下载失败：{{error}}\",\"installing\":\"{{label}} 正在安装，请稍候\",\"manifestMissing\":\"{{label}} 工具包缺少有效的文件清单\",\"unknownTool\":\"未知的媒体工具\",\"unsupportedPlatform\":\"发布只提供 Windows x64 的 {{label}} 工具包，请从官方下载并加入 PATH\"},\"metadataAutoApply\":{\"codeMismatch\":\"来源返回的不是 {{code}}：id={{providerId}} content_id={{contentId}}\",\"confidenceOutOfRange\":\"字段候选置信度越界\",\"invalidConfidence\":\"字段候选置信度无效\",\"invalidPerformer\":\"演员候选条目无效\",\"invalidReleaseDate\":\"发行日期候选无效\",\"invalidSource\":\"字段候选来源无效\",\"invalidTitle\":\"标题候选为空、过长或含控制字符\",\"noMatchingAsset\":\"当前 ledger 已没有匹配的可用资产\",\"performersEmpty\":\"演员候选为空\",\"performersNotArray\":\"演员候选必须是数组\",\"r18TitleEvidenceMissing\":\"r18 标题原文证据未取得，请重新采集资料\",\"releaseDateFormat\":\"发行日期候选必须是 YYYY-MM-DD\",\"tagsEmpty\":\"标签候选为空\",\"tagsNotArray\":\"标签候选必须是数组\",\"tooManyAssets\":\"同番号资产 {{count}} 条，超过单次批准上限 {{limit}}\",\"undecodableText\":\"来源文字含无法解码的字符，请重新采集资料\",\"unmappedField\":\"该元数据字段没有 Peach 写入映射\",\"unnormalizedName\":\"候选仍含重复或未规范化的实体名，拒绝写入\"},\"metadataCreatorAttributions\":{\"assetChanged\":\"资产 {{asset}} 已发生后续改动，拒绝回滚整批\",\"creatorLinkExists\":\"创作者关系已存在，拒绝回滚整批\",\"creatorLinksChanged\":\"创作者关系已发生后续改动，拒绝回滚整批\",\"creatorWriteRefused\":\"资产 {{asset}} 的创作者字段拒绝写入\",\"labelLinksChanged\":\"厂牌关系已发生后续改动，拒绝回滚整批\",\"multipleCreators\":\"资产 {{asset}} 有多个存续创作者，需复核兼容投影\",\"newLabelChanged\":\"新厂牌资料已发生后续改动\",\"newLabelHasExtra\":\"新厂牌出现额外资料，拒绝回滚整批\",\"planOutdated\":\"审计计划与当前数据库不一致，请重新预览\",\"plannedAccountMissing\":\"计划中的账号身份不存在\",\"plannedLabelMissing\":\"计划中的厂牌身份不存在\",\"profileMissing\":\"档案已不存在，拒绝回滚整批\"},\"metadataTextRepair\":{\"entityTaken\":\"实体 {{id}}「{{name}}」的 id 或名字已被占用，整批拒绝还原\"},\"recordRehome\":{\"batchMissing\":\"没有可撤回的批次 {{batch}}\",\"oldNotVanished\":\"只能接回已消失的行\",\"oldRowTaken\":\"旧行 {{row}} 的 id 或路径已被占用，不能撤回\",\"targetNotPresent\":\"只能接到在库的另一行\"},\"seedCorrections\":{\"contentChanged\":\"同版本种子内容与已导入历史不同\",\"legacyVersionBack\":\"旧格式种子版本不得回退\",\"revisionReused\":\"种子 revision 不得回退或复用\",\"withdrawalsMissing\":\"种子必须原样继承全部历史撤销\"},\"standaloneUpdate\":{\"checksumFailed\":\"更新包校验失败，请重新下载\",\"dataInsideProgram\":\"数据目录位于程序目录内，不能自动替换\",\"databaseRestoreCheckFailed\":\"数据库恢复检查失败\",\"databaseUpgradeFailed\":\"数据库更新失败\",\"expandedTooLarge\":\"更新包展开体积超限\",\"inAppUnsupported\":\"此安装方式不支持应用内更新，请从发布页下载新版本\",\"invalidPath\":\"更新包含无效路径\",\"invalidSize\":\"{{label}}大小无效\",\"invalidUpdateDirectory\":\"更新目录无效\",\"missingChecksum\":\"{{label}}缺少 SHA-256 校验信息\",\"newVersionNotReady\":\"新版本未能就绪\",\"notReady\":\"更新尚未准备完成\",\"notStandalone\":\"更新包不是独立 Windows 版本\",\"pathConflict\":\"更新包路径重复或越界\",\"recoveryPathOutside\":\"任务恢复路径越界\",\"secondaryCannotMigrate\":\"读取端不能迁移账本\",\"secondaryNeedsPrimary\":\"本机不能迁移账本：{{reason}}；请先在写入端迁移并同步\",\"signatureFailed\":\"发布签名校验未通过，已停止更新；请到发布页手动下载新版本\",\"sizeMismatch\":\"下载体积与发布记录不符\",\"stateFileMismatch\":\"更新状态文件不匹配\",\"toolChecksumFailed\":\"{{tool}} 工具包文件校验失败\",\"toolReuseFailed\":\"{{tool}} 工具复用校验失败\",\"trayStillRunning\":\"托盘尚未退出，安装已取消\",\"unlistedToolFile\":\"工具包包含清单外的文件\",\"versionMismatch\":\"包内版本与发布版本不符\"},\"subtitles\":{\"encodingUnknown\":\"编码未识别\",\"imageSubtitle\":\"图形字幕不能作为文本轨播放\"},\"westernProfiles\":{\"identityChanged\":\"艺人身份已变化，请重新预览\"},\"libraryProcessing\":{\"stopped\":\"处理任务已停止\",\"companionImageChangedOnSave\":\"配套图片在保存时发生变化\",\"readOnlyDevice\":\"这台电脑是只读端，请在写入端扫描和导入资料\",\"evidenceNotSaved\":\"资料证据无法保存：{{error}}\",\"invalidSelection\":\"请选择有效的视频项目\",\"selectionGone\":\"所选视频已不存在或已移入回收站，请刷新后重试\",\"previewNotGenerated\":\"预览图未生成，请检查媒体文件后重试\",\"previewUnreadable\":\"预览图无法读取，请重试\",\"previewNotSaved\":\"预览图无法保存：{{error}}\",\"progressNotSaved\":\"处理进度无法保存：{{error}}\",\"invalidStage\":\"处理阶段无效\",\"previewsDisabled\":\"视频预览生成已关闭，请先在媒体库设置中开启\",\"selectionWithRetry\":\"选择项目与失败重试不能同时使用\",\"previewsNeedWriter\":\"生成预览图需要共享馆藏写入连接\",\"nfoCodeConflict\":\"文件名与 NFO 番号冲突，请复核\",\"notInLibrary\":\"所选影片不属于当前媒体库\",\"deadlineRetryLater\":\"外部资料在预算时间内未取得，可稍后重试\",\"deadline\":\"外部资料在预算时间内未取得\",\"noAmaneSites\":\"这个番号的链上没有经 amane 桥问的站\",\"amaneBridgeFailed\":\"amane 桥：{{error}}\",\"amaneSitesSaidNo\":\"amane 桥问的几站都没有这个番号\",\"communitySaidNo\":\"社区来源都没有这个番号\",\"fc2ArchivesSaidNo\":\"FC2 与几个存档站上都没有这个商品\",\"noCover\":\"官方与社区来源都没有这部片的封面\",\"ffmpegMissing\":\"未找到 FFmpeg，无法生成预览图，请在诊断页检查工具状态\",\"mediaInaccessible\":\"媒体文件不可访问\",\"ffprobeMissing\":\"未找到 ffprobe，无法读取视频时长\",\"durationUnavailable\":\"视频时长未取得，请检查媒体文件后重试\",\"sourceProblem\":\"{{source}}：{{problem}}\",\"coverNotImproved\":\"来源封面 {{width}}x{{height}} 不比本机封面好\",\"problems\":\"{{first}}；{{rest}}\",\"sourceReturned\":\"来源返回 {{status}}\",\"processingError\":\"处理出错（{{type}}）\",\"missMetadata\":\"外部来源没有这部片的资料，7 天内不再问\",\"missCover\":\"外部来源没有这部片的封面，7 天内不再问\",\"offline\":\"外部资料未取得：连不上外网\",\"interrupted\":\"处理被中断，可重试未完成的部分。\",\"interruptedCheckFolders\":\"处理被中断。核对媒体目录后重试。\",\"companionImageTimeout\":\"读取配套图片超时，可稍后重试\",\"companionImageUnreadable\":\"配套图片无法读取\",\"metadataPaused\":\"外部资料本趟没轮到：{{problems}}\",\"metadataUnfetched\":\"外部资料未取得：{{problems}}\",\"javdbTagsDeadline\":\"JavDB 标签在预算时间内未取得\",\"javdbTagsUnfetched\":\"JavDB 标签未取得：{{problem}}\",\"coverDeadline\":\"封面在预算时间内未取得，可稍后重试\",\"coverPaused\":\"封面本趟没轮到：{{problem}}\",\"coverUnfetched\":\"封面未取得：{{problem}}\",\"sourceRootUnreadable\":\"{{source}} 来源目录读取失败：{{error}}\",\"sourceRootOffline\":\"{{source}} 来源离线\",\"itemSkipped\":\"已跳过这部影片，可在任务结束后重试\",\"captureTimeout\":\"视频抽帧超时，可重试；反馈问题请导出诊断报告\",\"captureFfmpegFailed\":\"FFmpeg 抽帧失败，反馈问题请导出诊断报告\",\"captureNoFrame\":\"采样位置未取得画面，反馈问题请导出诊断报告\",\"captureUnfetched\":\"视频抽帧未取得，反馈问题请导出诊断报告\",\"previewTimeout\":\"生成预览图超时，请重试\",\"previewFailed\":\"生成预览图失败，请检查 FFmpeg 与目录权限后重试\",\"toolsNotPrepared\":\"采集工具准备失败：{{error}}\",\"someSourcesUnfetched\":\"已从其他来源取到资料；没答上的来源：{{problems}}\",\"someCoverSourcesUnfetched\":\"封面已有；没答上的图源：{{problems}}\"},\"followStream\":{\"coolingDown\":\"{{provider}} 限流冷却中，{{seconds}} 秒后再试\",\"recentMiss\":\"来源媒体刚刚未取得，稍后再试\",\"noSuchMedia\":\"媒体序号不存在\",\"badMediaEntry\":\"媒体条目格式不符\",\"gofileUntrustedUrl\":\"Gofile 返回了不受信任的媒体地址\",\"gofileTokenMissing\":\"Gofile API token 未配置\",\"fanboxUntrustedUrl\":\"FANBOX 返回了不受信任的图片地址\",\"f95UntrustedUrl\":\"F95 返回了不受信任的图片地址\",\"f95NeedsSession\":\"F95 附件需要登录会话\",\"mediaUrlUnavailable\":\"来源媒体地址不可用\",\"unsupportedProvider\":\"媒体来源不受支持\",\"needsSession\":\"媒体需要来源登录会话\",\"rule34videoDetailUrlUnavailable\":\"Rule34Video 详情地址不可用\",\"iwaraUrlUnavailable\":\"Iwara 视频地址不可用\",\"sourceFailed\":\"{{reason}}\",\"rule34videoDetailNotFetched\":\"Rule34Video 详情页未取得\",\"rule34videoVideoUrlNotFetched\":\"Rule34Video 正片地址未取得\"},\"mediaIdentity\":{\"libraryNameInvalid\":\"媒体库名称请使用 1 到 80 个可见字符\",\"libraryIconInvalid\":\"请选择列表中的媒体库图标\",\"libraryColorInvalid\":\"请选择列表中的来源色\",\"libraryPolicyInvalid\":\"请选择列表中的处理方式\",\"stagesInvalid\":\"处理步骤无效\",\"rootLibraryMissing\":\"存储根目录的媒体库不存在\",\"rootPathNotWindows\":\"存储根目录必须使用完整 Windows 路径\",\"rootSourceInvalid\":\"存储根目录的来源或读取策略无效\",\"rootOverlap\":\"媒体路径与另一文件夹重复或互相包含\",\"transportInvalid\":\"媒体连接方式无效\",\"mountNotAbsolute\":\"挂载目录必须使用完整路径\",\"mountOverlap\":\"媒体目录与另一行重复或互相包含\",\"mountOverlapsRoot\":\"挂载目录与账本路径重叠，请使用独立目录\",\"rootChanged\":\"存储根目录已变更，请刷新配置\",\"rootIdentityFixed\":\"已有根目录的来源和账本路径不可更换；请添加另一目录\",\"relocateOrAdd\":\"请选择重定位此目录，或添加另一目录\",\"rootDuplicate\":\"同一存储根目录不能登记多次\",\"libraryMismatch\":\"同一媒体库的名称、图标、来源色和处理方式必须一致\"},\"ledgerBackups\":{\"ledgerMissing\":\"账本不存在\",\"backupIntegrityFailed\":\"备份没有通过完整性检查：{{check}}\",\"chooseBackup\":\"请选择列表里的一份备份\",\"backupGone\":\"这份备份已经不在了，请刷新列表\",\"thisBackupIntegrityFailed\":\"这份备份没有通过完整性检查：{{check}}\",\"schemaMismatch\":\"这份备份的结构与当前程序不符：{{error}}\",\"migratedIntegrityFailed\":\"备份迁到当前结构后没有通过完整性检查：{{check}}\",\"pageSizeMismatch\":\"这份备份的页面大小与当前账本不同，不能在服务运行时恢复\",\"savedCopyIntegrityFailed\":\"当前账本另存后没有通过完整性检查，没有恢复\",\"restoredIntegrityFailed\":\"恢复后的账本没有通过完整性检查：{{check}}\",\"restoreSettled\":\"{{message}}\",\"busy\":\"备份或恢复正在进行，请等它完成\",\"writerOnly\":\"只有写入端能恢复账本：{{reason}}\",\"tasksRunning\":\"还有后台任务在运行：{{tasks}}。请等它们结束或停止后再恢复\",\"tasksRunningNotRestored\":\"还有后台任务在运行：{{tasks}}。没有恢复\",\"restoringBusy\":\"正在从备份恢复账本，暂时不能启动新任务。\"},\"onboarding\":{\"dataRootEmpty\":\"Peach 数据目录不能为空\",\"dataRootIsFile\":\"{{path}} 是一个文件，Peach 数据目录要是目录\",\"mediaDirEmpty\":\"媒体目录不能为空\",\"mediaDirMissing\":\"目录不存在，或者不是目录：{{path}}。先建好再填。\",\"mediaDirNotDrive\":\"{{path}} 不是盘符路径；网络位置先映射成盘符再来\",\"hostChoice\":\"填 1（只有这台电脑）或 2（同一局域网的设备）\",\"portInvalid\":\"端口要是 1 到 65535 之间的整数\",\"portInUse\":\"这个端口已被占用，请换一个端口\",\"mdnsNameInvalid\":\"名字只能用字母、数字和连字符，不能以连字符开头或结尾\",\"yesNo\":\"填 y 或 n\",\"tooManyAttempts\":\"「{{prompt}}」连续 {{attempts}} 次没有拿到有效值。\",\"inputEnded\":\"输入已结束。\",\"mediaDirDuplicate\":\"和上面的 {{other}} 重复了\",\"mediaDirNested\":\"已经在 {{other}} 里面，不用再加\"},\"pushDiscovery\":{\"badSegment\":\"✗ 云端路径里有不能接受的层级：{{segment}}\",\"nothingAfterPrefix\":\"✗ 云端路径在前缀之后没有内容\",\"noCloudPath\":\"✗ 请求里没有云端路径\",\"pathIsPrefix\":\"✗ 云端路径就是前缀本身，没有文件\",\"noPrefixes\":\"✗ {{path}} 不在任何已配置的前缀下；已知：（一条都没配）\",\"notUnderPrefix\":\"✗ {{path}} 不在任何已配置的前缀下；已知：{{known}}\",\"noDeclaredRoots\":\"{{root}} 不是已声明的媒体根；已知：（设置文件里一个都没有）\",\"undeclaredRoot\":\"{{root}} 不是已声明的媒体根；已知：{{known}}\",\"duplicatePrefix\":\"前缀 {{prefix}} 登记了不止一次\",\"cloudChannelOff\":\"✗ 云端通道没有打开\",\"notUnderStorage\":\"✗ {{path}} 不在任何媒体来源已配置的目录下\",\"writerOnly\":\"推送发现只在允许修改数据库的设备上可用\"},\"organize\":{\"unverifiedBatch\":\"来源 {{locations}} 的挂载改名无法核验云端结果，整批未执行；须经官方核验通道（如 organize_library_dirs.py --pikpak-webdav）\",\"scopeNotDirectory\":\"整理路径必须是目录路径\",\"scopeTraversal\":\"整理路径不能包含上级目录跳转或空字符\",\"scopeNotAbsolute\":\"整理路径须为所选来源内的绝对目录路径，不能包含上级目录跳转\",\"scopeOutsideLocation\":\"整理路径不在所选来源内\",\"unverifiedRename\":\"来源 {{location}} 的挂载改名无法核验云端结果，须经官方核验通道\",\"smbSameRootOnly\":\"SMB 整理仅支持同一媒体根目录\",\"rowChanged\":\"数据库里这一行已经变了\"},\"desktopStartup\":{\"shortcutTimeout\":\"Windows 快捷方式操作超时（等待 {{seconds}} 秒），请稍后重试。\",\"shortcutNotSaved\":\"启动项未能保存，请检查当前用户的启动文件夹权限（PowerShell：{{reason}}）\",\"desktopShortcutForeign\":\"桌面快捷方式属于另一份 Peach 安装\",\"startupEntryForeign\":\"启动项属于另一份 Peach 安装\",\"optionsNotBoolean\":\"启动选项必须为开或关\",\"desktopShortcutUnsupported\":\"此系统未提供桌面快捷方式\",\"trayMissing\":\"未找到本机托盘入口\",\"platformUnsupported\":\"此系统未提供登录自启入口\"},\"folderRules\":{\"settingsInvalid\":\"用户设置格式不正确\",\"rulesInvalid\":\"目录规则格式不正确\",\"choosePurpose\":\"请选择目录用途\",\"scopeRequired\":\"目录范围与新文件设置须明确选择\",\"nameTooLong\":\"关联名称最多 200 个字符\",\"nameRequired\":\"请输入关联名称\",\"nameAmbiguous\":\"名称存在多个身份或不同写法，请使用资料页的规范名称\",\"settingsMissing\":\"当前用户设置不存在\",\"planChanged\":\"目录内容或归属已变化，请重新预览\"},\"diagnosticExports\":{\"chooseKind\":\"请选择诊断报告或刮削记录\",\"alreadyRunning\":\"已有诊断导出正在进行，请等待完成或取消\",\"jobChanged\":\"导出任务已变化，请刷新后重试\",\"jobNotFound\":\"导出任务未取得\",\"fileNotReady\":\"导出文件尚未就绪，请重新生成\"},\"migrations\":{\"unsupportedMigrations\":\"数据库包含当前程序不支持的迁移，请使用匹配版本或升级前备份\",\"checksumChanged\":\"已应用 migration {{version}} 的 checksum 已变化\"},\"followScheduler\":{\"autoRunOff\":\"自动运行没有开启\",\"feedWriterOnly\":\"订阅源拉取只在写入端可用\"},\"tasteBookmarks\":{\"tooLarge\":\"书签文件超过 64 MB\",\"missingRoots\":\"书签 JSON 缺少 Chromium roots\",\"invalidNode\":\"书签 JSON 含无效节点\",\"invalidFolder\":\"书签 JSON 含无效文件夹\",\"unsupportedFile\":\"请选择浏览器导出的 HTML 书签文件或 Chromium Bookmarks 文件\",\"unreadable\":\"书签文件未取得，请检查文件格式后重新导入\",\"browserBookmarksNotRead\":\"浏览器书签未取得，请检查资料目录或退出浏览器后重试\"},\"displayDimensionsRepair\":{\"notPrepared\":\"显示尺寸补测记录尚未准备\",\"ffprobeMissing\":\"显示尺寸补测未取得 ffprobe\",\"notMeasured\":\"显示尺寸未取得，保留原有测量\",\"changedDuringRepair\":\"补测期间影片或测量已变化，请重试\"},\"fanbox\":{\"emptyPostType\":\"FANBOX 正文类型不受支持：空\",\"unsupportedPostType\":\"FANBOX 正文类型不受支持：{{type}}\",\"missingBody\":\"FANBOX 公开正文缺少 body\"},\"storageExternalCache\":{\"remoteNeedsManualPath\":\"远程 CloudDrive 请手动填写 Peach 可访问的缓存映射目录\",\"tokenNeedsPermission\":\"自动读取需要 CloudDrive API 令牌的“查看系统设置”权限\",\"noCacheDirectory\":\"CloudDrive 未返回缓存目录，请手动填写\"},\"downloadsPikpakBrowser\":{\"browserMissing\":\"这台电脑上没有找到 Chrome 或 Edge，用不了浏览器登录。可以展开下方用账号密码登录\",\"proxyWithCredentials\":\"浏览器登录不支持带凭据的代理地址，请选择系统代理或无需认证的本机代理\"},\"taskResources\":{\"ownersUnavailable\":\"这轮任务的资源归属记录未取得\",\"ownersInvalid\":\"这轮任务的资源归属记录无效\"},\"genreDecisions\":{\"emptyGenre\":\"要收录的 genre 是空的\"},\"mediaProbe\":{\"strmIsoNotProbed\":\"STRM 和 ISO 不执行视频探测\"},\"platform\":{\"windowsDirectoryUnavailable\":\"未取得 Windows 系统目录\"},\"seedFollowup\":{\"digestMismatch\":\"种子内容与排队任务的摘要不一致，请重新派发\"},\"follow\":{\"internal\":\"{{detail}}\",\"historyEnd\":\"没有更多历史内容\"},\"followSecrets\":{\"missingFields\":\"{{provider}} 凭据缺少字段：{{fields}}\",\"invalidProvider\":\"provider 名称非法\",\"unreadable\":\"{{provider}} 凭据文件无法解析\",\"notObject\":\"{{provider}} 凭据文件必须是 JSON 对象\"},\"followGofile\":{\"notPremium\":\"Gofile 文件列表 API 需要 Premium 账户；token 有效，但当前账户套餐不支持此接口\",\"tokenRejected\":\"Gofile 拒绝了 API token\",\"httpStatus\":\"Gofile 返回 HTTP {{status}}\",\"listUnavailable\":\"Gofile 文件列表未取得\",\"requestFailed\":\"Gofile 请求失败\",\"responseTooLarge\":\"Gofile 响应超出大小上限\"},\"followAvatar\":{\"unsupportedProfile\":\"不支持这个社交资料\",\"litlinkHttpStatus\":\"lit.link 资料页返回 HTTP {{status}}\",\"litlinkNoAvatar\":\"lit.link 资料页没有本人头像\",\"xHttpStatus\":\"X 资料页返回 HTTP {{status}}\",\"xNoAvatar\":\"X 资料页没有本人头像\",\"patreonHttpStatus\":\"Patreon 资料返回 HTTP {{status}}\",\"patreonCreatorMissing\":\"Patreon 资料里没有这个创作者\",\"patreonNoTrustedAvatar\":\"Patreon 资料没有可信的头像地址\",\"unsupportedOfficialSource\":\"不支持这个官方头像来源\",\"fanboxProfileHttpStatus\":\"FANBOX 官方资料返回 HTTP {{status}}\",\"fanboxProfileMalformed\":\"FANBOX 官方资料格式不符\",\"fanboxProfileNoTrustedAvatar\":\"FANBOX 官方资料没有可信的头像地址\",\"fanboxPageHttpStatus\":\"FANBOX 官方页面返回 HTTP {{status}}\",\"fanboxPageNoProfile\":\"FANBOX 官方页面没有可用的创作者资料\",\"fanboxPageNoCreatorId\":\"FANBOX 官方页面没有可用的创作者 id\"},\"followDiscovery\":{\"creatorListMalformed\":\"{{provider}} 的创作者清单格式不符\",\"termRequired\":\"请先输入要查找的名字或 id\",\"termTooLong\":\"名字或 id 最长 {{limit}} 个字符\",\"termForbiddenCharacters\":\"名字或 id 里不能包含 / \\\\ ? # & < > 引号或控制字符\"},\"followSources\":{\"requestFailedAfterRetries\":\"{{provider}} 请求失败（已尝试 {{attempts}} 次）：{{detail}}\",\"requestFailed\":\"{{provider}} 请求失败：{{detail}}\",\"responseTooLarge\":\"{{provider}} 响应超出大小上限\",\"accessDenied\":\"{{provider}} 拒绝访问（HTTP {{status}}）：需要有效凭据，或站点已加机器人验证\",\"httpStatus\":\"{{provider}} 返回 HTTP {{status}}\",\"rateLimited\":\"{{provider}} 返回 HTTP 429：请求过于频繁，稍后再试\",\"rateLimitBody\":\"{{provider}} 触发频率限制：每 {{seconds}} 秒最多 {{count}} 次请求，请稍后再试\",\"notJson\":\"{{provider}} 返回的不是合法 JSON\",\"notJsonWithSnippet\":\"{{provider}} 返回的不是合法 JSON：{{snippet}}\",\"urlNotSupported\":\"{{provider}} 暂不支持从链接登记\",\"iwaraUrlShape\":\"Iwara 请粘贴作者主页，例如 https://www.iwara.tv/profile/username\",\"iwaraAccessDenied\":\"Iwara 拒绝访问（HTTP {{status}}）：登录凭据可能已过期，或站点要求浏览器验证，请核对来源与订阅设置\",\"iwaraNotFound\":\"Iwara 作者或视频未取得：可能已删除或需要有访问权的账号\",\"iwaraResponseMalformed\":\"Iwara 接口响应格式不符\",\"iwaraContentUnavailable\":\"Iwara 内容未取得：请确认账号有访问权并更新登录凭据\",\"iwaraRequestRejected\":\"Iwara 接口拒绝请求，请在来源页面核对内容状态\",\"iwaraRefInvalid\":\"Iwara 的 ref 必须是作者用户名\",\"iwaraNegativePage\":\"Iwara 页码不能小于 0\",\"iwaraProfileMalformed\":\"Iwara 作者资料格式不符\",\"iwaraUserIdUnavailable\":\"Iwara 作者 ID 未取得\",\"iwaraVideoListMalformed\":\"Iwara 视频列表格式不符\",\"iwaraVideoEntryNoId\":\"Iwara 视频条目缺少有效 ID\",\"iwaraVideoIdInvalid\":\"Iwara 视频 ID 无效\",\"iwaraFileUrlUnavailable\":\"Iwara 正片地址未取得，请打开来源页面核对访问权\",\"iwaraUntrustedFileUrl\":\"Iwara 返回了不受信任的文件接口地址\",\"iwaraFileNoExpiry\":\"Iwara 文件接口缺少有效期限\",\"iwaraFormatListMalformed\":\"Iwara 播放格式清单不符\",\"iwaraNoFormats\":\"Iwara 正片格式未取得\",\"kemonoUrlShape\":\"{{host}} 的链接要指向某个创作者，形如 https://{{host}}/fanbox/user/30917150\",\"kemonoUnknownProvider\":\"未知的 kemono 系来源：{{provider}}\",\"kemonoRefInvalid\":\"{{provider}} 的 ref 必须形如 `service/user_id`，收到：{{ref}}\",\"postListMalformed\":\"{{provider}} 的帖子列表格式不符\",\"rule34videoUrlShape\":\"rule34video 的链接要指向作者页，形如 https://rule34video.com/models/lazyprocrastinator/\",\"rule34videoRefInvalid\":\"rule34video 的 ref 必须是作者 slug，收到：{{ref}}\",\"rule34videoNoWorks\":\"rule34video 创作者页没有解析出任何作品：页面结构可能已变，或该 slug 不存在\",\"rule34xxxUrlShape\":\"rule34.xxx 的链接要带标签，形如 https://rule34.xxx/index.php?page=post&s=list&tags=lazyprocrastinator\",\"rule34xxxCredentialsRequired\":\"rule34xxx 需要 user_id 与 api_key；请把它们写进 peach-data/secrets/follow/rule34xxx.json\",\"rule34xxxCredentialsRejected\":\"rule34xxx 拒绝了 user_id/api_key\",\"rule34xxxRefInvalid\":\"rule34xxx 的 ref 必须是单个标签，收到：{{ref}}\",\"rule34xxxAutocompleteMalformed\":\"rule34xxx 的标签补全格式不符\",\"pahealUrlShape\":\"rule34.paheal 的链接要带搜索标签，形如 https://rule34.paheal.net/post/view/7428820#search=InitialA\",\"pahealRefInvalid\":\"rule34.paheal 的 ref 必须是单个标签，收到：{{ref}}\",\"pahealNoWorks\":\"rule34.paheal 标签页没有解析出任何作品\",\"xenforoNoToken\":\"{{provider}} 搜索表单里没有 _xfToken：cookie 可能已失效\",\"f95UrlShape\":\"f95zone 的链接要指向一个线程，形如 https://f95zone.to/threads/xxx.50685/\",\"f95RefInvalid\":\"f95zone 的 ref 必须是线程 id，收到：{{ref}}\",\"f95NoReplies\":\"f95zone 线程页没有解析出任何回复：可能需要登录，或页面结构已变\",\"f95UnknownCategory\":\"未知的 f95zone 分类：{{category}}\",\"f95SearchNeedsCookie\":\"f95zone 站内搜索需要登录 cookie；请把它写进 peach-data/secrets/follow/f95zone.json\",\"f95ProfileNeedsCookie\":\"读 f95zone 首楼的作者主页链接需要登录 cookie；请把它写进 peach-data/secrets/follow/f95zone.json\",\"fanboxUrlShape\":\"FANBOX 的链接要指向创作者主页，形如 https://creator.fanbox.cc/\",\"fanboxRefInvalid\":\"fanbox 的 ref 必须是创作者 id，收到：{{ref}}\",\"fanboxPostListMalformed\":\"fanbox 返回的帖子列表格式不符\",\"fanboxPageListNotModified\":\"fanbox 历史页清单意外返回 304\",\"fanboxPageListMalformed\":\"fanbox 的历史页清单格式不符\",\"fanboxRequestFailed\":\"fanbox 请求失败\",\"fanboxPostError\":\"fanbox 帖子详情返回错误：{{error}}\",\"fanboxPostMalformed\":\"fanbox 帖子详情格式不符\",\"fanboxPostNotPublic\":\"fanbox 帖子详情不是公开免费正文\",\"subscribestarUrlShape\":\"SubscribeStar 的链接要指向创作者主页，形如 https://subscribestar.adult/creator\",\"subscribestarRefInvalid\":\"subscribestar 的 ref 必须形如 subscribestar.adult/creator\",\"subscribestarNoBackfill\":\"SubscribeStar 官方来源暂不支持向前翻页\",\"pageNotUtf8\":\"{{provider}} 返回的页面不是 UTF-8\",\"patreonUrlShape\":\"Patreon 的链接要指向创作者主页，形如 https://patreon.com/cw/creator\",\"patreonRefInvalid\":\"patreon 的 ref 必须是创作者短名，收到：{{ref}}\",\"patreonNoBackfill\":\"Patreon 官方来源暂不支持向前翻页\",\"simpcityUrlShape\":\"simpcity 的链接要指向一个线程，形如 https://simpcity.cr/threads/xxx.21229/\",\"simpcityNeedsCookie\":\"simpcity 需要登录 cookie：站点不让游客读帖。登录后把浏览器里 simpcity.cr 的整条 Cookie 请求头写进凭据文件的 cookie 字段。\",\"simpcityAccessDenied\":\"simpcity 拒绝访问（HTTP 403）：站点不让游客读帖，cookie 可能已过期或不完整，请重新登录后更新凭据文件\",\"simpcityRefInvalid\":\"simpcity 的 ref 必须是线程 id，收到：{{ref}}\",\"simpcityNoPosts\":\"simpcity 线程页没有解析出任何楼层：页面结构可能已变\",\"simpcityCookieNotRecognized\":\"simpcity 没有认出这份 cookie（页面仍是游客态）：请重新登录后复制整条 Cookie 请求头\",\"urlRequired\":\"请先粘贴一条来源链接\",\"urlInvalid\":\"这不是一条合法链接\",\"urlSchemeUnsupported\":\"只接受 http(s) 链接\",\"urlHasCredentials\":\"链接里不能带账号密码\",\"hostUnknown\":\"不认识 {{host}}。当前支持 {{hosts}}。\",\"unknownProvider\":\"未知的追更来源：{{provider}}\"},\"mp4repair\":{\"sttsLengthMismatch\":\"stts 长度和声明的条目数对不上\",\"probeIdle\":\"ffprobe 连续 {{seconds}} 秒没有解码输出\",\"probeIncomplete\":\"ffprobe 没跑完：{{error}}\",\"probeExitCode\":\"ffprobe 退出码 {{code}}\",\"duplicateDts\":\"dts 有重复，认不出哪一帧是哪一帧\",\"frameWithoutTimestamp\":\"有帧没有时间戳\",\"timestampNotInStts\":\"解码器报的时间戳不在 stts 里\",\"frameOutputTwice\":\"同一帧被输出了两次\",\"frameCountMismatch\":\"解码出 {{decoded}} 帧，样本表里有 {{samples}} 个\",\"trackDurationUnknown\":\"算不出轨道时长\",\"zeroTimescale\":\"媒体时间刻度是 0\",\"offsetNeedsCo64\":\"偏移超出 32 位，这个片源要 co64 才修得了\",\"missingMoovOrMdat\":\"顶层缺 moov 或 mdat\",\"needsSingleMoovAndMdat\":\"顶层必须各有一个 moov 和 mdat\",\"moovTooLargeOrMdatEmpty\":\"moov 太大或 mdat 是空的\",\"leadingIndexTooLarge\":\"媒体前的索引段太大\",\"boxesAfterMdat\":\"mdat 后面还有盒子，这个布局还没支持\",\"trailingIndexTooLarge\":\"媒体后的索引段太大\",\"videoSampleTableMissing\":\"找不到视频轨的样本表\",\"cttsPresent\":\"这个片源已经有 ctts\",\"videoSttsMissing\":\"视频轨没有 stts\",\"nothingToRepair\":\"显示顺序本来就等于解码顺序，没有要修的\",\"editStartAmbiguous\":\"尾部索引的编辑起点无法区分预卷与裁剪\",\"rebuiltHeaderLengthMismatch\":\"重建后的头长度对不上\",\"legacyTimetableVersion\":\"旧边车的时间表版本无效\",\"legacyTimetableLength\":\"旧边车的时间表长度不符\",\"legacySampleCount\":\"旧边车的样本数不符\",\"legacyShiftIncomplete\":\"旧边车的整体平移量不完整\",\"legacyNoMoov\":\"旧边车没有 moov\",\"legacyNoTimetable\":\"旧边车缺少修复时间表\",\"legacyEditListInvalid\":\"旧边车的编辑列表无效\",\"legacyHeaderLength\":\"旧边车的重建头长度不符\",\"headerNotRepaired\":\"播放文件头未能修复\"},\"avatarOnline\":{\"notThisCreator\":\"这张备选图片不属于当前创作者\",\"imageNotFound\":\"这张图未取得，请稍后重试\",\"imageOverLimit\":\"图片超过大小上限\"},\"avatarPicker\":{\"coverChanged\":\"这张封面刚换过，返回备选图片重新框一次\",\"codeUnrecognized\":\"认不出这个番号\",\"codeCoverUnrecognized\":\"这个番号的封面不是一张能识别的图片\",\"addressUnusable\":\"这个地址未取得可用图片：{{reason}}\",\"notCached\":\"这张图不在本机缓存里了\",\"fetchFailed\":\"取不到这张图：{{error}}\",\"fetchNoResponse\":\"取不到这张图：无响应\",\"fetchHttpStatus\":\"取不到这张图：HTTP {{status}}\",\"imageOver16Mib\":\"图片超过 16 MiB，请缩小后重新选择\",\"convertedOver16Mib\":\"图片转换后超过 16 MiB，请缩小后重新选择\",\"imageTooLarge\":\"图太大了\",\"imageIncomplete\":\"图片无法完整读取，请重新选择图片\",\"artworkUnavailable\":\"这一次取不到作品画面\",\"choiceUnrecognized\":\"无法识别这张备选图片\",\"assetNotOwned\":\"这部作品不在这个人名下\",\"assetCoverNotLocal\":\"这部作品的封面还没有落在本机\",\"assetCellNotLocal\":\"这部作品的第 {{cell}} 格还没有落在本机\",\"assetCoverUnreadable\":\"读不出这部作品的封面\",\"assetCellUnreadable\":\"读不出这部作品的第 {{cell}} 格\",\"onlineUnavailable\":\"未取得在线备选头像\",\"codeCoverNotFetched\":\"这个番号的封面还没有取过\",\"addressNotFetched\":\"这个地址的图还没有取过\",\"notInIndex\":\"当前索引中没有这张备选图片\",\"offlineNotDownloaded\":\"这张图还没下载过，而这一次不允许联网\",\"invalidCropBox\":\"框选的区域不成立\",\"cropFailed\":\"这一块裁不出来\"},\"browserTransport\":{\"notStarted\":\"浏览器没有启动：{{error}}\",\"debugPortNotConnected\":\"浏览器的调试口没有接上：{{error}}\",\"exitedAtStart\":\"浏览器启动后立即退出（{{code}}）\",\"debugPortMissing\":\"浏览器没有写出调试口\"},\"downloadsClouddrive\":{\"addressEmpty\":\"CloudDrive2 地址没填\",\"noLocalAnswer\":\"没有填 CloudDrive2 地址，本机 {{tried}} 都没有应答。确认 CloudDrive2 已启动，或在地址栏填上它的实际地址\",\"unreachable\":\"{{action}}时连不上 CloudDrive2：{{details}}\",\"tokenRejected\":\"CloudDrive2 拒绝了这个 API 令牌（{{action}}）：{{details}}\",\"pathNotFound\":\"{{action}}：CloudDrive2 里没有这个路径\",\"callFailed\":\"{{action}}失败：{{details}}\",\"tokenMissing\":\"还没有填 CloudDrive2 的 API 令牌\",\"folderMissing\":\"CloudDrive2 里没有 {{path}} 这个文件夹\",\"outsideTokenRoot\":\"CloudDrive2 令牌只能访问 {{root}}，{{path}} 不在里面；目标目录要放在它下面\",\"folderNotCreated\":\"CloudDrive2 没有新建 {{path}}：{{reason}}\",\"folderNotCreatedNoReason\":\"CloudDrive2 没有新建 {{path}}：没有给出原因\",\"cancelRefused\":\"CloudDrive2 没有取消这个任务：{{reason}}\",\"addressMissing\":\"还没有填 CloudDrive2 地址，先在设置页「检查」探测本机端口后保存\",\"offlineUnsupported\":\"{{target}} 所在的网盘不支持离线下载\",\"quotaUsedUp\":\"云下载配额已用完（{{used}}/{{total}}）\",\"cancelUnsupported\":\"这个网盘不支持从 Peach 取消云下载，请到网盘中处理\",\"offlineFailed\":\"远端拒绝了这个任务：115 报告离线失败，多半是资源无人做种或被拒\"},\"routesMedia\":{\"imageTimedOut\":\"这张图未取得：请求超时\",\"coverAddressUnusable\":\"封面地址不可用\",\"avatarSourcesFailed\":\"{{reasons}}\",\"onlineImageNotFound\":\"在线图片未取得\",\"missingEntityId\":\"缺少实体 id\",\"mibNotJav\":\"韩国 MIB 不适用 JAV 封面来源\",\"codeCoverNotFound\":\"官方渠道没有这个番号的封面\",\"codeCoverUnavailable\":\"取不到这个番号的封面：{{error}}\",\"codeCoverTimedOut\":\"{{seconds}} 秒内没取到这个番号的封面，稍后再试\",\"sourcePaused\":\"{{reason}}\",\"sourceConnectionFailed\":\"来源连接失败，请检查来源连接设置\",\"avatarSourceUnavailable\":\"头像来源暂不可用\"},\"webDownloads\":{\"credentialsUnreadable\":\"本机凭据文件读不出来，请在设置页重新填写：{{error}}\",\"unknownChannel\":\"不认识的云下载渠道：{{key}}\"},\"metadata\":{\"relayed\":\"{{detail}}\",\"authRequired\":\"{{source}} 需要登录或已被拒绝：{{reason}}\"},\"javCoverFetch\":{\"officialNoImage\":\"官方封面地址都没有取到图片\",\"officialTooSmall\":\"官方封面只有缩略图或占位图\",\"placeholder\":\"来源给的是「准备中」占位图\",\"officialPlaceholderOnly\":\"官方封面地址只回「准备中」占位图：未发售的新作是官方还没出图，旧作多半已从官方下架\",\"mibNotJav\":\"韩国 MIB 不适用 JAV 封面来源\",\"noCandidates\":\"所有渠道都没有候选\",\"hostsUnreachable\":\"官方图片主机都连不上\",\"deadline\":\"动作预算已用尽\",\"dmmFailed\":\"DMM：{{error}}\",\"coolingDown\":\"封面来源正在冷却，请稍后重试；已有图片保留\",\"catalogUnfinished\":\"官方目录查询未完成，尚未取得封面候选\",\"allAnimated\":\"官方候选都是动图\",\"downloadsFailed\":\"可用候选完整下载都失败\",\"sizeChanged\":\"尺寸变化：日志 {{expectedWidth}}x{{expectedHeight}}，当前 {{width}}x{{height}}\",\"stoppedEarly\":\"提前收工，退出码 {{exitCode}}\"},\"communityCatalog\":{\"animatedOrSmall\":\"社区来源给的封面都是动图或太小\",\"animatedOrSmallPartlyMissed\":\"社区来源给的封面都是动图或太小；另有 {{count}} 张封面没下载到\",\"downloadFailed\":\"社区来源的封面下载失败\",\"mismatch\":\"{{origins}} 给的封面不是同一张图，无法互相印证\",\"mismatchPartlyMissed\":\"{{origins}} 给的封面不是同一张图，无法互相印证；另有 {{count}} 张封面没下载到\",\"noUnwatermarked\":\"未取得无 JavDB 水印的封面\",\"noUnwatermarkedPartlyMissed\":\"未取得无 JavDB 水印的封面；另有 {{count}} 张封面没下载到\",\"noCovers\":\"社区来源没有这部片的封面\"},\"javOfficialPreview\":{\"dmmUnavailable\":\"DMM 视频预览未取得，请稍后重试\",\"dmmUnrecognized\":\"DMM 给出的视频预览地址无法识别（{{host}}），重试不会好转\",\"javdbUnavailable\":\"JavDB 视频预览未取得，请稍后重试\",\"officialUnavailable\":\"官方视频预览未取得，请稍后重试\"},\"avbase\":{\"unrecognized\":\"AVBase 页面结构未识别，可能在验证访问\",\"notFound\":\"AVBase 没有这个番号\"},\"dmm\":{\"unrecognizedCode\":\"认不出可以问 DMM 的番号\",\"notFound\":\"DMM 没有这个番号\",\"notWorkJson\":\"DMM 返回的不是作品 JSON\",\"notListJson\":\"DMM 返回的不是片单 JSON\",\"refused\":\"DMM 拒绝了这条查询\",\"refusedWithMessage\":\"DMM 拒绝了这条查询：{{message}}\"},\"base\":{\"codeMismatch\":\"来源返回的番号不匹配\",\"itemNotListed\":\"{{label}} 上没有这个商品\",\"cloudflareUpdateCookie\":\"{{label}} 要求 Cloudflare 验证，请在采集设置里更新 Cookie\"},\"r18dev\":{\"notWorkJson\":\"r18.dev 返回的不是作品 JSON\"},\"fc2\":{\"unrecognizedCode\":\"这个番号认不出 FC2 商品号\"},\"fc2ppvdb\":{\"ageGate\":\"{{label}} 送到了年齢確認页，浏览器没有点过去\"},\"javten\":{\"translatedPage\":\"{{label}} 回的是译文页，只收日文原页\"},\"javbus\":{\"notFound\":\"JavBus 没有这个番号\",\"ageGate\":\"JavBus 回的不是作品页，多半是年龄确认页：到采集设置给 JavBus 贴上浏览器里的 Cookie\"},\"javdb\":{\"notFound\":\"javdb 没有这个番号\",\"loginRequired\":\"javdb 要求登录\",\"identityAmbiguous\":\"javdb 同番号对应多个作品，请核对来源身份：{{identities}}\",\"detailCodeMismatch\":\"javdb 详情页的番号与搜索结果不一致\",\"budgetExceeded\":\"javdb 作品资料在本次预算内未取得\"},\"onepondo\":{\"unrecognizedCode\":\"这个番号不是{{label}}的写法\",\"notFound\":\"{{label}}站上没有这部片\",\"notWorkJson\":\"{{label}}返回的不是作品 JSON\",\"movieIdMismatch\":\"{{label}}回的作品号对不上这个番号\"},\"seesaa\":{\"notInSearch\":\"Wiki 搜索范围内未取得精确作品表格行\",\"notInEntries\":\"Wiki 搜索范围内未取得精确番号的作品条目\",\"conflictingRows\":\"Wiki 精确番号存在冲突行，需复核原页\",\"budgetStopped\":\"Wiki 本批请求已停止或达到限额\",\"networkFailed\":\"Wiki 网络请求未取得\",\"httpFailed\":\"Wiki HTTP 请求未取得\",\"pageTooLarge\":\"Wiki 页面超过读取上限\",\"redirectUnverified\":\"Wiki 重定向页面未取得身份验证\",\"botCheckFailed\":\"Wiki 机器人验证未取得\"},\"metadataAmane\":{\"refused\":\"{{message}}（{{reason}}）\",\"refusedWithStatus\":\"{{message}}（{{reason}}，HTTP {{status}}）\",\"notFound\":\"{{label}} 上没有这个番号（{{reason}}）\",\"unavailable\":\"{{label}} 未取得资料（{{reason}}）\",\"unavailableWithStatus\":\"{{label}} 未取得资料（{{reason}}，HTTP {{status}}）\",\"unavailableDetail\":\"{{label}} 未取得资料（{{reason}}）：{{detail}}\",\"unavailableWithStatusDetail\":\"{{label}} 未取得资料（{{reason}}，HTTP {{status}}）：{{detail}}\",\"runtimeUnavailable\":\"amane 运行环境未取得\",\"packagedRuntimeProblem\":\"安装包中的采集工具缺失或版本不匹配，请重新安装 Peach\",\"bridgeMissing\":\"amane 桥未安装：在「来源和凭证」页重建，或放到 {{python}}\",\"bridgeScriptMissing\":\"amane 桥脚本缺失：{{path}}\",\"stdioDecode\":\"amane 桥编码错误（bridge_stdio_decode，{{code}}，{{sites}}，runtime={{runtime}}，expected=utf-8，bytes={{bytes}}，offset={{start}}:{{end}}，sha256={{sha256}}）\",\"bridgeTimeout\":\"amane 桥查询超时\",\"bridgeStartFailed\":\"无法启动 amane 桥：{{error}}\",\"bridgeNotJson\":\"amane 桥返回了非 JSON 输出：{{detail}}\",\"bridgeFailed\":\"amane 桥查询失败（exit {{exitCode}}）\",\"dateIdentityUnconfirmed\":\"无法确认 {{label}} 返回的日期式番号 {{code}} 与本地作品相同。请核对番号和厂牌。\",\"productMismatch\":\"{{label}} 返回的商品不是 {{code}}：content_id={{contentId}}\",\"preparing\":\"amane 运行环境正在准备，请稍后重试\",\"installDirUnwritable\":\"amane 安装目录无法读写：{{error}}\",\"bundleFileMissing\":\"安装包里缺少 amane 桥的文件：{{path}}；重新安装 Peach 后可用\",\"manifestUnreadable\":\"amane 桥的清单读不出来：{{error}}\",\"uvMissing\":\"未找到 uv，请先安装 uv 再重建 amane 桥\",\"rebuildTimeout\":\"重建 amane 桥超过 {{timeout}} 秒未完成\",\"uvStartFailed\":\"无法启动 uv：{{error}}\",\"uvSyncFailed\":\"uv sync 失败（exit {{exitCode}}）：{{detail}}\",\"installIncomplete\":\"amane 安装未完成：运行环境中没有可用的包元数据\",\"selfCheckFailed\":\"amane 运行环境自检失败，请在来源和凭证中重新安装\",\"selfCheckUnfinished\":\"amane 运行环境自检未完成，请在来源和凭证中重试\"},\"performerAliasFollowup\":{\"coolingDown\":\"来源正在冷却\",\"requestsUsedUp\":\"这一条的请求数用完了\",\"networkFailed\":\"网络请求失败：{{type}}\",\"rateLimited\":\"来源限流（429）\",\"refused\":\"来源拒绝访问或要求机器人验证\",\"pageMissing\":\"站上没有这一页\"},\"settingsFile\":{\"locatorUnreadable\":\"无法读取数据目录位置：{{locator}}：{{error}}\",\"locatorInvalid\":\"数据目录位置无效或循环：{{locator}}\",\"locatorTooDeep\":\"数据目录位置的跳转次数超过八次\",\"unreadable\":\"设置文件读不出来：{{path}}：{{error}}\",\"notUtf8\":\"设置文件读不出来：{{path}}：不是 UTF-8 编码（{{error}}）\",\"tomlSyntax\":\"设置文件读不出来：{{path}}：TOML 语法错误：{{error}}\",\"notTable\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是一个表（[{{key}}]）\",\"notString\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是字符串\",\"notInteger\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是整数\",\"notNumber\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是数字\",\"notBoolean\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是 true 或 false\",\"notStringOrArray\":\"设置文件读不出来：{{path}}：`{{key}}` 必须是字符串，或者字符串数组\",\"emptyArrayItem\":\"设置文件读不出来：{{path}}：`{{key}}` 的数组里不能有空串\",\"duplicatePaths\":\"设置文件读不出来：{{path}}：`{{key}}` 的数组里有重复的路径\",\"unknownDirectories\":\"设置文件读不出来：{{path}}：`directories` 里有不认识的键：{{keys}}\",\"driveLetterKeys\":\"设置文件读不出来：{{path}}：`[media]` 下不再接受盘符键：{{keys}}。改写成 `[media.mounts] <location-id> = <本机路径>`，ID 取 `[media.locations]` 中已配置的来源键，路径填写该来源的本机媒体目录，例如 `local = '/mnt/media'`\",\"locationsWithoutPrefix\":\"设置文件读不出来：{{path}}：`[media.locations]` 中这些媒体来源没有配置目录前缀：{{keys}}\",\"undeclaredMounts\":\"设置文件读不出来：{{path}}：`[media.mounts]` 里有没在 `[media.locations]` 声明过的来源：{{keys}}\",\"mountCountMismatch\":\"设置文件读不出来：{{path}}：`[media.mounts] {{key}}` 配置了 {{mounts}} 个媒体目录，但 `[media.locations] {{key}}` 配置了 {{prefixes}} 个数据库路径前缀；两边按顺序一一对应，要么数目相同，要么整项留空\",\"costInvalid\":\"设置文件读不出来：{{path}}：`[media.costs]` 只接受 free 或 metered\",\"identityInvalid\":\"设置文件读不出来：{{path}}：媒体库身份配置无效：{{error}}\",\"identityInvalidOnSave\":\"媒体库身份配置无效：{{error}}\",\"fileExists\":\"设置文件已存在，加 --force 才覆盖：{{path}}\"},\"scan\":{\"pathConflict\":\"同一规范路径有多条文件记录（记录 {{ids}}）：{{path}}；已保留全部记录，请复核；其他文件继续处理\",\"unknownSource\":\"✗ 未声明的来源 {{location}}；[media.locations] 里已知：{{known}}\",\"unknownSourceNoneDeclared\":\"✗ 未声明的来源 {{location}}；[media.locations] 里已知：（设置文件里一个都没有）\",\"rootBelongsElsewhere\":\"✗ 扫描目录与媒体来源不一致：{{location}} 的数据库路径前缀是 {{prefixes}}，但要扫的是 {{root}}（该目录属于 {{actual}}）\",\"rootOutsideMedia\":\"✗ 扫描目录与媒体来源不一致：{{location}} 的数据库路径前缀是 {{prefixes}}，但要扫的是 {{root}}（不在任何已配置的媒体目录下）\",\"noMounts\":\"✗ 媒体来源 {{location}} 未配置本机目录，无法转换 {{path}} 的路径；请先在 [media.mounts] 中配置媒体目录\",\"outsideMounts\":\"✗ {{path}} 不在来源 {{location}} 的挂载点 {{mounts}} 之下\",\"smbNotSaved\":\"SMB 目录尚未保存到媒体库配置\",\"prefixWithoutMount\":\"✗ 媒体来源 {{location}} 的第 {{index}} 个数据库路径前缀没有对应的本机目录；请先在 [media.mounts] 中按相同顺序配置媒体目录\",\"checkpointMismatch\":\"扫描目录与保存的断点不一致，请核对挂载设置\",\"rootUnreadable\":\"✗ 无法列出扫描目录 {{root}}（{{error}}）；本次没有扫描，也没有文件被算作已消失\"},\"faceDetect\":{\"faceModelMissing\":\"缺少人脸模型：{{path}}\",\"faceModelFetchFailed\":\"取人脸模型失败：{{error}}\",\"faceModelChecksum\":\"人脸模型校验不符：期望 {{expected}}，实际 {{actual}}\",\"matchModelMissing\":\"缺少人脸比对模型：{{path}}\",\"matchModelFetchFailed\":\"取人脸比对模型失败：{{error}}\",\"matchModelChecksum\":\"人脸比对模型校验不符：期望 {{expected}}，实际 {{actual}}\",\"detectorUnsupported\":\"当前 OpenCV 没有 FaceDetectorYN；需要 4.5.4 以上\"},\"faceMatch\":{\"recognizerUnsupported\":\"当前 OpenCV 没有 FaceRecognizerSF；需要 4.5.4 以上\"},\"taskRetry\":{\"relayed\":\"{{message}}\"},\"catalogRules\":{\"codePatternsNotList\":\"番号识别规则要写成一组正则表达式\",\"codePatternsTooMany\":\"番号识别规则最多 {{limit}} 条\",\"codePatternTooLong\":\"第 {{index}} 条规则超过 {{limit}} 个字符\",\"codePatternInvalid\":\"第 {{index}} 条规则不是有效的正则表达式：{{error}}\"},\"reviewCsv\":{\"readFailed\":\"复核 CSV 读取失败：{{path}}，第 {{line}} 行：{{error}}\"},\"mediaIo\":{\"deadlinePassed\":\"媒体读取已超过期限\",\"readTimedOut\":\"读取媒体目录或配套文件超时，已跳过，可重试\",\"readerFailed\":\"媒体读取进程未完成\"},\"webStats\":{\"tasteNotFound\":\"口味分析未取得\",\"tasteReadStopped\":\"口味读取已停止\"},\"webBatch\":{\"changedDuringQuarantine\":\"文件在隔离备份期间发生变化\",\"pathUnmapped\":\"媒体路径未映射到可访问的挂载目录\",\"storageOffline\":\"媒体来源未挂载或不可读取\",\"purgingCannotRestore\":\"正在永久删除的条目不能还原\"},\"webFeeds\":{\"checkStopped\":\"订阅检查已停止\"},\"webFollow\":{\"checkStopped\":\"关注检查已停止\",\"resolveStopped\":\"关注来源查找已停止\"},\"webLibraryProcessing\":{\"recoveryFailed\":\"任务未能自动恢复：{{reason}}\",\"recoveryFailedRestart\":\"任务未能自动恢复：请重新发起任务\"},\"webLinks\":{\"checkStopped\":\"链接检查已停止\",\"pruneStopped\":\"链接清理已停止\"},\"webMediaRepair\":{\"repairStopped\":\"媒体修复已停止\",\"scanStopped\":\"媒体检查已停止\"},\"webOrganize\":{\"rollbackStopped\":\"整理回滚已停止\",\"stopped\":\"整理已停止\"},\"webResourceSync\":{\"cacheCleanupStopped\":\"缓存清理已停止\",\"cleanupStopped\":\"资源清理已停止\",\"scanStopped\":\"资源检查已停止\"},\"webScraping\":{\"candidateChecksFailed\":\"候选封面未通过检查。\",\"downloadFailed\":\"候选封面完整下载或图片校验失败，未取得可保存的图片。\",\"noCoverCandidates\":\"来源没有返回这个番号的封面候选，无法判断是否有高清版。\",\"sourceAccessDenied\":\"来源拒绝访问（HTTP {{status}}），请检查登录或来源验证状态。\",\"sourceConnectionFailed\":\"来源连接失败，未能完成封面比较；请检查来源连接设置。\",\"sourceServerError\":\"来源服务异常（HTTP 5xx），请稍后重试。\",\"unusableCandidate\":\"候选封面未通过检查：图片未取得、无法解码或宽度不足 700px。\"},\"webWants\":{\"scrapeStopped\":\"想要资料任务已停止\",\"searchStopped\":\"想要查找资源任务已停止\"},\"webFolders\":{\"rulesChanged\":\"目录规则已变化，请重新打开设置\"},\"webTasks\":{\"runMissing\":\"没有第 {{run_id}} 轮任务\"},\"previews\":{\"snapshotUnavailable\":\"预览帧文件缺失\",\"snapshotChanged\":\"预览帧在生成预览图时有变化，请重试\",\"avatarFailed\":\"头像生成失败\",\"snapshotTooDark\":\"预览帧太暗，生成不了头像\",\"avatarSnapshotChanged\":\"预览帧在生成头像时有变化，请重试\",\"emptyStudio\":\"厂牌名为空\",\"logoUnavailable\":\"这个厂牌没有标识图\",\"invalidEntityKind\":\"实体类型无效\",\"entityImageUnavailable\":\"没有缓存的资料图片\",\"ffmpegUnavailable\":\"没找到 FFmpeg\",\"ffmpegFailed\":\"生成预览图失败\",\"photoChanged\":\"图片在生成缩略图时有变化，请重试\",\"photoThumbnailFailed\":\"图片缩略图生成失败\"},\"metadataPerformerProfiles\":{\"avatarUnfetched\":\"{{name}} 的头像未取得：{{reason}}\"},\"cli\":{\"processingIncomplete\":\"资料处理未完成\"},\"jobRecovery\":{\"unreadable\":\"任务恢复记录无法读取，请重新发起任务。\"},\"nasDirectories\":{\"invalidOrder\":\"目录排序、搜索或每页条数无效。\",\"invalidPurpose\":\"请选择媒体目录或数据目录\",\"invalidOffset\":\"目录分页位置无效，请重新读取目录\",\"outsideRoots\":\"只能浏览已配置的媒体挂载目录；新挂载路径可在媒体目录输入框中填写\",\"timedOut\":\"媒体目录读取超时，请稍后重试或手动填写路径\",\"unreadable\":\"媒体目录不可读取，请检查挂载与目录权限\"},\"followBackfill\":{\"credentialMissing\":\"先在关注来源里填好 rule34.xxx 的 API 凭据\",\"running\":\"正在补填，请等这一次做完\"},\"downloadsQbittorrent\":{\"addressMissing\":\"还没有填写 qBittorrent 地址\",\"credentialsMissing\":\"还没有填写 qBittorrent 用户名和密码\",\"unreachable\":\"{{action}}时连接 qBittorrent 失败：{{details}}\",\"forbidden\":\"{{action}}失败：qBittorrent 拒绝请求，请检查登录状态\",\"apiNotFound\":\"{{action}}失败：qBittorrent Web API 不存在，请确认地址和端口\",\"serverError\":\"{{action}}失败：qBittorrent 返回 HTTP {{status}}\",\"rejected\":\"{{action}}失败：HTTP {{status}} {{details}}\",\"badJson\":\"{{action}}失败：qBittorrent 返回了无法解析的数据\",\"loginFailed\":\"qBittorrent 登录失败，请检查用户名和密码\",\"addRejected\":\"qBittorrent 没有接受这个磁力，请检查资源或下载目录权限\",\"cancelNoInfohash\":\"这个任务没有 infohash，无法取消\",\"taskFailed\":\"qBittorrent 报告任务失败（{{state}}）\"}}"),
 	jobMessage: {
 		tasteHistory: {
@@ -33456,6 +33550,11 @@ var Qh = [
 	},
 	"/settings/ai_filename_guess/review": {
 		title: R("settings:aiFilenameReview.title"),
+		section: "configuration",
+		refresh: "reopen"
+	},
+	"/settings/ai_filename_guess/pending": {
+		title: R("settings:aiFilenameBatch.title"),
 		section: "configuration",
 		refresh: "reopen"
 	},
@@ -59900,7 +59999,8 @@ var RR = {
 	"/quality-goals": R("manage:managePages.qualityGoals"),
 	"/sources": R("manage:managePages.sources"),
 	[kh]: R("manage:managePages.repairs"),
-	"/settings/ai_filename_guess/review": R("settings:aiFilenameReview.title")
+	"/settings/ai_filename_guess/review": R("settings:aiFilenameReview.title"),
+	"/settings/ai_filename_guess/pending": R("settings:aiFilenameBatch.title")
 }, Ebe = {
 	key: "cleanup",
 	label: R("manage:managePages.libraryTools"),
@@ -59912,6 +60012,11 @@ var RR = {
 		href: "/settings/maintenance"
 	},
 	"/settings/ai_filename_guess/review": {
+		key: "configuration",
+		label: R("navigation:configurationSections.aiFilenameGuess"),
+		href: "/settings/ai_filename_guess"
+	},
+	"/settings/ai_filename_guess/pending": {
 		key: "configuration",
 		label: R("navigation:configurationSections.aiFilenameGuess"),
 		href: "/settings/ai_filename_guess"
@@ -87073,7 +87178,7 @@ var $Ne = class extends z.Component {
 		return this.state.failed ? null : this.props.children;
 	}
 }, ePe = (0, z.memo)(function({ entry: e, actions: t, go: n }) {
-	return l4e(e.path) ? (0, Sr.createPortal)(f4e(e.path, e.props, t, n), e.host, String(e.revision)) : null;
+	return u4e(e.path) ? (0, Sr.createPortal)(p4e(e.path, e.props, t, n), e.host, String(e.revision)) : null;
 });
 function tPe({ children: e }) {
 	let t = Zm();
@@ -87087,7 +87192,7 @@ function tPe({ children: e }) {
 					path: e,
 					element: t.element
 				}, e)),
-				Object.entries($2e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				Object.entries(e4e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: t.element
 				}, e)),
@@ -87103,11 +87208,11 @@ function tPe({ children: e }) {
 					path: e,
 					element: t.element
 				}, e)),
-				c4e.map((e) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				l4e.map((e) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: u5["/"].element
 				}, e)),
-				Object.entries(e4e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				Object.entries(t4e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: t.element
 				}, e)),
@@ -113990,13 +114095,13 @@ async function e5(e, t) {
 	if (n.status === "rejected") throw n.reason;
 }
 var R2e = $8(() => import("./peach-app.jav-page-k1d23u1S.js")), z2e = $8(() => import("./peach-app.stats-page-CHxqY2rd.js")), B2e = $8(() => import("./peach-app.taste-page-CCqfmwcJ.js")), V2e = $8(() => import("./peach-app.photo-filter-page-BAK_WZod.js")), H2e = $8(() => import("./peach-app.review-page-uc0qP-z5.js")), t5 = $8(() => import("./peach-app.data-cleanup-page-BwCetk-T.js")), U2e = $8(() => import("./peach-app.duplicates-page-C_I5gA1f.js")), W2e = $8(() => import("./peach-app.quality-goals-page-CCNdtSmK.js")), G2e = $8(() => import("./peach-app.scraping-page-gPftYUtN.js")), K2e = $8(async () => {
-	let [{ ConfigurationPage: e }, { DiagnosticsPage: t }] = await Promise.all([import("./peach-app.configuration-page-C5knM3D8.js"), import("./peach-app.diagnostics-page-CbXfseZ4.js")]);
+	let [{ ConfigurationPage: e }, { DiagnosticsPage: t }] = await Promise.all([import("./peach-app.configuration-page-CJm-JLwW.js"), import("./peach-app.diagnostics-page-CbXfseZ4.js")]);
 	return {
 		ConfigurationPage: e,
 		DiagnosticsPage: t
 	};
-}), q2e = $8(() => import("./peach-app.activity-page-BmYgGJ2O.js")), J2e = $8(() => import("./peach-app.follow-manage-page-DrnCM2DZ.js")), Y2e = $8(() => import("./peach-app.playlists-page-Ba0Ze5i9.js")), X2e = $8(() => import("./peach-app.repair-center-B16kNiVT.js")), Z2e = $8(() => import("./peach-app.review-page-BcuXbrKE.js"));
-function Q2e(e, t, n) {
+}), q2e = $8(() => import("./peach-app.activity-page-BmYgGJ2O.js")), J2e = $8(() => import("./peach-app.follow-manage-page-DrnCM2DZ.js")), Y2e = $8(() => import("./peach-app.playlists-page-Ba0Ze5i9.js")), X2e = $8(() => import("./peach-app.repair-center-B16kNiVT.js")), Z2e = $8(() => import("./peach-app.review-page-BcuXbrKE.js")), Q2e = $8(() => import("./peach-app.batch-page-Cg8bX-aj.js"));
+function $2e(e, t, n) {
 	if (e === "duplicates") {
 		n("/duplicates");
 		return;
@@ -114099,7 +114204,7 @@ var n5 = (e) => ({
 			return /* @__PURE__ */ (0, B.jsx)(r, {
 				navigate: n,
 				failure: t.failure,
-				open: (e) => Q2e(e, t, n),
+				open: (e) => $2e(e, t, n),
 				toast: (e, { warning: n = !1, undo: r } = {}) => n ? t.toast({ text: e }, { sound: "warning" }) : t.receipt(e, r ? { undo: r } : {})
 			});
 		}
@@ -114153,6 +114258,14 @@ var n5 = (e) => ({
 			return /* @__PURE__ */ (0, B.jsx)(n, { toast: (e) => t.receipt(e) });
 		}
 	},
+	"/settings/ai_filename_guess/pending": {
+		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/settings/ai_filename_guess/pending" }),
+		prefetch: (e, t) => e5(Q2e, Promise.resolve()),
+		page: (e, t) => {
+			let { AiFilenameBatchPage: n } = Q2e.get();
+			return /* @__PURE__ */ (0, B.jsx)(n, { toast: (e) => t.receipt(e) });
+		}
+	},
 	"/settings/maintenance/repairs": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/settings/maintenance/repairs" }),
 		prefetch: (e, t) => e5(X2e, MWe(t)),
@@ -114183,7 +114296,7 @@ var n5 = (e) => ({
 			});
 		}
 	}
-}, i5 = (e) => Object.hasOwn(r5, e), $2e = { "/resource-sync": { element: /* @__PURE__ */ (0, B.jsx)(M2e, {}) } }, e4e = { "/immerse": { element: /* @__PURE__ */ (0, B.jsx)(w2e, {}) } }, a5 = {
+}, i5 = (e) => Object.hasOwn(r5, e), e4e = { "/resource-sync": { element: /* @__PURE__ */ (0, B.jsx)(M2e, {}) } }, t4e = { "/immerse": { element: /* @__PURE__ */ (0, B.jsx)(w2e, {}) } }, a5 = {
 	"/playlists": {
 		element: /* @__PURE__ */ (0, B.jsx)(x2e, {}),
 		prefetch: (e, t) => e5(Y2e, lqe(t)),
@@ -114203,7 +114316,7 @@ var n5 = (e) => ({
 		prefetch: (e, t) => Ws(e, t),
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(iHe, { ...e })
 	}
-}, t4e = (e) => Object.hasOwn(a5, e), o5 = {
+}, n4e = (e) => Object.hasOwn(a5, e), o5 = {
 	element: /* @__PURE__ */ (0, B.jsx)(c2e, {}),
 	prefetch: (e, t) => PBe(e, t),
 	page: (e, t) => /* @__PURE__ */ (0, B.jsx)(yGe, {
@@ -114248,7 +114361,7 @@ var n5 = (e) => ({
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(YGe, { ...e })
 	}
-}, n4e = (e) => Object.hasOwn(u5, e), r4e = (e) => e.mode === "notice" ? /* @__PURE__ */ (0, B.jsx)(LAe, { ...e }) : /* @__PURE__ */ (0, B.jsx)(FKe, { ...e }), i4e = {
+}, r4e = (e) => Object.hasOwn(u5, e), i4e = (e) => e.mode === "notice" ? /* @__PURE__ */ (0, B.jsx)(LAe, { ...e }) : /* @__PURE__ */ (0, B.jsx)(FKe, { ...e }), a4e = {
 	"catalog-filter": {
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(RPe, { ...e })
@@ -114259,13 +114372,13 @@ var n5 = (e) => ({
 	},
 	"library-processing": {
 		prefetch: (e, t) => OX(t),
-		page: (e) => /* @__PURE__ */ (0, B.jsx)(r4e, { ...e })
+		page: (e) => /* @__PURE__ */ (0, B.jsx)(i4e, { ...e })
 	},
 	search: {
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(Qqe, { ...e })
 	}
-}, a4e = (e) => Object.hasOwn(i4e, e), o4e = {
+}, o4e = (e) => Object.hasOwn(a4e, e), s4e = {
 	"batch-dock": {
 		prefetch: async () => {},
 		page: () => /* @__PURE__ */ (0, B.jsx)(r_e, {})
@@ -114294,7 +114407,7 @@ var n5 = (e) => ({
 		prefetch: async () => {},
 		page: () => /* @__PURE__ */ (0, B.jsx)(k1e, {})
 	}
-}, s4e = (e) => Object.hasOwn(o4e, e), c4e = [
+}, c4e = (e) => Object.hasOwn(s4e, e), l4e = [
 	"/",
 	"/wall",
 	"/unseen",
@@ -114308,31 +114421,31 @@ var n5 = (e) => ({
 	...Object.keys(a5),
 	...Object.keys(s5),
 	...Object.keys(l5),
-	...c4e
+	...l4e
 ];
-var l4e = (e) => i5(e) || t4e(e) || Object.hasOwn(s5, e) || Object.hasOwn(l5, e) || n4e(e) || a4e(e) || s4e(e);
-function u4e(e) {
-	return i5(e) ? r5[e] : t4e(e) ? a5[e] : n4e(e) ? u5[e] : a4e(e) ? i4e[e] : s4e(e) ? o4e[e] : Object.hasOwn(s5, e) ? s5[e] : l5[e];
+var u4e = (e) => i5(e) || n4e(e) || Object.hasOwn(s5, e) || Object.hasOwn(l5, e) || r4e(e) || o4e(e) || c4e(e);
+function d4e(e) {
+	return i5(e) ? r5[e] : n4e(e) ? a5[e] : r4e(e) ? u5[e] : o4e(e) ? a4e[e] : c4e(e) ? s4e[e] : Object.hasOwn(s5, e) ? s5[e] : l5[e];
 }
-function d4e(e, t, n) {
-	return l4e(e) ? u4e(e).prefetch(t, n) : Promise.reject(Error(R("shell:router.unknownRoute", { path: e })));
+function f4e(e, t, n) {
+	return u4e(e) ? d4e(e).prefetch(t, n) : Promise.reject(Error(R("shell:router.unknownRoute", { path: e })));
 }
-function f4e(e, t, n, r) {
-	return u4e(e).page(t, n, r);
+function p4e(e, t, n, r) {
+	return d4e(e).page(t, n, r);
 }
 // src/react/application-residents.ts
 var d5 = null, f5 = null, p5 = 0, m5 = /* @__PURE__ */ new Set();
-function p4e(e) {
+function m4e(e) {
 	return d5 = e, f5 && e(f5), () => {
 		d5 === e && (d5 = null);
 	};
 }
-function m4e(e) {
+function h4e(e) {
 	if (!d5) return Promise.resolve();
 	f5 = e, d5(e);
 	let t = !1;
 	return hee(Promise.resolve(async (e, n, r) => {
-		await d4e(e, n, r), !t && e.startsWith("/") && !r.aborted && (t = !0, L2e());
+		await f4e(e, n, r), !t && e.startsWith("/") && !r.aborted && (t = !0, L2e());
 	})), Promise.resolve();
 }
 async function h5(e, t, n = (e) => e) {
@@ -114344,7 +114457,7 @@ async function h5(e, t, n = (e) => e) {
 		place: () => n(t)
 	}) || r !== p5 || !d5) throw new DOMException(R("shell:errorReport.appUnmounted"), "AbortError");
 }
-function h4e() {
+function g4e() {
 	p5 += 1, d5 = null, f5 = null, g5 = null, _5 = null, b5 = null, x5 = null, C5 = null, w5 = null, E5 = null, D5 = null, k5 = null, A5 = null, j5 = null, M5 = null, N5 = null;
 	for (let e of m5) e.remove();
 	m5.clear(), cU();
@@ -114357,47 +114470,47 @@ function v5(e) {
 	})(), g5;
 }
 var y5 = () => _5, b5 = null, x5 = null;
-function g4e(e) {
+function _4e(e) {
 	return b5 ??= (async () => {
 		let t = wbe(e), n = document.createElement("div");
 		return n.dataset.immerseHost = "", await h5("immerse", n, (e) => (document.body.append(e), e)), x5 = t, t;
 	})(), b5;
 }
 var S5 = () => x5, C5 = null, w5 = null;
-function _4e(e) {
+function v4e(e) {
 	return C5 ??= (async () => {
 		let t = RJe(e), n = document.createElement("div");
 		return n.dataset.settingsHost = "", await h5("settings-panel", n, (e) => (document.body.append(e), e)), w5 = t, t;
 	})(), C5;
 }
 var T5 = () => w5, E5 = null, D5 = null;
-function v4e(e) {
+function y4e(e) {
 	return E5 ??= (async () => {
 		let t = vYe(e);
 		return await h5("sidebar", e.scroll, (e) => (e.replaceChildren(), e)), e.attached(), D5 = t, t;
 	})(), E5;
 }
 var O5 = () => D5, k5 = null, A5 = null;
-function y4e(e) {
+function b4e(e) {
 	return k5 ??= (async () => {
 		let t = BTe(e);
 		return await h5("manage-header", e.root, (e) => (e.replaceChildren(), e)), A5 = t, t;
 	})(), k5;
 }
-var b4e = () => A5, j5 = null, M5 = null;
-function x4e(e) {
+var x4e = () => A5, j5 = null, M5 = null;
+function S4e(e) {
 	return j5 ??= (async () => {
 		let t = n_e(e);
 		return await h5("batch-dock", e.root), M5 = t, t;
 	})(), j5;
 }
-var S4e = () => M5, N5 = null;
-function C4e(e) {
+var C4e = () => M5, N5 = null;
+function w4e(e) {
 	return N5 ??= (async () => {
 		W_e(e), await h5("glow-picker", e.root);
 	})(), N5;
 }
-function w4e(e, t, n, r) {
+function T4e(e, t, n, r) {
 	lU(e, t), uU(n, r);
 }
 // src/application/receipts.js
@@ -114410,13 +114523,13 @@ var P5 = {
 	rollSeed: void 0,
 	seededSample: void 0
 };
-function T4e() {
+function E4e() {
 	lU(V("#toasts"), {
 		success: H("check"),
 		error: H("circle-alert")
 	}), P5.toastBody = (e) => e && typeof e == "object" && "html" in e ? String(e.html) : U(e && typeof e == "object" ? e.text ?? "" : e ?? ""), P5.toastSeq = 0, P5.toast = (e, { timeout: t = 6e3, warn: n = !1, action: r = null, sound: i = null } = {}) => {
 		let a = `toast-${++P5.toastSeq}`, o = (e, t, n, r) => {
-			Il(i || (t ? "error" : "success")), w4e(V("#toasts"), {
+			Il(i || (t ? "error" : "success")), T4e(V("#toasts"), {
 				success: H("check"),
 				error: H("circle-alert")
 			}, a, {
@@ -114457,7 +114570,7 @@ function T4e() {
 	};
 }
 // src/react/catalog-grid/catalog-state.ts
-var E4e = [
+var D4e = [
 	"loc",
 	"creator",
 	"performer",
@@ -114478,11 +114591,11 @@ var E4e = [
 	"browse",
 	"folder",
 	"folder_recursive"
-], D4e = (e) => e.homePreviewOnly ? "1" : "0";
-function O4e(e, t, n, r = n.defaultSort) {
+], O4e = (e) => e.homePreviewOnly ? "1" : "0";
+function k4e(e, t, n, r = n.defaultSort) {
 	return TN(e, t, n.defaultSort, n.defaultSortDirection, r);
 }
-function k4e(e, t, n) {
+function A4e(e, t, n) {
 	let r = decodeURIComponent(e.pathname), i = new URLSearchParams(e.search), a = $i(r) || r === "/trash", o = (e) => a ? i.get(e) : null;
 	return {
 		loc: i.get("loc") ?? "local,115",
@@ -114499,28 +114612,28 @@ function k4e(e, t, n) {
 		region: o("region") || "",
 		year: o("year") || "",
 		state: Zi[r] || o("state") || "",
-		...O4e(o("sort"), o("dir"), t),
+		...k4e(o("sort"), o("dir"), t),
 		seed: o("seed") || n(),
 		q: o("q") || "",
 		jav: o("jav") || "",
-		thumb: o("thumb") || D4e(t),
+		thumb: o("thumb") || O4e(t),
 		browse: o("browse") === "folders" || o("folder") ? "folders" : "",
 		folder: o("folder") || "",
 		folder_recursive: o("folder_recursive") === "0" ? "0" : ""
 	};
 }
-function A4e(e, t) {
+function j4e(e, t) {
 	return e.split(",").filter(Boolean).filter((e) => t[e] !== !1).join(",") || e;
 }
-function j4e(e) {
+function M4e(e) {
 	let t = Xi[e.state ?? ""] || "/", n = new URLSearchParams();
-	for (let t of E4e) {
+	for (let t of D4e) {
 		let r = e[t];
 		!r || t === "tag_match" && r === "all" || t === "dir" && r === SN(e.sort ?? "") || n.set(t, r);
 	}
 	return !Xi[e.state ?? ""] && e.state && n.set("state", e.state), t + (n.size ? `?${n}` : "");
 }
-function M4e(e, t, n) {
+function N4e(e, t, n) {
 	return {
 		loc: e.loc ?? "",
 		creator: "",
@@ -114541,13 +114654,13 @@ function M4e(e, t, n) {
 		seed: n(),
 		q: "",
 		jav: "",
-		thumb: D4e(t),
+		thumb: O4e(t),
 		browse: "",
 		folder: "",
 		folder_recursive: ""
 	};
 }
-function N4e(e) {
+function P4e(e) {
 	return {
 		state: e,
 		barsContext: {
@@ -114557,7 +114670,7 @@ function N4e(e) {
 		detailReturnBarsContext: null
 	};
 }
-function P4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
+function F4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
 	let i = r > 0;
 	return {
 		excludeVertical: e && i || t,
@@ -114566,7 +114679,7 @@ function P4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
 	};
 }
 // src/react/catalog-grid/catalog-controller.ts
-var F4e = class {
+var I4e = class {
 	currentRevision = 0;
 	currentPage = "";
 	painting = null;
@@ -114611,39 +114724,39 @@ var F4e = class {
 		let e = [...this.waiters.values()];
 		this.waiters.clear(), e.forEach((e) => e());
 	}
-}, F5 = Infinity, I5 = 0, I4e = (e, t = I5) => [
+}, F5 = Infinity, I5 = 0, L4e = (e, t = I5) => [
 	"facets",
 	e,
 	t
-], L4e = (e, t, n = I5) => [
+], R4e = (e, t, n = I5) => [
 	"tops",
 	e,
 	t,
 	n
-], R4e = (e, t = I5) => [
+], z4e = (e, t = I5) => [
 	"tops",
 	e,
 	t
 ];
-async function z4e(e) {
+async function B4e(e) {
 	let t = String(e), n = await qi(`/api/tops?${t}`), r = new URLSearchParams(t);
 	return n.performers.length || n.studios.length || !r.has("state") ? n : (r.delete("state"), await qi(`/api/tops?${r}`));
 }
-function B4e(e, t) {
+function V4e(e, t) {
 	return Promise.all([K.fetchQuery({
-		queryKey: I4e(e),
+		queryKey: L4e(e),
 		queryFn: () => qi(`/api/facets${e ? `?${e}` : ""}`),
 		staleTime: F5
 	}), K.fetchQuery({
-		queryKey: L4e(t, e),
-		queryFn: () => z4e(t),
+		queryKey: R4e(t, e),
+		queryFn: () => B4e(t),
 		staleTime: F5
 	})]);
 }
-function V4e(e) {
+function H4e(e) {
 	return K.fetchQuery({
-		queryKey: R4e(e),
-		queryFn: () => z4e(e),
+		queryKey: z4e(e),
+		queryFn: () => B4e(e),
 		staleTime: F5
 	});
 }
@@ -114659,8 +114772,8 @@ function L5() {
 	});
 }
 // src/jav-controls.ts
-var H4e = "peach:jav-selection", R5 = "", z5 = (e) => new URLSearchParams(e).get("tab") || "";
-function U4e(e, t = !1) {
+var U4e = "peach:jav-selection", R5 = "", z5 = (e) => new URLSearchParams(e).get("tab") || "";
+function W4e(e, t = !1) {
 	let n = z5(e);
 	window.dispatchEvent(new CustomEvent("peach:jav-selection", {
 		cancelable: !0,
@@ -114670,14 +114783,14 @@ function U4e(e, t = !1) {
 		}
 	})) && (R5 = !t && R5 === n ? "" : n);
 }
-function W4e(e) {
+function G4e(e) {
 	let t = !!R5 && R5 === z5(e);
 	return R5 = "", t;
 }
-function G4e(e, t) {
+function K4e(e, t) {
 	(e !== "/jav" || R5 !== z5(t)) && (R5 = "");
 }
-function K4e(e, t) {
+function q4e(e, t) {
 	return e === "/jav" && ["releases", "discover"].includes(z5(t));
 }
 function B5(e, t) {
@@ -114689,18 +114802,18 @@ function B5(e, t) {
 	].includes(z5(t));
 }
 // src/application/initial-follow-ranges.ts
-var q4e = [
+var J4e = [
 	["0", R("shell:followRange.anyTime")],
 	["7", R("shell:followRange.last7Days")],
 	["30", R("shell:followRange.last30Days")],
 	["90", R("shell:followRange.last90Days")]
 ];
 // src/react/index/index-controller.ts
-function J4e({ kind: e, q: t, scope: n, view: r, category: i }) {
+function Y4e({ kind: e, q: t, scope: n, view: r, category: i }) {
 	let a = new URLSearchParams();
 	return t && a.set("q", t), e === "tags" && (a.set("view", r), n === "online" && a.set("scope", n), i !== "all" && a.set("category", i)), e === "performers" && n === "online" && a.set("scope", n), e === "performers" && n !== "online" && i !== "all" && a.set("category", i), `/${e}` + (a.size ? `?${a}` : "");
 }
-function Y4e(e, t, n) {
+function X4e(e, t, n) {
 	let r = e.entity_id || e.id, i = t === "studio" || t === "agency";
 	return {
 		html: tl(e.k, r ? {
@@ -114719,15 +114832,15 @@ function V5(e) {
 	let n = (t.match(/[A-Za-z0-9]/)?.[0] || Array.from(t)[0] || "?").toUpperCase(), r = e.avatar ? `<img src="${U(e.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" ${wc({ fallbacks: [e.avatar_fallback || ""] })}>` : "";
 	return `<span class="ini">${U(n)}</span>${r}`;
 }
-function X4e(e) {
+function Z4e(e) {
 	let t = (t) => {
 		e.adoptFollowView(t), e.hideIndex(), e.openPage(pc(t));
 	};
 	return {
 		route(t, { replace: n = !1 } = {}) {
-			e.route(J4e(t), n);
+			e.route(Y4e(t), n);
 		},
-		personAvatar: Y4e,
+		personAvatar: X4e,
 		authorAvatar: V5,
 		openFollowAuthor(n) {
 			t(mc(e.followView(), n));
@@ -114738,7 +114851,7 @@ function X4e(e) {
 	};
 }
 // src/application/effects.ts
-var Z4e = class {
+var Q4e = class {
 	cleanups = /* @__PURE__ */ new Set();
 	active = !0;
 	disposed = !1;
@@ -114819,12 +114932,12 @@ var Z4e = class {
 		}
 		if (e.length) throw AggregateError(e, R("shell:errorReport.cleanupIncomplete"));
 	}
-}, H5 = new Z4e();
-function Q4e() {
-	return H5.dispose(), H5 = new Z4e(), H5;
+}, H5 = new Q4e();
+function $4e() {
+	return H5.dispose(), H5 = new Q4e(), H5;
 }
 // src/application/source-action.ts
-function $4e(e) {
+function e3e(e) {
 	return async (t, n, { button: r = null } = {}) => {
 		if (r?.getAttribute("aria-busy") === "true") return;
 		let i = r?.innerHTML ?? "", a = r?.textContent?.trim() ?? "";
@@ -114841,7 +114954,7 @@ function $4e(e) {
 }
 // src/react/entity-page/entity-route.ts
 var U5 = () => Object.fromEntries(N2.map((e) => [e, e === "sort" ? "new" : e === "dir" ? "desc" : ""]));
-function e3e(e, t) {
+function t3e(e, t) {
 	let n = new URLSearchParams(e), r = U5();
 	for (let e of N2) e !== "sort" && e !== "dir" && (r[e] = n.get(e) || "");
 	return {
@@ -114849,27 +114962,27 @@ function e3e(e, t) {
 		...TN(n.get("sort"), n.get("dir"), t.sort, t.dir, "new")
 	};
 }
-function t3e(e) {
+function n3e(e) {
 	let t = new URLSearchParams();
 	for (let n of N2) !e[n] || n === "sort" && e[n] === "new" || n === "dir" && e[n] === SN(e.sort || "") || t.set(n, e[n]);
 	return t.toString();
 }
-function n3e(e) {
+function r3e(e) {
 	let t = new URLSearchParams(e), n = t.get("set") || "", r = t.get("media");
 	return {
 		media: r === "photos" || r === "online" ? r : "videos",
 		set: r === "photos" && /^\d+$/.test(n) ? Number(n) : 0
 	};
 }
-function r3e(e, t) {
-	let n = new URLSearchParams(t3e(e));
+function i3e(e, t) {
+	let n = new URLSearchParams(n3e(e));
 	return t?.media === "photos" ? (n.set("media", "photos"), t.set && n.set("set", String(t.set))) : t?.media === "online" && n.set("media", "online"), n.toString();
 }
-function i3e(e, t, n, r) {
-	let i = r3e(n, r);
+function a3e(e, t, n, r) {
+	let i = i3e(n, r);
 	return na(e, t) + (i ? `?${i}` : "");
 }
-function a3e() {
+function o3e() {
 	let e = "";
 	return {
 		fresh(t, n) {
@@ -114878,22 +114991,22 @@ function a3e() {
 		read(t, n, r, i) {
 			let a = e === na(t, n) && !r;
 			e = "";
-			let o = a ? U5() : { ...e3e(r, i) };
+			let o = a ? U5() : { ...t3e(r, i) };
 			return t === "creator" && (o.creator = ""), {
 				filters: o,
 				media: a ? {
 					media: "videos",
 					set: 0
-				} : n3e(r)
+				} : r3e(r)
 			};
 		}
 	};
 }
 // src/react/entity-page/photo-surface.ts
-function o3e(e, t) {
+function s3e(e, t) {
 	return e.entityWall && e.entityCurrent && e.indexVisible || e.pathname === "/follow" && e.followMedia === "images" && e.statsVisible ? !0 : t();
 }
-function s3e(e) {
+function c3e(e) {
 	let t = () => {
 		let t = e.preferences();
 		for (let n of e.walls()) n.dataset.size = t.size, n.dataset.layout = "fixed", n.dataset.imagesOnly = String(t.imagesOnly);
@@ -114915,12 +115028,12 @@ function s3e(e) {
 	};
 }
 // src/react/entity-page/entity-controller.ts
-function c3e(e, t, n) {
+function l3e(e, t, n) {
 	let r = (t, n, r, i = {
 		media: "videos",
 		set: 0
 	}, { push: a = !0 } = {}) => {
-		if (a && e.route(i3e(t, n, r, i)), e.restoreHomeContext(), !e.live(t, n)) return !1;
+		if (a && e.route(a3e(t, n, r, i)), e.restoreHomeContext(), !e.live(t, n)) return !1;
 		e.releaseBodyPreviews();
 		let o = e.state();
 		return e.push({
@@ -114997,7 +115110,7 @@ function c3e(e, t, n) {
 	};
 }
 // src/react/entity-page/entity-loading.ts
-function l3e(e) {
+function u3e(e) {
 	return async (t, n, r) => {
 		e.paintSkeleton(t, n), e.resetView(), e.shapesReady(t, n) || e.waitShapes().then(() => {
 			r() && e.syncParts(t, n);
@@ -115007,7 +115120,7 @@ function l3e(e) {
 	};
 }
 // src/react/entity-page/entity-portrait.ts
-function u3e(e, t) {
+function d3e(e, t) {
 	let n = e === "studio" || e === "agency", r = t.id ? el({
 		kind: e,
 		id: t.id,
@@ -115029,11 +115142,11 @@ function u3e(e, t) {
 	return r || (i?.avatar ? `<img src="${U(i.avatar)}" alt="${U(t.canonical_name)}" referrerpolicy="no-referrer" ${wc({ fallbacks: [i.avatar_fallback || ""] })}>` : "");
 }
 // src/react/entity-page/entity-application.ts
-function d3e(e) {
-	let t = a3e(), n = {
+function f3e(e) {
+	let t = o3e(), n = {
 		...e.helpers,
-		portraitImg: u3e
-	}, r = c3e(e.controller, n, e.actions);
+		portraitImg: d3e
+	}, r = l3e(e.controller, n, e.actions);
 	return {
 		...r,
 		helpers: n,
@@ -115042,12 +115155,12 @@ function d3e(e) {
 			let { filters: o, media: s } = t.read(n, i, a, e.sortPreference());
 			return r.props(n, i, o, s);
 		},
-		loading: l3e(e.loading),
-		photos: s3e(e.photos)
+		loading: u3e(e.loading),
+		photos: c3e(e.photos)
 	};
 }
 // src/card-art/feed-identity.ts
-function f3e(e) {
+function p3e(e) {
 	let t = e.performer_refs || [], n = [...new Set((e.performers || "").split(/[,，、;/]/).map((e) => e.trim()).filter(Boolean))], r = t.length ? t : n.map((e) => ({ name: e })), i = r.slice(0, 3).map((t, n) => {
 		let r = e.code && t.source_actor_id && t.source_avatar && !t.has_image && !t.has_avatar, i = ` style="--media-avatar-index:${n}"` + (r ? ` data-feed-source-avatar data-code="${U(e.code)}" data-actor="${U(t.source_actor_id)}" data-name="${U(t.name)}"` : ""), a = r ? "" : tl(t.name, t, null);
 		return "id" in t && t.id ? `<a class="mav"${i} href="${U(na("performer", t.name, t.id))}" aria-label="${R("catalog:javDiscovery.openActress", { name: U(t.name) })}">${a}</a>` : `<span class="mav"${i} title="${U(t.name)}">${a}</span>`;
@@ -115071,11 +115184,11 @@ var W5 = {
 	feedNewActions: void 0,
 	HERO_WIDE_PX: void 0
 };
-function p3e(e) {
+function m3e(e) {
 	return e.has_cover ? ol(e, "big") : !e.cover_url || !e.code ? Cf(e) : ol(e, "big").replace(/ src="[^"]*"/, ` src="${U(Xc(e))}" data-panel-prior="1"`).replace("data-drop=\"self\"", `data-drop="initial" data-initial="${U(R("shell:artworkGap.coverNotFound"))}" data-drop-class="nopic"`);
 }
-function m3e(e) {
-	let t = [e.performers && `<span class="feednewperformers" title="${U(e.performers)}">${U(e.performers)}</span>`, e.release_date && `<time class="feednewdate" datetime="${U(e.release_date)}">${U(e.release_date)}</time>`].filter(Boolean).join(""), n = p3e(e), r = e.code || String(e.title || "").trim() || R("shell:feedNew.untitled"), i = e.code ? dG({
+function h3e(e) {
+	let t = [e.performers && `<span class="feednewperformers" title="${U(e.performers)}">${U(e.performers)}</span>`, e.release_date && `<time class="feednewdate" datetime="${U(e.release_date)}">${U(e.release_date)}</time>`].filter(Boolean).join(""), n = m3e(e), r = e.code || String(e.title || "").trim() || R("shell:feedNew.untitled"), i = e.code ? dG({
 		is_jav: !0,
 		code: e.code,
 		name: e.code,
@@ -115087,10 +115200,10 @@ function m3e(e) {
         <button type="button" data-feed-action="${e.wanted ? "unwant" : "want"}" aria-pressed="${!!e.wanted}" title="${U(e.wanted ? R("catalog:javWant.remove") : R("catalog:javWant.want"))}" aria-label="${U(R("shell:feedNew.wantNamed", { name: r }))}">${H("star")}</button>
         <button type="button" data-feed-action="ignore" title="${U(R("shell:feedNew.ignore"))}" aria-label="${U(R("shell:feedNew.ignoreNamed", { name: r }))}">${H("x")}</button>
         <button type="button" data-feed-action="read" title="${U(R("shell:feedNew.markRead"))}" aria-label="${U(R("shell:feedNew.markReadNamed", { name: r }))}">${H("check")}</button></div></div>
-    <div class="meta">${f3e(e)}<div class="mtext"><span class="t">${i}</span>
+    <div class="meta">${p3e(e)}<div class="mtext"><span class="t">${i}</span>
       <div class="s mono">${t || (e.title ? "" : R("shell:feedNew.metadataPending"))}</div></div></div></article>`;
 }
-function h3e() {
+function g3e() {
 	let e = document.getElementById("peach-entity-shape");
 	if (e) try {
 		let t = JSON.parse(e.textContent || "null");
@@ -115100,27 +115213,27 @@ function h3e() {
 }
 async function G5() {
 	let e = H5, t = await qi("/api/entity/shapes", { signal: e.signal }).catch(() => null);
-	return e.isActive && t && !t.error && (W5.entityShapesComplete = !0, W5.entityShapes = new Map((t.entities || []).flatMap((e) => [String(e.id), ...e.names].map((t) => [`${e.kind}/${da(t)}`, e.parts]))), typeof t.home?.feed == "boolean" && _3e(t.home.feed), q5(location.pathname) && K5(V("#feedNew"))), W5.entityShapes;
+	return e.isActive && t && !t.error && (W5.entityShapesComplete = !0, W5.entityShapes = new Map((t.entities || []).flatMap((e) => [String(e.id), ...e.names].map((t) => [`${e.kind}/${da(t)}`, e.parts]))), typeof t.home?.feed == "boolean" && v3e(t.home.feed), J5(location.pathname) && K5(V("#feedNew"))), W5.entityShapes;
 }
-var g3e = "peach.home-feed.v1";
-function _3e(e) {
+var _3e = "peach.home-feed.v1";
+function v3e(e) {
 	Z.homeHasFeed = e;
 	try {
-		localStorage.setItem(g3e, e ? "1" : "0");
+		localStorage.setItem(_3e, e ? "1" : "0");
 	} catch {}
 }
-function v3e() {
+function y3e() {
 	try {
-		let e = localStorage.getItem(g3e);
+		let e = localStorage.getItem(_3e);
 		return e === "1" || e !== "0" && null;
 	} catch {
 		return null;
 	}
 }
 function K5(e) {
-	J5() && e && !pg(e) && !e.querySelector("[data-feed-id]") && (e.hidden = Z.homeHasFeed !== !0, Z.homeHasFeed === !0 && (e.setAttribute("aria-busy", "true"), e.querySelector(".feednewskeleton") || (e.innerHTML = W5.feedNewSkeletonHtml())));
+	Y5() && e && !pg(e) && !e.querySelector("[data-feed-id]") && (e.hidden = Z.homeHasFeed !== !0, Z.homeHasFeed === !0 && (e.setAttribute("aria-busy", "true"), e.querySelector(".feednewskeleton") || (e.innerHTML = W5.feedNewSkeletonHtml())));
 }
-function y3e(e, t) {
+function b3e(e, t) {
 	return !(e > 0) || !t.some((e) => !e.has_cover) ? "" : mu(R("shell:feedNew.dmmUnreachable", { count: e }), {
 		variant: "warning",
 		className: "feednetwork",
@@ -115128,26 +115241,26 @@ function y3e(e, t) {
 		actionHref: "/sources"
 	});
 }
-function b3e(e, t = "") {
+function x3e(e, t = "") {
 	let n = e && !e.error && e.items || [], r = t && n.length ? `<a class="feednewall" href="${U(t)}" style="--card-ratio:${vP}"><span>${R("shell:feedNew.viewAll")}</span>${H("chevron-right")}</a>` : "";
-	return y3e(e?.cover_network, n) + `<div class="feednewrow srow">${n.map(m3e).join("")}${r}</div>`;
+	return b3e(e?.cover_network, n) + `<div class="feednewrow srow">${n.map(h3e).join("")}${r}</div>`;
 }
-function x3e(e) {
+function q5(e) {
 	e && (fd(e, {
 		drag: !0,
 		dragIgnore: "[data-rectangle-select] .feednewrow",
 		selectionScope: "[data-rectangle-area] .feednewrow"
 	}), w3e(e));
 }
-function q5(e) {
+function J5(e) {
 	return lP().value.feedNewRows !== !1 && $i(e) && e !== "/junk-files";
 }
-function J5() {
-	return q5(location.pathname) && q.browse !== "folders";
+function Y5() {
+	return J5(location.pathname) && q.browse !== "folders";
 }
 function S3e() {
-	if (!J5()) {
-		Y5();
+	if (!Y5()) {
+		X5();
 		return;
 	}
 	let e = V("#feedNew");
@@ -115158,18 +115271,18 @@ function S3e() {
 		actions: W5.feedNewActions
 	}, {
 		container: e,
-		isCurrent: J5
+		isCurrent: Y5
 	}));
 }
-function Y5() {
+function X5() {
 	let e = V("#feedNew");
 	e.querySelectorAll(".feednewrow").forEach(Ed), vg(e), e.replaceChildren(), e.removeAttribute("aria-busy"), e.hidden = !0;
 }
 function C3e(e) {
-	lP().value.feedNewRows === !1 ? Y5() : q5(location.pathname) && !e && S3e();
+	lP().value.feedNewRows === !1 ? X5() : J5(location.pathname) && !e && S3e();
 }
-function X5() {
-	W5.feedRevision += 1, _g(V("#feedNew"), { revision: W5.feedRevision }), c7({ feedRevision: W5.feedRevision });
+function Z5() {
+	W5.feedRevision += 1, _g(V("#feedNew"), { revision: W5.feedRevision }), l7({ feedRevision: W5.feedRevision });
 }
 function w3e(e) {
 	Q.appSettings.feedAutoScroll && !e.closest("[data-rectangle-select]") ? Td(e) : Ed(e);
@@ -115177,21 +115290,21 @@ function w3e(e) {
 function T3e() {
 	document.querySelectorAll(".feednewrow").forEach(w3e);
 }
-var Z5 = 0;
+var Q5 = 0;
 function E3e([e]) {
 	let t = e.contentRect.width >= W5.HERO_WIDE_PX;
-	cancelAnimationFrame(Z5), Z5 = requestAnimationFrame(() => {
-		Z5 = 0, V("#index")?.toggleAttribute("data-hero-wide", t);
+	cancelAnimationFrame(Q5), Q5 = requestAnimationFrame(() => {
+		Q5 = 0, V("#index")?.toggleAttribute("data-hero-wide", t);
 	});
 }
 function D3e() {
 	W5.FEED_SKELETON_CARDS = 8, W5.feedNewSkeletonHtml = () => mUe(W5.FEED_SKELETON_CARDS), W5.entityShapes = null, W5.entityShapesComplete = !1, W5.hasEntityShape = (e, t) => W5.entityShapesComplete || !!W5.entityShapes?.has(`${e}/${da(t)}`), W5.hasEntityPart = (e, t, n) => !!t && !!W5.entityShapes?.get(`${e}/${da(t)}`)?.includes(n), W5.feedNewSkeletonSection = () => `<section class="feednew">${W5.feedNewSkeletonHtml()}</section>`, W5.COSTAR_SKELETON_PEOPLE = 12, W5.costarSkeletonFoot = () => `<div class="entityfoot" data-entity-foot><div class="relatedpeople" data-related-people>${"<button type=\"button\" disabled tabindex=\"-1\"><span class=\"skeleton\" data-hero-ring></span><span class=\"skeleton\" data-hero-costar-name>&#8203;</span></button>".repeat(W5.COSTAR_SKELETON_PEOPLE)}</div></div>`, W5.factsSkeleton = () => `<dl class="entityfacts" data-entity-facts>${"<dt><span class=\"skeleton\"></span></dt><dd><span class=\"skeleton\"></span></dd>".repeat(5)}</dl>`, W5.feedRevision = 0, W5.feedNewHelpers = {
-		feedRowHtml: b3e,
-		wireFeedRow: (e) => x3e(e)
-	}, W5.feedNewActions = { settled: (e) => _3e(e) }, W5.HERO_WIDE_PX = 900, H5.resize(E3e).observe(V("#index"));
+		feedRowHtml: x3e,
+		wireFeedRow: (e) => q5(e)
+	}, W5.feedNewActions = { settled: (e) => v3e(e) }, W5.HERO_WIDE_PX = 900, H5.resize(E3e).observe(V("#index"));
 }
 // src/react/catalog-grid/selection-controller.ts
-function Q5(e, t = "") {
+function $5(e, t = "") {
 	return e === "/follow" || new URLSearchParams(t).get("media") === "online" ? "follow" : e === "/junk-files" ? "junk" : "catalog";
 }
 function O3e(e, t, n, r, i = !1) {
@@ -115210,7 +115323,7 @@ function k3e(e, t, n, r, i, a = !1) {
 	};
 }
 function A3e(e, t, n, r) {
-	let i = Q5(t, n);
+	let i = $5(t, n);
 	return {
 		count: (i === "follow" ? e.followSelected : e.selected).size,
 		context: i === "catalog" && r === "trash" ? "trash" : i,
@@ -115218,7 +115331,7 @@ function A3e(e, t, n, r) {
 	};
 }
 // src/application/selection.js
-var $5 = {
+var e7 = {
 	batchDockProps: void 0,
 	trashCount: void 0,
 	currentSelectSurface: void 0,
@@ -115226,41 +115339,41 @@ var $5 = {
 	BATCH_RUNNERS: void 0,
 	coverRecheck: void 0
 };
-function e7() {
-	s9({
+function t7() {
+	c9({
 		selected: new Set(qf),
 		selectMode: Yf
-	}), c7({
+	}), l7({
 		selected: new Set(qf),
 		followSelected: new Set(Jf),
 		selectMode: Yf
 	}), N9({
 		selected: new Set(Jf),
 		selectMode: Yf
-	}), $5.batchDockProps = H3e(), S4e() && (S4e().render($5.batchDockProps), Q.syncGlassOptics());
+	}), e7.batchDockProps = H3e(), C4e() && (C4e().render(e7.batchDockProps), Q.syncGlassOptics());
 }
-function t7(e, t = !1) {
+function n7(e, t = !1) {
 	yp(O3e({
 		selected: qf,
 		followSelected: Jf
-	}, a7(), Q5(location.pathname, location.search), !!e, t)), document.body.classList.toggle("select-mode", Yf), Yf && kf(), V("#selectMode").setAttribute("aria-pressed", String(Yf)), e7();
+	}, o7(), $5(location.pathname, location.search), !!e, t)), document.body.classList.toggle("select-mode", Yf), Yf && kf(), V("#selectMode").setAttribute("aria-pressed", String(Yf)), t7();
 }
 function j3e() {
-	return [...b7.gridCards()].map((e) => +e.dataset.id);
+	return [...x7.gridCards()].map((e) => +e.dataset.id);
 }
 function M3e(e, t = !1) {
 	yp(k3e({
 		selected: qf,
 		followSelected: Jf
-	}, a7(), Q5(location.pathname, location.search), j3e(), e, t)), t7(!0);
+	}, o7(), $5(location.pathname, location.search), j3e(), e, t)), n7(!0);
 }
-function n7(e, t) {
+function r7(e, t) {
 	if (!Yf && !e.length) return;
-	let n = Q5(location.pathname, location.search) === "follow", r = n ? Jf : qf;
+	let n = $5(location.pathname, location.search) === "follow", r = n ? Jf : qf;
 	t || r.clear();
 	for (let t of e) r.add(t);
 	let i = e.at(-1) ?? null;
-	yp(n ? { followLastSelectedId: i } : { lastSelectedId: i }), Yf ? e7() : t7(!0);
+	yp(n ? { followLastSelectedId: i } : { lastSelectedId: i }), Yf ? t7() : n7(!0);
 }
 function N3e() {
 	return [...document.querySelectorAll("[data-follow-list] > [data-follow-item]")].map((e) => +e.dataset.followItem);
@@ -115269,14 +115382,14 @@ function P3e(e, t = !1) {
 	yp(k3e({
 		selected: qf,
 		followSelected: Jf
-	}, a7(), "follow", N3e(), e, t)), t7(!0);
+	}, o7(), "follow", N3e(), e, t)), n7(!0);
 }
-function r7(e) {
-	let { context: t, junkDismissed: n } = $5.batchDockProps, r = tN(t, e, n);
+function i7(e) {
+	let { context: t, junkDismissed: n } = e7.batchDockProps, r = tN(t, e, n);
 	if (!r?.confirm || !r.reversal) throw Error(`batch action ${e} is not declared`);
 	return r;
 }
-function i7(e, t) {
+function a7(e, t) {
 	return {
 		title: e.confirm.title,
 		confirmLabel: e.confirm.title,
@@ -115286,7 +115399,7 @@ function i7(e, t) {
 	};
 }
 async function F3e(e, t) {
-	if (qf.size) return I3e(e, [...qf], t, r7(e), () => t7(!1, !0));
+	if (qf.size) return I3e(e, [...qf], t, i7(e), () => n7(!1, !0));
 }
 async function I3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 	let a = {
@@ -115298,7 +115411,7 @@ async function I3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 		delete: "shell:batchCatalog.doneDelete"
 	};
 	if (t.length && r) return Xd({
-		...i7(r, t.length),
+		...a7(r, t.length),
 		onConfirm: async () => {
 			Id(n);
 			try {
@@ -115316,7 +115429,7 @@ async function I3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 					path: e.path,
 					reason: e.reason
 				})).join("\n"));
-				i(), await H7();
+				i(), await U7();
 				let o = e === "dispose" ? "restore" : e === "restore" ? "dispose" : [
 					"like",
 					"seen",
@@ -115348,12 +115461,12 @@ async function I3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 							...n.previous ? { previous: n.previous } : {}
 						})
 					});
-					await H7();
+					await U7();
 				} : null });
 			} catch (e) {
 				throw Id(n, !1), e;
 			} finally {
-				Id(n, !1), e7();
+				Id(n, !1), t7();
 			}
 		}
 	});
@@ -115361,10 +115474,10 @@ async function I3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 async function L3e() {
 	let e = [...qf];
 	if (!e.length) return;
-	let { body: t } = i7(r7("region"), e.length), n = Jd({
+	let { body: t } = a7(i7("region"), e.length), n = Jd({
 		title: R("shell:batchRegion.title"),
 		description: t,
-		body: `<div class="chips" role="group" aria-label="${R("navigation:sidebarFilters.region")}">` + $5.REGION_CHOICES.map(([e, t]) => `<button type="button" class="chip" aria-pressed="false" data-region-pick="${e}">
+		body: `<div class="chips" role="group" aria-label="${R("navigation:sidebarFilters.region")}">` + e7.REGION_CHOICES.map(([e, t]) => `<button type="button" class="chip" aria-pressed="false" data-region-pick="${e}">
         <span class="chip-label">${t}</span></button>`).join("") + "</div>",
 		confirmLabel: R("shell:batchRegion.title"),
 		confirmDisabled: !0,
@@ -115388,7 +115501,7 @@ async function L3e() {
 		n.dialog.querySelectorAll("[data-region-pick]").forEach((t) => t.setAttribute("aria-pressed", String(t === e))), n.confirmButton.disabled = !1;
 	}));
 	let { confirmed: r, result: i } = await n.done;
-	r && (t7(!1, !0), await H7(), P5.actionReceipt(i.region === "none" ? R("shell:batchRegion.cleared", { count: e.length }) : R("shell:batchRegion.set", {
+	r && (n7(!1, !0), await U7(), P5.actionReceipt(i.region === "none" ? R("shell:batchRegion.cleared", { count: e.length }) : R("shell:batchRegion.set", {
 		region: i.label,
 		count: e.length
 	})));
@@ -115400,11 +115513,11 @@ async function R3e(e, t) {
 		save: "shell:batchFollow.doneSave",
 		seen: "shell:batchFollow.doneSeen",
 		ignored: "shell:batchFollow.doneIgnored"
-	}, i = r7(e), a = () => {
+	}, i = i7(e), a = () => {
 		location.pathname === "/follow" ? yp({ pageOpens: up + 1 }) : K.invalidateQueries({ queryKey: ["follow-feed"] });
 	};
 	return Xd({
-		...i7(i, n.length),
+		...a7(i, n.length),
 		onConfirm: async () => {
 			Id(t);
 			try {
@@ -115415,7 +115528,7 @@ async function R3e(e, t) {
 						to: e
 					})
 				});
-				t7(!1, !0), a(), P5.actionReceipt(R(r[e], { count: n.length }), { undo: i.reversal === "undo" && t.previous ? async () => {
+				n7(!1, !0), a(), P5.actionReceipt(R(r[e], { count: n.length }), { undo: i.reversal === "undo" && t.previous ? async () => {
 					await qi("/api/follow/status", {
 						method: "POST",
 						body: JSON.stringify({
@@ -115427,7 +115540,7 @@ async function R3e(e, t) {
 			} catch (e) {
 				throw Id(t, !1), e;
 			} finally {
-				Id(t, !1), e7();
+				Id(t, !1), t7();
 			}
 		}
 	});
@@ -115441,7 +115554,7 @@ async function z3e(e, t) {
 		dispose: "shell:batchJunk.doneDispose"
 	};
 	return Xd({
-		...i7(r7(e), n.length),
+		...a7(i7(e), n.length),
 		onConfirm: async () => {
 			Id(t);
 			try {
@@ -115452,7 +115565,7 @@ async function z3e(e, t) {
 						operation: e,
 						...e === "dispose" ? { disposal_reason: "junk" } : {}
 					})
-				}), t7(!1, !0), await r9();
+				}), n7(!1, !0), await i9();
 				let t = e === "dispose" ? "restore" : e === "dismiss-junk" ? "reconsider-junk" : e === "reconsider-junk" ? "dismiss-junk" : null;
 				P5.actionReceipt(R(r[e], { count: n.length }), { undo: t ? async () => {
 					await qi("/api/batch", {
@@ -115461,64 +115574,64 @@ async function z3e(e, t) {
 							ids: n,
 							operation: t
 						})
-					}), await r9();
+					}), await i9();
 				} : null });
 			} catch (e) {
 				throw Id(t, !1), e;
 			} finally {
-				Id(t, !1), e7();
+				Id(t, !1), t7();
 			}
 		}
 	});
 }
 function B3e() {
-	x4e({
+	S4e({
 		root: V("[data-batch-dock]"),
 		run: (e, t, n) => {
-			$5.BATCH_RUNNERS[e]?.(t, n);
+			e7.BATCH_RUNNERS[e]?.(t, n);
 		}
 	}).then((e) => {
-		e.render($5.batchDockProps), Q.syncGlassOptics();
+		e.render(e7.batchDockProps), Q.syncGlassOptics();
 	}).catch(() => {});
 }
 function V3e() {
-	$5.batchDockProps = {
+	e7.batchDockProps = {
 		count: 0,
 		context: "catalog",
 		junkDismissed: !1
-	}, $5.trashCount = null, $5.currentSelectSurface = () => Q5(location.pathname, location.search), H5.handler(V("#selectMode"), "onclick", () => {
-		B5(location.pathname, location.search) ? U4e(location.search) : AY(location.pathname) ? Fke() : t7(!Yf, !!Yf);
+	}, e7.trashCount = null, e7.currentSelectSurface = () => $5(location.pathname, location.search), H5.handler(V("#selectMode"), "onclick", () => {
+		B5(location.pathname, location.search) ? W4e(location.search) : AY(location.pathname) ? Fke() : n7(!Yf, !!Yf);
 	}), H5.listen(window, dY, () => {
-		B5(location.pathname, location.search) ? U4e(location.search, !0) : AY(location.pathname) ? MY() : Yf || t7(!0);
-	}), V("#selectMode").disabled = !1, $5.REGION_CHOICES = [
+		B5(location.pathname, location.search) ? W4e(location.search, !0) : AY(location.pathname) ? MY() : Yf || n7(!0);
+	}), V("#selectMode").disabled = !1, e7.REGION_CHOICES = [
 		["jp", R("shell:region.japan")],
 		["kr", R("shell:region.korea")],
 		["cn", R("shell:region.china")],
 		["west", R("shell:region.western")],
 		["other", R("shell:region.other")],
 		["none", R("shell:region.clear")]
-	], $5.BATCH_RUNNERS = {
+	], e7.BATCH_RUNNERS = {
 		batch: F3e,
 		region: L3e,
 		follow: R3e,
 		junk: z3e,
-		clear: () => t7(!1, !0)
+		clear: () => n7(!1, !0)
 	}, H5.handler(V("#density"), "onclick", () => {
-		f7() ? G3e(wP() === "big" ? "small" : "big") : F_e();
+		p7() ? G3e(wP() === "big" ? "small" : "big") : F_e();
 	}), LP(), Df({
 		selecting: () => Yf,
-		censored: () => m9(),
+		censored: () => h9(),
 		enabled: () => Q.appSettings.hoverPreview,
 		delaySeconds: () => Q.appSettings.hoverDelaySeconds
 	}), H5.listen(window, "pagehide", () => kf()), H5.listen(document, "visibilitychange", () => {
 		document.hidden && kf();
-	}), _f(), $5.coverRecheck = 0, H5.listen(window, "resize", () => {
-		mf(V("#index")), clearTimeout($5.coverRecheck), $5.coverRecheck = H5.delay(() => V("#index").querySelectorAll("img.cover").forEach((e) => {
+	}), _f(), e7.coverRecheck = 0, H5.listen(window, "resize", () => {
+		mf(V("#index")), clearTimeout(e7.coverRecheck), e7.coverRecheck = H5.delay(() => V("#index").querySelectorAll("img.cover").forEach((e) => {
 			e.complete && af(e);
 		}), 200);
 	}, { passive: !0 });
 }
-function a7() {
+function o7() {
 	return {
 		selectMode: Yf,
 		selectSurface: Qf,
@@ -115547,7 +115660,7 @@ function U3e(e, t, n, r = "") {
     <div class="entitysection">${o}</div></div></section>`;
 }
 // src/application/entity.js
-var o7 = {
+var s7 = {
 	ENTITY_FILTER_KEYS: void 0,
 	emptyEntityFilters: void 0,
 	parseEntityFilters: void 0,
@@ -115572,20 +115685,20 @@ var o7 = {
 	sourceToolButtons: void 0,
 	application: void 0
 };
-function s7() {
+function c7() {
 	let e = fg(V("#index"));
 	return e && e.path.endsWith("/*") && e.host.isConnected ? e : null;
 }
-function c7(e) {
-	o7.entityPageCurrent() && _g(V("#index"), e);
+function l7(e) {
+	s7.entityPageCurrent() && _g(V("#index"), e);
 }
-function l7() {
+function u7() {
 	if (Gf.type === "item") return Gf;
 	if ($i(location.pathname) || location.pathname === "/trash") return {
 		type: "home",
 		filters: q
 	};
-	let e = s7();
+	let e = c7();
 	if (e) {
 		let { kind: t, name: n, filters: r } = e.props;
 		return {
@@ -115597,7 +115710,7 @@ function l7() {
 	}
 	return Gf;
 }
-function u7(e, t, n = R7()) {
+function d7(e, t, n = z7()) {
 	return H6e(n).map(([n, r]) => {
 		let i = e === n, a = CN(n, e, t);
 		return {
@@ -115612,36 +115725,36 @@ function u7(e, t, n = R7()) {
 		};
 	});
 }
-function d7(e, t, n, r = o7.EMPTY_ENTITY_MEDIA, i = {}) {
-	return o7.application.route(e, t, n, r, i);
+function f7(e, t, n, r = s7.EMPTY_ENTITY_MEDIA, i = {}) {
+	return s7.application.route(e, t, n, r, i);
 }
-function f7() {
-	return o3e({
-		entityWall: o7.entityPageWall,
-		entityCurrent: o7.entityPageCurrent(),
+function p7() {
+	return s3e({
+		entityWall: s7.entityPageWall,
+		entityCurrent: s7.entityPageCurrent(),
 		indexVisible: !V("#index").hidden,
 		pathname: location.pathname,
 		followMedia: O9.followMediaView,
 		statsVisible: !V("#stats").hidden
 	}, () => [...document.querySelectorAll(".followphotowall")].some((e) => e.getClientRects().length > 0));
 }
-function p7() {
-	o7.photos.sync();
+function m7() {
+	s7.photos.sync();
 }
 function W3e() {
-	f7() ? I_e(wP()) : LP();
+	p7() ? I_e(wP()) : LP();
 }
 function G3e(e) {
-	o7.photos.setSize(e);
+	s7.photos.setSize(e);
 }
-var K3e = $4e({
+var K3e = e3e({
 	request: (e) => qi("/api/reveal", {
 		method: "POST",
 		body: JSON.stringify({ id: e })
 	}),
 	success: () => P5.toast({ text: R("shell:sourceTools.revealed") }),
 	complete: FRe,
-	failureText: (e) => o7.sourceHint(e instanceof Error ? e.message : String(e))
+	failureText: (e) => s7.sourceHint(e instanceof Error ? e.message : String(e))
 });
 async function q3e(e) {
 	let t = { textContent: "" };
@@ -115664,19 +115777,19 @@ async function Y3e(e, t, n) {
 			body: JSON.stringify({ id: e })
 		});
 		if (r.ok === !1) {
-			t.textContent = o7.sourceHint(r.error);
+			t.textContent = s7.sourceHint(r.error);
 			return;
 		}
 		if (t.textContent = r.removed ? r.unreadable ? R("shell:sourceTools.checkedSummaryUnreadable", {
-			summary: o7.syncedText(r),
+			summary: s7.syncedText(r),
 			count: r.checked,
 			unreadable: r.unreadable
 		}) : R("shell:sourceTools.checkedSummary", {
-			summary: o7.syncedText(r),
+			summary: s7.syncedText(r),
 			count: r.checked
 		}) : r.unreadable ? R("shell:sourceTools.unreadable", { count: r.unreadable }) : R("shell:sourceTools.allPresent", { count: r.checked }), r.removed) {
 			let e = (r.items || []).filter((e) => e.disposal !== "reattached").map((e) => e.id);
-			n && n(r), P5.actionReceipt(o7.syncedText(r), { undo: e.length ? async () => {
+			n && n(r), P5.actionReceipt(s7.syncedText(r), { undo: e.length ? async () => {
 				await qi("/api/batch", {
 					method: "POST",
 					body: JSON.stringify({
@@ -115690,11 +115803,11 @@ async function Y3e(e, t, n) {
 			} : null });
 		} else P5.actionReceipt(R("shell:sourceTools.noChanges"));
 	} catch (e) {
-		t.textContent = o7.sourceHint(e.message), P5.actionFailure(R("shell:sourceTools.checkAction"), e);
+		t.textContent = s7.sourceHint(e.message), P5.actionFailure(R("shell:sourceTools.checkAction"), e);
 	}
 }
 function X3e(e) {
-	return `<div class="srctools">${o7.sourceToolButtons(e)}
+	return `<div class="srctools">${s7.sourceToolButtons(e)}
     <span class="srcstate" aria-live="polite"></span></div>`;
 }
 function Z3e(e, t) {
@@ -115744,22 +115857,22 @@ async function Q3e(e, t) {
 	} }) : a?.conflict || P5.actionReceipt(R("shell:entityAlias.exists", { alias: a?.alias })), a;
 }
 function $3e(e, t) {
-	let n = ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav"), r = `<div data-filter-row="bottom" class="flex min-w-0 items-center gap-3 px-3 py-2 min-h-12"><h3 data-entity-readout><span data-skeleton="count" class="relative inline-block h-3.5 w-24 rounded-md align-middle skeleton-sheen"></span></h3>${ou()}${e === "agency" ? "" : xQ(u7(q.sort, q.dir, n), n ? {
+	let n = ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav"), r = `<div data-filter-row="bottom" class="flex min-w-0 items-center gap-3 px-3 py-2 min-h-12"><h3 data-entity-readout><span data-skeleton="count" class="relative inline-block h-3.5 w-24 rounded-md align-middle skeleton-sheen"></span></h3>${ou()}${e === "agency" ? "" : xQ(d7(q.sort, q.dir, n), n ? {
 		name: "jav-layout",
 		label: R("shell:cardLayout.jav"),
 		value: bP(),
 		options: hP
 	} : null)}</div>`, i = e === "agency" ? "" : `<div data-entity-media><button type="button" data-media-view="videos" aria-label="${R("catalog:shared.videos")}" aria-pressed="true" ${gQ}>${H("play")}</button><button type="button" data-media-view="photos" data-media-icon="image" aria-label="${R("catalog:entityFilter.photos")}" ${gQ}>${H("pics")}</button></div><span data-entity-sep></span><div data-entity-scroll><div data-entity-states>${Z.catalogViews().map((e) => `<button type="button" data-entity-state="${U(e.k)}" aria-pressed="${q.state === e.k}" ${gQ}>${U(e.label)}</button>`).join("")}<span data-entity-sep></span></div>`, a = U3e(e, r, e === "agency" ? Hu({
 		kind: "performers",
-		layout: v7.peopleIndexLayout()
+		layout: y7.peopleIndexLayout()
 	}) : jQ(R("shell:skeleton.loadingVideos"), OP(DP({
 		active: n,
 		home: !1,
 		portrait: !1
 	}))), i);
-	V("#index").firstElementChild?.dataset.skeleton === `entity/${e}` ? m7(e, t) : (V("#index").innerHTML = a, m7(e, t), Yu(V("#index")));
+	V("#index").firstElementChild?.dataset.skeleton === `entity/${e}` ? h7(e, t) : (V("#index").innerHTML = a, h7(e, t), Yu(V("#index")));
 }
-function m7(e, t) {
+function h7(e, t) {
 	let n = V("#index").firstElementChild;
 	if (n?.dataset.skeleton !== `entity/${e}`) return;
 	let r = (e, t, n) => {
@@ -115779,11 +115892,11 @@ function t6e(e) {
 	let t = ea[e] || e, n = RWe[t], r = n ? `<a class="geist-button primary" href="/${t}">${U(R("shell:entityMissing.backToList", { title: n }))}</a>` : "";
 	V("#index").innerHTML = Q.emptyState("search-x", R(e6e[t] || "shell:entityMissing.item"), R("shell:entityMissing.hint"), { actions: r });
 }
-function h7(e, t) {
-	D9(o7.application.fresh(e, t));
+function g7(e, t) {
+	D9(s7.application.fresh(e, t));
 }
 function n6e() {
-	o7.ENTITY_FILTER_KEYS = [
+	s7.ENTITY_FILTER_KEYS = [
 		"loc",
 		"creator",
 		"tag",
@@ -115794,72 +115907,72 @@ function n6e() {
 		"year",
 		"sort",
 		"dir"
-	], o7.emptyEntityFilters = U5, o7.parseEntityFilters = (e) => e3e(e, {
+	], s7.emptyEntityFilters = U5, s7.parseEntityFilters = (e) => t3e(e, {
 		sort: Q.appSettings.defaultSort,
 		dir: Q.appSettings.defaultSortDirection
-	}), o7.entityFilterSearch = t3e, o7.cloneBarsContext = (e) => e && e.type === "entity" ? {
+	}), s7.entityFilterSearch = n3e, s7.cloneBarsContext = (e) => e && e.type === "entity" ? {
 		...e,
 		filters: { ...e.filters }
-	} : e, o7.activeFilterState = () => {
-		let e = l7();
+	} : e, s7.activeFilterState = () => {
+		let e = u7();
 		return e.type === "home" ? q : e.filters;
 	}, V("#q").value = q.q, Z.rememberSearchValue();
 }
 function r6e() {
-	o7.entityPageView = "", o7.entityPageWall = !1, o7.entityPageRevision = 0, o7.entityPageCurrent = () => !!s7(), o7.entityPageLive = (e, t) => {
-		let n = s7();
+	s7.entityPageView = "", s7.entityPageWall = !1, s7.entityPageRevision = 0, s7.entityPageCurrent = () => !!c7(), s7.entityPageLive = (e, t) => {
+		let n = c7();
 		return !!n && !V("#index").hidden && n.props.kind === e && n.props.name === t;
-	}, o7.EMPTY_ENTITY_MEDIA = {
+	}, s7.EMPTY_ENTITY_MEDIA = {
 		media: "videos",
 		set: 0
-	}, o7.parseMediaView = n3e, o7.entityViewSearch = r3e, o7.entityBodyCanLoadMore = () => !V("#index").hidden && V("#stats").hidden, o7.entityBodySkeleton = () => l9(), o7.entityPageHelpers = {
+	}, s7.parseMediaView = r3e, s7.entityViewSearch = i3e, s7.entityBodyCanLoadMore = () => !V("#index").hidden && V("#stats").hidden, s7.entityBodySkeleton = () => u9(), s7.entityPageHelpers = {
 		wireDrag: (e) => {
-			e && h9(e);
+			e && g9(e);
 		},
 		wireScroller: (e) => {
 			e && fd(e);
 		},
-		wireFeedRow: (e) => x3e(e),
-		feedRowHtml: b3e,
+		wireFeedRow: (e) => q5(e),
+		feedRowHtml: x3e,
 		receipt: (e, t) => P5.actionReceipt(e, t),
 		failure: (e, t) => P5.actionFailure(e, t),
 		aliasForm: (e, t) => Q3e(e, t),
 		sourceToolsHtml: (e) => X3e(e),
 		wireSourceTools: (e, t) => Z3e(e, t),
 		comboItems: (e) => x8e(e),
-		sortKeys: (e, t, n) => u7(e, t, n)
-	}, o7.entityFollowActions = {
+		sortKeys: (e, t, n) => d7(e, t, n)
+	}, s7.entityFollowActions = {
 		...O9.followFeedActions,
 		route: () => {},
 		shuffle: () => {},
 		loaded: () => {},
 		toggleSelection: (e, t) => P3e(e, t),
-		selectRectangle: n7
-	}, o7.SOURCE_HINTS = {
+		selectRectangle: r7
+	}, s7.SOURCE_HINTS = {
 		"source offline": R("shell:sourceTools.libraryOffline"),
 		"source not mapped": R("shell:sourceTools.notMapped"),
 		"file missing": R("shell:sourceTools.fileMissing"),
 		"unsupported platform": R("shell:sourceTools.unsupportedPlatform"),
 		"reveal failed": R("shell:sourceTools.revealFailed")
-	}, o7.sourceHint = (e) => o7.SOURCE_HINTS[e] || e, o7.syncedText = (e) => [
+	}, s7.sourceHint = (e) => s7.SOURCE_HINTS[e] || e, s7.syncedText = (e) => [
 		e.trashed ? R("shell:sourceTools.trashed", { count: e.trashed }) : "",
 		e.vanished ? R("shell:sourceTools.vanished", { count: e.vanished }) : "",
 		e.reattached ? R("shell:sourceTools.reattached", { count: e.reattached }) : ""
-	].filter(Boolean).join(R("shell:sourceTools.resultSeparator")), o7.sourceToolButtons = (e) => `
+	].filter(Boolean).join(R("shell:sourceTools.resultSeparator")), s7.sourceToolButtons = (e) => `
     <button type="button" data-reveal="${e}" title="${U(R("catalog:detailSource.revealTip"))}"
       aria-label="${U(R("catalog:detailSource.reveal"))}">${H("folder-open")}</button>
     <button type="button" data-sync="${e}" title="${U(R("catalog:detailSource.syncDeletionsTip"))}"
       aria-label="${U(R("catalog:detailSource.syncDeletions"))}">${H("folder-sync")}</button>`;
 }
 function i6e() {
-	o7.application = d3e({
+	s7.application = f3e({
 		controller: {
 			context: () => {
-				let e = l7();
+				let e = u7();
 				return e.type === "entity" ? e : null;
 			},
-			live: (e, t) => o7.entityPageLive(e, t),
-			current: () => o7.entityPageCurrent(),
+			live: (e, t) => s7.entityPageLive(e, t),
+			current: () => s7.entityPageCurrent(),
 			route: (e, t = !1) => $.route(e, t),
 			suffix: () => location.search + location.hash,
 			restoreHomeContext: () => yp({ barsContext: {
@@ -115867,13 +115980,13 @@ function i6e() {
 				filters: q
 			} }),
 			releaseBodyPreviews: () => kf(V("#index [data-entity-body]")),
-			push: c7,
+			push: l7,
 			state: () => ({
 				seed: String(q.seed || ""),
 				jav: q.jav === "1"
 			}),
 			preferences: () => ({
-				revision: o7.entityPageRevision,
+				revision: s7.entityPageRevision,
 				feedRevision: W5.feedRevision,
 				photoSize: wP(),
 				photoLayout: TP(),
@@ -115882,21 +115995,21 @@ function i6e() {
 				javLayout: bP(),
 				javLayouts: hP,
 				states: Z.VIEW_PILLS,
-				peopleLayout: v7.peopleIndexLayout(),
-				layout: c9(),
+				peopleLayout: y7.peopleIndexLayout(),
+				layout: l9(),
 				selectMode: Yf,
 				selected: new Set(qf),
 				seekSeconds: Q.appSettings.seekSeconds,
 				groupCollapse: Q.appSettings.groupCollapse,
-				wireDrag: h9,
-				skeletonHtml: o7.entityBodySkeleton,
-				canLoadMore: o7.entityBodyCanLoadMore,
+				wireDrag: g9,
+				skeletonHtml: s7.entityBodySkeleton,
+				canLoadMore: s7.entityBodyCanLoadMore,
 				follow: {
 					helpers: O9.followFeedHelpers,
-					actions: o7.entityFollowActions
+					actions: s7.entityFollowActions
 				}
 			}),
-			changeFilter: X7,
+			changeFilter: Z7,
 			rollSeed: () => P5.rollSeed(),
 			writeSeed: (e) => {
 				q.seed = e, bp();
@@ -115904,15 +116017,15 @@ function i6e() {
 			setJavLayout: W6e,
 			javLayout: bP,
 			setPhotoLayout: AP,
-			syncPhotoWalls: p7,
-			openEntity: h7,
-			photoViewActive: f7,
+			syncPhotoWalls: m7,
+			openEntity: g7,
+			photoViewActive: p7,
 			recordPainted: (e, t) => {
-				let n = e !== o7.entityPageView;
-				o7.entityPageView = e, o7.entityPageWall = t, n && W7();
+				let n = e !== s7.entityPageView;
+				s7.entityPageView = e, s7.entityPageWall = t, n && G7();
 			},
 			syncDensity: W3e,
-			scheduleSticky: G7,
+			scheduleSticky: K7,
 			releasePage: () => vg(V("#index")),
 			showMissing: t6e,
 			dropBars: L5
@@ -115922,10 +116035,10 @@ function i6e() {
 			waitShapes: w6e,
 			paintSkeleton: $3e,
 			resetView: () => {
-				yp({ detailReturnBarsContext: null }), o7.entityPageView = "", o7.entityPageWall = !1;
+				yp({ detailReturnBarsContext: null }), s7.entityPageView = "", s7.entityPageWall = !1;
 			},
 			loadShapes: G5,
-			syncParts: m7
+			syncParts: h7
 		},
 		photos: {
 			preferences: () => ({
@@ -115934,14 +116047,14 @@ function i6e() {
 				imagesOnly: !!Q.appSettings.followImagesOnly
 			}),
 			walls: () => document.querySelectorAll(".followphotowall"),
-			pushEntity: c7,
+			pushEntity: l7,
 			pushFollow: N9,
 			syncDensity: W3e,
 			storeSize: P_e
 		},
-		helpers: o7.entityPageHelpers,
+		helpers: s7.entityPageHelpers,
 		actions: {
-			toggleTag: t9,
+			toggleTag: n9,
 			openFollowAuthor: b6e,
 			javContext: (e) => yp({ entityJavLayout: !!e })
 		},
@@ -115949,10 +116062,10 @@ function i6e() {
 			sort: Q.appSettings.defaultSort,
 			dir: Q.appSettings.defaultSortDirection
 		})
-	}), o7.photos = o7.application.photos, o7.entityPageHelpers = o7.application.helpers;
+	}), s7.photos = s7.application.photos, s7.entityPageHelpers = s7.application.helpers;
 }
 // src/application/playlists.js
-var g7 = { playlistWrite: void 0 };
+var _7 = { playlistWrite: void 0 };
 function a6e(e, t) {
 	e === "tag" ? (yp({ state: {
 		...q,
@@ -115963,7 +116076,7 @@ function a6e(e, t) {
 		q: "",
 		state: "",
 		orient: ""
-	} }), Z.clearSearchField(), $.route(K7()), D7(), e9()) : h7(e, t);
+	} }), Z.clearSearchField(), $.route(q7()), O7(), t9()) : g7(e, t);
 }
 function o6e(e = "") {
 	return `<label class="modalfield"><span>${R("shell:playlistDialog.nameLabel")}</span><input class="geist-input" name="name"
@@ -115984,7 +116097,7 @@ async function s6e({ title: e, count: t, save: n }) {
 	r.dialog.querySelector("[name=\"name\"]").select();
 	let { confirmed: i, result: a } = await r.done;
 	i && (await t5e(a.id, a.current_asset_id, !0), P5.actionReceipt(R("shell:playlistDialog.saved"), { undo: async () => {
-		await g7.playlistWrite({
+		await _7.playlistWrite({
 			action: "delete",
 			id: a.id
 		}), D9("/playlists");
@@ -115999,12 +116112,12 @@ async function c6e(e) {
 		confirmLabel: R("shell:shared.save"),
 		confirmDisabled: !0,
 		onConfirm: async () => {
-			let t = n.dialog.querySelector("[name=\"name\"]").value.trim(), r = [...n.dialog.querySelectorAll("[data-pick-playlist]:checked")].map((e) => +e.dataset.pickPlaylist), i = t ? (await g7.playlistWrite({
+			let t = n.dialog.querySelector("[name=\"name\"]").value.trim(), r = [...n.dialog.querySelectorAll("[data-pick-playlist]:checked")].map((e) => +e.dataset.pickPlaylist), i = t ? (await _7.playlistWrite({
 				action: "create",
 				name: t,
 				asset_ids: [e.id]
 			})).playlist : null;
-			for (let t of r) await g7.playlistWrite({
+			for (let t of r) await _7.playlistWrite({
 				action: "add",
 				id: t,
 				asset_ids: [e.id]
@@ -116023,21 +116136,21 @@ async function c6e(e) {
 	if (!i) return;
 	let o = +!!a.created + a.added.length;
 	P5.actionReceipt(R("shell:playlistDialog.added", { count: o }), { undo: async () => {
-		for (let t of a.added) await g7.playlistWrite({
+		for (let t of a.added) await _7.playlistWrite({
 			action: "remove",
 			id: t,
 			asset_id: e.id
 		});
-		a.created && await g7.playlistWrite({
+		a.created && await _7.playlistWrite({
 			action: "delete",
 			id: a.created.id
 		});
 	} });
 }
-function _7() {
-	kf(), _9(!1), E7();
+function v7() {
+	kf(), v9(!1), D7();
 	let e = fg(V("#stats"));
-	e?.path !== "/playlists" || !e.host.isConnected ? yp({ pageOpens: up + 1 }) : (T7({ manage: !1 }), yp({ playlistsRevision: gp + 1 }));
+	e?.path !== "/playlists" || !e.host.isConnected ? yp({ pageOpens: up + 1 }) : (E7({ manage: !1 }), yp({ playlistsRevision: gp + 1 }));
 }
 function l6e(e) {
 	let t = new URLSearchParams(location.search);
@@ -116048,13 +116161,13 @@ function u6e(e) {
 	yp({ configurationRequestedSection: e }), $.navigatePath(Fh(e));
 }
 function d6e() {
-	g7.playlistWrite = (e) => qi("/api/playlist", {
+	_7.playlistWrite = (e) => qi("/api/playlist", {
 		method: "POST",
 		body: JSON.stringify(e)
 	});
 }
 // src/application/index.js
-var v7 = {
+var y7 = {
 	peopleIndexLayout: void 0,
 	personAvatar: void 0
 };
@@ -116077,10 +116190,10 @@ function _6e(e) {
 	return V5(e);
 }
 function v6e(e) {
-	return J4e(e);
+	return Y4e(e);
 }
-function y7() {
-	V("#stats").hidden = !0, V("#index").hidden = !1, i9(), Z.hideCatalogCombo(), V("#count").textContent = "", V("#loadSentinel").hidden = !0;
+function b7() {
+	V("#stats").hidden = !0, V("#index").hidden = !1, a9(), Z.hideCatalogCombo(), V("#count").textContent = "", V("#loadSentinel").hidden = !0;
 }
 function y6e(e, t) {
 	yp({ state: {
@@ -116088,21 +116201,21 @@ function y6e(e, t) {
 		state: "",
 		tag: e.join(","),
 		tag_match: t
-	} }), t7(!1, !1), $.route(K7()), D7(), C9(), e9();
+	} }), n7(!1, !1), $.route(q7()), O7(), C9(), t9();
 }
 function b6e(e) {
-	v7.controller.openFollowAuthor(e);
+	y7.controller.openFollowAuthor(e);
 }
 function x6e(e) {
-	v7.controller.openFollowTag(e);
+	y7.controller.openFollowTag(e);
 }
 function S6e() {
 	O9.FOLLOW_MANAGE_TABS = JVe, H5.listen(document, "click", (e) => {
 		e.target.closest?.("[data-empty-settings]") && u6e("library");
-	}), v7.peopleIndexLayout = () => KWe(Q.appSettings.peopleLayout), v7.personAvatar = Y4e;
+	}), y7.peopleIndexLayout = () => KWe(Q.appSettings.peopleLayout), y7.personAvatar = X4e;
 }
 function C6e() {
-	v7.controller = X4e({
+	y7.controller = Z4e({
 		route: $.route,
 		followView: A9,
 		adoptFollowView: j9,
@@ -116113,7 +116226,7 @@ function C6e() {
 	});
 }
 // src/application/loading.js
-var b7 = {
+var x7 = {
 	setGridCards: void 0,
 	gridCards: void 0,
 	managementPlaceholder: void 0,
@@ -116121,51 +116234,51 @@ var b7 = {
 	ENTITY_SHAPES_WAIT: void 0,
 	syncPageTitle: void 0
 };
-function x7(e = R("shell:skeleton.loadingVideos")) {
+function S7(e = R("shell:skeleton.loadingVideos")) {
 	if (location.pathname === "/wall") {
 		V("#loadSentinel").hidden = !0;
 		return;
 	}
 	let t = V("#count"), n = decodeURIComponent(location.pathname) === "/junk-files";
-	if (t.classList.toggle("manage-static", n), t.classList.toggle("junkcount", n), n ? (t.setAttribute("aria-busy", "true"), t.setAttribute("aria-label", e), t.innerHTML = pMe(u$(location.search)), Yu(t)) : (t.removeAttribute("aria-busy"), t.removeAttribute("aria-label"), t.textContent = "", q && Q7({
+	if (t.classList.toggle("manage-static", n), t.classList.toggle("junkcount", n), n ? (t.setAttribute("aria-busy", "true"), t.setAttribute("aria-label", e), t.innerHTML = pMe(u$(location.search)), Yu(t)) : (t.removeAttribute("aria-busy"), t.removeAttribute("aria-label"), t.textContent = "", q && $7({
 		count: y8e(),
-		...$7()
-	})), V("#loadSentinel").hidden = !0, o9()) return;
-	let r = V("#grid"), i = l9(e), a = r.querySelector(".catalog-skeleton");
-	(a?.dataset.skeleton !== RZe(i) || Number(a.querySelector("[style]")?.style.getPropertyValue("--skeleton-card-ratio")) !== u9()) && (a ? r.innerHTML = `<div class="grid">${i}</div>` : b7.setGridCards(i), Yu(V("#grid")));
+		...e9()
+	})), V("#loadSentinel").hidden = !0, s9()) return;
+	let r = V("#grid"), i = u9(e), a = r.querySelector(".catalog-skeleton");
+	(a?.dataset.skeleton !== RZe(i) || Number(a.querySelector("[style]")?.style.getPropertyValue("--skeleton-card-ratio")) !== d9()) && (a ? r.innerHTML = `<div class="grid">${i}</div>` : x7.setGridCards(i), Yu(V("#grid")));
 }
-function S7() {
-	V("#catalogFilter").style.display = "none", Z7();
+function C7() {
+	V("#catalogFilter").style.display = "none", Q7();
 }
 function w6e() {
 	let e = new Promise((e) => {
-		let t = b7.ENTITY_SHAPES_WAIT, n = performance.now(), r = () => {
+		let t = x7.ENTITY_SHAPES_WAIT, n = performance.now(), r = () => {
 			let i = performance.now();
 			t -= Math.min(i - n, 50), n = i, t > 0 ? H5.delay(r, Math.min(t, 50)) : e();
 		};
 		H5.delay(r, 50);
 	});
-	return Promise.race([b7.entityShapesReady ||= G5(), e]);
+	return Promise.race([x7.entityShapesReady ||= G5(), e]);
 }
 function T6e() {
 	let e = decodeURIComponent(location.pathname);
-	if (document.body.dataset.surface = location.pathname, e === "/wall") document.body.setAttribute("data-wall-open", ""), S7(), wNe();
-	else if (/^\/assets\/\d+$/.test(e)) S7();
-	else if (e === "/settings" || /^\/settings\/(appearance|playback|jav|search|content)$/.test(e) || e.startsWith("/posts/") || e.startsWith("/works/")) S7();
-	else if (e === "/junk-files") x7(R("shell:skeleton.loadingJunkFiles"));
-	else if (e === "/jav" && wZ(new URLSearchParams(location.search).get("tab")) === "library") x7(R("shell:skeleton.loadingCollection"));
+	if (document.body.dataset.surface = location.pathname, e === "/wall") document.body.setAttribute("data-wall-open", ""), C7(), wNe();
+	else if (/^\/assets\/\d+$/.test(e)) C7();
+	else if (e === "/settings" || /^\/settings\/(appearance|playback|jav|search|content)$/.test(e) || e.startsWith("/posts/") || e.startsWith("/works/")) C7();
+	else if (e === "/junk-files") S7(R("shell:skeleton.loadingJunkFiles"));
+	else if (e === "/jav" && wZ(new URLSearchParams(location.search).get("tab")) === "library") S7(R("shell:skeleton.loadingCollection"));
 	else if ($.managedPagePath(e)) {
-		S7();
+		C7();
 		let t = V("#stats");
-		t.hidden = !1, i9(), t.innerHTML = e.startsWith("/follow") && e !== "/subscriptions" ? O9.followSkeletonHtml(R("shell:skeleton.loadingFollowing")) : b7.managementPlaceholder(e), Yu(t);
-	} else if (/^\/(performers|creators|studios|agencies|tags)$/.test(e)) S7(), y7(), ZWe(V("#index"), qWe(e.slice(1), location.search), v7.peopleIndexLayout());
+		t.hidden = !1, a9(), t.innerHTML = e.startsWith("/follow") && e !== "/subscriptions" ? O9.followSkeletonHtml(R("shell:skeleton.loadingFollowing")) : x7.managementPlaceholder(e), Yu(t);
+	} else if (/^\/(performers|creators|studios|agencies|tags)$/.test(e)) C7(), b7(), ZWe(V("#index"), qWe(e.slice(1), location.search), y7.peopleIndexLayout());
 	else if (/^\/(?:performers|creators|studios|agencies|series|tags)\//.test(e)) {
-		S7(), V("#index").hidden = !1, i9();
+		C7(), V("#index").hidden = !1, a9();
 		let t = ta[e.split("/")[1]], n = e.split("/").slice(2).join("/");
 		(W5.hasEntityShape(t, n) ? Promise.resolve() : w6e()).then(() => {
 			V("#index").firstElementChild || decodeURIComponent(location.pathname) !== e || ($3e(t, n), Yu(V("#index")));
 		});
-	} else $.routeMeta(e) ? x7() : (i9(), V("#count").textContent = "", V("#loadSentinel").hidden = !0);
+	} else $.routeMeta(e) ? S7() : (a9(), V("#count").textContent = "", V("#loadSentinel").hidden = !0);
 }
 function E6e() {
 	O9.followContentSkeletonHtml = (e = new URLSearchParams(location.search).get("media") === "images" ? "images" : "videos", t = R("shell:skeleton.loadingFollowing")) => O6(t, {
@@ -116180,18 +116293,18 @@ function E6e() {
   <div class="board-filter-frame" data-filter-frame>
     <div class="tagbar followfilters" data-filter-row="top" data-skeleton-tier="pill"></div>
     <div class="count followcount" data-filter-row="bottom"><span class="mono"><span class="countskeleton"></span></span></div></div>
-  ${O9.followContentSkeletonHtml(void 0, e)}</div></div>`, V("#loadSentinel").innerHTML = Du("linear-dots", gu), b7.setGridCards = (e) => Bu(V("#grid"), () => {
+  ${O9.followContentSkeletonHtml(void 0, e)}</div></div>`, V("#loadSentinel").innerHTML = Du("linear-dots", gu), x7.setGridCards = (e) => Bu(V("#grid"), () => {
 		V("#grid").innerHTML = `<div class="grid">${e}</div>`;
-	}), b7.gridCards = () => document.querySelectorAll(":is(#grid,#index [data-entity-grid]) :is([data-media-grid] > [data-media-card][data-id],[data-catalog-row][data-id])"), b7.managementPlaceholder = (e) => k6(e, {
+	}), x7.gridCards = () => document.querySelectorAll(":is(#grid,#index [data-entity-grid]) :is([data-media-grid] > [data-media-card][data-id],[data-catalog-row][data-id])"), x7.managementPlaceholder = (e) => k6(e, {
 		followLayout: f6e(),
 		...(({ sort: e, dir: t, tab: n }) => ({
 			followSort: e,
 			followDir: t,
 			followTab: n
 		}))(p6e())
-	}), b7.entityShapesReady = null, b7.ENTITY_SHAPES_WAIT = 400, b7.syncPageTitle = (e) => {
+	}), x7.entityShapesReady = null, x7.ENTITY_SHAPES_WAIT = 400, x7.syncPageTitle = (e) => {
 		let t = D6e(e);
-		document.body.dataset.surface = t.pathname, o5e();
+		document.body.dataset.surface = t.pathname, s5e();
 	}, Fr(() => D6e(location.href));
 }
 function D6e(e) {
@@ -116199,7 +116312,7 @@ function D6e(e) {
 	return document.title = r ? `${r} · Peach` : R("shell:documentTitle.fallback"), t;
 }
 // src/sidebar-skeleton.ts
-var C7 = (e) => e.replace(/[&<>"']/g, (e) => ({
+var w7 = (e) => e.replace(/[&<>"']/g, (e) => ({
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
@@ -116208,9 +116321,9 @@ var C7 = (e) => e.replace(/[&<>"']/g, (e) => ({
 })[e]);
 function O6e(e, t, n) {
 	let r = new Map(t.map((e) => [e[0], e])), i = e.map((e) => r.get(e)).filter((e) => e !== void 0).map(([e, t, r]) => {
-		let i = e === "" ? "<img data-sidebar-home-logo=\"\" src=\"/peach-logo-64.png\" srcset=\"/peach-logo-64.png 64w, /peach-logo-128.png 128w\" sizes=\"24px\" width=\"24\" height=\"24\" alt=\"\" decoding=\"async\">" : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${C7(r)}"/></svg>`;
-		return `<button type="button" data-nav="${C7(e)}" aria-pressed="${n(e)}" aria-label="${C7(t)}">${i}<span>${C7(t)}</span></button>`;
-	}), a = e.join(",") === Bf(e).join(",") ? "" : `<button type="button" disabled data-navigation-menu="" aria-label="${C7(R("shell:navigationOrder.menuLabel", { group: R("navigation:navigationGroups.sidebar") }))}" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>`;
+		let i = e === "" ? "<img data-sidebar-home-logo=\"\" src=\"/peach-logo-64.png\" srcset=\"/peach-logo-64.png 64w, /peach-logo-128.png 128w\" sizes=\"24px\" width=\"24\" height=\"24\" alt=\"\" decoding=\"async\">" : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${w7(r)}"/></svg>`;
+		return `<button type="button" data-nav="${w7(e)}" aria-pressed="${n(e)}" aria-label="${w7(t)}">${i}<span>${w7(t)}</span></button>`;
+	}), a = e.join(",") === Bf(e).join(",") ? "" : `<button type="button" disabled data-navigation-menu="" aria-label="${w7(R("shell:navigationOrder.menuLabel", { group: R("navigation:navigationGroups.sidebar") }))}" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>`;
 	return `<div data-sidebar-head=""></div><div data-sidebar-nav="">${i.join("")}${a}</div>`;
 }
 // src/application/filter-scroll.js
@@ -116232,7 +116345,7 @@ function k6e(e, t, n, r = !1) {
 	};
 }
 // src/application/layout.js
-var w7 = {
+var T7 = {
 	sidebarProps: void 0,
 	sidebarSurface: void 0,
 	sidebarCatalog: void 0,
@@ -116254,17 +116367,17 @@ var w7 = {
 	mobileFilterHost: void 0,
 	mobileFilterPath: void 0
 };
-function T7({ manage: e = !0, placeholder: t = "" } = {}) {
-	V("#stats").hidden = !1, V("#index").hidden = !0, i9(), V("#count").textContent = "", V("#loadSentinel").hidden = !0, e ? N7() : (P7(""), C9()), t && A6(V("#stats"), t);
-}
-function E7() {
-	V("#javLibraryHeader").hidden = !0, Z.hideCatalogCombo(), S7(), document.body.classList.remove("entity-open", "index-open");
+function E7({ manage: e = !0, placeholder: t = "" } = {}) {
+	V("#stats").hidden = !1, V("#index").hidden = !0, a9(), V("#count").textContent = "", V("#loadSentinel").hidden = !0, e ? P7() : (F7(""), C9()), t && A6(V("#stats"), t);
 }
 function D7() {
-	V("#javLibraryHeader").hidden = !$i(location.pathname) || !R7(), document.body.classList.remove("entity-open", "index-open"), vg(V("#index")), V("#stats").hidden = !0, V("#index").hidden = !0, q5(location.pathname) || Y5(), V("#catalogFilter").style.display = "", Z7(), N7(), F7();
+	V("#javLibraryHeader").hidden = !0, Z.hideCatalogCombo(), C7(), document.body.classList.remove("entity-open", "index-open");
+}
+function O7() {
+	V("#javLibraryHeader").hidden = !$i(location.pathname) || !z7(), document.body.classList.remove("entity-open", "index-open"), vg(V("#index")), V("#stats").hidden = !0, V("#index").hidden = !0, J5(location.pathname) || X5(), V("#catalogFilter").style.display = "", Q7(), P7(), I7();
 }
 function A6e() {
-	$.route("/"), D7();
+	$.route("/"), O7();
 }
 function j6e({ tags: e = [], providers: t = [], duration: n = !1 }) {
 	S9({
@@ -116291,27 +116404,27 @@ function j6e({ tags: e = [], providers: t = [], duration: n = !1 }) {
 	});
 }
 function M6e(e) {
-	h5e({
+	g5e({
 		...A9(),
 		...e
 	}), S9({ filters: O9.followSidebarFilters() });
 }
-function O7() {
+function k7() {
 	return matchMedia("(max-width:760px)").matches;
 }
-function k7(e) {
+function A7(e) {
 	let t = V("#drawer"), n = !e && t.contains(document.activeElement);
-	t.inert = !e && O7(), t.classList.toggle("open", e), V("#scrim").classList.toggle("on", e), document.body.classList.toggle("drawer-open", !!e), document.dispatchEvent(new Event("board:sidebar")), V("#filterBtn").setAttribute("aria-expanded", String(!!e)), V("#filterBtn").setAttribute("aria-controls", "drawer"), V("#filterBtn").setAttribute("aria-label", R(e ? "shell:sidebar.collapse" : "shell:sidebar.expand")), n && V("#filterBtn").focus(), sessionStorage.setItem("board.sidebar", e ? "open" : "closed");
+	t.inert = !e && k7(), t.classList.toggle("open", e), V("#scrim").classList.toggle("on", e), document.body.classList.toggle("drawer-open", !!e), document.dispatchEvent(new Event("board:sidebar")), V("#filterBtn").setAttribute("aria-expanded", String(!!e)), V("#filterBtn").setAttribute("aria-controls", "drawer"), V("#filterBtn").setAttribute("aria-label", R(e ? "shell:sidebar.collapse" : "shell:sidebar.expand")), n && V("#filterBtn").focus(), sessionStorage.setItem("board.sidebar", e ? "open" : "closed");
 }
-function A7() {
-	O7() && k7(!1);
+function j7() {
+	k7() && A7(!1);
 }
 function N6e() {
 	cp === null && (yp({ runtimeConfigurable: !1 }), qi("/healthz").then((e) => {
-		yp({ runtimeConfigurable: !!e.configurable }), cp && M7() && N7();
+		yp({ runtimeConfigurable: !!e.configurable }), cp && N7() && P7();
 	}).catch(() => {}));
 }
-function j7(e = "", t = !1) {
+function M7(e = "", t = !1) {
 	if (!t && !Nh(location.pathname)) {
 		let t = Dg.navigation;
 		Dg.push(Fh(e), { settingsBackground: {
@@ -116324,7 +116437,7 @@ function j7(e = "", t = !1) {
 		replace: !0,
 		state: Dg.navigation.location.state
 	});
-	return e ||= Ph(location.pathname), _4e(w7.settingsHost()).then((t) => (t.open(e), t));
+	return e ||= Ph(location.pathname), v4e(T7.settingsHost()).then((t) => (t.open(e), t));
 }
 function P6e() {
 	Nh(location.pathname) && (Ih(Dg.navigation.location.state) ? Dg.go(-1) : $.navigatePath("/", !0));
@@ -116333,27 +116446,27 @@ function F6e() {
 	return {
 		scroll: V("#drawerScroll"),
 		store: Q.settingsStore,
-		navCatalog: w7.NAV_CATALOG,
-		navOn: U7,
+		navCatalog: T7.NAV_CATALOG,
+		navOn: W7,
 		navTo: q6e,
 		navToTop: () => {
-			A7(), Eee();
+			j7(), Eee();
 		},
-		openDrawer: k7,
-		toggleChip: (e, t, n) => X7((r) => {
+		openDrawer: A7,
+		toggleChip: (e, t, n) => Z7((r) => {
 			if (n) {
 				let n = String(r[e] || "").split(",").filter(Boolean), i = n.indexOf(t);
 				i >= 0 ? n.splice(i, 1) : n.push(t), r[e] = n.join(",");
 			} else r[e] = r[e] === t ? "" : t;
 		}),
-		setDuration: (e, t) => X7((n) => {
+		setDuration: (e, t) => Z7((n) => {
 			n.len = "", n.dur_min = e ? String(Math.round(e * 60)) : "", n.dur_max = t === null ? "" : String(Math.round(t * 60));
 		}),
 		openFollowTag: (e) => {
-			O9.followAuthors = /* @__PURE__ */ new Set(), O9.followProviders = /* @__PURE__ */ new Set(), O9.followMediaView = "videos", O9.followFilter = "saved", O9.followDurMin = O9.followDurMax = 0, O9.followTags = /* @__PURE__ */ new Set([e]), k7(!1), D9(k9());
+			O9.followAuthors = /* @__PURE__ */ new Set(), O9.followProviders = /* @__PURE__ */ new Set(), O9.followMediaView = "videos", O9.followFilter = "saved", O9.followDurMin = O9.followDurMax = 0, O9.followTags = /* @__PURE__ */ new Set([e]), A7(!1), D9(k9());
 		},
 		selectFollowTag: (e) => {
-			O9.followTags = /* @__PURE__ */ new Set([e]), k7(!1), D9(k9());
+			O9.followTags = /* @__PURE__ */ new Set([e]), A7(!1), D9(k9());
 		},
 		selectFollowProvider: (e) => M6e({ provider: O9.followProviders.has(e) ? "" : e }),
 		setFollowDuration: (e, t) => M6e({
@@ -116367,11 +116480,11 @@ function F6e() {
 }
 function I6e() {
 	let e = V("#drawerScroll"), t = [...e.querySelector("[data-sidebar-head]")?.children || []];
-	e.innerHTML = O6e(Q.appSettings.sidebarOrder, w7.NAV_CATALOG, U7), e.querySelector("[data-sidebar-head]").append(...t), H5.listen(e, "click", (e) => {
+	e.innerHTML = O6e(Q.appSettings.sidebarOrder, T7.NAV_CATALOG, W7), e.querySelector("[data-sidebar-head]").append(...t), H5.listen(e, "click", (e) => {
 		if (O5()) return;
 		let t = e.target.closest?.("[data-nav]");
 		t && q6e(t.dataset.nav);
-	}), v4e(F6e()).then((e) => e.render(w7.sidebarProps)).catch(() => {});
+	}), y4e(F6e()).then((e) => e.render(T7.sidebarProps)).catch(() => {});
 }
 async function L6e() {
 	let e = H5, t = null;
@@ -116385,58 +116498,58 @@ async function L6e() {
 	}
 	e.isActive && uP(t, (e, t) => Q.settingsEffects[e]?.(t));
 }
-function M7() {
+function N7() {
 	return $.routeMeta(decodeURIComponent(location.pathname))?.route.section || (q.state === "ads" ? "cleanup" : "");
 }
-function N7() {
-	let e = M7();
-	N6e(), e && S7();
+function P7() {
+	let e = N7();
+	N6e(), e && C7();
 	let t = V("#trashFilter");
-	t.hidden = e !== "trash", e === "trash" && !t.firstChild && (t.innerHTML = Zje($7())), V("#count").classList.toggle("no-tagbar", !!e), C9(), e !== "trash" && ($5.trashCount = null), P7(e);
+	t.hidden = e !== "trash", e === "trash" && !t.firstChild && (t.innerHTML = Zje(e9())), V("#count").classList.toggle("no-tagbar", !!e), C9(), e !== "trash" && (e7.trashCount = null), F7(e);
 }
 function R6e(e) {
 	return {
 		section: e,
 		path: decodeURIComponent(location.pathname),
-		sections: w7.MANAGE_SECTIONS,
-		menu: e ? w7.manageMenuSections() : []
+		sections: T7.MANAGE_SECTIONS,
+		menu: e ? T7.manageMenuSections() : []
 	};
 }
-function P7(e = M7()) {
-	F7();
-	let t = R6e(e), n = b4e();
+function F7(e = N7()) {
+	I7();
+	let t = R6e(e), n = x4e();
 	if (n) n.render(t);
 	else {
 		let e = Abe(t);
-		e !== w7.manageHeaderSkeleton && (w7.manageHeaderSkeleton = e, w7.manageHeaderRoot().innerHTML = e);
+		e !== T7.manageHeaderSkeleton && (T7.manageHeaderSkeleton = e, T7.manageHeaderRoot().innerHTML = e);
 	}
 	let r = BR(t)?.title || "";
-	r !== w7.lastManagePageLabel && (w7.lastManagePageLabel = r, r && Lu(w7.manageHeaderRoot(), "[data-manage-title],[data-manage-lede]"));
+	r !== T7.lastManagePageLabel && (T7.lastManagePageLabel = r, r && Lu(T7.manageHeaderRoot(), "[data-manage-title],[data-manage-lede]"));
 }
 function z6e() {
-	let e = w7.manageHeaderRoot();
+	let e = T7.manageHeaderRoot();
 	H5.listen(e, "click", (e) => {
-		if (b4e()) return;
+		if (x4e()) return;
 		let t = e.target.closest?.("[data-manage]");
-		if (t) L7(t.dataset.manage);
+		if (t) R7(t.dataset.manage);
 		else if (e.target.closest?.("[data-manage-crumb] a[href]")) {
 			if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
 			e.preventDefault(), $.navigatePath("/data-cleanup");
 		}
-	}), y4e({
+	}), b4e({
 		root: e,
 		store: Q.settingsStore,
-		openManage: L7,
+		openManage: R7,
 		openPath: (e) => $.navigatePath(e)
-	}).then(() => P7()).catch(() => {});
+	}).then(() => F7()).catch(() => {});
 }
-function F7() {
+function I7() {
 	let e = V("#listTitle");
 	if (!e) return;
-	let t = decodeURIComponent(location.pathname), n = !M7() && $i(t) && Qi[q.state] || "";
+	let t = decodeURIComponent(location.pathname), n = !N7() && $i(t) && Qi[q.state] || "";
 	e.hidden = !n, n && (e.textContent = n);
 	let r = V("#catalogPageHeading");
-	r.hidden = !!M7() || !$i(t) || !!n || q.jav === "1", B6e(r, q.q);
+	r.hidden = !!N7() || !$i(t) || !!n || q.jav === "1", B6e(r, q.q);
 }
 function B6e(e, t) {
 	let n = e?.querySelector("[data-page-title]");
@@ -116451,10 +116564,10 @@ function B6e(e, t) {
 		let n = document.createElement("span");
 		return n.textContent = e, t !== void 0 && (n.dataset.titleWords = t), n;
 	}, [o = "", s = ""] = R("shell:searchTitle.results", { query: "\0" }).split("\0");
-	n.replaceChildren(a(o), a(r, r), a(s)), n.title = i, I7(n), V6e ??= new ResizeObserver((e) => e.forEach((e) => I7(e.target))), V6e.observe(n), document.fonts?.ready.then(() => I7(n));
+	n.replaceChildren(a(o), a(r, r), a(s)), n.title = i, L7(n), V6e ??= new ResizeObserver((e) => e.forEach((e) => L7(e.target))), V6e.observe(n), document.fonts?.ready.then(() => L7(n));
 }
 var V6e = null;
-function I7(e) {
+function L7(e) {
 	let t = e.querySelector("[data-title-words]");
 	if (!t || !e.clientWidth) return;
 	let n = t.dataset.titleWords;
@@ -116466,44 +116579,44 @@ function I7(e) {
 	}
 	t.textContent = r.slice(0, o).join("") + "…";
 }
-function L7(e = "stats") {
+function R7(e = "stats") {
 	let t = $.routePathOf("section", e);
-	t ? $.openRoutePath(t) : (q.orient = "", q.state = "ads", bp(), $.route(d$()), D7(), C9(), e9());
+	t ? $.openRoutePath(t) : (q.orient = "", q.state = "ads", bp(), $.route(d$()), O7(), C9(), t9());
 }
-function R7() {
+function z7() {
 	let e = decodeURIComponent(location.pathname);
 	return e === "/" ? q.jav === "1" : e.startsWith("/performers/") || e.startsWith("/studios/") ? q.jav === "1" || fp : !1;
 }
-function H6e(e = R7()) {
+function H6e(e = z7()) {
 	let t = gN.filter(([e]) => e !== "seed");
 	return e ? [_N, ...t] : [...t, _N];
 }
-function z7() {
+function B7() {
 	return decodeURIComponent(location.pathname) === "/" && q.jav !== "1";
 }
-function B7() {
-	return xP(z7());
+function V7() {
+	return xP(B7());
 }
 function U6e(e) {
-	M_e(e), V7(), V("#grid").hidden || d9();
+	M_e(e), H7(), V("#grid").hidden || f9();
 }
 function W6e(e) {
-	kP(e), V7(), d9();
+	kP(e), H7(), f9();
 }
-function V7() {
+function H7() {
 	document.querySelectorAll("[data-video-layout]").forEach((e) => {
-		e.checked = e.value === B7();
-	}), Z.catalogFilterProps && Q7({ layout: f8e() });
+		e.checked = e.value === V7();
+	}), Z.catalogFilterProps && $7({ layout: f8e() });
 }
 function G6e(e) {
-	N_e(e), V7(), d9();
+	N_e(e), H7(), f9();
 }
-async function H7() {
-	L5(), Z.mixRelatedCache.clear(), await Promise.all([K6e(), e9()]);
+async function U7() {
+	L5(), Z.mixRelatedCache.clear(), await Promise.all([K6e(), t9()]);
 }
 async function K6e() {
-	if (o7.entityPageCurrent() && !V("#index").hidden) {
-		c7({ revision: ++o7.entityPageRevision });
+	if (s7.entityPageCurrent() && !V("#index").hidden) {
+		l7({ revision: ++s7.entityPageRevision });
 		return;
 	}
 	let e = decodeURIComponent(location.pathname);
@@ -116512,30 +116625,30 @@ async function K6e() {
 		return;
 	}
 	let t = $.routeMeta(e);
-	t?.route.reload ? await t.route.reload() : await r9();
+	t?.route.reload ? await t.route.reload() : await i9();
 }
-function U7(e) {
-	let t = decodeURIComponent(location.pathname), n = $.routeMeta(t)?.route.nav || "", r = w7.DIRECT_MANAGE_NAV[e];
-	if (r) return M7() === r;
+function W7(e) {
+	let t = decodeURIComponent(location.pathname), n = $.routeMeta(t)?.route.nav || "", r = T7.DIRECT_MANAGE_NAV[e];
+	if (r) return N7() === r;
 	if (e === "manage") {
-		let e = M7();
-		return !!e && !Q.appSettings.sidebarOrder.some((t) => w7.DIRECT_MANAGE_NAV[t] === e);
+		let e = N7();
+		return !!e && !Q.appSettings.sidebarOrder.some((t) => T7.DIRECT_MANAGE_NAV[t] === e);
 	}
-	return e === "jav" ? t === "/jav" || R7() : e === "shorts" ? q.orient === Ri : e === "" ? t === "/" && !M7() && !q.state && !R7() && q.orient !== "portrait" : Xi[e] ? n === e && q.orient !== "portrait" : n ? n === e : t === "/" && q.state === e && q.orient !== "portrait";
+	return e === "jav" ? t === "/jav" || z7() : e === "shorts" ? q.orient === Ri : e === "" ? t === "/" && !N7() && !q.state && !z7() && q.orient !== "portrait" : Xi[e] ? n === e && q.orient !== "portrait" : n ? n === e : t === "/" && q.state === e && q.orient !== "portrait";
 }
 function q6e(e) {
 	let t = Tee(e);
 	if (t === location.pathname + location.search + location.hash) return;
-	if (A7(), t) {
+	if (j7(), t) {
 		$.navigatePath(t);
 		return;
 	}
-	if (w7.DIRECT_MANAGE_NAV[e]) {
-		L7(w7.DIRECT_MANAGE_NAV[e]);
+	if (T7.DIRECT_MANAGE_NAV[e]) {
+		R7(T7.DIRECT_MANAGE_NAV[e]);
 		return;
 	}
 	if (e === "manage") {
-		L7();
+		R7();
 		return;
 	}
 	if (e === "jav") {
@@ -116543,11 +116656,11 @@ function q6e(e) {
 		return;
 	}
 	if (e === "") {
-		q7();
+		J7();
 		return;
 	}
 	let n = Xi[e] ? null : $.routePathOf("nav", e);
-	n ? $.openRoutePath(n) : (e === "shorts" ? (q.orient = Ri, q.state = "") : (q.orient = "", q.state = e), bp(), $.route(K7()), C9(), e9());
+	n ? $.openRoutePath(n) : (e === "shorts" ? (q.orient = Ri, q.state = "") : (q.orient = "", q.state = e), bp(), $.route(q7()), C9(), t9());
 }
 var J6e = /* @__PURE__ */ new Set([
 	"/performers",
@@ -116556,26 +116669,26 @@ var J6e = /* @__PURE__ */ new Set([
 	"/agencies",
 	"/series"
 ]);
-function W7() {
+function G7() {
 	let e = decodeURIComponent(location.pathname), t = e.split("/").filter(Boolean);
-	Yf && Qf !== $5.currentSelectSurface() && t7(!1, !0);
-	let n = t.length > 1 && Object.prototype.hasOwnProperty.call(ta, t[0]), r = new URLSearchParams(location.search), i = r.get("media") || "", a = n ? o7.entityPageView || (i === "photos" || i === "online" ? i : "videos") : "", o = $i(e) || e === "/trash", s = K4e(e, location.search);
-	G4e(e, location.search), (e === "/jav" || EY(e)) && Yf && t7(!1, !0);
+	Yf && Qf !== e7.currentSelectSurface() && n7(!1, !0);
+	let n = t.length > 1 && Object.prototype.hasOwnProperty.call(ta, t[0]), r = new URLSearchParams(location.search), i = r.get("media") || "", a = n ? s7.entityPageView || (i === "photos" || i === "online" ? i : "videos") : "", o = $i(e) || e === "/trash", s = q4e(e, location.search);
+	K4e(e, location.search), (e === "/jav" || EY(e)) && Yf && n7(!1, !0);
 	let c = e === "/tags", l = J6e.has(e) && (e !== "/performers" || r.get("scope") !== "online"), u = o || [
 		"people",
 		"videos",
 		"photos",
 		"online"
 	].includes(a) || c || l || e === "/follow" || B5(e, location.search) || EY(e), d = o || n || e === "/follow" || s;
-	V("#selectMode").hidden = !u, V("#density").hidden = !d, p7(), !u && Yf && t7(!1, !0);
+	V("#selectMode").hidden = !u, V("#density").hidden = !d, m7(), !u && Yf && n7(!1, !0);
 }
 function Y6e() {
 	let e = [...document.querySelectorAll("[data-filter-frame]")], t = e.find((e) => e.offsetParent !== null);
-	(t !== w7.mobileFilterHost || location.pathname !== w7.mobileFilterPath) && (w7.mobileFilterScroll = null), w7.mobileFilterHost = t, w7.mobileFilterPath = location.pathname;
+	(t !== T7.mobileFilterHost || location.pathname !== T7.mobileFilterPath) && (T7.mobileFilterScroll = null), T7.mobileFilterHost = t, T7.mobileFilterPath = location.pathname;
 	let n = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)), r = !!t?.querySelector(":focus-visible,input:focus,select:focus,textarea:focus,[aria-expanded=\"true\"]");
-	w7.mobileFilterScroll = k6e(w7.mobileFilterScroll, n, innerWidth <= 760, r);
+	T7.mobileFilterScroll = k6e(T7.mobileFilterScroll, n, innerWidth <= 760, r);
 	for (let n of e) {
-		let e = n === t && w7.mobileFilterScroll.free;
+		let e = n === t && T7.mobileFilterScroll.free;
 		if (e && n.style.setProperty("--filter-free-top", `${-n.offsetHeight - 12}px`), e === n.hasAttribute("data-filter-free")) continue;
 		let r = n.getBoundingClientRect().top;
 		n.getAnimations().forEach((e) => e.id === "filter-slide" && e.cancel()), n.toggleAttribute("data-filter-free", e);
@@ -116593,9 +116706,9 @@ function X6e() {
 		t && t.classList.toggle("is-stuck", i), t?.matches(".board-filter-frame") && t.classList.toggle("board-is-stuck", i);
 	});
 }
-function G7() {
-	w7.stickyFrame ||= H5.frame(() => {
-		w7.stickyFrame = 0, X6e();
+function K7() {
+	T7.stickyFrame ||= H5.frame(() => {
+		T7.stickyFrame = 0, X6e();
 	});
 }
 function Z6e() {
@@ -116603,7 +116716,7 @@ function Z6e() {
 		provider: [...O9.followProviders][0] || "",
 		dur_min: O9.followDurMin || "",
 		dur_max: O9.followDurMax || ""
-	}), H5.handler(V("#filterBtn"), "onclick", () => k7(!V("#drawer").classList.contains("open"))), w7.SIDEBAR_ITEMS = oN, w7.MANAGE_SECTIONS = sN, w7.MANAGE_MENU_SECTIONS = cN, w7.manageMenuSections = () => o_e(cp === !0, Q.appSettings.manageOrder), w7.OPTIONAL_SIDEBAR_ITEMS = uN, w7.NAV_CATALOG = s_e, w7.DIRECT_MANAGE_NAV = c_e, w7.settingsHost = () => ({
+	}), H5.handler(V("#filterBtn"), "onclick", () => A7(!V("#drawer").classList.contains("open"))), T7.SIDEBAR_ITEMS = oN, T7.MANAGE_SECTIONS = sN, T7.MANAGE_MENU_SECTIONS = cN, T7.manageMenuSections = () => o_e(cp === !0, Q.appSettings.manageOrder), T7.OPTIONAL_SIDEBAR_ITEMS = uN, T7.NAV_CATALOG = s_e, T7.DIRECT_MANAGE_NAV = c_e, T7.settingsHost = () => ({
 		selectSection: (e) => Og(Fh(e), {
 			replace: !0,
 			state: Dg.navigation.location.state
@@ -116612,13 +116725,13 @@ function Z6e() {
 		store: Q.settingsStore,
 		changed: (e) => Q.settingsEffects[e]?.(),
 		sound: (e) => Il(e),
-		navCatalog: w7.NAV_CATALOG,
+		navCatalog: T7.NAV_CATALOG,
 		themeOptions: D_e,
 		videoLayouts: hP,
-		followInitialRanges: q4e,
-		videoLayout: () => B7(),
+		followInitialRanges: J4e,
+		videoLayout: () => V7(),
 		setVideoLayout: G6e,
-		censored: m9,
+		censored: h9,
 		setCensored: V8e,
 		sfwShortcut: H8e,
 		setSfwShortcut: U8e,
@@ -116630,11 +116743,11 @@ function Z6e() {
 		openConfiguration: () => $.navigatePath("/settings/library"),
 		attached: () => Q.syncGlassOptics(),
 		configurable: () => qi("/healthz").then((e) => (yp({ runtimeConfigurable: !!e.configurable }), cp)).catch(() => null)
-	}), H5.handler(V("#settingsBtn"), "onclick", () => void j7()), w7.lastManagePageLabel = "", w7.manageHeaderSkeleton = "", w7.manageHeaderRoot = () => V("[data-manage-header]"), window.__scrolling = !1, w7.scrollT = null, w7.stickyFrame = 0, w7.mobileFilterScroll = null, w7.mobileFilterHost = null, w7.mobileFilterPath = "", H5.listen(document, "focusin", G7), H5.listen(document, "focusout", G7), H5.listen(window, "scroll", () => {
-		G7(), location.pathname === "/follow" && M9() && yp({ followScrollY: scrollY }), window.__scrolling = !0, kf(), clearTimeout(w7.scrollT), w7.scrollT = H5.delay(() => {
+	}), H5.handler(V("#settingsBtn"), "onclick", () => void M7()), T7.lastManagePageLabel = "", T7.manageHeaderSkeleton = "", T7.manageHeaderRoot = () => V("[data-manage-header]"), window.__scrolling = !1, T7.scrollT = null, T7.stickyFrame = 0, T7.mobileFilterScroll = null, T7.mobileFilterHost = null, T7.mobileFilterPath = "", H5.listen(document, "focusin", K7), H5.listen(document, "focusout", K7), H5.listen(window, "scroll", () => {
+		K7(), location.pathname === "/follow" && M9() && yp({ followScrollY: scrollY }), window.__scrolling = !0, kf(), clearTimeout(T7.scrollT), T7.scrollT = H5.delay(() => {
 			window.__scrolling = !1;
 		}, 180);
-	}, { passive: !0 }), H5.listen(window, "resize", G7, { passive: !0 }), H5.handler(V("#scrim"), "onclick", () => k7(!1));
+	}, { passive: !0 }), H5.listen(window, "resize", K7, { passive: !0 }), H5.handler(V("#scrim"), "onclick", () => A7(!1));
 }
 // src/application/catalog.js
 var Z = {
@@ -116678,20 +116791,20 @@ function Q6e() {
 	Z.initialParams.has("loc") || (q.loc = $6e(q.loc), bp());
 }
 function $6e(e) {
-	return A4e(e, Q.sourceOnline);
+	return j4e(e, Q.sourceOnline);
 }
-function K7(e = q) {
-	return j4e(e);
+function q7(e = q) {
+	return M4e(e);
 }
 function e8e() {
-	yp(N4e(M4e(q, Q.appSettings, P5.rollSeed)));
+	yp(P4e(N4e(q, Q.appSettings, P5.rollSeed)));
 }
-function q7(e = null) {
-	e8e(), e && (Object.assign(q, e), bp()), $.route(e ? K7() : "/"), Z.clearSearchField(), _9(!1), C9(), e9();
+function J7(e = null) {
+	e8e(), e && (Object.assign(q, e), bp()), $.route(e ? q7() : "/"), Z.clearSearchField(), v9(!1), C9(), t9();
 }
 function t8e(e, t = null) {
 	let n = e.id;
-	!e.medium || e.medium === "video" ? y9(n, !0, null, t) : e.medium === "image" && e.location !== "online" ? window.open("/photo?id=" + n, "_blank", "noopener") : n8e(e).catch((e) => P5.actionFailure(R("shell:receipt.genericAction"), Error(o7.sourceHint(e.message))));
+	!e.medium || e.medium === "video" ? b9(n, !0, null, t) : e.medium === "image" && e.location !== "online" ? window.open("/photo?id=" + n, "_blank", "noopener") : n8e(e).catch((e) => P5.actionFailure(R("shell:receipt.genericAction"), Error(s7.sourceHint(e.message))));
 }
 async function n8e(e) {
 	await FRe(await qi("/api/reveal", {
@@ -116708,7 +116821,7 @@ function i8e(e, t) {
 	y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : a8e(e, t);
 }
 function a8e(e, t) {
-	e.edition_group ? $8e(e.edition_group.seed_id, e.id, !0, t) : e.part_group ? e5e(e.part_group.seed_id, e.id, !0, t) : y9(e.id, !0, null, t);
+	e.edition_group ? $8e(e.edition_group.seed_id, e.id, !0, t) : e.part_group ? e5e(e.part_group.seed_id, e.id, !0, t) : b9(e.id, !0, null, t);
 }
 async function o8e(e, t) {
 	try {
@@ -116735,7 +116848,7 @@ async function s8e(e, t) {
 				ids: [e.id],
 				operation: t
 			})
-		}), await r9();
+		}), await i9();
 		let n = t === "restore" ? "dispose" : "restore";
 		P5.actionReceipt(R(t === "restore" ? "shell:trash.restored" : "shell:trash.movedToTrash"), { undo: async () => {
 			await qi("/api/batch", {
@@ -116745,7 +116858,7 @@ async function s8e(e, t) {
 					operation: n,
 					...n === "dispose" ? { disposal_reason: e.disposal_reason ?? null } : {}
 				})
-			}), await r9();
+			}), await i9();
 		} });
 	} catch (e) {
 		throw P5.actionFailure(R("shell:receipt.genericAction"), e), e;
@@ -116773,8 +116886,8 @@ async function c8e(e, t, n, r) {
 }
 async function l8e(e) {
 	let t = new URLSearchParams();
-	if (R7() && t.set("jav", "1"), e.type === "entity" ? (t.set("scope_kind", e.kind), t.set("scope_name", e.name)) : e.type === "item" && t.set("id", String(e.id)), e.type === "home" && q.state && t.set("state", q.state), e.type !== "item") {
-		let e = o7.activeFilterState();
+	if (z7() && t.set("jav", "1"), e.type === "entity" ? (t.set("scope_kind", e.kind), t.set("scope_name", e.name)) : e.type === "item" && t.set("id", String(e.id)), e.type === "home" && q.state && t.set("state", q.state), e.type !== "item") {
+		let e = s7.activeFilterState();
 		[
 			"loc",
 			"creator",
@@ -116796,31 +116909,31 @@ async function l8e(e) {
 			e[n] && t.set(n, e[n]);
 		});
 	}
-	return B4e(t.toString(), Z.topsQueryParams(e).toString());
+	return V4e(t.toString(), Z.topsQueryParams(e).toString());
 }
-function J7(e) {
-	l7().type !== "entity" && Q7({ tags: p8e(e) }), S9({ filters: { ...e } }), n9();
+function Y7(e) {
+	u7().type !== "entity" && $7({ tags: p8e(e) }), S9({ filters: { ...e } }), r9();
 }
-async function Y7(e) {
+async function X7(e) {
 	let t = ++Z.facetCountsSeq, [n] = await l8e(e);
-	t === Z.facetCountsSeq && (e.type === "home" && (g9.facets = n), S9({ latest: R8e(n, e) }));
+	t === Z.facetCountsSeq && (e.type === "home" && (_9.facets = n), S9({ latest: R8e(n, e) }));
 }
-function X7(e) {
-	let t = l7();
+function Z7(e) {
+	let t = u7();
 	if (t.type === "entity") {
 		let n = { ...t.filters };
-		e(n), d7(t.kind, t.name, n), J7(n), Y7(l7());
+		e(n), f7(t.kind, t.name, n), Y7(n), X7(u7());
 	} else if (t.type === "item") {
-		let t = o7.cloneBarsContext(Kf);
-		if (_9(!1), yp({ detailReturnBarsContext: null }), t && t.type === "entity") {
-			e(t.filters), d7(t.kind, t.name, t.filters) ? e9() : yp({ pageOpens: up + 1 });
+		let t = s7.cloneBarsContext(Kf);
+		if (v9(!1), yp({ detailReturnBarsContext: null }), t && t.type === "entity") {
+			e(t.filters), f7(t.kind, t.name, t.filters) ? t9() : yp({ pageOpens: up + 1 });
 			return;
 		}
 		e(q), yp({ barsContext: {
 			type: "home",
 			filters: q
-		} }), $.route(K7()), D7(), e9();
-	} else e(q), bp(), $.route(K7()), J7(q), Y7(Gf);
+		} }), $.route(q7()), O7(), t9();
+	} else e(q), bp(), $.route(q7()), Y7(q), X7(Gf);
 }
 function u8e() {
 	return {
@@ -116842,17 +116955,17 @@ function u8e() {
 		comboHost: V("#combo"),
 		actions: d8e(),
 		helpers: {
-			wireDrag: h9,
+			wireDrag: g9,
 			wireScroller: (e) => {
 				e && fd(e);
 			}
 		}
 	};
 }
-function Z7() {
-	Z.catalogFilterProps && Q7({});
+function Q7() {
+	Z.catalogFilterProps && $7({});
 }
-function Q7(e) {
+function $7(e) {
 	let t = V("#catalogFilter"), n = t.style.display === "none" || document.body.matches(".entity-open,.index-open"), r = Q.appSettings.homeTiers === !1;
 	e = {
 		...e,
@@ -116865,7 +116978,7 @@ function Q7(e) {
 	}, Z.catalogFilterProps = {
 		...Z.catalogFilterProps || u8e(),
 		...e
-	}, Z.catalogFilterMounting || (pg(t) ? _g(t, e) : (!t.firstChild && !n && (t.innerHTML = Xje(Z.catalogViews(), Z.catalogFilterProps.state, $7(), !r), Yu(t)), Z.catalogFilterMounting = gg("catalog-filter", Z.catalogFilterProps, {
+	}, Z.catalogFilterMounting || (pg(t) ? _g(t, e) : (!t.firstChild && !n && (t.innerHTML = Xje(Z.catalogViews(), Z.catalogFilterProps.state, e9(), !r), Yu(t)), Z.catalogFilterMounting = gg("catalog-filter", Z.catalogFilterProps, {
 		container: t,
 		isCurrent: () => !0
 	}).then(() => _g(t, Z.catalogFilterProps)).finally(() => {
@@ -116875,37 +116988,37 @@ function Q7(e) {
 function d8e() {
 	return {
 		currentHref: () => {
-			let e = new URL(K7(), location.origin);
+			let e = new URL(q7(), location.origin);
 			return e.searchParams.set("loc", q.loc || ""), e.searchParams.set("thumb", q.thumb || "0"), e.searchParams.set("sort", q.sort || ""), e.searchParams.set("dir", q.dir || ""), e.pathname + e.search;
 		},
-		openEntity: (e, t) => h7(e, t),
+		openEntity: (e, t) => g7(e, t),
 		setView: (e) => {
-			q.state = e, bp(), Q7({ state: e }), $.route(K7()), e9();
+			q.state = e, bp(), $7({ state: e }), $.route(q7()), t9();
 		},
-		toggleTag: (e) => t9(e),
-		chooseFacet: (e, t) => X7((n) => {
+		toggleTag: (e) => n9(e),
+		chooseFacet: (e, t) => Z7((n) => {
 			n[e] = n[e] === t ? "" : t;
 		}),
-		clearFilter: (e) => X7((t) => {
+		clearFilter: (e) => Z7((t) => {
 			t[e] = "";
 		}),
-		clearAll: () => X7((e) => {
+		clearAll: () => Z7((e) => {
 			e.tag = "", e.creator = "", e.performer = "", e.studio = "", e.owner = "";
 		}),
 		setSort: (e, t) => {
-			q.sort = e, q.dir = t, bp(), p9();
+			q.sort = e, q.dir = t, bp(), m9();
 		},
 		reshuffle: () => z8e(),
 		showAll: () => {
-			q.thumb = "0", bp(), Q7({ previewOnly: !1 }), p9();
+			q.thumb = "0", bp(), $7({ previewOnly: !1 }), m9();
 		},
 		setLayout: (e) => {
-			R7() ? W6e(e) : U6e(e);
+			z7() ? W6e(e) : U6e(e);
 		},
 		moreTops: async (e) => {
 			let t = Z.catalogTopsPages;
 			if (!t) return [];
-			let n = (await V4e(Z.topsQueryParams(t.context, ++t[e]).toString()))[e] || [];
+			let n = (await H4e(Z.topsQueryParams(t.context, ++t[e]).toString()))[e] || [];
 			return e === "performers" ? n.map(m8e) : n.map(h8e);
 		},
 		emptyTrash: () => {
@@ -116914,21 +117027,21 @@ function d8e() {
 	};
 }
 function f8e() {
-	return R7() ? {
+	return z7() ? {
 		name: "jav-layout",
 		label: R("shell:cardLayout.jav"),
 		value: bP(),
 		options: hP
-	} : z7() ? {
+	} : B7() ? {
 		name: "home-layout",
 		label: R("shell:cardLayout.home"),
-		value: B7(),
+		value: V7(),
 		options: hP
 	} : null;
 }
-function $7() {
+function e9() {
 	return {
-		sorts: u7(q.sort, q.dir),
+		sorts: d7(q.sort, q.dir),
 		layout: f8e(),
 		state: q.state || "",
 		trash: q.state === "trash",
@@ -116958,27 +117071,27 @@ function h8e(e) {
 	};
 }
 function g8e(e, t) {
-	Z.barsPendingSeq = t, Z.catalogFilterProps?.tiers ? Q7({
+	Z.barsPendingSeq = t, Z.catalogFilterProps?.tiers ? $7({
 		tiersPending: !0,
 		state: e.state || ""
-	}) : (Z.barsRendered = "", Q7({
+	}) : (Z.barsRendered = "", $7({
 		tiers: null,
 		tiersPending: !0,
 		state: e.state || ""
 	}));
 }
 function _8e(e) {
-	Z.barsPendingSeq === e && (Z.barsPendingSeq = 0, Q7({ tiersPending: !1 }));
+	Z.barsPendingSeq === e && (Z.barsPendingSeq = 0, $7({ tiersPending: !1 }));
 }
-async function e9() {
+async function t9() {
 	let e = ++Z.barsRequestSeq;
 	if (S9(), !Hf(location.pathname) || Gf.type === "item") return;
-	let t = l7(), n = o7.activeFilterState(), r = JSON.stringify([
+	let t = u7(), n = s7.activeFilterState(), r = JSON.stringify([
 		t,
 		n,
 		q.state || "",
 		q.seed || "",
-		R7()
+		z7()
 	]);
 	g8e(n, e);
 	let i;
@@ -116994,16 +117107,16 @@ async function e9() {
 	}
 	let s = r + "\n" + JSON.stringify([a, o]);
 	if (s === Z.barsRendered) {
-		Z.barsPendingSeq = 0, Q7({ tiersPending: !1 }), w7.sidebarCatalog && S9({
-			content: w7.sidebarCatalog,
+		Z.barsPendingSeq = 0, $7({ tiersPending: !1 }), T7.sidebarCatalog && S9({
+			content: T7.sidebarCatalog,
 			filters: { ...n }
 		});
 		return;
 	}
-	Z.barsRendered = s, t.type === "home" && (g9.facets = a);
+	Z.barsRendered = s, t.type === "home" && (_9.facets = a);
 	let c = a.tags || [];
 	Nc(o.performers), Nc(o.studios);
-	let l = t.type === "home" && !R7() && !q.state && !q.q && !a.locations.some((e) => e.n > 0);
+	let l = t.type === "home" && !z7() && !q.state && !q.q && !a.locations.some((e) => e.n > 0);
 	Z.catalogTopsPages = {
 		context: t,
 		performers: 0,
@@ -117014,7 +117127,7 @@ async function e9() {
 		k: e.k,
 		label: Nf(e.k),
 		n: e.n ?? null
-	})), Z.barsPendingSeq = 0, Q7({
+	})), Z.barsPendingSeq = 0, $7({
 		tiers: {
 			key: String(Z.barsRequestSeq),
 			performers: o.performers.map(m8e),
@@ -117025,26 +117138,26 @@ async function e9() {
 		tags: p8e(n),
 		views: Z.catalogViews(),
 		state: n.state || ""
-	}), n9(), w7.sidebarCatalog = {
+	}), r9(), T7.sidebarCatalog = {
 		kind: "catalog",
-		key: String(++w7.sidebarContentSeq),
+		key: String(++T7.sidebarContentSeq),
 		facets: R8e(a, t)
 	}, S9({
-		content: w7.sidebarCatalog,
+		content: T7.sidebarCatalog,
 		filters: { ...n },
 		latest: null
 	});
 }
 function v8e(e, t) {
-	g9.total = e, q.state === "trash" && ($5.trashCount = {
-		total: g9.total,
+	_9.total = e, q.state === "trash" && (e7.trashCount = {
+		total: _9.total,
 		shown: t
 	}), Z.lastCount = {
 		at: location.pathname + location.search,
-		total: g9.total,
+		total: _9.total,
 		shown: t
-	}, Q7({ count: {
-		total: g9.total,
+	}, $7({ count: {
+		total: _9.total,
 		shown: t
 	} });
 }
@@ -117056,7 +117169,7 @@ function y8e() {
 	} : null;
 }
 function b8e() {
-	let e = $5.trashCount?.total ?? 0;
+	let e = e7.trashCount?.total ?? 0;
 	return Xd({
 		title: R("shell:trash.empty"),
 		body: KM(R("shell:trash.emptyConfirm", { count: e }), "irreversible"),
@@ -117075,13 +117188,13 @@ function b8e() {
 				})).join("\n"));
 				P5.actionReceipt(R("shell:trash.purged", { count: e.purged }));
 			} finally {
-				await r9();
+				await i9();
 			}
 		}
 	});
 }
-function t9(e) {
-	X7((t) => {
+function n9(e) {
+	Z7((t) => {
 		t.tag = e ? Z.withTagToggled(t.tag, e) : "";
 	});
 }
@@ -117115,13 +117228,13 @@ function x8e(e) {
 		label: Nf(e)
 	})), t;
 }
-function n9() {
-	Q7({
+function r9() {
+	$7({
 		combo: x8e(q),
 		comboHidden: !Z.catalogOnScreen()
 	});
 }
-async function r9() {
+async function i9() {
 	let e = $.claimSurface($.surfacePath());
 	if (yp({
 		barsContext: {
@@ -117129,38 +117242,38 @@ async function r9() {
 			filters: q
 		},
 		detailReturnBarsContext: null
-	}), _9(!1), q.state === "ads") return D8e(e);
-	Z.controller.page === "/junk-files" && i9(), x7(), D7();
+	}), v9(!1), q.state === "ads") return D8e(e);
+	Z.controller.page === "/junk-files" && a9(), S7(), O7();
 	let t = C8e(e);
-	return q5(location.pathname) && q.browse !== "folders" ? S3e() : Y5(), n9(), V("#count").classList.remove("manage-static", "junkcount"), t;
+	return J5(location.pathname) && q.browse !== "folders" ? S3e() : X5(), r9(), V("#count").classList.remove("manage-static", "junkcount"), t;
 }
 function S8e(e) {
 	Z.controller.settle(e);
 }
-function i9() {
+function a9() {
 	let e = V("#grid");
 	kf(e), vg(e), Z.controller.clear(), e.innerHTML = "";
 }
 function C8e(e) {
-	return T8e("/", E8e, e, { place: _5e });
+	return T8e("/", E8e, e, { place: v5e });
 }
 function w8e(e) {
 	return T8e("/junk-files", M8e, e);
 }
-function a9() {
+function o9() {
 	return !!fg(V("#grid"));
 }
-function o9() {
-	return Z.controller.taken(a9());
+function s9() {
+	return Z.controller.taken(o9());
 }
-function s9(e) {
+function c9(e) {
 	_g(V("#grid"), e);
 }
 function T8e(e, t, n, r = {}) {
 	let i = V("#grid");
-	Z.controller.page && Z.controller.page !== e && i9();
-	let a = Z.controller.begin(e, a9()), o = t();
-	if (!a.mount) return s9(o), a.settled;
+	Z.controller.page && Z.controller.page !== e && a9();
+	let a = Z.controller.begin(e, o9()), o = t();
+	if (!a.mount) return c9(o), a.settled;
 	kf(i);
 	let s = () => vg(i);
 	return a.signal.addEventListener("abort", s, { once: !0 }), gg(e, o, {
@@ -117168,30 +117281,30 @@ function T8e(e, t, n, r = {}) {
 		container: i,
 		isCurrent: () => $.surfaceCurrent(n) && a.isCurrent()
 	}).catch((e) => console.error(e)).finally(() => {
-		a.signal.removeEventListener("abort", s), a.finish(a9());
+		a.signal.removeEventListener("abort", s), a.finish(o9());
 	}), a.settled;
 }
-function c9() {
-	let e = z7();
+function l9() {
+	let e = B7();
 	return DP({
-		active: R7() || e,
+		active: z7() || e,
 		home: e,
 		portrait: q.orient === Ri
 	});
 }
-function l9(e = R("shell:skeleton.loadingVideos")) {
+function u9(e = R("shell:skeleton.loadingVideos")) {
 	let t = decodeURIComponent(location.pathname);
-	return t === "/junk-files" ? c$(R("shell:skeleton.loadingJunkFiles")) : t === "/trash" && pQ() !== "list" ? o$("trash", e, u9(), { actions: ["w-16"] }) : jQ(e, u9());
-}
-function u9() {
-	return q ? OP(c9()) : 16 / 9;
+	return t === "/junk-files" ? c$(R("shell:skeleton.loadingJunkFiles")) : t === "/trash" && pQ() !== "list" ? o$("trash", e, d9(), { actions: ["w-16"] }) : jQ(e, d9());
 }
 function d9() {
-	o9() && (kf(V("#grid")), s9({
-		layout: c9(),
+	return q ? OP(l9()) : 16 / 9;
+}
+function f9() {
+	s9() && (kf(V("#grid")), c9({
+		layout: l9(),
 		seekSeconds: Q.appSettings.seekSeconds
-	})), o7.entityPageCurrent() && (kf(V("#index [data-entity-hero]")), c7({
-		layout: c9(),
+	})), s7.entityPageCurrent() && (kf(V("#index [data-entity-hero]")), l7({
+		layout: l9(),
 		seekSeconds: Q.appSettings.seekSeconds
 	}));
 }
@@ -117201,31 +117314,31 @@ function E8e() {
 		mode: "catalog",
 		helpers: Z.gridHelpers,
 		actions: Z.gridActions,
-		layout: c9(),
+		layout: l9(),
 		wall: e === "/wall",
 		restoreNavigation: u_(),
 		selectMode: Yf,
 		selected: new Set(qf),
 		seekSeconds: Q.appSettings.seekSeconds,
 		revision: Z.controller.revision,
-		wireDrag: h9,
+		wireDrag: g9,
 		settled: S8e,
-		skeletonHtml: () => l9(),
+		skeletonHtml: () => u9(),
 		filters: { ...q },
 		batchSize: Q.appSettings.batchSize,
 		groupCollapse: Q.appSettings.groupCollapse,
-		...P4e({
+		...F4e({
 			homeDefault: t && e !== "/wall" && !q.q && !q.orient && q.browse !== "folders",
 			javOnly: q.jav === "1",
-			stripAllowed: t && e !== "/wall" && !R7() && q.orient !== "portrait" && !n && q.browse !== "folders",
+			stripAllowed: t && e !== "/wall" && !z7() && q.orient !== "portrait" && !n && q.browse !== "folders",
 			shortsLimit: Q.appSettings.homeShortsLimit
 		}),
 		mix: t && e !== "/wall" && !n && q.browse !== "folders",
 		countRow: V("#count"),
 		onCount: v8e,
-		onCountFailed: () => Q7({ count: !1 }),
+		onCountFailed: () => $7({ count: !1 }),
 		emptyHtml: ({ trash: e, libraryEmpty: t }) => e ? Q.emptyState("trash", R("shell:trash.emptyTitle"), R("shell:trash.emptyHint")) : OIe({
-			jav: R7() && !t,
+			jav: z7() && !t,
 			configurable: cp,
 			filtered: !t
 		}),
@@ -117234,7 +117347,7 @@ function E8e() {
 }
 function D8e(e) {
 	let t = V("#count");
-	return Z.controller.page === "/junk-files" && a9() && !Z.controller.pending && t.querySelector(":scope > .peach-react:not([data-junk-count-skeleton])") || (i9(), x7(R("shell:skeleton.loadingJunkFiles"))), D7(), n9(), t.classList.add("manage-static", "junkcount"), t.classList.remove("is-stuck"), w8e(e);
+	return Z.controller.page === "/junk-files" && o9() && !Z.controller.pending && t.querySelector(":scope > .peach-react:not([data-junk-count-skeleton])") || (a9(), S7(R("shell:skeleton.loadingJunkFiles"))), O7(), r9(), t.classList.add("manage-static", "junkcount"), t.classList.remove("is-stuck"), w8e(e);
 }
 var O8e = "/api/ads/dispose-all", k8e = "/api/ads/restore-all";
 function A8e(e, t, n) {
@@ -117257,13 +117370,13 @@ function A8e(e, t, n) {
 					})
 				});
 			} catch (e) {
-				throw e?.status === 400 ? (await r9(), Error(R("shell:batchJunk.queueChanged"))) : e;
+				throw e?.status === 400 ? (await i9(), Error(R("shell:batchJunk.queueChanged"))) : e;
 			}
-			await r9(), P5.actionReceipt(R("shell:batchJunk.doneDispose", { count: r.changed }), { undo: async () => {
+			await i9(), P5.actionReceipt(R("shell:batchJunk.doneDispose", { count: r.changed }), { undo: async () => {
 				await qi(k8e, {
 					method: "POST",
 					body: JSON.stringify({ ids: r.ids })
-				}), await r9();
+				}), await i9();
 			} });
 		}
 	});
@@ -117278,7 +117391,7 @@ async function j8e(e, t) {
 				operation: t,
 				...r ? { disposal_reason: "junk" } : {}
 			})
-		}), await r9();
+		}), await i9();
 		let e = r ? "restore" : i ? "dismiss-junk" : "reconsider-junk";
 		P5.actionReceipt(R(r ? "shell:trash.movedToTrash" : i ? "shell:batchJunk.reconsidered" : "shell:batchJunk.dismissed"), { undo: async () => {
 			await qi("/api/batch", {
@@ -117287,7 +117400,7 @@ async function j8e(e, t) {
 					ids: n,
 					operation: e
 				})
-			}), await r9();
+			}), await i9();
 		} });
 	} catch (e) {
 		throw P5.actionFailure(R("shell:receipt.genericAction"), e), e;
@@ -117309,7 +117422,7 @@ function M8e() {
 	};
 }
 function N8e() {
-	Z.initialParams = new URLSearchParams(location.search), Z.resolveSort = (e, t, n = Q.appSettings.defaultSort) => O4e(e, t, Q.appSettings, n), yp(N4e(k4e(location, Q.appSettings, P5.rollSeed))), Z.searchValueSnapshot = {
+	Z.initialParams = new URLSearchParams(location.search), Z.resolveSort = (e, t, n = Q.appSettings.defaultSort) => k4e(e, t, Q.appSettings, n), yp(P4e(A4e(location, Q.appSettings, P5.rollSeed))), Z.searchValueSnapshot = {
 		text: "",
 		scrollLeft: 0
 	}, Z.cancelSearchDissolve = () => {}, Z.rememberSearchValue = (e = V("#q")) => {
@@ -117331,15 +117444,15 @@ function N8e() {
 	};
 }
 function P8e() {
-	let e = l7(), t = {
-		...o7.activeFilterState(),
-		jav: R7() ? "1" : ""
+	let e = u7(), t = {
+		...s7.activeFilterState(),
+		jav: z7() ? "1" : ""
 	};
 	return e.type === "entity" && e.kind !== "tag" && (t[e.kind] = e.name), t;
 }
 function F8e() {
 	H5.handler(V("#wallBtn"), "onclick", () => {
-		t7(!1, !0), $.navigatePath(bIe(void 0, P8e()));
+		n7(!1, !0), $.navigatePath(bIe(void 0, P8e()));
 	}), Z.mixRelatedCache = /* @__PURE__ */ new Map(), Z.reduceMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches, Z.tagList = (e = q.tag) => String(e || "").split(",").filter(Boolean), Z.tagPressed = (e, t) => Z.tagList(e).includes(String(t)), Z.withTagToggled = (e, t) => {
 		let n = Z.tagList(e), r = n.indexOf(t);
 		return r >= 0 ? n.splice(r, 1) : n.push(t), n.join(",");
@@ -117350,7 +117463,7 @@ function F8e() {
 		tagLabel: (e) => Nf(e)
 	}, Z.gridActions = {
 		wallPlayer: async (e, t, n) => {
-			let r = await v5(g9.stageHost);
+			let r = await v5(_9.stageHost);
 			return n.throwIfAborted(), r.mountWallPlayer(e, t, n);
 		},
 		wallDetails: a8e,
@@ -117359,26 +117472,26 @@ function F8e() {
 		openShort: (e) => y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : x9(e.id),
 		openShorts: () => x9(),
 		openMix: (e, t) => Q8e(e, e, !0, t),
-		openEntity: (e, t) => h7(e, t),
-		openUnowned: () => q7({ owner: "none" }),
+		openEntity: (e, t) => g7(e, t),
+		openUnowned: () => J7({ owner: "none" }),
 		toggleTag: (e) => {
-			X7((t) => {
+			Z7((t) => {
 				t.tag = Z.tagPressed(t.tag, e) ? "" : e;
 			});
 		},
 		toggleSelection: (e, t) => M3e(e, t),
-		selectCardRectangle: n7,
+		selectCardRectangle: r7,
 		watchLater: (e, t) => o8e(e, t),
 		rate: (e, t, n, r) => c8e(e, t, n, r),
 		resourceOperation: (e, t) => s8e(e, t),
 		mixRelated: (e) => r8e(e),
-		canFlip: () => !Yf && !m9() && !window.__scrolling && !Z.reduceMotion()
+		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion()
 	}, Z.topsQueryParams = (e, t = 0) => {
 		let n = new URLSearchParams({
 			n: "60",
 			seed: q.seed || ""
 		});
-		return t && n.set("page", String(t)), R7() && n.set("jav", "1"), e.type === "home" && q.state && n.set("state", q.state), e.type === "home" && q.folder && (n.set("folder", q.folder), q.folder_recursive && n.set("folder_recursive", q.folder_recursive)), n;
+		return t && n.set("page", String(t)), z7() && n.set("jav", "1"), e.type === "home" && q.state && n.set("state", q.state), e.type === "home" && q.folder && (n.set("folder", q.folder), q.folder_recursive && n.set("folder_recursive", q.folder_recursive)), n;
 	}, Z.facetCountsSeq = 0, Z.VIEW_PILLS = [
 		{
 			k: "",
@@ -117407,25 +117520,25 @@ function F8e() {
 		studio: R("shell:shared.studios"),
 		owner: R("shell:catalogFilter.credit")
 	}, Z.hideCatalogCombo = () => {
-		Z.catalogFilterProps && Q7({ comboHidden: !0 });
+		Z.catalogFilterProps && $7({ comboHidden: !0 });
 	};
 }
 function I8e() {
 	Z.junkQueueHelpers = { badgeHtml: (e, t) => Q.srcBadge(e, t) }, Z.junkQueueActions = {
-		selectRectangle: n7,
+		selectRectangle: r7,
 		navigate: (e) => {
-			Yf && t7(!1, !0), $.route(e);
+			Yf && n7(!1, !0), $.route(e);
 		},
 		toggleSelection: (e, t) => M3e(e, t),
 		selectAll: (e, t) => {
-			e.forEach((e) => t ? qf.add(e) : qf.delete(e)), t7(qf.size > 0);
+			e.forEach((e) => t ? qf.add(e) : qf.delete(e)), n7(qf.size > 0);
 		},
-		open: (e, t) => e.junk_kind === "image" ? window.open("/photo?id=" + e.id, "_blank", "noopener") : y9(e.id, !0, null, t),
+		open: (e, t) => e.junk_kind === "image" ? window.open("/photo?id=" + e.id, "_blank", "noopener") : b9(e.id, !0, null, t),
 		reveal: async (e) => {
 			try {
 				return await n8e(e), "";
 			} catch (e) {
-				return o7.sourceHint(e.message);
+				return s7.sourceHint(e.message);
 			}
 		},
 		operate: (e, t) => j8e(e, t),
@@ -117434,7 +117547,7 @@ function I8e() {
 		}
 	};
 }
-Z.controller = new F4e();
+Z.controller = new I4e();
 // src/application/preferences.js
 var Q = {
 	sourceOnline: void 0,
@@ -117457,7 +117570,7 @@ var Q = {
 	emptyState: void 0,
 	CENSOR_KEY: void 0
 };
-async function f9() {
+async function p9() {
 	let e = H5;
 	try {
 		let t = await eo(e.signal);
@@ -117470,11 +117583,11 @@ async function f9() {
 	}
 	return document.body.classList.toggle("offline-source", Object.values(Q.sourceOnline).includes(!1)), Q6e(), Q.sourceOnline;
 }
-function p9() {
+function m9() {
 	let e = $.surfacePath();
-	if (!$i(e) || e === "/junk-files") return r9();
+	if (!$i(e) || e === "/junk-files") return i9();
 	let t = Q.nextCatalogLoad();
-	return Og(K7(), {
+	return Og(q7(), {
 		replace: !0,
 		state: Dg.navigation.location.state
 	}), t;
@@ -117525,24 +117638,24 @@ function R8e(e, t) {
 	};
 }
 async function z8e(e = !1) {
-	if (e && (document.hidden || !$i(decodeURIComponent(location.pathname)) || g9.stageOpen() || g9.immerseOpen() || Yf || qf.size || document.activeElement === V("#q"))) return !1;
+	if (e && (document.hidden || !$i(decodeURIComponent(location.pathname)) || _9.stageOpen() || _9.immerseOpen() || Yf || qf.size || document.activeElement === V("#q"))) return !1;
 	if (!V("#stats").hidden) {
 		let e = decodeURIComponent(location.pathname), t = $.routeMeta(e)?.route.refresh;
 		if (t === "skip") return;
 		if (e === "/playlists") {
-			_7();
+			v7();
 			return;
 		}
 		let n = t === "reopen" ? e : "/stats";
 		o_(), n === e ? $.navigatePath(location.pathname + location.search + location.hash, !0, Dg.navigation.location.state) : $.navigatePath(n);
 	} else if (V("#index").hidden) {
-		q.sort = "seed", q.dir = "", q.seed = P5.rollSeed(), bp(), L5(), Q7({ refreshing: !0 });
+		q.sort = "seed", q.dir = "", q.seed = P5.rollSeed(), bp(), L5(), $7({ refreshing: !0 });
 		try {
 			o_();
-			let e = p9();
-			await null, await Promise.all([e, e9()]);
+			let e = m9();
+			await null, await Promise.all([e, t9()]);
 		} finally {
-			Q7({ refreshing: !1 });
+			$7({ refreshing: !1 });
 		}
 		return e || window.scrollTo({
 			top: 0,
@@ -117550,7 +117663,7 @@ async function z8e(e = !1) {
 		}), !0;
 	}
 }
-function m9() {
+function h9() {
 	return document.body.classList.contains("censor");
 }
 function B8e(e) {
@@ -117568,11 +117681,11 @@ function U8e(e) {
 function W8e(e) {
 	localStorage.setItem("peach.high-contrast", String(e)), document.documentElement.classList.toggle("board-high-contrast", e), Q.settingsStore.notify();
 }
-function h9(e) {
+function g9(e) {
 	return fd(e, { drag: !0 });
 }
 function G8e() {
-	["#nrow", "#count"].forEach((e) => h9(V(e))), document.querySelectorAll(".tier,.srow").forEach(h9);
+	["#nrow", "#count"].forEach((e) => g9(V(e))), document.querySelectorAll(".tier,.srow").forEach(g9);
 }
 function K8e() {
 	let e = new URLSearchParams(location.search).get("id");
@@ -117586,10 +117699,10 @@ function q8e() {
 	}, Q.offlineReason = (e) => Q.sourceProblems[e] || Q.OFFLINE_REASON[e] || R("shell:storageOffline.other"), Q.settingsStore = lP(), Q.appSettings = Q.settingsStore.value, T_e(Q.settingsStore), Lr(Ct), Rr(Q.appSettings.performerNameLanguage), Q.saveSettings = () => Q.settingsStore.save(), H5.listen(window, "peach:preferences-save-failed", (e) => P5.toast(e.detail, { warn: !0 })), document.documentElement.style.setProperty("--hover-delay", `${Q.appSettings.hoverDelaySeconds}s`), Fl(Q.appSettings.uiSounds), Vl(), pP(), A_e(), RP(), VP(), H5.own(Dg.listen(L_e(() => location.pathname === "/", H5.signal))), HP(), Q.catalogLoadWaiters = [], Q.nextCatalogLoad = () => new Promise((e) => Q.catalogLoadWaiters.push(e)), Q.handOff = (e) => (Q.catalogLoadWaiters.splice(0).forEach((t) => t(e)), e), Q.settingsEffects = {
 		browsePreferences: (e) => {
 			let t = (t) => e.includes(t);
-			t("theme") && pP(), t("accent") && HP(), t("homeGlow") && (BP(), VP()), t("photoLayout") && p7(), t("homeTiers") && Z7(), t("feedNewRows") ? C3e(q.browse === "folders") : t("feedLimit") && X5(), t("homePreviewOnly") && Q.settingsEffects.homePreviewOnly(), (t("defaultSort") || t("defaultSortDirection")) && !new URLSearchParams(location.search).has("sort") && location.pathname === "/" ? Q.settingsEffects.defaultSort() : (t("homeShortsLimit") || t("batchSize")) && $i(location.pathname) && r9(), (t("followLayout") || t("followPageSize") || t("queueSort")) && bp();
+			t("theme") && pP(), t("accent") && HP(), t("homeGlow") && (BP(), VP()), t("photoLayout") && m7(), t("homeTiers") && Q7(), t("feedNewRows") ? C3e(q.browse === "folders") : t("feedLimit") && Z5(), t("homePreviewOnly") && Q.settingsEffects.homePreviewOnly(), (t("defaultSort") || t("defaultSortDirection")) && !new URLSearchParams(location.search).has("sort") && location.pathname === "/" ? Q.settingsEffects.defaultSort() : (t("homeShortsLimit") || t("batchSize")) && $i(location.pathname) && i9(), (t("followLayout") || t("followPageSize") || t("queueSort")) && bp();
 		},
 		performerNameLanguage: () => {
-			Rr(Q.appSettings.performerNameLanguage), b7.syncPageTitle(location.href), Z.barsRendered = "", e9();
+			Rr(Q.appSettings.performerNameLanguage), x7.syncPageTitle(location.href), Z.barsRendered = "", t9();
 		},
 		interfaceLanguage: () => {
 			xt() !== Ct && location.reload();
@@ -117603,13 +117716,13 @@ function q8e() {
 			BP(), VP();
 		},
 		batchSize: () => {
-			location.pathname === "/" && r9();
+			location.pathname === "/" && i9();
 		},
 		defaultSort: () => {
-			q.sort = Q.appSettings.defaultSort, q.dir = wN(q.sort, Q.appSettings.defaultSort, Q.appSettings.defaultSortDirection), bp(), location.pathname === "/" && p9();
+			q.sort = Q.appSettings.defaultSort, q.dir = wN(q.sort, Q.appSettings.defaultSort, Q.appSettings.defaultSortDirection), bp(), location.pathname === "/" && m9();
 		},
 		sortDirection: () => {
-			q.dir = wN(q.sort, Q.appSettings.defaultSort, Q.appSettings.defaultSortDirection), bp(), location.pathname === "/" && p9();
+			q.dir = wN(q.sort, Q.appSettings.defaultSort, Q.appSettings.defaultSortDirection), bp(), location.pathname === "/" && m9();
 		},
 		hoverPreview: () => {
 			Q.appSettings.hoverPreview || kf();
@@ -117619,26 +117732,26 @@ function q8e() {
 				jf(e, "previewing", !1), jf(e, "longhover", !1);
 			}), document.documentElement.style.setProperty("--hover-delay", `${Q.appSettings.hoverDelaySeconds}s`);
 		},
-		seekSeconds: () => d9(),
+		seekSeconds: () => f9(),
 		groupCollapse: () => K6e(),
 		feedAutoScroll: () => T3e(),
-		feedLimit: () => X5(),
-		feedCompilations: () => X5(),
+		feedLimit: () => Z5(),
+		feedCompilations: () => Z5(),
 		miniplayer: () => {
 			Q.appSettings.miniplayer || y5()?.closeMiniplayer();
 		},
 		javImage: () => {
-			Hc(document, Q.appSettings.javImage), d9(), document.querySelectorAll("img[data-jav-image].cover").forEach($d), Z8e();
+			Hc(document, Q.appSettings.javImage), f9(), document.querySelectorAll("img[data-jav-image].cover").forEach($d), Z8e();
 		},
 		searchHistoryLimit: () => _g(V("#searchMenu"), { historyLimit: Q.appSettings.searchHistoryLimit }),
 		searchRecommendations: () => _g(V("#searchMenu"), { recommend: Q.appSettings.searchRecommendations }),
 		feedNewRows: () => C3e(q.browse === "folders"),
 		homeShorts: () => {
-			$i(location.pathname) && r9();
+			$i(location.pathname) && i9();
 		},
-		homeTiers: () => Z7(),
+		homeTiers: () => Q7(),
 		homePreviewOnly: () => {
-			$.surfacePath() !== "/" || new URLSearchParams(location.search).has("thumb") || (q.thumb = Q.appSettings.homePreviewOnly ? "1" : "0", bp(), Q7({ previewOnly: q.thumb === "1" }), p9());
+			$.surfacePath() !== "/" || new URLSearchParams(location.search).has("thumb") || (q.thumb = Q.appSettings.homePreviewOnly ? "1" : "0", bp(), $7({ previewOnly: q.thumb === "1" }), m9());
 		},
 		containHomeScroll: () => document.documentElement.toggleAttribute("data-contain-home-scroll", Q.appSettings.containHomeScroll)
 	}, Q.settingsEffects.containHomeScroll(), Q.syncGlassOptics = () => {}, Q.placeSidebarHead = () => {}, Q.SRCICON = {
@@ -117653,7 +117766,7 @@ function J8e() {
 	Q.CENSOR_KEY = "peach-censor", B8e(localStorage.getItem(Q.CENSOR_KEY) === "1");
 }
 // src/application/media.js
-var g9 = {
+var _9 = {
 	total: void 0,
 	facets: void 0,
 	stageHost: void 0,
@@ -117676,7 +117789,7 @@ function Y8e() {
 function X8e() {
 	return y5()?.exit() || Promise.resolve();
 }
-function _9(e = !1, t = !1, { miniplayer: n = !0, preserveQueueRequest: r = null } = {}) {
+function v9(e = !1, t = !1, { miniplayer: n = !0, preserveQueueRequest: r = null } = {}) {
 	$.queueOpenRequest !== r && w9(), y5()?.dispose({ miniplayer: n }), yp({
 		activeQueue: null,
 		pendingQueueRoute: null,
@@ -117685,12 +117798,12 @@ function _9(e = !1, t = !1, { miniplayer: n = !0, preserveQueueRequest: r = null
 		detailOriginAnchor: null,
 		detailOriginAbove: !1,
 		detailReturnNeedsRestore: !1
-	}), G7(), e && $.route($f || "/");
+	}), K7(), e && $.route($f || "/");
 }
 function Z8e() {
 	y5()?.repaintPoster();
 }
-function v9(e, t, n, r, i = null, a = {}) {
+function y9(e, t, n, r, i = null, a = {}) {
 	t = e === "filter" ? String(t) : +t;
 	let o = rp?.kind === e && (rp.filterId ?? rp.playlistId ?? rp.seedId) === t;
 	r && !o && yp({ detailReturnPath: location.pathname + location.search }), r && Gh();
@@ -117713,25 +117826,25 @@ function v9(e, t, n, r, i = null, a = {}) {
 			seq: Dg.navigation.seq,
 			cancelled: !1
 		};
-		$.requestedQueue = () => y9(n == null ? null : +n, !1, s, i, !0, e), yp({ queueOpens: dp + 1 });
-	} else return y9(n == null ? null : +n, !1, s, i, r);
+		$.requestedQueue = () => b9(n == null ? null : +n, !1, s, i, !0, e), yp({ queueOpens: dp + 1 });
+	} else return b9(n == null ? null : +n, !1, s, i, r);
 }
 function Q8e(e, t = e, n = !0, r = null) {
-	return v9("mix", e, t, n, r);
+	return y9("mix", e, t, n, r);
 }
 function $8e(e, t = e, n = !0, r = null) {
-	return v9("editions", e, t, n, r);
+	return y9("editions", e, t, n, r);
 }
 function e5e(e, t = e, n = !0, r = null) {
-	return v9("parts", e, t, n, r);
+	return y9("parts", e, t, n, r);
 }
 function t5e(e, t = null, n = !0) {
-	return v9("playlist", e, t, n);
+	return y9("playlist", e, t, n);
 }
 function n5e() {
 	return !!V("#grid").querySelector("[data-id],[data-mix-seed]") || !!document.querySelector("[data-video-wall]") || !V("#index").hidden || !V("#stats").hidden;
 }
-async function y9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
+async function b9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
 	if (a?.cancelled) return;
 	if (a || w9(), t && !n) {
 		let t = document.activeElement, n = t instanceof HTMLElement && t !== document.body ? {
@@ -117739,12 +117852,12 @@ async function y9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
 			top: window.scrollY,
 			anchor: t
 		} : null;
-		yp({ detailReturnPath: location.pathname + location.search }), T9("/assets/" + +e, "item", () => y9(e, !1, null, r, !1, null, n));
+		yp({ detailReturnPath: location.pathname + location.search }), T9("/assets/" + +e, "item", () => b9(e, !1, null, r, !1, null, n));
 		return;
 	}
 	kf(), e = e == null ? null : +e;
-	let s = r?.isConnected ? r : ep?.isConnected ? ep : null, c = r?.isConnected ? r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2 > window.innerHeight / 2 : tp, l = n5e(), u = np || !t && !l, d = Gf.type === "item" ? Kf : o7.cloneBarsContext(l7());
-	t ? yp({ detailReturnPath: location.pathname + location.search }) : i || yp({ detailReturnPath: qh() || $f }), t && Gh(), y5()?.showing() !== "item" && _9(!1, !0, {
+	let s = r?.isConnected ? r : ep?.isConnected ? ep : null, c = r?.isConnected ? r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2 > window.innerHeight / 2 : tp, l = n5e(), u = np || !t && !l, d = Gf.type === "item" ? Kf : s7.cloneBarsContext(u7());
+	t ? yp({ detailReturnPath: location.pathname + location.search }) : i || yp({ detailReturnPath: qh() || $f }), t && Gh(), y5()?.showing() !== "item" && v9(!1, !0, {
 		miniplayer: !1,
 		preserveQueueRequest: a
 	}), yp({
@@ -117757,102 +117870,102 @@ async function y9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
 		playlistId: n.playlistId,
 		filterId: n.filterId
 	} }), yp({ pendingQueueRoute: n && i ? `${n.kind}=${n.filterId ?? n.playlistId ?? n.seedId}` : null }), t && !n && $.route("/assets/" + e, !1, Jh("item"));
-	let f = await v5(g9.stageHost);
+	let f = await v5(_9.stageHost);
 	if (a?.cancelled) return;
 	let p = a ? {
-		...g9.itemDetailActions,
+		..._9.itemDetailActions,
 		present: (e, t) => {
-			a.cancelled || g9.itemDetailActions.present(e, t);
+			a.cancelled || _9.itemDetailActions.present(e, t);
 		},
 		redirect: (e) => {
-			a.cancelled || g9.itemDetailActions.redirect(e);
+			a.cancelled || _9.itemDetailActions.redirect(e);
 		}
-	} : g9.itemDetailActions;
+	} : _9.itemDetailActions;
 	await f.open({
 		kind: "item",
 		id: e,
 		queue: n,
 		relatedLimit: Q.appSettings.relatedLimit > 0 ? +Q.appSettings.relatedLimit : 0,
-		helpers: g9.itemDetailHelpers,
+		helpers: _9.itemDetailHelpers,
 		actions: p,
 		grid: {
 			helpers: Z.gridHelpers,
 			actions: Z.gridActions
 		},
-		layout: c9(),
+		layout: l9(),
 		selectMode: Yf,
 		selected: new Set(qf),
 		seekSeconds: Q.appSettings.seekSeconds,
 		resume: t || e == null ? null : Y8e()
-	}, o), G7();
+	}, o), K7();
 }
-async function b9() {
-	let e = o7.cloneBarsContext(Kf), t = $f || "/", n = np;
-	await X8e(), _9(!1, !1, { miniplayer: !1 }), yp({ detailReturnBarsContext: null }), Kh(), yp({ barsContext: e || {
+async function r5e() {
+	let e = s7.cloneBarsContext(Kf), t = $f || "/", n = np;
+	await X8e(), v9(!1, !1, { miniplayer: !1 }), yp({ detailReturnBarsContext: null }), Kh(), yp({ barsContext: e || {
 		type: "home",
 		filters: q
-	} }), n && $.managedPagePath(new URL(t, location.href).pathname) ? $.navigatePath(t) : ($.route(t), n ? yp({ pageOpens: up + 1 }) : (e9(), location.pathname === "/playlists" && _7()));
+	} }), n && $.managedPagePath(new URL(t, location.href).pathname) ? $.navigatePath(t) : ($.route(t), n ? yp({ pageOpens: up + 1 }) : (t9(), location.pathname === "/playlists" && v7()));
 }
-async function r5e(e, t = !0) {
+async function i5e(e, t = !0) {
 	if (t) {
-		yp({ detailReturnPath: location.pathname + location.search }), T9("/works/" + encodeURIComponent(e), "jav", () => r5e(e, !1));
+		yp({ detailReturnPath: location.pathname + location.search }), T9("/works/" + encodeURIComponent(e), "jav", () => i5e(e, !1));
 		return;
 	}
-	let n = Dg.navigation.seq, r = o7.cloneBarsContext(l7()), i = !n5e(), a = qh() || (i ? "/jav?tab=discover" : $f) || "/jav?tab=discover";
-	y5()?.showing() !== "jav" && _9(!1, !0, { miniplayer: !1 }), yp({
+	let n = Dg.navigation.seq, r = s7.cloneBarsContext(u7()), i = !n5e(), a = qh() || (i ? "/jav?tab=discover" : $f) || "/jav?tab=discover";
+	y5()?.showing() !== "jav" && v9(!1, !0, { miniplayer: !1 }), yp({
 		detailReturnPath: a,
 		detailReturnBarsContext: r,
 		detailReturnNeedsRestore: i
 	}), kf();
-	let [o, s] = await Promise.all([v5(g9.stageHost), W("/healthz")]);
+	let [o, s] = await Promise.all([v5(_9.stageHost), W("/healthz")]);
 	Dg.navigation.seq === n && (await o.open({
 		kind: "jav",
 		code: e,
 		readOnly: !!s.ledger_read_only,
 		actions: {
-			close: () => void b9(),
+			close: () => void r5e(),
 			navigate: (e) => $.navigatePath(e),
 			canonicalCode: (t) => {
 				Dg.navigation.seq === n && t && t !== e && (Og("/works/" + encodeURIComponent(t) + location.search + location.hash, {
 					replace: !0,
 					state: Dg.navigation.location.state
-				}), b7.syncPageTitle(location.href));
+				}), x7.syncPageTitle(location.href));
 			},
-			openTag: (e) => X7((t) => {
+			openTag: (e) => Z7((t) => {
 				t.tag = e;
 			}),
 			receipt: (e) => P5.toast({ text: e })
 		}
-	}), G7());
+	}), K7());
 }
 async function x9(e = null, t = !0) {
-	t ? (location.pathname !== "/immerse" && (g9.immerseScope = Object.fromEntries(yIe(void 0, P8e())), g9.immerseReturn = location.pathname + location.search), g9.requestedImmerseId = e, $.route("/immerse")) : (y5()?.closeMiniplayer(), await (await g4e(g9.immerseHost)).open(e));
+	t ? (location.pathname !== "/immerse" && (_9.immerseScope = Object.fromEntries(yIe(void 0, P8e())), _9.immerseReturn = location.pathname + location.search), _9.requestedImmerseId = e, $.route("/immerse")) : (y5()?.closeMiniplayer(), await (await _4e(_9.immerseHost)).open(e));
 }
-function i5e() {
-	g9.total = 0, g9.facets = null, g9.stageHost = {
+function a5e() {
+	_9.total = 0, _9.facets = null, _9.stageHost = {
 		player: {
 			settings: () => Q.appSettings,
 			saveSettings: () => Q.saveSettings(),
 			toast: (e, t) => P5.toast({ text: e }, t),
-			loadSourceStatus: () => f9(),
+			loadSourceStatus: () => p9(),
 			offlineReason: (e) => Q.offlineReason(e)
 		},
 		sourceOffline: (e) => Q.sourceOffline(e),
 		expand: (e, t, n) => {
-			e === "follow" ? F9(t, !0, n) : y9(t, !0);
+			e === "follow" ? F9(t, !0, n) : b9(t, !0);
 		},
-		openItem: (e) => void y9(e)
-	}, g9.stageOpen = () => !!y5()?.isOpen();
+		openItem: (e) => void b9(e)
+	}, _9.stageOpen = () => !!y5()?.isOpen();
 }
-function a5e() {
-	g9.itemDetailHelpers = {
+function o5e() {
+	_9.itemDetailHelpers = {
 		badgeHtml: (e, t, n) => Q.srcBadge(e, t, n),
 		titleHtml: (e) => dG(e),
 		displayName: (e) => uG(e),
 		javImage: () => Q.appSettings.javImage,
 		tagLabel: (e) => Nf(e),
 		isDurationTag: (e) => Da.has(e),
-		tagCandidates: () => g9.facets && g9.facets.tags || [],
+		tagCandidates: () => _9.facets && _9.facets.tags || [],
 		sourceOffline: (e) => Q.sourceOffline(e),
 		offlineReason: (e) => Q.offlineReason(e),
 		relatedSkeletonHtml: () => O6(R("shell:skeleton.loadingRecommendations"), {
@@ -117860,40 +117973,40 @@ function a5e() {
 			className: "related-skeleton"
 		}),
 		mixRelated: (e) => r8e(e),
-		wireDrag: (e) => h9(e)
-	}, g9.itemDetailActions = {
-		close: () => b9(),
+		wireDrag: (e) => g9(e)
+	}, _9.itemDetailActions = {
+		close: () => r5e(),
 		present: (e) => {
 			yp({ presentedItem: e });
 			let t = Kf;
 			yp({ barsContext: {
 				type: "item",
 				id: e.id,
-				filters: t?.type === "entity" ? { ...t.filters } : o7.emptyEntityFilters()
-			} }), ip && ($.queueOpenRequest = null, $.route(`/assets/${e.id}?${ip}`, !1, Jh("item")), yp({ pendingQueueRoute: null })), b7.syncPageTitle(location.href), e9();
+				filters: t?.type === "entity" ? { ...t.filters } : s7.emptyEntityFilters()
+			} }), ip && ($.queueOpenRequest = null, $.route(`/assets/${e.id}?${ip}`, !1, Jh("item")), yp({ pendingQueueRoute: null })), x7.syncPageTitle(location.href), t9();
 		},
 		redirect: (e) => {
 			let t = !!ip;
 			e.kind === "follow" ? ($.queueOpenRequest = null, yp({
 				pendingQueueRoute: null,
 				followDetailReturnPath: $f || "/"
-			}), $.route(`/posts/${e.id}`, !t, Jh("follow")), F9(e.id, !1, null, !0)) : e.kind === "item" ? y9(e.id, !0) : (e.kind === "filter-error" && P5.toast({ text: e.message }), e.kind === "playlists" ? t || location.pathname !== "/playlists" ? D9("/playlists") : _7() : _9(!1));
+			}), $.route(`/posts/${e.id}`, !t, Jh("follow")), F9(e.id, !1, null, !0)) : e.kind === "item" ? b9(e.id, !0) : (e.kind === "filter-error" && P5.toast({ text: e.message }), e.kind === "playlists" ? t || location.pathname !== "/playlists" ? D9("/playlists") : v7() : v9(!1));
 		},
-		openQueueItem: (e, t, n = !0) => void v9(e.kind, e.filterId ?? e.playlistId ?? e.seedId, t, n, null, { autoplay: e.autoplay }),
+		openQueueItem: (e, t, n = !0) => void y9(e.kind, e.filterId ?? e.playlistId ?? e.seedId, t, n, null, { autoplay: e.autoplay }),
 		reopen: () => {
 			let e = ap;
 			if (!e) return;
 			let t = rp;
-			t ? v9(t.kind, t.filterId ?? t.playlistId ?? t.seedId, e.id, !1) : y9(e.id, !1);
+			t ? y9(t.kind, t.filterId ?? t.playlistId ?? t.seedId, e.id, !1) : b9(e.id, !1);
 		},
-		checkSource: async (e) => (await f9())[e] !== !1,
+		checkSource: async (e) => (await p9())[e] !== !1,
 		openSavedFollow: () => {
 			O9.followAuthors = /* @__PURE__ */ new Set(), O9.followProviders = /* @__PURE__ */ new Set(), O9.followTags = /* @__PURE__ */ new Set(), O9.followWorks = /* @__PURE__ */ new Set(), O9.followMediaView = "videos", O9.followDurMin = O9.followDurMax = 0, O9.followFilter = "saved", D9(k9());
 		},
-		openEntity: (e, t) => h7(e, t),
-		openUnowned: () => q7({ owner: "none" }),
-		openRegion: (e) => q7({ region: e || "none" }),
-		openTag: (e) => X7((t) => {
+		openEntity: (e, t) => g7(e, t),
+		openUnowned: () => J7({ owner: "none" }),
+		openRegion: (e) => J7({ region: e || "none" }),
+		openTag: (e) => Z7((t) => {
 			t.tag = e;
 		}),
 		addToPlaylist: (e) => c6e(e),
@@ -117902,28 +118015,28 @@ function a5e() {
 		reveal: (e) => q3e(e),
 		sync: (e) => J3e(e),
 		trashChanged: async (e, t) => {
-			q.state === "ads" && (t || e === "trash") && (t || (Kh(), _9(!0, !1, { miniplayer: !1 })), await r9());
+			q.state === "ads" && (t || e === "trash") && (t || (Kh(), v9(!0, !1, { miniplayer: !1 })), await i9());
 		},
 		toast: (e, { undo: t } = {}) => P5.actionReceipt(e, { undo: t }),
 		failure: (e, t) => P5.actionFailure(e, t)
-	}, g9.immerseHost = {
-		filters: () => g9.immerseScope ?? q,
+	}, _9.immerseHost = {
+		filters: () => _9.immerseScope ?? q,
 		seekSeconds: () => Q.appSettings.seekSeconds,
 		resumeRestartPercent: () => Q.appSettings.resumeRestartPercent,
 		sourceOffline: (e) => Q.sourceOffline(e),
 		displayName: (e) => uG(e),
 		route: (e) => $.route("/immerse?id=" + e, !0),
 		closed: () => {
-			let e = g9.immerseReturn;
-			g9.immerseScope = null, g9.immerseReturn = null, e ? $.navigatePath(e) : q7();
+			let e = _9.immerseReturn;
+			_9.immerseScope = null, _9.immerseReturn = null, e ? $.navigatePath(e) : J7();
 		},
-		openItem: (e) => void y9(e),
-		openEntity: (e, t) => h7(e, t),
-		openUnowned: () => q7({ owner: "none" }),
+		openItem: (e) => void b9(e),
+		openEntity: (e, t) => g7(e, t),
+		openUnowned: () => J7({ owner: "none" }),
 		toast: (e, { undo: t } = {}) => P5.actionReceipt(e, { undo: t }),
 		warn: (e) => P5.toast({ text: e }, { sound: "warning" }),
 		failure: (e, t) => P5.actionFailure(e, t)
-	}, g9.immerseOpen = () => !!S5()?.isOpen(), H5.handler(V("#immerseBtn"), "onclick", () => x9());
+	}, _9.immerseOpen = () => !!S5()?.isOpen(), H5.handler(V("#immerseBtn"), "onclick", () => x9());
 }
 // src/application/navigation.js
 var $ = {
@@ -117945,23 +118058,23 @@ var $ = {
 	queueOpenRequest: void 0,
 	initialOverlayOpened: void 0
 };
-function o5e() {
+function s5e() {
 	let e = O5();
-	e ? e.navChanged() : V("#drawerScroll")?.querySelectorAll("[data-nav]").forEach((e) => e.setAttribute("aria-pressed", String(U7(e.dataset.nav))));
+	e ? e.navChanged() : V("#drawerScroll")?.querySelectorAll("[data-nav]").forEach((e) => e.setAttribute("aria-pressed", String(W7(e.dataset.nav))));
 }
 function S9(e = {}) {
 	let t = $.surfacePath();
-	t !== w7.sidebarSurface && (w7.sidebarSurface = t, w7.sidebarProps = {
-		...w7.sidebarProps,
+	t !== T7.sidebarSurface && (T7.sidebarSurface = t, T7.sidebarProps = {
+		...T7.sidebarProps,
 		content: null,
 		latest: null
-	}), w7.sidebarProps = {
-		...w7.sidebarProps,
+	}), T7.sidebarProps = {
+		...T7.sidebarProps,
 		...e
-	}, O5()?.render(w7.sidebarProps);
+	}, O5()?.render(T7.sidebarProps);
 }
 function C9() {
-	S9(), o5e(), W7();
+	S9(), s5e(), G7();
 }
 function w9() {
 	$.queueOpenRequest && ($.queueOpenRequest.cancelled = !0), $.queueOpenRequest = null, $.requestedQueue = null, yp({ pendingQueueRoute: null });
@@ -117973,12 +118086,12 @@ function T9(e, t, n) {
 	}, $.route(e, !1, Jh(t));
 }
 function E9() {
-	$.surfaceEpoch++, Z.barsRequestSeq++, b7.syncPageTitle(location.href), S9(), Kh();
+	$.surfaceEpoch++, Z.barsRequestSeq++, x7.syncPageTitle(location.href), S9(), Kh();
 }
 function D9(e) {
 	$.route(e), yp({ pageOpens: up + 1 });
 }
-function s5e() {
+function c5e() {
 	$.routeMeta = (e) => {
 		let t = tg(e);
 		return t ? { route: t } : null;
@@ -117986,7 +118099,7 @@ function s5e() {
 		let t = tg(e);
 		return !!t && t.reload !== "reopen" && !$.catalogPage(e) && !Vh(e) && e !== "/immerse";
 	}, $.openRoutePath = (e) => {
-		e === "/immerse" ? x9(K8e()) : e === "/follow" ? P9() : e === "/playlists" || $.catalogPage(e) ? D9(e) : $.managedPagePath(e) ? $.navigatePath(e === "/subscriptions" ? g6e() : e) : (t7(!1, !0), D9(v6e({
+		e === "/immerse" ? x9(K8e()) : e === "/follow" ? P9() : e === "/playlists" || $.catalogPage(e) ? D9(e) : $.managedPagePath(e) ? $.navigatePath(e === "/subscriptions" ? g6e() : e) : (n7(!1, !0), D9(v6e({
 			kind: e.slice(1),
 			q: "",
 			scope: "local",
@@ -117995,27 +118108,27 @@ function s5e() {
 		})));
 	};
 }
-function c5e() {
+function l5e() {
 	$.surfaceEpoch = 0, $.surfacePath = () => decodeURIComponent(location.pathname), $.surfaceRequests = null, $.surfaceToken = (e) => ({
 		epoch: $.surfaceEpoch,
 		path: e,
 		signal: $.surfaceRequests?.signal
-	}), $.surfaceCurrent = (e) => e.epoch === $.surfaceEpoch && $.surfacePath() === e.path, $.claimSurface = (e) => (q5(e) || Y5(), vg(V("#stats"), V("#index")), !$i(e) && e !== "/trash" && i9(), $.surfaceRequests?.abort(), $.surfaceRequests = new AbortController(), $.surfaceEpoch++, $.surfaceToken(e)), $.route = (e, t = !1, n) => {
+	}), $.surfaceCurrent = (e) => e.epoch === $.surfaceEpoch && $.surfacePath() === e.path, $.claimSurface = (e) => (J5(e) || X5(), vg(V("#stats"), V("#index")), !$i(e) && e !== "/trash" && a9(), $.surfaceRequests?.abort(), $.surfaceRequests = new AbortController(), $.surfaceEpoch++, $.surfaceToken(e)), $.route = (e, t = !1, n) => {
 		$.surfaceEpoch++, Z.barsRequestSeq++, Og(e, {
 			replace: t,
 			state: n
-		}), b7.syncPageTitle(e), queueMicrotask(() => {
-			W7(), F7(), S9();
+		}), x7.syncPageTitle(e), queueMicrotask(() => {
+			G7(), I7(), S9();
 		});
 	}, $.navigatePath = (e, t = !1, n) => {
 		t ? Dg.replace(e, n) : Dg.push(e, n), queueMicrotask(() => {
-			W7(), F7();
+			G7(), I7();
 		});
 	}, $.requestedOverlay = null, $.requestedQueue = null, $.queueOpenRequest = null, $.initialOverlayOpened = !1;
 }
 // src/jobs.ts
-var l5e = 2e3;
-async function u5e(e) {
+var u5e = 2e3;
+async function d5e(e) {
 	let t = e.pause || ((e) => Ja(e)), n = (t) => typeof e.keepWatching == "function" ? e.keepWatching(t) : !!e.keepWatching, r = 0;
 	for (; e.active();) {
 		let i;
@@ -118027,12 +118140,12 @@ async function u5e(e) {
 			continue;
 		}
 		if (!e.active() || (r = 0, e.render(i), e.once) || i.status !== "running" && !n(i)) return;
-		await t(l5e);
+		await t(u5e);
 	}
 }
-function d5e(e) {
+function f5e(e) {
 	let t = e.storageKey || "peach-follow-job", n = sessionStorage.getItem(t) || void 0, r = !1, i = !1, a = e.taskKey || "follow-check", o = () => !r && e.active(), s = () => {
-		!i && o() && (i = !0, u5e({
+		!i && o() && (i = !0, d5e({
 			read: e.read,
 			active: o,
 			render: d,
@@ -118124,7 +118237,7 @@ var O9 = {
 	FOLLOW_MANAGE_TABS: void 0,
 	followSidebarFilters: void 0
 };
-function f5e(e) {
+function p5e(e) {
 	let t = (e.results || []).filter((e) => !e.ok).length;
 	P5.toast({ text: Es(e) }, {
 		warn: !!t,
@@ -118139,7 +118252,7 @@ function f5e(e) {
 function k9() {
 	return pc(A9());
 }
-function p5e() {
+function m5e() {
 	return O9.controller.read();
 }
 function A9() {
@@ -118160,17 +118273,17 @@ function A9() {
 function j9(e) {
 	O9.followFilter = e.status, O9.followMediaView = e.media, O9.followAuthors = new Set(e.author ? [e.author] : []), O9.followProviders = new Set(e.provider ? [e.provider] : []), O9.followWorks = new Set(e.work ? [e.work] : []), O9.followTags = new Set(e.tags), O9.followDurMin = e.durMin || 0, O9.followDurMax = e.durMax || 0, O9.followSort = e.sort, O9.followDir = e.dir, O9.followSeed = e.seed;
 }
-function m5e() {
+function h5e() {
 	let e = fg(V("#stats"));
 	return e && e.path === "/follow" && e.host.isConnected ? e : null;
 }
 function M9() {
-	return !!m5e();
+	return !!h5e();
 }
 function N9(e) {
 	M9() && _g(V("#stats"), e);
 }
-function h5e(e, t = {}) {
+function g5e(e, t = {}) {
 	return O9.controller.route(e, t);
 }
 function P9(e = !1) {
@@ -118183,7 +118296,7 @@ async function F9(e, t = !0, n = null, r = !1) {
 	}
 	kf(), e = +e;
 	let i = !location.pathname.startsWith("/posts/");
-	t && i && !r && yp({ followDetailReturnPath: location.pathname + location.search }), !t && !r && yp({ followDetailReturnPath: qh() || "/follow" }), t && Gh(), y5()?.showing() !== "follow" && _9(!1, !1, { miniplayer: !1 }), t && $.route(`/posts/${e}`, !1, Jh("follow")), await (await v5(g9.stageHost)).open({
+	t && i && !r && yp({ followDetailReturnPath: location.pathname + location.search }), !t && !r && yp({ followDetailReturnPath: qh() || "/follow" }), t && Gh(), y5()?.showing() !== "follow" && v9(!1, !1, { miniplayer: !1 }), t && $.route(`/posts/${e}`, !1, Jh("follow")), await (await v5(_9.stageHost)).open({
 		kind: "follow",
 		id: e,
 		mediaIndex: n,
@@ -118192,58 +118305,58 @@ async function F9(e, t = !0, n = null, r = !1) {
 		helpers: O9.followFeedHelpers,
 		actions: O9.followDetailActions,
 		resume: t ? null : Y8e()
-	}), G7();
+	}), K7();
 }
-async function g5e() {
-	await X8e(), _9(!1, !1, { miniplayer: !1 }), Kh(), $.route(op || "/follow"), o7.entityPageView && o7.entityPageCurrent() && !V("#index").hidden || (location.pathname === "/follow" && M9() ? (p5e(), N9({ view: A9() })) : yp({ pageOpens: up + 1 }));
+async function _5e() {
+	await X8e(), v9(!1, !1, { miniplayer: !1 }), Kh(), $.route(op || "/follow"), s7.entityPageView && s7.entityPageCurrent() && !V("#index").hidden || (location.pathname === "/follow" && M9() ? (m5e(), N9({ view: A9() })) : yp({ pageOpens: up + 1 }));
 }
-function _5e(e) {
+function v5e(e) {
 	let t = document.createElement("div");
 	return t.className = "peach-react", Bu(e, () => {
 		e.textContent = "", e.append(t);
 	}), t;
 }
-function v5e() {
+function y5e() {
 	O9.followFeedHelpers = Ff({
 		wireDrag: (e) => {
-			e && h9(e);
+			e && g9(e);
 		},
 		wireScroller: (e) => {
 			e && fd(e);
 		},
 		listSkeletonHtml: (e) => O9.followContentSkeletonHtml(e),
-		jobProgress: d5e
+		jobProgress: f5e
 	}), O9.followFeedActions = {
 		loaded: (e) => j6e(e),
 		openDetail: (e) => F9(e),
 		openAuthor: (e) => $.navigatePath(na("creator", e)),
 		toggleSelection: (e, t) => P3e(e, t),
-		selectRectangle: n7,
+		selectRectangle: r7,
 		setImagesOnly: (e) => {
-			Q.appSettings.followImagesOnly = !!e, Q.saveSettings(), p7();
+			Q.appSettings.followImagesOnly = !!e, Q.saveSettings(), m7();
 		},
 		setPhotoLayout: (e) => {
-			AP(e), p7();
+			AP(e), m7();
 		},
-		canFlip: () => !Yf && !m9() && !window.__scrolling && !Z.reduceMotion(),
+		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion(),
 		toast: (e, { undo: t } = {}) => P5.actionReceipt(e, { undo: t }),
 		failure: (e, t) => P5.actionFailure(e, t),
-		checkReport: (e) => f5e(e)
+		checkReport: (e) => p5e(e)
 	}, O9.followFeedShell = {
 		skeleton: () => O9.followSkeletonHtml(R("shell:skeleton.loadingFollowing")),
 		ground: () => {
-			y5()?.showing() !== "follow" && (kf(), _9(!1), E7(), M9() || ($.claimSurface($.surfacePath()), T7({ manage: !1 }), V("#stats").querySelector(".peach-react") && vg(V("#stats")), V("#stats").replaceChildren()));
+			y5()?.showing() !== "follow" && (kf(), v9(!1), D7(), M9() || ($.claimSurface($.surfacePath()), E7({ manage: !1 }), V("#stats").querySelector(".peach-react") && vg(V("#stats")), V("#stats").replaceChildren()));
 		}
 	}, O9.followDetailActions = Wf({
 		view: A9,
 		adoptView: j9,
 		rememberReturn: (e) => yp({ followDetailReturnPath: e }),
-		close: () => void g5e(),
+		close: () => void _5e(),
 		open: (e, t, n) => void F9(e, !0, t, n),
 		drawer: j6e,
 		openAuthor: (e) => $.navigatePath(na("creator", e)),
 		presented: (e) => {
-			xee(e.id, e.title, e.author), b7.syncPageTitle(location.href);
+			xee(e.id, e.title, e.author), x7.syncPageTitle(location.href);
 		}
 	}, {
 		toast: (e, { undo: t } = {}) => P5.actionReceipt(e, { undo: t }),
@@ -118251,7 +118364,7 @@ function v5e() {
 		canFlip: O9.followFeedActions.canFlip
 	});
 }
-function y5e() {
+function b5e() {
 	O9.controller = gc({
 		location: () => location,
 		view: A9,
@@ -118286,31 +118399,31 @@ function y5e() {
 		rollSeed: () => Number(P5.rollSeed()),
 		enterSeed: () => Math.floor(Math.random() * 4294967295),
 		revealFeed: () => {
-			kf(), E7(), T7({ manage: !1 });
+			kf(), D7(), E7({ manage: !1 });
 		},
-		syncPhotoWalls: p7,
+		syncPhotoWalls: m7,
 		scrollTop: () => {
 			f_(() => location.pathname === "/follow", V("#stats").querySelector("[data-filter-frame]"));
 		}
 	}, O9.followFeedHelpers, O9.followFeedActions), O9.followFeedActions = O9.controller.actions, O9.followFeedProps = O9.controller.props, O9.followFeedShell.refresh = O9.controller.refresh, O9.followFeedShell.props = O9.controller.props;
 }
 // src/application/lifecycle.js
-function b5e() {
-	dVe(), Rd(document), Sl(document.documentElement, { variant: "page" }), Sl(V("#drawerScroll")), H5.own(Fd()), Dc(document.body), Z.homeHasFeed = v3e(), Z.barsRequestSeq = 0, Z.barsPendingSeq = 0, Z.barsRendered = "", Z.catalogFilterProps = null, Z.catalogFilterMounting = null, Z.catalogTagRows = [], Z.catalogTopsPages = null, w7.sidebarProps = {
+function x5e() {
+	dVe(), Rd(document), Sl(document.documentElement, { variant: "page" }), Sl(V("#drawerScroll")), H5.own(Fd()), Dc(document.body), Z.homeHasFeed = y3e(), Z.barsRequestSeq = 0, Z.barsPendingSeq = 0, Z.barsRendered = "", Z.catalogFilterProps = null, Z.catalogFilterMounting = null, Z.catalogTagRows = [], Z.catalogTopsPages = null, T7.sidebarProps = {
 		content: null,
 		filters: {},
 		latest: null
-	}, w7.sidebarSurface = "", w7.sidebarCatalog = null, w7.sidebarContentSeq = 0, O9.followFilter = "", O9.followAuthors = /* @__PURE__ */ new Set(), O9.followProviders = /* @__PURE__ */ new Set(), O9.followTags = /* @__PURE__ */ new Set(), O9.followWorks = /* @__PURE__ */ new Set(), O9.followMediaView = "videos", O9.FOLLOW_FEED_SORTS = [
+	}, T7.sidebarSurface = "", T7.sidebarCatalog = null, T7.sidebarContentSeq = 0, O9.followFilter = "", O9.followAuthors = /* @__PURE__ */ new Set(), O9.followProviders = /* @__PURE__ */ new Set(), O9.followTags = /* @__PURE__ */ new Set(), O9.followWorks = /* @__PURE__ */ new Set(), O9.followMediaView = "videos", O9.FOLLOW_FEED_SORTS = [
 		["new", R("shell:followSort.updated")],
 		["hot", R("shell:followSort.popular")],
 		["dur", R("shell:followSort.duration")]
 	], O9.FOLLOW_RANDOM_SORT = "rand", O9.followSort = "new", O9.followDir = "desc", O9.followSeed = 0, O9.followDurMin = 0, O9.followDurMax = 0;
 }
 // src/application/tutorial.js
-async function x5e() {
+async function S5e() {
 	RZ({ reopen: !0 });
 }
-function S5e() {
+function C5e() {
 	let e = new URL(location.href), t = e.searchParams.get("onboarding") === "1";
 	yp({ cameFromSetup: t }), H5.handler(document.getElementById("tutorialBtn"), "onclick", () => RZ()), RZ({ invitation: !0 }), t && e.searchParams.delete("onboarding");
 	let n = e.searchParams.get("agentation");
@@ -118323,7 +118436,7 @@ function S5e() {
 	}), n === "on" && import("/dev/agentation.js").catch(() => {});
 }
 // src/player/hold-speed.ts
-function C5e(e) {
+function w5e(e) {
 	let t = new AbortController(), n = null, r = (e) => e.composedPath().some((e) => e instanceof HTMLElement && (e.isContentEditable || e.matches("input,textarea,select,[role=\"textbox\"],[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.getAttribute("role") === "slider" && !e.closest("media-time-slider"))), i = (e) => {
 		e.preventDefault(), e.stopImmediatePropagation();
 	}, a = () => {
@@ -118395,7 +118508,7 @@ function C5e(e) {
 	};
 }
 // src/react/search/recommendations.ts
-var w5e = [
+var T5e = [
 	{
 		kind: "performer",
 		label: R("catalog:searchSuggest.performersReleases"),
@@ -118446,18 +118559,18 @@ var w5e = [
 		size: 5
 	}
 ];
-function T5e() {
-	return w5e.map((e) => ({
+function E5e() {
+	return T5e.map((e) => ({
 		...e,
 		items: [],
 		pending: !0
 	}));
 }
-var E5e = (e) => e.startsWith(String((/* @__PURE__ */ new Date()).getFullYear())) ? e.slice(5, 10) : e.slice(0, 10), D5e = (e, t = e.length) => t > 1 ? R("catalog:searchSuggest.byline", {
+var D5e = (e) => e.startsWith(String((/* @__PURE__ */ new Date()).getFullYear())) ? e.slice(5, 10) : e.slice(0, 10), O5e = (e, t = e.length) => t > 1 ? R("catalog:searchSuggest.byline", {
 	name: e[0],
 	count: t
 }) : e[0] || "";
-async function O5e(e) {
+async function k5e(e) {
 	let t = await e("/api/search/recommendations"), n = (e, t, n, r = "") => ({
 		value: String(e.code || e.display_title || e.title || e.name || R("catalog:catalogList.untitled")),
 		id: e.id,
@@ -118471,10 +118584,10 @@ async function O5e(e) {
 		let { kind: t, name: r, coStarred: i, refs: a, total: o } = ml(e);
 		if (!t) return n(e, void 0, "");
 		let s = t === "performer" ? a[0] : e.creator_entity, c = Kr(t, r, s?.id);
-		return n(e, void 0, i ? D5e([c], o) : c, nl(r, s ?? null, t));
+		return n(e, void 0, i ? O5e([c], o) : c, nl(r, s ?? null, t));
 	}, i = (e, t) => {
 		let r = e.performer_refs || [], i = r.length ? r.map((e) => e.name) : String(e.performers || "").split(/[,，、;/]/).map((e) => e.trim()).filter(Boolean), a = i[0] ? nl(i[0], r[0] ?? null, "performer") : "";
-		return n(e, t, D5e(i), a);
+		return n(e, t, O5e(i), a);
 	}, a = {};
 	a.asset = t.items ? (t.items.items || []).map(r) : null;
 	let o = t.jav ? t.jav.items || [] : null;
@@ -118494,7 +118607,7 @@ async function O5e(e) {
 			works: [e],
 			subtitle: r ? R("catalog:searchSuggest.latestRelease", {
 				code: r.code || R("catalog:searchSuggest.noCode"),
-				date: E5e(r.release_date)
+				date: D5e(r.release_date)
 			}) : R("catalog:searchSuggest.latestNotFound")
 		});
 	}
@@ -118537,7 +118650,7 @@ async function O5e(e) {
 		avatarHtml: V5(e),
 		subtitle: e.latest ? R("catalog:searchSuggest.lastUpdated", { time: bPe({ published_at: e.latest }) }) : R("catalog:searchSuggest.updateTimeNotFound")
 	})) : null, {
-		groups: w5e.map((e) => {
+		groups: T5e.map((e) => {
 			let t = a[e.kind] ?? [];
 			return {
 				...e,
@@ -118550,7 +118663,7 @@ async function O5e(e) {
 	};
 }
 // src/application/search-morph.js
-function k5e(e, t, n, r, i, a, o) {
+function A5e(e, t, n, r, i, a, o) {
 	let s = a.startsWith("linear(") ? a.slice(7, -1).split(",").map(Number) : [0, 1];
 	return s.map((a, c) => {
 		let l = c / (s.length - 1), u = (e, t) => e + (t - e) * a, d = Math.max(8, Math.min(o - 44, u(e.left, t.left))), f = Math.max(36, Math.min(o - 8 - d, u(e.width, t.width))), p = u(e.height, t.height) + Math.sin(Math.PI * l) * t.height * .12, m = u(e.top + e.height / 2, t.top + t.height / 2);
@@ -118575,7 +118688,7 @@ var I9 = {
 function L9() {
 	I9.searchControl?.close();
 }
-function A5e(e) {
+function j5e(e) {
 	let t = e ? Rc({
 		...e,
 		is_jav: !!e.code
@@ -118594,7 +118707,7 @@ function z9(e) {
 	if (t.classList.toggle("open", e), V("#searchBtn").setAttribute("aria-expanded", String(e)), innerWidth > 760 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
 	let s = t.getBoundingClientRect(), c = getComputedStyle(t), l = parseFloat(c.paddingLeft), u = t.querySelector("svg").getBoundingClientRect().width, d = Math.max(0, (o.width - u) / 2 - parseFloat(c.borderLeftWidth)), f = r ? i : e ? o : s, p = e ? s : o, m = Od();
 	t.classList.add("search-morphing");
-	let h = t.animate(k5e(f, p, s, r ? a : e ? d : l, e ? l : d, m.easing, innerWidth), {
+	let h = t.animate(A5e(f, p, s, r ? a : e ? d : l, e ? l : d, m.easing, innerWidth), {
 		duration: m.duration,
 		easing: "linear",
 		fill: "both"
@@ -118603,32 +118716,32 @@ function z9(e) {
 		I9.searchMorph === h && R9();
 	});
 }
-function j5e() {
+function M5e() {
 	return !!document.querySelector("[data-modal-kind=\"cover-crop\"]:not([data-exiting]),[data-modal-kind=\"avatar-picker\"]:not([data-exiting]):has([data-crop-box])");
 }
-function M5e() {
-	return g9.immerseOpen() ? S5().activeVideo() : y5()?.activeVideo() || null;
+function N5e() {
+	return _9.immerseOpen() ? S5().activeVideo() : y5()?.activeVideo() || null;
 }
-function N5e(e) {
+function P5e(e) {
 	return !!e && (e.tagName === "INPUT" || e.tagName === "TEXTAREA" || e.isContentEditable);
 }
-function P5e() {
+function F5e() {
 	I9.searchControl = null, I9.searchActions = {
 		search: (e) => {
-			Z.rememberSearchValue(), _9(!1), q.q = e, bp(), $.route(q.jav === "1" ? K7() : q.q ? "/?q=" + encodeURIComponent(q.q) : "/", !0);
+			Z.rememberSearchValue(), v9(!1), q.q = e, bp(), $.route(q.jav === "1" ? q7() : q.q ? "/?q=" + encodeURIComponent(q.q) : "/", !0);
 		},
-		openItem: (e) => y9(e),
-		openEntity: (e, t) => h7(e, t),
+		openItem: (e) => b9(e),
+		openEntity: (e, t) => g7(e, t),
 		openPath: (e) => $.route(e, !1),
 		openFollow: (e, t, n) => {
 			O9.followMediaView = t, F9(e, !0, n);
 		}
 	}, I9.searchHelpers = {
 		pool: () => DIe(q, qi),
-		recommendations: () => O5e(qi),
-		pendingRecommendations: T5e,
+		recommendations: () => k5e(qi),
+		pendingRecommendations: E5e,
 		rollPlaceholder: (e, t) => Pu(e, t),
-		coverHtml: (e) => `<span class="pic">${e?.thumb_url ? `<img src="${U(e.thumb_url)}" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-drop="self">` : e?.sourceWork ? p3e(e) : A5e(e)}</span>`,
+		coverHtml: (e) => `<span class="pic">${e?.thumb_url ? `<img src="${U(e.thumb_url)}" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-drop="self">` : e?.sourceWork ? m3e(e) : j5e(e)}</span>`,
 		present: (e) => Kl(e),
 		dismiss: (e) => ql(e),
 		wireScroller: (e) => fd(e),
@@ -118663,9 +118776,9 @@ function P5e() {
 		e.currentTarget.value && Z.rememberSearchValue(e.currentTarget);
 	});
 }
-function F5e() {
-	H5.own(C5e({
-		activeVideo: () => !H5.isActive || T5()?.isOpen() || j5e() || document.querySelector("#stage[open] [data-media-carousel]:not([data-carousel-video-active])") ? null : M5e(),
+function I5e() {
+	H5.own(w5e({
+		activeVideo: () => !H5.isActive || T5()?.isOpen() || M5e() || document.querySelector("#stage[open] [data-media-carousel]:not([data-carousel-video-active])") ? null : N5e(),
 		seek: (e) => HI(e, Q.appSettings.seekSeconds)
 	})), I9.searchMorph = null, I9.searchMorphViewport = innerWidth, H5.listen.bind(H5, window)("resize", () => {
 		innerWidth !== I9.searchMorphViewport && (I9.searchMorphViewport = innerWidth, R9());
@@ -118678,7 +118791,7 @@ function F5e() {
 		e.target.closest(".search") || (e.type !== "focusin" || e.target !== document.body && e.target !== document.documentElement) && (V("#q").value || z9(!1), L9());
 	};
 	H5.listen(document, "pointerdown", e, !0), H5.listen(document, "focusin", e), H5.handler(V("#brandHome"), "onclick", (e) => {
-		e.preventDefault(), q7();
+		e.preventDefault(), J7();
 	}), H5.listen(document, "keydown", (e) => {
 		if (e.key === "Escape") {
 			let t = T5();
@@ -118690,33 +118803,33 @@ function F5e() {
 				L9();
 				return;
 			}
-			if (g9.immerseOpen()) {
+			if (_9.immerseOpen()) {
 				S5().close();
 				return;
 			}
 			let n = e.target instanceof Element ? e.target.closest("dialog[open]") : null;
 			if (n && n.id !== "stage") return;
-			if (g9.stageOpen()) {
+			if (_9.stageOpen()) {
 				e.defaultPrevented || (e.preventDefault(), y5().requestEscape());
 				return;
 			}
 			if (e.defaultPrevented) return;
 			if (V("#drawer").classList.contains("open")) {
-				k7(!1);
+				A7(!1);
 				return;
 			}
 			if (Yf || qf.size || Jf.size) {
-				t7(!1, !0);
+				n7(!1, !0);
 				return;
 			}
 			return;
 		}
-		if (N5e(e.target)) return;
+		if (P5e(e.target)) return;
 		if (!e.defaultPrevented && Eke(e, H8e())) {
-			e.preventDefault(), V8e(!m9());
+			e.preventDefault(), V8e(!h9());
 			return;
 		}
-		if (e.defaultPrevented || e.target.closest?.("select,[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.ctrlKey || e.metaKey || e.altKey || j5e()) return;
+		if (e.defaultPrevented || e.target.closest?.("select,[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.ctrlKey || e.metaKey || e.altKey || M5e()) return;
 		if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
 			let t = document.querySelector(`#stage[open] [data-media-carousel]:not([data-carousel-video-active]) [data-follow-image-step="${e.key === "ArrowRight" ? 1 : -1}"]`);
 			if (t) {
@@ -118724,7 +118837,7 @@ function F5e() {
 				return;
 			}
 		}
-		let t = M5e();
+		let t = N5e();
 		if (t) {
 			if (e.key === "t" || e.key === "T") {
 				e.preventDefault(), y5()?.toggleTheater();
@@ -118754,7 +118867,7 @@ function F5e() {
 	});
 }
 // src/history/links.ts
-function I5e(e) {
+function L5e(e) {
 	if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return null;
 	let t = e.target instanceof Element ? e.target.closest("a[href]") : null;
 	if (!t || t.hasAttribute("download") || t.target && t.target.toLowerCase() !== "_self") return null;
@@ -118777,22 +118890,22 @@ var B9 = {
 	shellActions: void 0,
 	routing: void 0
 };
-function L5e() {
+function R5e() {
 	let e = H5, t = (e) => {
-		e.kind === "item" ? y9(e.id, !1) : e.kind === "jav" ? r5e(e.code, !1) : e.kind === "follow" ? F9(e.id, !1) : v9(e.queue, e.key, e.item, !1);
+		e.kind === "item" ? b9(e.id, !1) : e.kind === "jav" ? i5e(e.code, !1) : e.kind === "follow" ? F9(e.id, !1) : y9(e.queue, e.key, e.item, !1);
 	};
-	if (h3e(), T6e(), location.pathname === "/") {
+	if (g3e(), T6e(), location.pathname === "/") {
 		let e = new URLSearchParams(location.search);
 		!e.has("state") && e.get("jav") !== "1" && (V("#catalogPageHeading").hidden = !1, B6e(V("#catalogPageHeading"), e.get("q")));
 	}
-	q5(decodeURIComponent(location.pathname)) && (Z.homeHasFeed === null && (b7.entityShapesReady = G5()), K5(V("#feedNew"))), I6e(), B9.shellActions = {
-		openSettings: (e) => j7(e, !0),
+	J5(decodeURIComponent(location.pathname)) && (Z.homeHasFeed === null && (x7.entityShapesReady = G5()), K5(V("#feedNew"))), I6e(), B9.shellActions = {
+		openSettings: (e) => M7(e, !0),
 		closeSettings: () => T5()?.close(!1),
-		openItem: (e) => void y9(e),
+		openItem: (e) => void b9(e),
 		catalogFileAction: (e, t, n) => I3e(e, t, n),
-		openEntity: (e, t) => void h7(e, t),
+		openEntity: (e, t) => void g7(e, t),
 		openTag: (e) => {
-			A6e(), t9(e);
+			A6e(), n9(e);
 		},
 		openTasteSignal: a6e,
 		navigate: (e) => {
@@ -118806,14 +118919,14 @@ function L5e() {
 				Mg(n.hash, () => Dg.navigation.seq === t);
 			} else $.navigatePath(e);
 		},
-		openManage: L7,
+		openManage: R7,
 		managePath: (e) => $.routePathOf("section", e) || "",
 		openFollow: () => P9(),
 		receipt: (e, t) => P5.actionReceipt(e, t),
 		toast: (e, t) => P5.toast(e, t),
 		failure: P5.actionFailure,
 		revealSource: q3e,
-		reopenTutorial: x5e,
+		reopenTutorial: S5e,
 		routeReview: l6e,
 		routeFollowManage: h6e,
 		saveFollowPreference: (e) => {
@@ -118824,26 +118937,26 @@ function L5e() {
 		savePeopleLayout: ({ layout: e }) => {
 			Q.appSettings.peopleLayout = e, Q.saveSettings();
 		},
-		exitSelectMode: () => t7(!1, !1),
-		clearMediaSelection: () => n7([], !1),
-		personAvatar: (e, t, n) => v7.personAvatar(e, t, n),
+		exitSelectMode: () => n7(!1, !1),
+		clearMediaSelection: () => r7([], !1),
+		personAvatar: (e, t, n) => y7.personAvatar(e, t, n),
 		authorAvatar: (e) => _6e(e),
 		showIndexTags: y6e,
 		openFollowAuthor: b6e,
 		openFollowTag: x6e,
 		openPlaylist: (e, t) => void t5e(e, t, !0),
-		playSavedFilter: (e) => void v9("filter", e, null, !0, null, { autoplay: !0 }),
-		canFlip: () => !Yf && !m9() && !window.__scrolling && !Z.reduceMotion(),
+		playSavedFilter: (e) => void y9("filter", e, null, !0, null, { autoplay: !0 }),
+		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion(),
 		surfaceChanged: (e, t) => {
 			e === "entity" ? (kf(), yp({ barsContext: {
 				type: "home",
 				filters: q
-			} }), D7(), document.body.classList.add("entity-open"), Z7(), y7()) : e === "index" ? (kf(), document.body.classList.remove("entity-open"), $.claimSurface(t), D7(), document.body.classList.add("index-open"), Z7(), y7()) : (kf(), $.claimSurface(t), e === "catalog" ? D7() : (E7(), T7({ manage: e === "management" })));
+			} }), O7(), document.body.classList.add("entity-open"), Q7(), b7()) : e === "index" ? (kf(), document.body.classList.remove("entity-open"), $.claimSurface(t), O7(), document.body.classList.add("index-open"), Q7(), b7()) : (kf(), $.claimSurface(t), e === "catalog" ? O7() : (D7(), E7({ manage: e === "management" })));
 		},
 		clearSearch: () => Z.clearSearchField(),
 		openImmerse: (e) => {
-			let t = g9.requestedImmerseId === void 0 ? e : g9.requestedImmerseId;
-			g9.requestedImmerseId = void 0, x9(t, !1);
+			let t = _9.requestedImmerseId === void 0 ? e : _9.requestedImmerseId;
+			_9.requestedImmerseId = void 0, x9(t, !1);
 		},
 		openQueueRequest: () => {
 			let e = $.requestedQueue;
@@ -118854,7 +118967,7 @@ function L5e() {
 			$.requestedOverlay = null, Dg.navigation.claimed && (!kg() || $.initialOverlayOpened) ? n?.path === location.pathname + location.search + location.hash && n.open() : (kg() && ($.initialOverlayOpened = !0), t(e));
 		},
 		closeStage: () => {
-			g9.stageOpen() && _9(!1);
+			_9.stageOpen() && v9(!1);
 		},
 		grid: {
 			helpers: Z.gridHelpers,
@@ -118862,61 +118975,61 @@ function L5e() {
 		},
 		configurable: () => !!cp,
 		surfaceShown: (e) => {
-			e === "index" ? (C9(), G7()) : (e9(), b7.syncPageTitle(location.href));
+			e === "index" ? (C9(), K7()) : (t9(), x7.syncPageTitle(location.href));
 		},
 		entity: {
 			missing: (e) => {
 				B9.shellActions.surfaceChanged("entity", location.pathname), t6e(e);
 			},
-			loading: (e, t, n) => o7.application.loading(e, t, n),
-			props: (e, t, n) => (yp({ entityJavLayout: ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav") }), o7.application.addressProps(e, t, n)),
+			loading: (e, t, n) => s7.application.loading(e, t, n),
+			props: (e, t, n) => (yp({ entityJavLayout: ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav") }), s7.application.addressProps(e, t, n)),
 			refresh: (e, t, n) => {
-				let r = o7.parseEntityFilters(n);
+				let r = s7.parseEntityFilters(n);
 				e === "creator" && (r.creator = "");
-				let i = l7();
-				return i.type !== "entity" || i.kind !== e || i.name !== t || !d7(e, t, r, o7.parseMediaView(n), { push: !1 }) ? !1 : (J7(r), Y7(l7()), !0);
+				let i = u7();
+				return i.type !== "entity" || i.kind !== e || i.name !== t || !f7(e, t, r, s7.parseMediaView(n), { push: !1 }) ? !1 : (Y7(r), X7(u7()), !0);
 			}
 		},
 		follow: O9.followFeedShell,
 		catalog: {
 			defaultLoc: () => $6e("local,115"),
 			open: (t, { entering: n = !1, retitle: r = !1 } = {}) => {
-				r && (E9(), W7(), F7()), n && L5(), t === "/trash" ? Z.clearSearchField() : (V("#q").value = q.q, Z.rememberSearchValue()), C9();
-				let i = r9();
+				r && (E9(), G7(), I7()), n && L5(), t === "/trash" ? Z.clearSearchField() : (V("#q").value = q.q, Z.rememberSearchValue()), C9();
+				let i = i9();
 				if (kg()) {
 					let t = Dg.navigation.seq;
 					queueMicrotask(() => {
-						e.isActive && Dg.navigation.seq === t && e9().catch((e) => console.error("首页横条装载失败", e));
+						e.isActive && Dg.navigation.seq === t && t9().catch((e) => console.error("首页横条装载失败", e));
 					}), i.then(() => {
-						e.isActive && Dg.navigation.seq === t && (b7.entityShapesReady ??= G5());
+						e.isActive && Dg.navigation.seq === t && (x7.entityShapesReady ??= G5());
 					});
-				} else e9().catch((e) => console.error("目录横条装载失败", e));
+				} else t9().catch((e) => console.error("目录横条装载失败", e));
 				return Q.handOff(i);
 			},
-			load: () => Q.handOff(r9()),
+			load: () => Q.handOff(i9()),
 			fill: () => {
-				if (o9() || !kg() && !V("#grid").querySelector(".catalog-skeleton")) return;
+				if (s9() || !kg() && !V("#grid").querySelector(".catalog-skeleton")) return;
 				let e = V("#count");
 				e.removeAttribute("aria-busy"), e.removeAttribute("aria-label"), C8e($.surfaceToken($.surfacePath()));
 			},
 			release: () => {
-				i9(), Y5();
+				a9(), X5();
 			}
 		}
 	}, B9.routing = !1, e.listen(document, "click", (e) => {
-		let t = I5e(e);
+		let t = L5e(e);
 		t && (e.preventDefault(), B9.shellActions.navigate(t));
 	}), H5.own(Dg.listen((e) => {
-		$.queueOpenRequest && e.seq !== $.queueOpenRequest.seq && !Vh(e.location.pathname) && _9(!1), B9.routing && !e.claimed && E9();
-	})), m4e(B9.shellActions).catch((e) => console.error("客户端导航装载失败", e)), z6e(), B3e(), N7(), Promise.all([f9(), L6e()]).then(() => {
-		e.isActive && (C9(), G8e(), B9.routing = !0, yp({ pageOpens: 1 }), E9(), G7());
+		$.queueOpenRequest && e.seq !== $.queueOpenRequest.seq && !Vh(e.location.pathname) && v9(!1), B9.routing && !e.claimed && E9();
+	})), h4e(B9.shellActions).catch((e) => console.error("客户端导航装载失败", e)), z6e(), B3e(), P7(), Promise.all([p9(), L6e()]).then(() => {
+		e.isActive && (C9(), G8e(), B9.routing = !0, yp({ pageOpens: 1 }), E9(), K7());
 	}).catch((t) => {
 		e.isActive && console.error("应用启动失败", t);
 	});
 }
 // src/theme-transition.ts
 var V9 = !1;
-async function R5e(e, t) {
+async function z5e(e, t) {
 	if (V9) return;
 	if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
 		t();
@@ -118938,7 +119051,7 @@ async function R5e(e, t) {
 	}
 }
 // src/application/chrome.js
-function z5e() {
+function B5e() {
 	(() => {
 		let e = H5, t = [
 			"#brandHome",
@@ -119021,7 +119134,7 @@ function z5e() {
 			s.className = "mark", s.setAttribute("aria-hidden", "true"), s.innerHTML = o(n.find((e) => e[0] === i)?.[2] || "database"), c.querySelector(".mark").replaceWith(s), l.innerHTML = `<p>${R("shell:shared.library")}</p><div class="board-library-rows">${n.map(([e, t, n]) => `<button type="button" data-library="${U(e)}" aria-pressed="${e === i}"><span class="board-library-avatar">${o(n)}</span><span>${U(t)}</span></button>`).join("")}</div><footer><button type="button" class="geist-button primary" data-library-manage>${R("manage:syncMenu.manageLibraries")}</button></footer>`, l.querySelectorAll("[data-library]").forEach((t) => e.handler(t, "onclick", () => {
 				sessionStorage.setItem("peach.library", t.dataset.library), sessionStorage.setItem("peach.library-label", n.find((e) => e[0] === t.dataset.library)?.[1] || R("shell:libraryPicker.allLibraries")), location.assign("/");
 			})), e.handler(l.querySelector("[data-library-manage]"), "onclick", () => {
-				u.setOpen(!1), k7(!1), u6e("library");
+				u.setOpen(!1), A7(!1), u6e("library");
 			});
 			let d = l.querySelector(".board-library-rows"), f = [...d.querySelectorAll("[data-library]")], m = lP(), h = () => {
 				vU(f, ["", ...m.value.libraryOrder], (e) => e.dataset.library).forEach((e) => d.append(e)), p(!1);
@@ -119040,18 +119153,18 @@ function z5e() {
 		(document.querySelector(".top") || m.closest("header")).prepend(h), e.own(() => h.remove());
 		let g = document.createElement("div");
 		g.className = "board-sidebar-foot", e.own(() => g.remove()), g.innerHTML = `<div class="board-theme-toggle" role="group" aria-label="${R("shell:themeToggle.group")}"><span class="board-theme-thumb" aria-hidden="true"></span><button type="button" data-board-theme="light" aria-label="${R("shell:themeToggle.light")}">${H("sun")}</button><button type="button" data-board-theme="dark" aria-label="${R("shell:themeToggle.dark")}">${H("moon")}</button></div>`, g.insertAdjacentHTML("beforeend", `<div class="board-foot-actions"><button type="button" class="board-glow-toggle" id="boardGlowBtn" aria-label="${R("settings:sidebarGlow.palette")}" aria-haspopup="dialog" aria-expanded="false" aria-controls="boardGlowMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ri-palette-line"/></svg><span class="board-glow-mark" aria-hidden="true"><span class="board-glow-mark-glow"></span><span class="board-glow-mark-accent"></span></span></button></div>`), g.querySelector(".board-foot-actions").append(document.querySelector("#settingsBtn")), document.querySelector("#drawer").append(g), g.querySelectorAll("[data-board-theme]").forEach((t) => e.handler(t, "onclick", () => {
-			t.getAttribute("aria-pressed") !== "true" && R5e(t, () => {
+			t.getAttribute("aria-pressed") !== "true" && z5e(t, () => {
 				Q.appSettings.theme = t.dataset.boardTheme, Q.saveSettings(), pP();
 			});
 		})), pP();
 		let _ = document.createElement("div");
 		_.className = "popmenu board-glow-menu", _.id = "boardGlowMenu", _.hidden = !0, _.setAttribute("popover", "manual"), _.setAttribute("role", "dialog"), _.setAttribute("aria-label", R("shell:glowPicker.title")), document.body.append(_), e.own(() => _.remove());
 		let v = g.querySelector("#boardGlowBtn"), y = Xl(g, v, _);
-		e.own(y.dispose), e.own(U_e(v)), C4e({
+		e.own(y.dispose), e.own(U_e(v)), w4e({
 			root: _,
 			store: Q.settingsStore,
 			openDetails: () => {
-				e.isActive && (y.setOpen(!1), k7(!1), j7("appearance").then((t) => {
+				e.isActive && (y.setOpen(!1), A7(!1), M7("appearance").then((t) => {
 					e.isActive && t.reveal("#homeGlowControls");
 				}));
 			}
@@ -119063,7 +119176,7 @@ function z5e() {
 			let t = document.querySelector("#drawerScroll > [data-sidebar-head]"), n = document.querySelector("#drawer");
 			if (!t) return;
 			c.setAttribute("aria-label", R("shell:libraryPicker.choose")), c.parentElement !== t && t.prepend(c);
-			let r = n.classList.contains("open"), i = !O7();
+			let r = n.classList.contains("open"), i = !k7();
 			i || r ? m.parentElement !== t && t.append(m) : m.parentElement !== h.parentElement && h.after(m), n.inert = !i && !r;
 		}
 		Q.placeSidebarHead = b, b(), e.listen(document, "board:sidebar", b), e.listen.bind(H5, window)("resize", b);
@@ -119192,11 +119305,11 @@ function z5e() {
 				subtree: !0
 			}), b();
 		}
-	})(), k7(!O7() && sessionStorage.getItem("board.sidebar") !== "closed");
+	})(), A7(!k7() && sessionStorage.getItem("board.sidebar") !== "closed");
 }
 // src/navigation-progress.ts
-var B5e = 200, V5e = 400, H5e = 240;
-function U5e() {
+var V5e = 200, H5e = 400, U5e = 240;
+function W5e() {
 	let e = document.createElement("div");
 	e.className = "navprogress", e.setAttribute("aria-hidden", "true"), e.append(document.createElement("i")), document.body.append(e);
 	let t = /* @__PURE__ */ new Set(), n = 0, r = 0, i = 0, a = !1, o = () => pee() || t.size > 0, s = () => {
@@ -119207,12 +119320,12 @@ function U5e() {
 			}
 			n ||= window.setTimeout(() => {
 				n = 0, i = performance.now(), e.dataset.state = "running";
-			}, B5e);
+			}, V5e);
 		} else clearTimeout(n), n = 0, e.dataset.state !== "running" || r || (r = window.setTimeout(() => {
 			e.dataset.state = "done", r = window.setTimeout(() => {
 				r = 0, delete e.dataset.state;
-			}, H5e);
-		}, Math.max(0, V5e - (performance.now() - i))));
+			}, U5e);
+		}, Math.max(0, H5e - (performance.now() - i))));
 	}, c = () => {
 		a || (a = !0, queueMicrotask(() => {
 			a = !1, s();
@@ -119229,15 +119342,15 @@ function U5e() {
 	};
 }
 // src/application/initialize.js
-function W5e() {
-	b5e(), s5e(), E6e(), c5e(), q8e(), T4e(), N8e(), S5e(), n6e(), i5e(), V3e(), F8e(), D3e(), d6e(), v5e(), S6e(), r6e(), y5e(), C6e(), i6e(), Z6e(), I8e(), P5e(), a5e(), F5e(), J8e(), L5e(), z5e(), H5.own(U5e()), H5.own(i9), H5.own(w9);
+function G5e() {
+	x5e(), c5e(), E6e(), l5e(), q8e(), E4e(), N8e(), C5e(), n6e(), a5e(), V3e(), F8e(), D3e(), d6e(), y5e(), S6e(), r6e(), b5e(), C6e(), i6e(), Z6e(), I8e(), F5e(), o5e(), I5e(), J8e(), R5e(), B5e(), H5.own(W5e()), H5.own(a9), H5.own(w9);
 }
 // src/ui-kit/middle-truncate.ts
-var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null, H9 = /* @__PURE__ */ new WeakMap(), U9 = /* @__PURE__ */ new Set(), W9 = 0, G9 = /* @__PURE__ */ new WeakSet(), K9 = null, q9 = null, q5e = (e) => K5e ? [...K5e.segment(String(e ?? ""))].map((e) => e.segment) : Array.from(String(e ?? "")), J9 = (e, t) => {
+var K5e = "…", q5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null, H9 = /* @__PURE__ */ new WeakMap(), U9 = /* @__PURE__ */ new Set(), W9 = 0, G9 = /* @__PURE__ */ new WeakSet(), K9 = null, q9 = null, J5e = (e) => q5e ? [...q5e.segment(String(e ?? ""))].map((e) => e.segment) : Array.from(String(e ?? "")), J9 = (e, t) => {
 	if (t >= e.length) return e.join("");
 	let n = Math.ceil(t / 2), r = Math.floor(t / 2);
-	return e.slice(0, n).join("") + G5e + (r ? e.slice(-r).join("") : "");
-}, J5e = (e, t) => {
+	return e.slice(0, n).join("") + K5e + (r ? e.slice(-r).join("") : "");
+}, Y5e = (e, t) => {
 	if (!e.length || t(e.join(""))) return e.length;
 	let n = 0, r = e.length - 1, i = 0;
 	for (; n <= r;) {
@@ -119245,23 +119358,23 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		t(J9(e, a)) ? (i = a, n = a + 1) : r = a - 1;
 	}
 	return i;
-}, Y5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u, X5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, Z5e = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Nd}]/u, Q5e = /[＀-￯]/u, $5e = (e) => X5e.test(e) ? 1 : Z5e.test(e) && !Q5e.test(e) ? 2 : 0, e7e = (e) => {
+}, X5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u, Z5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, Q5e = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Nd}]/u, $5e = /[＀-￯]/u, e7e = (e) => Z5e.test(e) ? 1 : Q5e.test(e) && !$5e.test(e) ? 2 : 0, t7e = (e) => {
 	let t = 0, n = 0;
 	for (let r of e) {
-		let e = $5e(r);
+		let e = e7e(r);
 		n && e && n !== e && t++, n = e;
 	}
 	return t;
-}, t7e = null, n7e = (e, t) => {
-	let n = getComputedStyle(e), r = (t7e ||= document.createElement("canvas")).getContext("2d");
+}, n7e = null, r7e = (e, t) => {
+	let n = getComputedStyle(e), r = (n7e ||= document.createElement("canvas")).getContext("2d");
 	if (!r) return () => Infinity;
 	r.font = n.font || `${n.fontStyle} ${n.fontWeight} ${n.fontSize} ${n.fontFamily}`;
 	let i = parseFloat(n.letterSpacing), a = parseFloat(n.wordSpacing), o = n.getPropertyValue("text-autospace"), s = t && o && o !== "no-autospace" ? (parseFloat(n.fontSize) || 0) / 8 : 0;
 	return (e) => {
 		let t = r.measureText(e).width;
-		return Number.isFinite(i) && (t += Math.max(0, q5e(e).length - 1) * i), Number.isFinite(a) && (t += (e.match(/\s/g) || []).length * a), s && (t += e7e(e) * s), t;
+		return Number.isFinite(i) && (t += Math.max(0, J5e(e).length - 1) * i), Number.isFinite(a) && (t += (e.match(/\s/g) || []).length * a), s && (t += t7e(e) * s), t;
 	};
-}, r7e = [
+}, i7e = [
 	"font-family",
 	"font-size",
 	"font-weight",
@@ -119286,7 +119399,7 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 	"text-autospace",
 	"text-spacing-trim",
 	"white-space-collapse"
-], Y9 = null, i7e = (e) => {
+], Y9 = null, a7e = (e) => {
 	if (!Y9) {
 		let e = document.createElement("div");
 		e.setAttribute("aria-hidden", "true"), e.dataset.middleTruncateProbe = "", e.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;contain:strict", Y9 = {
@@ -119295,10 +119408,10 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		};
 	}
 	Y9.box.isConnected || document.documentElement.append(Y9.box);
-	let t = getComputedStyle(e), n = r7e.map((e) => t.getPropertyValue(e)), r = e.closest("[lang]")?.getAttribute("lang") || "", i = n.join("\n") + "\n" + r, a = Y9.groups.get(i);
-	return a || (a = document.createElement("div"), n.forEach((e, t) => a.style.setProperty(r7e[t], e)), a.lang = r, Y9.box.append(a), Y9.groups.set(i, a)), a;
-}, a7e = 8, o7e = (e) => {
-	for (let t = 0; e.length && t < a7e; t++) {
+	let t = getComputedStyle(e), n = i7e.map((e) => t.getPropertyValue(e)), r = e.closest("[lang]")?.getAttribute("lang") || "", i = n.join("\n") + "\n" + r, a = Y9.groups.get(i);
+	return a || (a = document.createElement("div"), n.forEach((e, t) => a.style.setProperty(i7e[t], e)), a.lang = r, Y9.box.append(a), Y9.groups.set(i, a)), a;
+}, o7e = 8, s7e = (e) => {
+	for (let t = 0; e.length && t < o7e; t++) {
 		let t = e.map((e) => e.tries.map((t) => {
 			let n = document.createElement("span");
 			return n.style.cssText = "display:block;width:max-content;text-wrap-mode:nowrap", n.textContent = J9(e.fit.parts, t), e.group.append(n), n;
@@ -119316,28 +119429,28 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 			])].filter((t) => t > e.fits && t < e.fails), !0;
 		});
 	}
-}, s7e = (e) => {
+}, c7e = (e) => {
 	let t = [];
 	for (let n of e) {
-		let e = n.state.full, r = Y5e.test(e), i = n7e(n.element, r);
-		if (n.kept = J5e(n.parts, (e) => i(e) <= n.available), !r) continue;
+		let e = n.state.full, r = X5e.test(e), i = r7e(n.element, r);
+		if (n.kept = Y5e(n.parts, (e) => i(e) <= n.available), !r) continue;
 		let a = [n.kept, n.kept + 1].filter((e) => e > 0 && e <= n.parts.length);
 		t.push({
 			fit: n,
-			group: i7e(n.element),
+			group: a7e(n.element),
 			fits: 0,
 			fails: n.parts.length + 1,
 			tries: a
 		});
 	}
-	o7e(t);
-}, c7e = (e) => {
+	s7e(t);
+}, l7e = (e) => {
 	let t = getComputedStyle(e), n = parseFloat(t.width);
 	if (!Number.isFinite(n)) return e.clientWidth;
 	let r = t.boxSizing === "border-box" ? n - (parseFloat(t.borderLeftWidth) || 0) - (parseFloat(t.borderRightWidth) || 0) : n + (parseFloat(t.paddingLeft) || 0) + (parseFloat(t.paddingRight) || 0);
 	return Math.max(e.clientWidth, r + 1 / 64);
-}, l7e = (e) => {
-	if (e.dataset.middleTruncateWithin === void 0) return c7e(e);
+}, u7e = (e) => {
+	if (e.dataset.middleTruncateWithin === void 0) return l7e(e);
 	let t = e.parentElement;
 	if (!t) return e.clientWidth;
 	let n = getComputedStyle(t), r = parseFloat(n.columnGap) || 0, i = 0, a = 0;
@@ -119346,7 +119459,7 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		n === e ? a++ : t > 0 && (i += t, a++);
 	}
 	return t.getBoundingClientRect().width - (parseFloat(n.paddingLeft) || 0) - (parseFloat(n.paddingRight) || 0) - i - r * Math.max(0, a - 1);
-}, u7e = () => {
+}, d7e = () => {
 	W9 = 0;
 	let e = [];
 	for (let t of U9) {
@@ -119354,12 +119467,12 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		n && t.isConnected && e.push({
 			element: t,
 			state: n,
-			available: l7e(t),
-			parts: q5e(n.full),
+			available: u7e(t),
+			parts: J5e(n.full),
 			kept: 0
 		});
 	}
-	U9.clear(), s7e(e.filter((e) => e.available > 0));
+	U9.clear(), c7e(e.filter((e) => e.available > 0));
 	for (let { element: t, state: n, available: r, parts: i, kept: a } of e) {
 		let e = r > 0 ? J9(i, a) : n.full;
 		n.rendered = e, t.textContent !== e && (t.textContent = e);
@@ -119367,28 +119480,28 @@ var G5e = "…", K5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		t.classList.toggle("middle-truncated", o), t.setAttribute("aria-label", n.full), t.hasAttribute("title") && t.dataset.middleTitle !== "true" || (t.title = n.full, t.dataset.middleTitle = "true");
 	}
 }, X9 = (e) => {
-	H9.has(e) && (U9.add(e), W9 ||= requestAnimationFrame(u7e));
-}, d7e = (e) => {
+	H9.has(e) && (U9.add(e), W9 ||= requestAnimationFrame(d7e));
+}, f7e = (e) => {
 	e instanceof HTMLElement && (H9.has(e) || H9.set(e, {
 		full: e.textContent || "",
 		rendered: e.textContent || ""
 	}), G9.has(e) || (G9.add(e), e.dataset.middleTruncateWithin !== void 0 && e.parentElement ? K9?.observe(e.parentElement) : K9?.observe(e)), X9(e));
-}, f7e = (e) => {
+}, p7e = (e) => {
 	if (e.nodeType !== Node.ELEMENT_NODE) return;
 	let t = e;
-	t.matches("[data-middle-truncate]") && d7e(t), t.querySelectorAll("[data-middle-truncate]").forEach(d7e);
+	t.matches("[data-middle-truncate]") && f7e(t), t.querySelectorAll("[data-middle-truncate]").forEach(f7e);
 };
-function p7e(e = document) {
+function m7e(e = document) {
 	q9?.(), G9 = /* @__PURE__ */ new WeakSet();
 	let t = !0;
 	K9 = new ResizeObserver((e) => e.forEach((e) => {
 		t && (X9(e.target), e.target.querySelectorAll?.(":scope>[data-middle-truncate-within]").forEach(X9));
 	}));
 	let n = K9;
-	f7e(e.documentElement || e);
+	p7e(e.documentElement || e);
 	let r = new MutationObserver((e) => e.forEach((e) => {
 		if (!t) return;
-		e.addedNodes.forEach(f7e);
+		e.addedNodes.forEach(p7e);
 		let n = (e.target.nodeType === Node.TEXT_NODE ? e.target.parentElement : e.target)?.closest?.("[data-middle-truncate]");
 		if (!n) return;
 		let r = H9.get(n);
@@ -119414,7 +119527,7 @@ function p7e(e = document) {
 	return q9 = a, a;
 }
 // src/react/result-updates.tsx
-var m7e = [
+var h7e = [
 	"catalog-grid",
 	"catalog-folders",
 	"item",
@@ -119439,16 +119552,16 @@ var m7e = [
 	"follow",
 	"entity",
 	"index"
-], h7e = [
+], g7e = [
 	"feed-new",
 	"jav-discoveries",
 	"jav-releases",
 	"jav-detail",
 	"wants",
 	"index"
-], g7e = {
+], _7e = {
 	catalog: [
-		...m7e,
+		...h7e,
 		...Z9,
 		"review",
 		"taste"
@@ -119458,20 +119571,20 @@ var m7e = [
 		"stats",
 		"taste"
 	],
-	discoveries: h7e,
+	discoveries: g7e,
 	review: ["review"],
 	library_processing: ["library-processing"],
 	artwork: [
-		...m7e,
-		...Z9,
 		...h7e,
+		...Z9,
+		...g7e,
 		"avatar-choices"
 	]
 };
-function _7e() {
+function v7e() {
 	let e = /* @__PURE__ */ new Set(), t = null;
 	return (n, r) => {
-		for (let t of Object.keys(r)) if (r[t] !== n[t]) for (let n of g7e[t] || []) e.add(n);
+		for (let t of Object.keys(r)) if (r[t] !== n[t]) for (let n of _7e[t] || []) e.add(n);
 		return !t && e.size && (t = (async () => {
 			for (; e.size;) {
 				let t = new Set(e);
@@ -119484,11 +119597,11 @@ function _7e() {
 		})), t || Promise.resolve();
 	};
 }
-var v7e = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`), y7e = 3, b7e = (e) => {
-	let t = v7e(e.label || R("shell:ingestToast.fallbackName"));
+var y7e = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`), b7e = 3, x7e = (e) => {
+	let t = y7e(e.label || R("shell:ingestToast.fallbackName"));
 	return e.kind === "download" ? R("shell:ingestToast.downloadDone", { name: t }) : R("shell:ingestToast.newFile", { name: t });
 };
-function x7e(e, t, n, r = !0) {
+function S7e(e, t, n, r = !0) {
 	if (!t) return e;
 	let i = t.items.reduce((e, t) => Math.max(e, t.id), 0);
 	if (!e || e.epoch !== t.epoch) return {
@@ -119496,14 +119609,14 @@ function x7e(e, t, n, r = !0) {
 		last: i
 	};
 	let a = r ? t.items.filter((t) => t.id > e.last) : [];
-	if (a.length > y7e) uU(`ingest-${t.epoch}-${i}`, {
+	if (a.length > b7e) uU(`ingest-${t.epoch}-${i}`, {
 		html: R("shell:ingestToast.burst", { count: a.length }),
 		alert: !1,
 		timeout: 8e3,
 		action: null
 	});
 	else for (let e of a) uU(`ingest-${t.epoch}-${e.id}`, {
-		html: b7e(e),
+		html: x7e(e),
 		alert: !1,
 		timeout: 8e3,
 		action: {
@@ -119516,70 +119629,70 @@ function x7e(e, t, n, r = !0) {
 		last: Math.max(e.last, i)
 	};
 }
-var S7e = Ka((e) => e?.busy ? aEe : oEe);
-function C7e({ openItem: e }) {
+var C7e = Ka((e) => e?.busy ? aEe : oEe);
+function w7e({ openItem: e }) {
 	let t = _r({
 		queryKey: fG,
 		queryFn: ({ signal: e }) => eEe(e),
-		refetchInterval: S7e
-	}), n = (0, z.useRef)(void 0), r = (0, z.useRef)(null), [i] = (0, z.useState)(_7e), a = t.data?.result_versions, o = t.data?.ingest_notices;
+		refetchInterval: C7e
+	}), n = (0, z.useRef)(void 0), r = (0, z.useRef)(null), [i] = (0, z.useState)(v7e), a = t.data?.result_versions, o = t.data?.ingest_notices;
 	return (0, z.useEffect)(() => {
 		a && (n.current && i(n.current, a), n.current = a);
 	}, [a, i]), (0, z.useEffect)(() => {
-		r.current = x7e(r.current, o, e, lP().value.ingestNotices !== !1);
+		r.current = S7e(r.current, o, e, lP().value.ingestNotices !== !1);
 	}, [o, e]), null;
 }
 // src/react/application.tsx
 var Q9 = null;
-function w7e(e) {
+function T7e(e) {
 	Q9 !== e || e.owners || (Q9 = null, e.effects.dispose());
 }
-function T7e() {
+function E7e() {
 	if (!Q9) {
-		let e = Q4e();
+		let e = $4e();
 		Q9 = {
 			effects: e,
 			owners: 0
-		}, e.own(p7e(document)), e.own(() => {
+		}, e.own(m7e(document)), e.own(() => {
 			kf(), K.cancelQueries();
-		}), e.own(h4e), e.own(vee), e.own(Wl);
+		}), e.own(g4e), e.own(vee), e.own(Wl);
 	}
 	return Q9.owners += 1, Q9.effects.resume(), Q9;
 }
-function E7e() {
+function D7e() {
 	let [e, t] = (0, z.useState)(null);
 	return (0, z.useLayoutEffect)(() => {
-		let e = Q9 === null, n = T7e(), r = p4e(t);
+		let e = Q9 === null, n = E7e(), r = m4e(t);
 		if (e) try {
-			W5e();
+			G5e();
 		} catch (e) {
 			throw r(), n.effects.dispose(), Q9 = null, e;
 		}
 		return () => {
-			r(), --n.owners, n.owners || (n.effects.pause(), queueMicrotask(() => w7e(n)));
+			r(), --n.owners, n.owners || (n.effects.pause(), queueMicrotask(() => T7e(n)));
 		};
 	}, []), /* @__PURE__ */ (0, B.jsx)(nPe, {
 		actions: e,
 		processing: !0,
-		background: e ? /* @__PURE__ */ (0, B.jsx)(C7e, { openItem: e.openItem }) : null
+		background: e ? /* @__PURE__ */ (0, B.jsx)(w7e, { openItem: e.openItem }) : null
 	});
 }
 var $9 = /* @__PURE__ */ new WeakMap();
-function D7e(e) {
+function O7e(e) {
 	let t = $9.get(e);
 	if (t) return t;
 	let n = (0, Cr.createRoot)(e, rPe);
 	$9.set(e, n);
 	let r = n.unmount.bind(n);
 	return n.unmount = () => {
-		$9.get(e) === n && ($9.delete(e), r(), Q9 && w7e(Q9));
-	}, (0, Sr.flushSync)(() => n.render(/* @__PURE__ */ (0, B.jsx)(rU, { children: /* @__PURE__ */ (0, B.jsx)(E7e, {}) }))), n;
+		$9.get(e) === n && ($9.delete(e), r(), Q9 && T7e(Q9));
+	}, (0, Sr.flushSync)(() => n.render(/* @__PURE__ */ (0, B.jsx)(rU, { children: /* @__PURE__ */ (0, B.jsx)(D7e, {}) }))), n;
 }
 // src/react/bootstrap.tsx
 Ft();
-var O7e = document.getElementById("appRoot");
-if (!O7e) throw Error(R("shell:errorReport.hostMissing"));
-D7e(O7e);
-export { zz as $2ec61d1d4f780267$export$a8a3e93435678ff9, sB as $3a442827418ebe87$export$eb2fcfdbd7ba97d4, kV as $542a13ca2fa5b484$export$5b6b19405a83ff9d, mA as $72abaeab4d80592f$export$78efe591171d7d45, wH as $76d00c5a4edb230a$export$76ccd210b9029917, xH as $76d00c5a4edb230a$export$816b5d811295e6bc, DH as $76d00c5a4edb230a$export$b59bdbef9ce70de2, kH as $76d00c5a4edb230a$export$f6f0c3fe4ec306ea, bH as $76d00c5a4edb230a$export$f850895b287ef28e, oCe as $b4f18e3395fe64d7$export$3d96ec278d3efce4, aCe as $b4f18e3395fe64d7$export$3e41faf802a29e71, nCe as $b4f18e3395fe64d7$export$b2539bed5023c21c, NH as $b4f18e3395fe64d7$export$e51a686c67fdaa2d, lCe as $bd263d78e9bf3c56$export$f5c9f3c2c4054eec, Kk as $ea3928288112382f$export$439d29a4e110a164, UV as $f2ff30fde7b014be$export$3ddf2d174ce01153, QV as $fe21c36db05242bb$export$a98f0dcb43a68a25, $V as $fe21c36db05242bb$export$d7b12c4107be0d61, iW as $l, IN as ACCENTS, Aqe as AMANE_BRIDGE_CHECK_URL, Fqe as AMANE_BRIDGE_KEY, jqe as AMANE_BRIDGE_REBUILD_URL, zK as ActivityMotion, BK as ActivityStatus, qX as AnimatedNumber, ka as ApiError, h$ as ArtSlot, wZe as BATCH_DELETE_TEXT, tW as BC, X as Button, UM as ButtonLink, yW as Bx, Pqe as CHECK_ALL_KEY, $4 as CLEANUP_ENTRY, Q4 as CLEANUP_ENTRY_GRID, Xh as CLEANUP_HASH_REDIRECTS, Qh as CLEANUP_TOOLS, oi as CLOUD_LOCATIONS, BYe as CLOUD_PROXY_HELP, Eo as COLUMN_SORT, oJe as CONFIGURATION_KEY, wh as CONFIGURATION_SECTIONS, kRe as CONFIGURATION_URL, Iqe as COOKIE_TEXT_LIMIT, Nqe as COVER_JOB_KEY, yf as COVER_STATE_TITLE, Ns as CREDENTIAL_STATE, xqe as CUSTOM_SOURCES_KEY, bqe as CUSTOM_SOURCES_URL, q0 as CardTags, XPe as CatalogColumnFilterChips, IPe as CatalogPerformerTile, LPe as CatalogStudioTile, h0 as CatalogViewToggle, CK as Checkbox, SK as CheckboxGlyph, UH as ChevronSortDown, cQ as Chip, T$ as CloudDownloadDialog, tZ as CollapseChevron, eZ as CollapseRegion, dK as ColumnFilterAvatar, W0 as ColumnFilterChips, UK as ColumnFilterPopover, uK as ColumnFilterStudioAvatar, z0 as Combo, yTe as CommandSteps, hUe as CoverQueue, XU as Ct, PLe as DEFAULT_CATEGORY, BKe as DEFAULT_HIT_THRESHOLD, Pa as DEFAULT_SORT, VKe as DEFAULT_TASTE_THRESHOLD, PWe as DIAGNOSTICS_KEY, YRe as DIRECTORY_TEMPLATE_ERROR, WMe as DISCOVERY_METADATA_KEY, MQ as DISCOVERY_SORTS, _$ as DOWNLOADS_KEY, g$ as DOWNLOADS_URL, _2 as DUPLICATES_KEY, hX as DataTable, TY as DataTableFooter, yY as DataTableFrame, wY as DataTableSort, zW as Disclosure, bMe as DownloadsPanel, xwe as E3, oG as EDITION_TONE, ILe as ENTITY_REVIEW_KINDS, RYe as ENTRY_LINKS_HELP, I3 as ENTRY_LINKS_HINT, uW as Ea, cAe as EmptyFocusButton, gX as EmptyState, IW as ErrorText, tTe as Eu, RW as ExternalLink, Co as FEEDS_KEY, X4 as FIELDSET_FOOT, Z0e as FLOW_LABEL_X, X0e as FLOW_VIEWBOX, xo as FOLLOW_CHECK_KEY, pG as FOLLOW_CHECK_TASK, Hs as FOLLOW_CREDENTIALS_KEY, bo as FOLLOW_CREDENTIALS_KEY$1, q4e as FOLLOW_INITIAL_RANGE_OPTIONS, yo as FOLLOW_MANAGE_KEY, m4 as FOLLOW_MANAGE_NAV, So as FOLLOW_RESOLVE_KEY, STe as Fact, xTe as FactList, LW as FieldLabel, xKe as Fieldset, bKe as FieldsetTitle, eK as FilterActionButton, qK as FilterChoiceList, JK as FilterDropdown, YG as FilterGlassRows, JG as FilterIconButton, bK as FilterMenuScroll, $G as FilterTagStrip, ZG as FilterToolbarControls, _Te as Footer, hW as Gg, HU as H7, wW as HN, FW as Help, pK as HintText, bLe as IDLE_REPAIR, G0 as Icon, WG as IconButton, LK as IndexSearch, vK as Input, _K as InputBase, CKe as IssueRow, DTe as ItemLibrary, Dqe as JAVDB_BROWSER_LOGIN_URL, hP as JAV_LAYOUTS, KQ as JAV_RECOMMENDATION_GRID, H4e as JAV_SELECTION_EVENT, Lze as JUNK_KEY, vW as JZ, q$ as JavHeader, uLe as KEEP_LABELS, oLe as KEPT_DUPLICATES_KEY, uwe as L1, wo as LAYOUTS, lK as LEGACY_AVATAR_IMG, LYe as LIBRARY_FOLDER_HELP, yX as LIBRARY_PROCESSING_KEY, gRe as LINKS_KEY, _Re as LINK_CHECK_KEY, yRe as LINK_KINDS, vRe as LINK_PRUNE_KEY, Qwe as LN, wa as LOC, fK as Label, YW as LibraryLabel, FKe as LibraryProcessingCard, p0 as LibraryShortcuts, PW as LinkButton, p2 as ListLibrary, Nwe as Lo, qU as M6, Mbe as MEDIA_PROCESSING_KEY, oz as MEDIA_PROCESSING_URL, vLe as MEDIA_REPAIR_KEY, _Le as MEDIA_REPAIR_URL, Za as MEDIA_SOURCES_KEY, Ql as MEDIA_SOURCE_ICONS, ii as MEDIA_SOURCE_OPTIONS, BH as MENU_ITEM, VH as MENU_ITEM_INTERACTIVE, RH as MENU_POPOVER_SURFACE, Fwe as Ma, HW as MarkImage, fU as MenuDialog, VFe as MixCard, YK as ModalFrame, ZS as MotionConfigContext, OW as NR, SKe as NameLink, $W as NavigationOrderRows, RK as Note, kW as OA, BQ as ONLINE_COLUMNS, VQ as ONLINE_SORTS, UQ as ONLINE_STATUS, nMe as ONLINE_TABLE_WIDTH, O2 as ORGANIZE_KEY, xZe as ORGANIZE_PARAMETER_HINT, bZe as ORGANIZE_SCOPE_HINT, yZe as ORGANIZE_TEXT, nze as ORPHAN_RECORDS_KEY, CZe as ORPHAN_RECORDS_TEXT, pW as OV, ZK as ObjectOrderDialog, UU as P7, Aze as PERFORMER_DELETE_KEY, AMe as PHASES, IKe as PHOTO_FILTER_REFERENCES, LKe as PHOTO_FILTER_SETTINGS, RKe as PHOTO_FILTER_TASKS, ARe as PICK_FOLDER_URL, oKe as PLAIN_STAT_STRIP, r3 as PLAYLISTS_KEY, PYe as POLICY_COLUMNS, IYe as POLICY_COVER_NOTE, FYe as POLICY_MATRIX, NYe as POLICY_SUMMARY, xY as Pagination, EKe as PathLine, EW as Pf, _z as PillTabList, sKe as PlainStat, BX as ProcessingMode, YX as Progress, b2 as QUALITY_GOALS_KEY, PGe as QueueFilterChips, IGe as QueueIdentity, LGe as QueuePicture, FGe as QueueTable, TW as RB, rze as RECORD_LABELS, RQ as RELEASE_COLUMN_VISIBILITY_KEY, LQ as RELEASE_COLUMN_WIDTHS_KEY, uQ as RELEASE_NOTICE_EVENT, z$ as RELEASE_PAGE_SIZES, NQ as RELEASE_SORTS, eMe as RELEASE_SORT_COLUMNS, kWe as REPAIRS_KEY, uKe as REPAIR_CARD_TEXT, kh as REPAIR_CENTER_PATH, yLe as REPAIR_LIBRARIES_KEY, mze as RESOURCE_APPLY_KEY, pze as RESOURCE_SCAN_KEY, SZe as RESOURCE_SYNC_TEXT, _Ke as RESULT_PANEL, vKe as RESULT_SECTION, NLe as REVIEW_CATEGORIES, Fze as REVIEW_COUNTS_KEY, RLe as REVIEW_DECISION_LABELS, S2 as REVIEW_KEY, C2 as REVIEW_LABELS, w2 as REVIEW_QUEUES, LLe as REVIEW_QUEUE_LABELS, xG as RUNNING_POLL_MS, H0 as RetryNote, sTe as Rf, AW as Rk, mTe as Rows, lz as SCHEDULES, Eqe as SCRAPING_CHECK_ALL_URL, Tqe as SCRAPING_CHECK_URL, Oqe as SCRAPING_COVER_URL, Mqe as SCRAPING_KEY, wqe as SCRAPING_SETTINGS_URL, bZ as SEGMENT, yZ as SEGMENTED_TRACK, tz as SETTINGS_KEY, ZR as SETTINGS_URL, Fa as SORT_DEFAULT_DIR, Na as SORT_OPTIONS, si as SOURCE_LABELS, j1e as STATS_KEY, rKe as STAT_STRIP, iKe as STAT_STRIP_SIX, qW as ScrapeSourceLabel, pTe as Section, yKe as SectionHeading, gTe as SectionSkeleton, vZ as SegmentedRadioGroup, KAe as SegmentedTabList, B0 as Segments, bY as Select, GH as Select$1, tK as SelectAllButton, p3 as SelectField, KH as SelectItem, BY as SelectionActions, ZM as SelectionDock, VY as SelectionPopover, jW as SettingsCard, fTe as SettingsRow, t0 as ShellActionsContext, V0 as Shuffle, KW as SiteIcon, ETe as SiteLabel, UW as SiteMark, CY as SortDirectionIcon, S0 as SortKeys, tG as SortableBoardTabs, cK as SourceAvatar, JW as SourceLabel, BW as SourceMark, hTe as Stack, cKe as StatCard, lQ as StatusLabel, nTe as Su, zQe as Switch, bG as TASKS_KEY, O0e as TASTE_REFRESH_KEY, B0e as TASTE_REFRESH_TASK, k0e as TASTE_WINDOWS, az as THUMBNAIL_JOBS_KEY, zze as TRASH_KEY, wG as TRIGGER_LABELS, $J as Table, UY as TableColumnControls, HK as TableColumnFilter, cX as TableColumnRange, WY as TableColumnResizer, lX as TableRangeFields, KY as TableSelectionHeader, bTe as TaskCenterLink, XX as TaskProgress, ZX as TaskStage, hK as TextField, mK as TextFieldContext, dW as Un, cTe as Uz, D$ as WANTS_KEY, x$e as WantMagnets, oy as WithPromise, QU as Wt, lW as Xc, DW as Xf, rW as Xl, $U as Xt, eW as Yt, GU as _8, o as __commonJSMin, s as __exportAll, l as __toESM, SW as _p, iTe as aB, GX as activityKind, os as addAlias, as as addSource, k$ as addWant, aqe as albumName, W as apiGet, G as apiSend, lP as appSettingsStore, Eze as applyConfirmText, Oze as applyLeftovers, Tze as applyPlanText, kze as applyText, pP as applyTheme, Xb as asNumber, aze as attachOrphan, Uo as authorAvatar, Go as authorGroups, Ho as authorInitial, Vo as authorName, Bo as authorPortrait, tl as avatarInner, NU as b1, Y1e as bandRows, XRe as baseName, gLe as batchOperate, eye as beginPlayerGuidePreview, ki as bodyFieldErrors, aN as boundedPreference, pLe as bulkCloudPreferences, WM as busyProps, rTe as cB, g$e as cachedMagnetStates, ey as calcGeneratorVelocity, qLe as canApprove, Av as cancelFrame, eqe as cancelTask, uze as candidateText, FY as cardClass, OP as cardRatio, kQ as catalogListSkeletonCellHtml, wje as checkClientUpdates, ks as checkEvidenceGap, Os as checkFailures, ys as checkFeeds, ORe as checkLine, Es as checkReceipt, Ds as checkSummary, Hqe as checkText, NWe as checkText$1, As as checkedText, D6 as cleanupToolSkeletonHtml, eY as clickedBlank, A7 as closeDrawerAfterNav, dPe as cloudLocations, tXe as cloudProxySkeleton, uT as clsx, zwe as cn, Ti as codedText, zne as collectMotionValues, Zq as columnOrderingFeature, TK as columnRangeKinds, oX as columnRangeSummary, jK as columnValueSelected, aJ as columnVisibilityFeature, GLe as commonReviewSources, IK as composingKey, jh as configurationSection, N0e as configureTasteBrowser, Xd as confirmModal, qMe as controlDiscoveryMetadata, QMe as controlReleaseMetadata, sEe as controlTask, UMe as coverArrived, VMe as coverFetching, xf as coverFetchingHtml, vf as coverReason, bf as coverStateAction, qc as coverUrl, qq as createColumnHelper, XJ as createPaginatedRowModel, pqe as createPlaylist, YKe as createReference, ZJ as createSortedRowModel, $Ke as createTask, KKe as createUpload, Ps as credentialDone, ZYe as credentialsSkeleton, sRe as currentReviewRow, Y as cx, Cwe as d6, _W as dZ, rRe as decisionPayload, iRe as decisionReceipt, nRe as defaultChoice, Nze as deletePerformerVideos, hqe as deletePlaylist, ZKe as deleteReference, qKe as deleteUpload, mXe as devicesSkeleton, x as diagnosticHeaders, MYe as diagnosticsSkeleton, $Me as discoveryArtwork, L$ as discoveryKey, Wje as discoveryScore, _9 as disposeStage, ws as dropSources, eTe as du, mLe as duplicateVictims, sG as editionName, PG as elapsedText, MY as enterPageSelection, Kr as entityDisplayName, el as entityFaceImg, na as entityPath, Hr as entityWriting, Fo as errorHeadline, Aa as errorMessage, U as esc, NY as exitPageSelection, MU as f1, Iwe as fa, Po as feedIntervalText, Bqe as fetchAmaneBridge, zqe as fetchCheckAllJob, Qo as fetchCheckJob, lJe as fetchConfiguration, Rqe as fetchCoverJob, I$ as fetchCoverNow, Zo as fetchCredentials, Sqe as fetchCustomSources, jze as fetchDeletePerformers, Mze as fetchDeletePlan, FWe as fetchDiagnostics, R$ as fetchDiscoveries, KMe as fetchDiscoveryMetadata, y2 as fetchDuplicates, gs as fetchFeeds, Xo as fetchFollow, Hze as fetchJunkSummary, sLe as fetchKeptDuplicates, DX as fetchLibraryProcessing, SRe as fetchLinkCheck, wRe as fetchLinkPrune, xRe as fetchLinkStats, Nbe as fetchMediaProcessing, xLe as fetchMediaRepair, Qa as fetchMediaSources, HRe as fetchOrganize, VRe as fetchOrganizeExample, ize as fetchOrphanRecords, gqe as fetchPlaylist, cqe as fetchPlaylists, x2 as fetchQualityGoals, HKe as fetchReferences, ZMe as fetchReleaseColumn, K$ as fetchReleases, SLe as fetchRepairLibraries, jWe as fetchRepairs, $o as fetchResolveJob, _ze as fetchResourceApply, hze as fetchResourceScan, aRe as fetchReview, Vze as fetchReviewCounts, UKe as fetchSettings, sz as fetchSettings$1, Lqe as fetchSources, M1e as fetchStats, es as fetchSuggestions, GKe as fetchTask, WKe as fetchTasks, CG as fetchTasks$1, P0e as fetchTaste, F0e as fetchTasteJob, Ibe as fetchThumbnailJobs, Uze as fetchTrashSummary, O$ as fetchWants, ULe as filterReviewRows, Sa as firstGrapheme, QK as flexRender, t2e as flowGraph, n2e as flowLabel, P1e as fmtCount, ga as fmtDur, va as fmtSize, rEe as foldByKind, yEe as foldRoutine, Ss as followFeedPages, CEe as followupDetail, nEe as followupTally, kv as frame, RU as g4, aTe as gB, DP as gridLayout, Wo as groupByAuthor, vEe as groupFollowups, cLe as groupKey, HLe as groupReviewRows, xze as hasChanges, yze as hasResourceRoots, EG as hasResultProblems, fY as hasSelectionModifier, H0e as historySpan, PU as i2, z0e as importTasteExport, QYe as indexersSkeleton, Ct as interfaceLanguage, Zv as interpolate, j$ as invalidateWants, OG as isActive, No as isBroken, Do as isLayout, Db as isMotionValue, FLe as isReviewCategory, bEe as isRoutine, iqe as isRunning, $Ye as javBrowserSkeleton, qQ as javContentSkeleton, bP as javLayout, SHe as javSubscriptionPath, Ei as jobText, Dt as joinList, Kze as junkBreakdown, rLe as keepGroup, iLe as keepGroups, vqe as keepPlaylist, Cn as keepPreviousData, qo as keepSelected, F8 as known, Awe as ks, lwe as l1, _we as l7, zMe as lastSearchNote, _Ee as latestOfKind, xa as leadingGraphemes, hXe as ledgerBackupsSkeleton, X1e as lengthRows, Ki as linkLabel, no as localTime, AWe as localizeRepairs, aJe as localizedFact, Zc as logoUrl, bs as lookupFeedActor, VU as m7, gW as mM, Yi as mapLimit, ms as markAllPending, I8 as max, q1e as mediumRows, GMe as metadataInterval, $1e as min, fRe as mirrorText, ELe as missingToolText, fLe as mixedCloudPreferences, RG as momentText, AC as motion, xb as motionValue, JU as oe, ZQ as onlineCatalogCardsHtml, XQ as onlineCatalogTagPlaceholdersHtml, YQ as onlineCatalogTiersHtml, HQ as onlineSorting, WQ as onlineStatus, $Re as organizeOutcome, sX as outsideTableDateBound, I1 as overlayHost, Oo as pageSizeOf, Ko as pageWindow, bi as partsLabel, Cs as patchSource, Dg as peachHistory, Dg as peachHistory$1, tRe as pendingGenres, oqe as percent, I1e as percentText, zKe as photoFilterTaskKey, nqe as pickAlbumRoot, GRe as pickOrganizeFolder, jRe as pickServerFolder, aKe as plainStatClass, QRe as planSummary, L1e as playedFor, V1e as playedItemUrl, iEe as pollInterval, Ya as pollUntil, ju as popCount, fqe as posterUrl, owe as previewLibraryColor, WRe as previewOrganize, kLe as previewUrl, hEe as problemDestination, SX as processingActive, MG as progressLabel, FG as progressText, GW as providerIcon, DRe as pruneText, A2 as purgeCount, oze as purgeOrphan, bW as pv, CW as qE, K as queryClient, s$ as queueContentSkeletonHtml, Ot as quoted, qwe as qx, FU as r2, Y0e as radarRows, W1e as radialArc, G1e as radialBarSize, U1e as radialCeiling, H1e as radialSlices, dI as randomId, K0e as rankDetail, q0e as rankShares, z1e as reachedShare, PK as readColumnFilters, IG as readableErrorHeadline, XKe as rebuildReference, Gje as recommendationScore, cRe as recordGenre, cze as recordsText, yqe as recreatePlaylist, uqe as refreshPlaylists, hf as relayoutCovers, H$ as releaseColumnSelection, JMe as releaseColumnValues, zQ as releaseColumns, XMe as releaseDateQuery, B$ as releaseFilters, U$ as releaseKey, Ts as reloadFollowManage, dRe as reloadReview, WI as rememberPageSize, UYe as rememberShape, qRe as rememberTemplates, UI as rememberedPageSize, ss as removeAlias, vs as removeFeed, is as removeSource, R0e as removeTasteSource, A$ as removeWants, cs as renameAliasGroup, mqe as renamePlaylist, _qe as reorderPlaylist, OXe as repairCenterPanelSkeleton, Q1e as replayRows, Gt as require_jsx_runtime, Lt as require_react, Bt as require_react_dom, fq as require_with_selector, FMe as resetWants, La as resolveFollowSort, ry as resolveStartTime, C$ as resourceSourceKey, hAe as restartEffectText, IMe as restoreWants, dqe as resumeAssetId, tqe as revealResult, VLe as reviewGroupingOptions, T2 as reviewQueueData, zLe as reviewQueueOf, Gze as reviewSummary, WLe as reviewWindow, $Le as rowEvidence, ZLe as rowFieldName, hJ as rowPaginationFeature, IJ as rowSelectionFeature, fX as rowSelectionOperation, YJ as rowSortingFeature, JLe as rowSubject, eRe as rowTags, QLe as rowTitle, qM as runBulkAction, NG as runError, BU as s7, ls as saveCredential, QKe as saveSettings, Sze as scanLine, Vbe as schedulePollInterval, RMe as searchNote, Oh as sectionTitle, pY as selectRange, KLe as selectReviewRange, Jo as selectionState, kke as selectionSummary, vi as serverLabel, wi as serverLabelList, Ai as serverText, _s as setFeedEnabled, YMe as setReleaseColumn, rs as setSourceEnabled, cEe as setTaskSpeed, Fh as settingsPath, uRe as settleReviewRows, Og as shellNavigate, w4e as showToast, ca as siteMarkUrl, Vu as skeletonHtml, VM as sortCx, Ao as sortLabel, ci as sourceDefaultCost, Ms as sourceIconUrl, Dze as sourceMeta, hu as spinnerHtml, Yv as spring, mU as spriteGlyph, yi as stageText, ts as startCheck, CRe as startLinkCheck, TRe as startLinkPrune, KRe as startOrganize, ns as startResolve, vze as startResourceApply, gze as startResourceScan, L0e as startTasteRefresh, nKe as statCardClass, dEe as statusLabel, TLe as statusLine, Mo as statusText, kP as storeJavLayout, oRe as submitDecision, xs as suggestFeedActors, BG as summaryItems, tY as suppressShiftTextSelection, R as t, Jq as tableFeatures, oee as tableRows, W4e as takeJavSelection, mEe as taskIssues, kG as taskName, gEe as taskSubject, V0e as tasteDate, W0e as tasteDimensions, U0e as tasteHours, D0e as tasteKey, j0e as tasteRefetchInterval, M0e as tasteTime, aG as textLang, Hwe as th, IQ as tierPlaceholdersHtml, V_ as time, Ewe as tl, MK as toggleColumnValue, Yo as toggleGroup, J0e as topScores, vTe as translateWithNodes, Bwe as um, hs as unmarkItems, Pwe as uo, JKe as uploadPhoto, nK as useAction, zVe as useBackgroundJob, mQ as useCatalogView, aQ as useClientUpdates, m_ as useConstant, J0 as useDense, VG as useEntityNames, XG as useFilterScope, hU as useHorizontalScroller, h_ as useIsomorphicLayoutEffect, _0 as useLibraryFilterOptions, jU as useLibraryTints, br as useMutation, yr as useMutationState, XW as useNavigationOrder, kKe as useOrderedLibraries, yK as useOverlayScrollbar, PY as usePageSelection, _r as useQuery, qt as useQueryClient, UGe as useQueueSort, gY as useRectangleSelection, kC as useReducedMotion, GI as useRememberedPageSize, KI as useRememberedPagination, mX as useRowWorkContext, Bbe as useRunSchedule, Rbe as useSaveSchedule, cz as useSaveSettings, Hbe as useSaveThumbnailMode, QJ as useTable, dX as useTableFilters, zY as useTablePreferences, LY as useTableSelection, qG as useViewGlide, pX as useWorkContextMenu, to as utcDate, hLe as victimBytes, Dwe as vl, LMe as wantName, jMe as wantsInterval, B1e as watchNote, R1e as watchedShare, wwe as we, fd as wireHorizontalScroller, Ka as withBackoff, JRe as withOrganizeJob, AK as withinColumnRange, FK as writeColumnFilters, BMe as writeJavQuery, sW as xs, Swe as z3 };
+var k7e = document.getElementById("appRoot");
+if (!k7e) throw Error(R("shell:errorReport.hostMissing"));
+O7e(k7e);
+export { zz as $2ec61d1d4f780267$export$a8a3e93435678ff9, sB as $3a442827418ebe87$export$eb2fcfdbd7ba97d4, kV as $542a13ca2fa5b484$export$5b6b19405a83ff9d, mA as $72abaeab4d80592f$export$78efe591171d7d45, wH as $76d00c5a4edb230a$export$76ccd210b9029917, xH as $76d00c5a4edb230a$export$816b5d811295e6bc, DH as $76d00c5a4edb230a$export$b59bdbef9ce70de2, kH as $76d00c5a4edb230a$export$f6f0c3fe4ec306ea, bH as $76d00c5a4edb230a$export$f850895b287ef28e, oCe as $b4f18e3395fe64d7$export$3d96ec278d3efce4, aCe as $b4f18e3395fe64d7$export$3e41faf802a29e71, nCe as $b4f18e3395fe64d7$export$b2539bed5023c21c, NH as $b4f18e3395fe64d7$export$e51a686c67fdaa2d, lCe as $bd263d78e9bf3c56$export$f5c9f3c2c4054eec, Kk as $ea3928288112382f$export$439d29a4e110a164, UV as $f2ff30fde7b014be$export$3ddf2d174ce01153, QV as $fe21c36db05242bb$export$a98f0dcb43a68a25, $V as $fe21c36db05242bb$export$d7b12c4107be0d61, iW as $l, IN as ACCENTS, Aqe as AMANE_BRIDGE_CHECK_URL, Fqe as AMANE_BRIDGE_KEY, jqe as AMANE_BRIDGE_REBUILD_URL, zK as ActivityMotion, BK as ActivityStatus, qX as AnimatedNumber, ka as ApiError, h$ as ArtSlot, wZe as BATCH_DELETE_TEXT, tW as BC, X as Button, UM as ButtonLink, yW as Bx, Pqe as CHECK_ALL_KEY, $4 as CLEANUP_ENTRY, Q4 as CLEANUP_ENTRY_GRID, Xh as CLEANUP_HASH_REDIRECTS, Qh as CLEANUP_TOOLS, oi as CLOUD_LOCATIONS, BYe as CLOUD_PROXY_HELP, Eo as COLUMN_SORT, oJe as CONFIGURATION_KEY, wh as CONFIGURATION_SECTIONS, kRe as CONFIGURATION_URL, Iqe as COOKIE_TEXT_LIMIT, Nqe as COVER_JOB_KEY, yf as COVER_STATE_TITLE, Ns as CREDENTIAL_STATE, xqe as CUSTOM_SOURCES_KEY, bqe as CUSTOM_SOURCES_URL, q0 as CardTags, XPe as CatalogColumnFilterChips, IPe as CatalogPerformerTile, LPe as CatalogStudioTile, h0 as CatalogViewToggle, CK as Checkbox, SK as CheckboxGlyph, UH as ChevronSortDown, cQ as Chip, T$ as CloudDownloadDialog, tZ as CollapseChevron, eZ as CollapseRegion, dK as ColumnFilterAvatar, W0 as ColumnFilterChips, UK as ColumnFilterPopover, uK as ColumnFilterStudioAvatar, z0 as Combo, yTe as CommandSteps, hUe as CoverQueue, XU as Ct, PLe as DEFAULT_CATEGORY, BKe as DEFAULT_HIT_THRESHOLD, Pa as DEFAULT_SORT, VKe as DEFAULT_TASTE_THRESHOLD, PWe as DIAGNOSTICS_KEY, YRe as DIRECTORY_TEMPLATE_ERROR, WMe as DISCOVERY_METADATA_KEY, MQ as DISCOVERY_SORTS, _$ as DOWNLOADS_KEY, g$ as DOWNLOADS_URL, _2 as DUPLICATES_KEY, hX as DataTable, TY as DataTableFooter, yY as DataTableFrame, wY as DataTableSort, zW as Disclosure, bMe as DownloadsPanel, xwe as E3, oG as EDITION_TONE, ILe as ENTITY_REVIEW_KINDS, RYe as ENTRY_LINKS_HELP, I3 as ENTRY_LINKS_HINT, uW as Ea, cAe as EmptyFocusButton, gX as EmptyState, IW as ErrorText, tTe as Eu, RW as ExternalLink, Co as FEEDS_KEY, X4 as FIELDSET_FOOT, Z0e as FLOW_LABEL_X, X0e as FLOW_VIEWBOX, xo as FOLLOW_CHECK_KEY, pG as FOLLOW_CHECK_TASK, Hs as FOLLOW_CREDENTIALS_KEY, bo as FOLLOW_CREDENTIALS_KEY$1, J4e as FOLLOW_INITIAL_RANGE_OPTIONS, yo as FOLLOW_MANAGE_KEY, m4 as FOLLOW_MANAGE_NAV, So as FOLLOW_RESOLVE_KEY, STe as Fact, xTe as FactList, LW as FieldLabel, xKe as Fieldset, bKe as FieldsetTitle, eK as FilterActionButton, qK as FilterChoiceList, JK as FilterDropdown, YG as FilterGlassRows, JG as FilterIconButton, bK as FilterMenuScroll, $G as FilterTagStrip, ZG as FilterToolbarControls, _Te as Footer, hW as Gg, HU as H7, wW as HN, FW as Help, pK as HintText, bLe as IDLE_REPAIR, G0 as Icon, WG as IconButton, LK as IndexSearch, vK as Input, _K as InputBase, CKe as IssueRow, DTe as ItemLibrary, Dqe as JAVDB_BROWSER_LOGIN_URL, hP as JAV_LAYOUTS, KQ as JAV_RECOMMENDATION_GRID, U4e as JAV_SELECTION_EVENT, Lze as JUNK_KEY, vW as JZ, q$ as JavHeader, uLe as KEEP_LABELS, oLe as KEPT_DUPLICATES_KEY, uwe as L1, wo as LAYOUTS, lK as LEGACY_AVATAR_IMG, LYe as LIBRARY_FOLDER_HELP, yX as LIBRARY_PROCESSING_KEY, gRe as LINKS_KEY, _Re as LINK_CHECK_KEY, yRe as LINK_KINDS, vRe as LINK_PRUNE_KEY, Qwe as LN, wa as LOC, fK as Label, YW as LibraryLabel, FKe as LibraryProcessingCard, p0 as LibraryShortcuts, PW as LinkButton, p2 as ListLibrary, Nwe as Lo, qU as M6, Mbe as MEDIA_PROCESSING_KEY, oz as MEDIA_PROCESSING_URL, vLe as MEDIA_REPAIR_KEY, _Le as MEDIA_REPAIR_URL, Za as MEDIA_SOURCES_KEY, Ql as MEDIA_SOURCE_ICONS, ii as MEDIA_SOURCE_OPTIONS, BH as MENU_ITEM, VH as MENU_ITEM_INTERACTIVE, RH as MENU_POPOVER_SURFACE, Fwe as Ma, HW as MarkImage, fU as MenuDialog, VFe as MixCard, YK as ModalFrame, ZS as MotionConfigContext, OW as NR, SKe as NameLink, $W as NavigationOrderRows, RK as Note, kW as OA, BQ as ONLINE_COLUMNS, VQ as ONLINE_SORTS, UQ as ONLINE_STATUS, nMe as ONLINE_TABLE_WIDTH, O2 as ORGANIZE_KEY, xZe as ORGANIZE_PARAMETER_HINT, bZe as ORGANIZE_SCOPE_HINT, yZe as ORGANIZE_TEXT, nze as ORPHAN_RECORDS_KEY, CZe as ORPHAN_RECORDS_TEXT, pW as OV, ZK as ObjectOrderDialog, UU as P7, Aze as PERFORMER_DELETE_KEY, AMe as PHASES, IKe as PHOTO_FILTER_REFERENCES, LKe as PHOTO_FILTER_SETTINGS, RKe as PHOTO_FILTER_TASKS, ARe as PICK_FOLDER_URL, oKe as PLAIN_STAT_STRIP, r3 as PLAYLISTS_KEY, PYe as POLICY_COLUMNS, IYe as POLICY_COVER_NOTE, FYe as POLICY_MATRIX, NYe as POLICY_SUMMARY, xY as Pagination, EKe as PathLine, EW as Pf, _z as PillTabList, sKe as PlainStat, BX as ProcessingMode, YX as Progress, b2 as QUALITY_GOALS_KEY, PGe as QueueFilterChips, IGe as QueueIdentity, LGe as QueuePicture, FGe as QueueTable, TW as RB, rze as RECORD_LABELS, RQ as RELEASE_COLUMN_VISIBILITY_KEY, LQ as RELEASE_COLUMN_WIDTHS_KEY, uQ as RELEASE_NOTICE_EVENT, z$ as RELEASE_PAGE_SIZES, NQ as RELEASE_SORTS, eMe as RELEASE_SORT_COLUMNS, kWe as REPAIRS_KEY, uKe as REPAIR_CARD_TEXT, kh as REPAIR_CENTER_PATH, yLe as REPAIR_LIBRARIES_KEY, mze as RESOURCE_APPLY_KEY, pze as RESOURCE_SCAN_KEY, SZe as RESOURCE_SYNC_TEXT, _Ke as RESULT_PANEL, vKe as RESULT_SECTION, NLe as REVIEW_CATEGORIES, Fze as REVIEW_COUNTS_KEY, RLe as REVIEW_DECISION_LABELS, S2 as REVIEW_KEY, C2 as REVIEW_LABELS, w2 as REVIEW_QUEUES, LLe as REVIEW_QUEUE_LABELS, xG as RUNNING_POLL_MS, H0 as RetryNote, sTe as Rf, AW as Rk, mTe as Rows, lz as SCHEDULES, Eqe as SCRAPING_CHECK_ALL_URL, Tqe as SCRAPING_CHECK_URL, Oqe as SCRAPING_COVER_URL, Mqe as SCRAPING_KEY, wqe as SCRAPING_SETTINGS_URL, bZ as SEGMENT, yZ as SEGMENTED_TRACK, tz as SETTINGS_KEY, ZR as SETTINGS_URL, Fa as SORT_DEFAULT_DIR, Na as SORT_OPTIONS, si as SOURCE_LABELS, j1e as STATS_KEY, rKe as STAT_STRIP, iKe as STAT_STRIP_SIX, qW as ScrapeSourceLabel, pTe as Section, yKe as SectionHeading, gTe as SectionSkeleton, vZ as SegmentedRadioGroup, KAe as SegmentedTabList, B0 as Segments, bY as Select, GH as Select$1, tK as SelectAllButton, p3 as SelectField, KH as SelectItem, BY as SelectionActions, ZM as SelectionDock, VY as SelectionPopover, jW as SettingsCard, fTe as SettingsRow, t0 as ShellActionsContext, V0 as Shuffle, KW as SiteIcon, ETe as SiteLabel, UW as SiteMark, CY as SortDirectionIcon, S0 as SortKeys, tG as SortableBoardTabs, cK as SourceAvatar, JW as SourceLabel, BW as SourceMark, hTe as Stack, cKe as StatCard, lQ as StatusLabel, nTe as Su, zQe as Switch, bG as TASKS_KEY, O0e as TASTE_REFRESH_KEY, B0e as TASTE_REFRESH_TASK, k0e as TASTE_WINDOWS, az as THUMBNAIL_JOBS_KEY, zze as TRASH_KEY, wG as TRIGGER_LABELS, $J as Table, UY as TableColumnControls, HK as TableColumnFilter, cX as TableColumnRange, WY as TableColumnResizer, lX as TableRangeFields, KY as TableSelectionHeader, bTe as TaskCenterLink, XX as TaskProgress, ZX as TaskStage, hK as TextField, mK as TextFieldContext, dW as Un, cTe as Uz, D$ as WANTS_KEY, x$e as WantMagnets, oy as WithPromise, QU as Wt, lW as Xc, DW as Xf, rW as Xl, $U as Xt, eW as Yt, GU as _8, o as __commonJSMin, s as __exportAll, l as __toESM, SW as _p, iTe as aB, GX as activityKind, os as addAlias, as as addSource, k$ as addWant, aqe as albumName, W as apiGet, G as apiSend, lP as appSettingsStore, Eze as applyConfirmText, Oze as applyLeftovers, Tze as applyPlanText, kze as applyText, pP as applyTheme, Xb as asNumber, aze as attachOrphan, Uo as authorAvatar, Go as authorGroups, Ho as authorInitial, Vo as authorName, Bo as authorPortrait, tl as avatarInner, NU as b1, Y1e as bandRows, XRe as baseName, gLe as batchOperate, eye as beginPlayerGuidePreview, ki as bodyFieldErrors, aN as boundedPreference, pLe as bulkCloudPreferences, WM as busyProps, rTe as cB, g$e as cachedMagnetStates, ey as calcGeneratorVelocity, qLe as canApprove, Av as cancelFrame, eqe as cancelTask, uze as candidateText, FY as cardClass, OP as cardRatio, kQ as catalogListSkeletonCellHtml, wje as checkClientUpdates, ks as checkEvidenceGap, Os as checkFailures, ys as checkFeeds, ORe as checkLine, Es as checkReceipt, Ds as checkSummary, Hqe as checkText, NWe as checkText$1, As as checkedText, D6 as cleanupToolSkeletonHtml, eY as clickedBlank, j7 as closeDrawerAfterNav, dPe as cloudLocations, tXe as cloudProxySkeleton, uT as clsx, zwe as cn, Ti as codedText, zne as collectMotionValues, Zq as columnOrderingFeature, TK as columnRangeKinds, oX as columnRangeSummary, jK as columnValueSelected, aJ as columnVisibilityFeature, GLe as commonReviewSources, IK as composingKey, jh as configurationSection, N0e as configureTasteBrowser, Xd as confirmModal, qMe as controlDiscoveryMetadata, QMe as controlReleaseMetadata, sEe as controlTask, UMe as coverArrived, VMe as coverFetching, xf as coverFetchingHtml, vf as coverReason, bf as coverStateAction, qc as coverUrl, qq as createColumnHelper, XJ as createPaginatedRowModel, pqe as createPlaylist, YKe as createReference, ZJ as createSortedRowModel, $Ke as createTask, KKe as createUpload, Ps as credentialDone, ZYe as credentialsSkeleton, sRe as currentReviewRow, Y as cx, Cwe as d6, _W as dZ, rRe as decisionPayload, iRe as decisionReceipt, nRe as defaultChoice, Nze as deletePerformerVideos, hqe as deletePlaylist, ZKe as deleteReference, qKe as deleteUpload, mXe as devicesSkeleton, x as diagnosticHeaders, MYe as diagnosticsSkeleton, $Me as discoveryArtwork, L$ as discoveryKey, Wje as discoveryScore, v9 as disposeStage, ws as dropSources, eTe as du, mLe as duplicateVictims, sG as editionName, PG as elapsedText, MY as enterPageSelection, Kr as entityDisplayName, el as entityFaceImg, na as entityPath, Hr as entityWriting, Fo as errorHeadline, Aa as errorMessage, U as esc, NY as exitPageSelection, MU as f1, Iwe as fa, Po as feedIntervalText, Bqe as fetchAmaneBridge, zqe as fetchCheckAllJob, Qo as fetchCheckJob, lJe as fetchConfiguration, Rqe as fetchCoverJob, I$ as fetchCoverNow, Zo as fetchCredentials, Sqe as fetchCustomSources, jze as fetchDeletePerformers, Mze as fetchDeletePlan, FWe as fetchDiagnostics, R$ as fetchDiscoveries, KMe as fetchDiscoveryMetadata, y2 as fetchDuplicates, gs as fetchFeeds, Xo as fetchFollow, Hze as fetchJunkSummary, sLe as fetchKeptDuplicates, DX as fetchLibraryProcessing, SRe as fetchLinkCheck, wRe as fetchLinkPrune, xRe as fetchLinkStats, Nbe as fetchMediaProcessing, xLe as fetchMediaRepair, Qa as fetchMediaSources, HRe as fetchOrganize, VRe as fetchOrganizeExample, ize as fetchOrphanRecords, gqe as fetchPlaylist, cqe as fetchPlaylists, x2 as fetchQualityGoals, HKe as fetchReferences, ZMe as fetchReleaseColumn, K$ as fetchReleases, SLe as fetchRepairLibraries, jWe as fetchRepairs, $o as fetchResolveJob, _ze as fetchResourceApply, hze as fetchResourceScan, aRe as fetchReview, Vze as fetchReviewCounts, UKe as fetchSettings, sz as fetchSettings$1, Lqe as fetchSources, M1e as fetchStats, es as fetchSuggestions, GKe as fetchTask, WKe as fetchTasks, CG as fetchTasks$1, P0e as fetchTaste, F0e as fetchTasteJob, Ibe as fetchThumbnailJobs, Uze as fetchTrashSummary, O$ as fetchWants, ULe as filterReviewRows, Sa as firstGrapheme, QK as flexRender, t2e as flowGraph, n2e as flowLabel, P1e as fmtCount, ga as fmtDur, va as fmtSize, rEe as foldByKind, yEe as foldRoutine, Ss as followFeedPages, CEe as followupDetail, nEe as followupTally, kv as frame, RU as g4, aTe as gB, DP as gridLayout, Wo as groupByAuthor, vEe as groupFollowups, cLe as groupKey, HLe as groupReviewRows, xze as hasChanges, yze as hasResourceRoots, EG as hasResultProblems, fY as hasSelectionModifier, H0e as historySpan, PU as i2, z0e as importTasteExport, QYe as indexersSkeleton, Ct as interfaceLanguage, Zv as interpolate, j$ as invalidateWants, OG as isActive, No as isBroken, Do as isLayout, Db as isMotionValue, FLe as isReviewCategory, bEe as isRoutine, iqe as isRunning, $Ye as javBrowserSkeleton, qQ as javContentSkeleton, bP as javLayout, SHe as javSubscriptionPath, Ei as jobText, Dt as joinList, Kze as junkBreakdown, rLe as keepGroup, iLe as keepGroups, vqe as keepPlaylist, Cn as keepPreviousData, qo as keepSelected, F8 as known, Awe as ks, lwe as l1, _we as l7, zMe as lastSearchNote, _Ee as latestOfKind, xa as leadingGraphemes, hXe as ledgerBackupsSkeleton, X1e as lengthRows, Ki as linkLabel, no as localTime, AWe as localizeRepairs, aJe as localizedFact, Zc as logoUrl, bs as lookupFeedActor, VU as m7, gW as mM, Yi as mapLimit, ms as markAllPending, I8 as max, q1e as mediumRows, GMe as metadataInterval, $1e as min, fRe as mirrorText, ELe as missingToolText, fLe as mixedCloudPreferences, RG as momentText, AC as motion, xb as motionValue, JU as oe, ZQ as onlineCatalogCardsHtml, XQ as onlineCatalogTagPlaceholdersHtml, YQ as onlineCatalogTiersHtml, HQ as onlineSorting, WQ as onlineStatus, $Re as organizeOutcome, sX as outsideTableDateBound, I1 as overlayHost, Oo as pageSizeOf, Ko as pageWindow, bi as partsLabel, Cs as patchSource, Dg as peachHistory, Dg as peachHistory$1, tRe as pendingGenres, oqe as percent, I1e as percentText, zKe as photoFilterTaskKey, nqe as pickAlbumRoot, GRe as pickOrganizeFolder, jRe as pickServerFolder, aKe as plainStatClass, QRe as planSummary, L1e as playedFor, V1e as playedItemUrl, iEe as pollInterval, Ya as pollUntil, ju as popCount, fqe as posterUrl, owe as previewLibraryColor, WRe as previewOrganize, kLe as previewUrl, hEe as problemDestination, SX as processingActive, MG as progressLabel, FG as progressText, GW as providerIcon, DRe as pruneText, A2 as purgeCount, oze as purgeOrphan, bW as pv, CW as qE, K as queryClient, s$ as queueContentSkeletonHtml, Ot as quoted, qwe as qx, FU as r2, Y0e as radarRows, W1e as radialArc, G1e as radialBarSize, U1e as radialCeiling, H1e as radialSlices, dI as randomId, K0e as rankDetail, q0e as rankShares, z1e as reachedShare, PK as readColumnFilters, IG as readableErrorHeadline, XKe as rebuildReference, Gje as recommendationScore, cRe as recordGenre, cze as recordsText, yqe as recreatePlaylist, uqe as refreshPlaylists, hf as relayoutCovers, H$ as releaseColumnSelection, JMe as releaseColumnValues, zQ as releaseColumns, XMe as releaseDateQuery, B$ as releaseFilters, U$ as releaseKey, Ts as reloadFollowManage, dRe as reloadReview, WI as rememberPageSize, UYe as rememberShape, qRe as rememberTemplates, UI as rememberedPageSize, ss as removeAlias, vs as removeFeed, is as removeSource, R0e as removeTasteSource, A$ as removeWants, cs as renameAliasGroup, mqe as renamePlaylist, _qe as reorderPlaylist, OXe as repairCenterPanelSkeleton, Q1e as replayRows, Gt as require_jsx_runtime, Lt as require_react, Bt as require_react_dom, fq as require_with_selector, FMe as resetWants, La as resolveFollowSort, ry as resolveStartTime, C$ as resourceSourceKey, hAe as restartEffectText, IMe as restoreWants, dqe as resumeAssetId, tqe as revealResult, VLe as reviewGroupingOptions, T2 as reviewQueueData, zLe as reviewQueueOf, Gze as reviewSummary, WLe as reviewWindow, $Le as rowEvidence, ZLe as rowFieldName, hJ as rowPaginationFeature, IJ as rowSelectionFeature, fX as rowSelectionOperation, YJ as rowSortingFeature, JLe as rowSubject, eRe as rowTags, QLe as rowTitle, qM as runBulkAction, NG as runError, BU as s7, ls as saveCredential, QKe as saveSettings, Sze as scanLine, Vbe as schedulePollInterval, RMe as searchNote, Oh as sectionTitle, pY as selectRange, KLe as selectReviewRange, Jo as selectionState, kke as selectionSummary, vi as serverLabel, wi as serverLabelList, Ai as serverText, _s as setFeedEnabled, YMe as setReleaseColumn, rs as setSourceEnabled, cEe as setTaskSpeed, Fh as settingsPath, uRe as settleReviewRows, Og as shellNavigate, T4e as showToast, ca as siteMarkUrl, Vu as skeletonHtml, VM as sortCx, Ao as sortLabel, ci as sourceDefaultCost, Ms as sourceIconUrl, Dze as sourceMeta, hu as spinnerHtml, Yv as spring, mU as spriteGlyph, yi as stageText, ts as startCheck, CRe as startLinkCheck, TRe as startLinkPrune, KRe as startOrganize, ns as startResolve, vze as startResourceApply, gze as startResourceScan, L0e as startTasteRefresh, nKe as statCardClass, dEe as statusLabel, TLe as statusLine, Mo as statusText, kP as storeJavLayout, oRe as submitDecision, xs as suggestFeedActors, BG as summaryItems, tY as suppressShiftTextSelection, R as t, Jq as tableFeatures, oee as tableRows, G4e as takeJavSelection, mEe as taskIssues, kG as taskName, gEe as taskSubject, V0e as tasteDate, W0e as tasteDimensions, U0e as tasteHours, D0e as tasteKey, j0e as tasteRefetchInterval, M0e as tasteTime, aG as textLang, Hwe as th, IQ as tierPlaceholdersHtml, V_ as time, Ewe as tl, MK as toggleColumnValue, Yo as toggleGroup, J0e as topScores, vTe as translateWithNodes, Bwe as um, hs as unmarkItems, Pwe as uo, JKe as uploadPhoto, nK as useAction, zVe as useBackgroundJob, mQ as useCatalogView, aQ as useClientUpdates, m_ as useConstant, J0 as useDense, VG as useEntityNames, XG as useFilterScope, hU as useHorizontalScroller, h_ as useIsomorphicLayoutEffect, _0 as useLibraryFilterOptions, jU as useLibraryTints, br as useMutation, yr as useMutationState, XW as useNavigationOrder, kKe as useOrderedLibraries, yK as useOverlayScrollbar, PY as usePageSelection, _r as useQuery, qt as useQueryClient, UGe as useQueueSort, gY as useRectangleSelection, kC as useReducedMotion, GI as useRememberedPageSize, KI as useRememberedPagination, mX as useRowWorkContext, Bbe as useRunSchedule, Rbe as useSaveSchedule, cz as useSaveSettings, Hbe as useSaveThumbnailMode, QJ as useTable, dX as useTableFilters, zY as useTablePreferences, LY as useTableSelection, qG as useViewGlide, pX as useWorkContextMenu, to as utcDate, hLe as victimBytes, Dwe as vl, LMe as wantName, jMe as wantsInterval, B1e as watchNote, R1e as watchedShare, wwe as we, fd as wireHorizontalScroller, Ka as withBackoff, JRe as withOrganizeJob, AK as withinColumnRange, FK as writeColumnFilters, BMe as writeJavQuery, sW as xs, Swe as z3 };
 
-//# debugId=5b9dfbf7-bbc4-484a-a145-b601f5d6c97f
+//# debugId=9c857ac9-4052-4bfd-be0d-4c1964519e6c
