@@ -126,6 +126,7 @@ web = [
     "test_clouddrive_proxy.py", "test_studio_icon_variants.py", "test_web_settings.py",
     "test_web_library_shortcuts.py", "test_web_tutorial.py", "test_company_profiles.py",
     "test_web_ai_filename_guess.py", "test_web_ai_filename_guess_review.py",
+    "test_web_ai_filename_guess_batch.py",
 ]
 core = [
     "test_access.py", "test_auth.py", "test_config.py", "test_field_owners.py",
@@ -134,6 +135,7 @@ core = [
     "test_ai_filename_guess_client.py", "test_ai_filename_guess_routing.py",
     "test_ai_filename_guess_service.py", "test_ai_filename_guess_trigger.py",
     "test_ai_filename_guess_exam.py", "test_ai_filename_guess_settings.py",
+    "test_ai_filename_guess_batch.py",
     "test_entity_classification.py", "test_migrations.py", "test_ledger_revision.py", "test_platform.py",
     "test_photo_filter.py", "test_photo_filter_scoring.py", "test_photo_filter_api.py",
     "test_mount.py", "test_tray.py", "test_certs.py", "test_folder_picker.py", "test_fsutil.py",
@@ -296,6 +298,8 @@ follow = [
 "src/peach/ai_filename_guess_routing.py" = ["core"]
 "src/peach/ai_filename_guess_service.py" = ["core"]
 "src/peach/ai_filename_guess_exam.py" = ["core"]
+# 批量补跑的引擎在 core，待补全列表与批处理接口在 web。
+"src/peach/ai_filename_guess_batch.py" = ["core"]
 # 触发挂接接在采集收尾，改它同时要验 core 的单元测试与 metadata 的采集链回归。
 "src/peach/ai_filename_guess_trigger.py" = ["core", "metadata"]
 # 提示词 v2 正文是随包资源，改它只需重跑 core 的提示词与返回校验。
@@ -325,6 +329,7 @@ follow = [
 "src/peach/record_rehome.py" = ["catalog", "tooling"]
 "src/peach/web_orphan_records.py" = ["catalog", "web"]
 "src/peach/web_ai_filename_guess_review.py" = ["web"]
+"src/peach/web_ai_filename_guess_batch.py" = ["web"]
 "src/peach/web_library_shortcuts.py" = ["catalog", "web"]
 "src/peach/web_tutorial.py" = ["catalog", "web"]
 # 入口页共用件的测试住在首启与配置来源那两份 tooling 测试里。

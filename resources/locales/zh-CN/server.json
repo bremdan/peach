@@ -1354,6 +1354,13 @@
     "ledger": {
       "migrating": "正在更新本地数据库，完成后刷新页面即可使用。",
       "migrationFailed": "本地数据库更新失败，后台任务没有启动：{{error}}"
+    },
+    "aiFilenameGuessBatch": {
+      "disabled": "请先打开 AI 猜文件名功能开关。",
+      "notConfigured": "请先填写服务商、API 地址和模型。",
+      "keyMissing": "请先保存 API key，再发起批量补跑。",
+      "invalidRequest": "批量补跑请求无效。",
+      "invalidAction": "请选择开始或取消这批补跑。"
     }
   },
   "errors": {

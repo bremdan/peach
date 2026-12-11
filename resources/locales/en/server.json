@@ -1354,6 +1354,13 @@
     "ledger": {
       "migrating": "Updating the local database. Refresh the page when it's done.",
       "migrationFailed": "The local database couldn't be updated, so background tasks didn't start: {{error}}"
+    },
+    "aiFilenameGuessBatch": {
+      "disabled": "Turn on AI filename guess before running a batch.",
+      "notConfigured": "Configure the provider, API address and model first.",
+      "keyMissing": "Save an API key before running a batch.",
+      "invalidRequest": "The batch request is invalid.",
+      "invalidAction": "Choose start or cancel for this batch."
     }
   },
   "errors": {
