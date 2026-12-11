@@ -38,6 +38,7 @@ export const MANAGE_CRUMB_PAGES: Readonly<Record<string, string>> = {
   '/quality-goals': t('manage:managePages.qualityGoals'),
   '/sources': t('manage:managePages.sources'),
   [REPAIR_CENTER_PATH]: t('manage:managePages.repairs'),
+  '/settings/ai_filename_guess/review': t('settings:aiFilenameReview.title'),
 };
 
 /** 面包屑的上一级：`key` 是管理条上按下的那一项。没写的子页都从数据管理进。 */
@@ -45,6 +46,10 @@ export interface CrumbParent { key: string; label: string; href: string }
 const CLEANUP_PARENT: CrumbParent = { key: 'cleanup', label: t('manage:managePages.libraryTools'), href: '/data-cleanup' };
 const CRUMB_PARENTS: Readonly<Record<string, CrumbParent>> = {
   [REPAIR_CENTER_PATH]: { key: 'configuration', label: t('manage:managePages.maintenance'), href: '/settings/maintenance' },
+  '/settings/ai_filename_guess/review': {
+    key: 'configuration', label: t('navigation:configurationSections.aiFilenameGuess'),
+    href: '/settings/ai_filename_guess',
+  },
 };
 export const crumbParent = (path: string): CrumbParent => CRUMB_PARENTS[path] ?? CLEANUP_PARENT;
 

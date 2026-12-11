@@ -6,6 +6,7 @@
  * 保存都会在服务端留痕，这里只把最近几次调整列出来。 */
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/base/buttons/button';
+import { LinkButton } from '@/components/base/buttons/link-button';
 import { Input } from '@/components/base/input/input';
 import { Switch } from '@/components/base/switch/switch';
 import { SettingsRow } from '@/components/application/settings/settings-rows';
@@ -196,6 +197,11 @@ export function AiFilenameGuessSettings({ receipt }: { receipt(message: string):
           <Switch aria-label={t('settings:aiFilenameGuess.featureSwitch')} isSelected={form.enabled}
             isDisabled={Boolean(action.busy) || (!form.enabled && !canEnable)}
             onChange={(enabled) => update({ enabled })} />
+        </SettingsRow>
+        <SettingsRow label={t('settings:aiFilenameReview.title')} description={t('settings:aiFilenameReview.openHint')}>
+          <LinkButton size="small" href="/settings/ai_filename_guess/review">
+            {t('settings:aiFilenameReview.openQueue')}
+          </LinkButton>
         </SettingsRow>
       </Rows>
       <Stack divided>

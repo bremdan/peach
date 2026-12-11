@@ -874,6 +874,14 @@
     "faceModelsReady": "Face models are ready"
   },
   "api": {
+    "aiFilenameGuessReview": {
+      "invalidRequest": "The review request is invalid.",
+      "invalidGuessId": "Choose a guess to review.",
+      "invalidDecision": "Choose accept, accept with changes, or reject.",
+      "invalidFields": "The suggested fields are invalid.",
+      "alreadyDecided": "This guess has already been reviewed. Refresh the queue.",
+      "notInQueue": "This guess is not waiting for review."
+    },
     "fileBrowser": {
       "invalidRequest": "The file operation request is invalid.",
       "invalidName": "Enter a valid file or folder name.",

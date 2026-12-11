@@ -114,6 +114,7 @@ const activityPage = routeChunk(() => import('../activity/activity-page'));
 const followManagePage = routeChunk(() => import('../follow-manage/follow-manage-page'));
 const playlistsPage = routeChunk(() => import('../playlists/playlists-page'));
 const repairCenterPage = routeChunk(() => import('../settings/repair-center'));
+const aiFilenameReviewPage = routeChunk(() => import('../ai-filename-guess/review-page'));
 
 /* 数据管理页读数卡的去处里，只有重复文件不按管理区身份找：它报的是数据管理的身份。 */
 function openCleanupSection(section: DataCleanupSection, actions: ShellActions, go: (path: string) => void) {
@@ -246,6 +247,15 @@ export const MANAGED_ROUTES: ManagedRouteTable = {
   '/settings/ai_filename_guess': configurationRoute('/settings/ai_filename_guess'),
   '/settings/maintenance': configurationRoute('/settings/maintenance'),
   '/settings/diagnostics': configurationRoute('/settings/diagnostics'),
+  /* 「AI 猜文件名」之下的复核队列子页：页头画面包屑回到设置分区，队列数据由页面自己取。 */
+  '/settings/ai_filename_guess/review': {
+    element: <ManagedMatch path="/settings/ai_filename_guess/review" />,
+    prefetch: (_open, _signal) => withPage(aiFilenameReviewPage, Promise.resolve()),
+    page: (_open, actions) => {
+      const { AiFilenameReviewPage } = aiFilenameReviewPage.get();
+      return <AiFilenameReviewPage toast={(message) => actions.receipt(message)} />;
+    },
+  },
   /* 「应用与维护」之下的子页，不在配置页签里：页头画面包屑回到「应用与维护」；首屏数据随路由预取，等待时画路由骨架。 */
   '/settings/maintenance/repairs': {
     element: <ManagedMatch path="/settings/maintenance/repairs" />,
