@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import entities, interface_text, media_libraries, sample_images, settings_file
+from .ai_filename_guess import FilenameGuessStore
 
 from .catalog_vocabulary import (CENSORED, EDITION_ORDER, FC2_BONUS_PREFIX, FC2_MAIN_PART, PERFORMER_TAG_PREFIX,
                                  PORTRAIT, current_length_band, current_orientation, current_tag, is_performer_marker)
@@ -1251,6 +1252,26 @@ def _official_tag_names(legacy_rows) -> set[str]:
     }
 
 
+def _ai_filename_guess_summary(contract: WebContract, aid: int) -> dict[str, object]:
+    """自动入库标记与留痕条数；详情展开时再读全文。
+
+    老账本或只建了详情所需表的测试库可能还没有 0061 的三张表；这时保持没有记录，
+    不让整个详情页因为一项可选信息失败。
+    """
+    try:
+        store = FilenameGuessStore(contract.database)
+        state = store.asset_state(aid)
+        count = len(store.for_asset(aid))
+    except sqlite3.OperationalError as error:
+        if "no such table" not in str(error):
+            raise
+        return {"auto_ingest": False, "count": 0}
+    return {
+        "auto_ingest": bool(state.auto_ingest) if state is not None else False,
+        "count": count,
+    }
+
+
 def q_item(contract: WebContract, aid):
     """按 id 直取。
     ⚠️ 没有这个接口时，前端只能用「带筛选条件再查一遍然后 find」的绕法：
@@ -1277,6 +1298,7 @@ def q_item(contract: WebContract, aid):
         if not r:
             return {"error": "not found"}
         d = dict(r)
+        d["ai_filename_guess"] = _ai_filename_guess_summary(contract, aid)
         d["sample_images"] = sample_images.detail_refs(c, d.get("code"))
         # 真相字段的字段级归属随详情一起下发：页面要显示某个值是谁写的、还能不能
         # 被自动写入者改，`mutation_revision` 则是编辑时回传的乐观并发凭据。

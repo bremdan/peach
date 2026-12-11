@@ -125,6 +125,7 @@ web = [
     "test_processing_control.py", "test_processing_traffic.py", "test_processing_inventory.py",
     "test_clouddrive_proxy.py", "test_studio_icon_variants.py", "test_web_settings.py",
     "test_web_library_shortcuts.py", "test_web_tutorial.py", "test_company_profiles.py",
+    "test_web_ai_filename_guess.py",
 ]
 core = [
     "test_access.py", "test_auth.py", "test_config.py", "test_field_owners.py",

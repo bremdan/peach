@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "d1c760e0-0215-4ad8-8b94-e5ba983613b0", e._sentryDebugIdIdentifier = "sentry-dbid-d1c760e0-0215-4ad8-8b94-e5ba983613b0");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "2067c73e-f3dd-4854-97a7-272204a46dd0", e._sentryDebugIdIdentifier = "sentry-dbid-2067c73e-f3dd-4854-97a7-272204a46dd0");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, i, o, s) => {
@@ -1683,6 +1683,36 @@ var We = "peach.settings.v1", Ge = {
 		lockRatio: "Lock front panel ratio",
 		title: "Crop cover",
 		unreadableImage: "This image can't be read. Use a different one."
+	},
+	detailAiGuess: {
+		autoIngested: "AI auto-ingested",
+		basis: "Basis",
+		confidence: "Confidence",
+		confidenceValue: "{{percent}}%",
+		count_one: "{{count, number}} guess",
+		count_other: "{{count, number}} guesses",
+		decision: "Decision",
+		loading: "Loading AI filename guesses…",
+		noDecision: "None recorded",
+		parsedResult: "Parsed result",
+		rawResponse: "Raw response",
+		rollback: "Roll back",
+		rollbackBody: "This restores the code, title, and performers from before the automatic ingest and records the rollback. Other fields are unchanged.",
+		rollbackConfirm: "Roll back",
+		rollbackDone: "Rolled back the AI automatic ingest",
+		rollbackTitle: "Roll back the AI automatic ingest",
+		route: "Route",
+		routeAuto: "Auto-ingested",
+		routeFailed: "Call failed",
+		routeReview: "Needs review",
+		routeUnrecognized: "Left unidentified",
+		statusAccepted: "Accepted",
+		statusModifiedAccepted: "Accepted with changes",
+		statusPending: "Pending review",
+		statusRejected: "Rejected",
+		statusRolledBack: "Rolled back",
+		title: "AI filename guesses",
+		unknown: "Unknown"
 	},
 	detailCredit: {
 		openUncredited: "Open Uncredited: videos in your collection with no credit",
@@ -9931,6 +9961,35 @@ var We = "peach.settings.v1", Ge = {
 		lockRatio: "锁定正封比例",
 		title: "裁剪封面",
 		unreadableImage: "这张图读不出来，换一张再框。"
+	},
+	detailAiGuess: {
+		autoIngested: "AI 自动入库",
+		basis: "依据",
+		confidence: "置信度",
+		confidenceValue: "{{percent}}%",
+		count: "{{count, number}} 条",
+		decision: "用户决定",
+		loading: "正在读取 AI 猜测记录…",
+		noDecision: "未记录",
+		parsedResult: "解析结果",
+		rawResponse: "原始返回",
+		rollback: "回滚到入库前",
+		rollbackBody: "将恢复入库前的番号、标题与出演者，并记录这次回滚。作品当前的其它字段不受影响。",
+		rollbackConfirm: "回滚",
+		rollbackDone: "已回滚 AI 自动入库",
+		rollbackTitle: "回滚 AI 自动入库",
+		route: "路由结果",
+		routeAuto: "自动入库",
+		routeFailed: "调用失败",
+		routeReview: "待复核",
+		routeUnrecognized: "保持未识别",
+		statusAccepted: "接受",
+		statusModifiedAccepted: "修改后接受",
+		statusPending: "待复核",
+		statusRejected: "拒绝",
+		statusRolledBack: "已回滚",
+		title: "AI 文件名猜测",
+		unknown: "未知"
 	},
 	detailCredit: {
 		openUncredited: "打开未归属：馆藏里没有署名人的作品",
@@ -41078,4 +41137,4 @@ Nt();
 var px = document.getElementById("peach-page"), mx = px ? fx[px.dataset.page ?? ""] : void 0;
 px && mx && (0, Ht.createRoot)(px).render(/* @__PURE__ */ (0, U.jsx)(dx, { children: /* @__PURE__ */ (0, U.jsx)(mx, { data: { ...px.dataset } }) }));
 
-//# debugId=d1c760e0-0215-4ad8-8b94-e5ba983613b0
+//# debugId=2067c73e-f3dd-4854-97a7-272204a46dd0

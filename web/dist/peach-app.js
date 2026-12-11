@@ -2,7 +2,7 @@
 (function() {
 	try {
 		var e = typeof globalThis < "u" ? globalThis : typeof window < "u" ? window : typeof global < "u" ? global : typeof self < "u" ? self : {}, t = new e.Error().stack;
-		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "3078a09e-d721-44b8-9f3d-2f3a32a7ad35", e._sentryDebugIdIdentifier = "sentry-dbid-3078a09e-d721-44b8-9f3d-2f3a32a7ad35");
+		t && (e._sentryDebugIds = e._sentryDebugIds || {}, e._sentryDebugIds[t] = "2c03d955-7b0d-4526-999d-1298476bfc7d", e._sentryDebugIdIdentifier = "sentry-dbid-2c03d955-7b0d-4526-999d-1298476bfc7d");
 	} catch {}
 })();
 var e = Object.create, t = Object.defineProperty, n = Object.getOwnPropertyDescriptor, r = Object.getOwnPropertyNames, i = Object.getPrototypeOf, a = Object.prototype.hasOwnProperty, o = (e, t) => () => (t || (e((t = { exports: {} }).exports, t, t.exports), e = null), t.exports), s = (e, n) => {
@@ -1694,6 +1694,36 @@ var Ge = "peach.settings.v1", Ke = {
 		lockRatio: "Lock front panel ratio",
 		title: "Crop cover",
 		unreadableImage: "This image can't be read. Use a different one."
+	},
+	detailAiGuess: {
+		autoIngested: "AI auto-ingested",
+		basis: "Basis",
+		confidence: "Confidence",
+		confidenceValue: "{{percent}}%",
+		count_one: "{{count, number}} guess",
+		count_other: "{{count, number}} guesses",
+		decision: "Decision",
+		loading: "Loading AI filename guesses…",
+		noDecision: "None recorded",
+		parsedResult: "Parsed result",
+		rawResponse: "Raw response",
+		rollback: "Roll back",
+		rollbackBody: "This restores the code, title, and performers from before the automatic ingest and records the rollback. Other fields are unchanged.",
+		rollbackConfirm: "Roll back",
+		rollbackDone: "Rolled back the AI automatic ingest",
+		rollbackTitle: "Roll back the AI automatic ingest",
+		route: "Route",
+		routeAuto: "Auto-ingested",
+		routeFailed: "Call failed",
+		routeReview: "Needs review",
+		routeUnrecognized: "Left unidentified",
+		statusAccepted: "Accepted",
+		statusModifiedAccepted: "Accepted with changes",
+		statusPending: "Pending review",
+		statusRejected: "Rejected",
+		statusRolledBack: "Rolled back",
+		title: "AI filename guesses",
+		unknown: "Unknown"
 	},
 	detailCredit: {
 		openUncredited: "Open Uncredited: videos in your collection with no credit",
@@ -9942,6 +9972,35 @@ var Ge = "peach.settings.v1", Ke = {
 		lockRatio: "锁定正封比例",
 		title: "裁剪封面",
 		unreadableImage: "这张图读不出来，换一张再框。"
+	},
+	detailAiGuess: {
+		autoIngested: "AI 自动入库",
+		basis: "依据",
+		confidence: "置信度",
+		confidenceValue: "{{percent}}%",
+		count: "{{count, number}} 条",
+		decision: "用户决定",
+		loading: "正在读取 AI 猜测记录…",
+		noDecision: "未记录",
+		parsedResult: "解析结果",
+		rawResponse: "原始返回",
+		rollback: "回滚到入库前",
+		rollbackBody: "将恢复入库前的番号、标题与出演者，并记录这次回滚。作品当前的其它字段不受影响。",
+		rollbackConfirm: "回滚",
+		rollbackDone: "已回滚 AI 自动入库",
+		rollbackTitle: "回滚 AI 自动入库",
+		route: "路由结果",
+		routeAuto: "自动入库",
+		routeFailed: "调用失败",
+		routeReview: "待复核",
+		routeUnrecognized: "保持未识别",
+		statusAccepted: "接受",
+		statusModifiedAccepted: "修改后接受",
+		statusPending: "待复核",
+		statusRejected: "拒绝",
+		statusRolledBack: "已回滚",
+		title: "AI 文件名猜测",
+		unknown: "未知"
 	},
 	detailCredit: {
 		openUncredited: "打开未归属：馆藏里没有署名人的作品",
@@ -86939,7 +86998,7 @@ var QNe = class extends z.Component {
 		return this.state.failed ? null : this.props.children;
 	}
 }, $Ne = (0, z.memo)(function({ entry: e, actions: t, go: n }) {
-	return X2e(e.path) ? (0, Sr.createPortal)($2e(e.path, e.props, t, n), e.host, String(e.revision)) : null;
+	return s4e(e.path) ? (0, Sr.createPortal)(u4e(e.path, e.props, t, n), e.host, String(e.revision)) : null;
 });
 function ePe({ children: e }) {
 	let t = Zm();
@@ -86953,7 +87012,7 @@ function ePe({ children: e }) {
 					path: e,
 					element: t.element
 				}, e)),
-				Object.entries(B2e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				Object.entries(Z2e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: t.element
 				}, e)),
@@ -86969,11 +87028,11 @@ function ePe({ children: e }) {
 					path: e,
 					element: t.element
 				}, e)),
-				Y2e.map((e) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				o4e.map((e) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: u5["/"].element
 				}, e)),
-				Object.entries(V2e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
+				Object.entries(Q2e).map(([e, t]) => /* @__PURE__ */ (0, B.jsx)(yh, {
 					path: e,
 					element: t.element
 				}, e)),
@@ -109404,20 +109463,150 @@ function fQe({ item: e, image: t, source: n = !1, thumbnail: r = !1 }) {
 		onError: () => a(c)
 	}, o);
 }
+// src/react/item-detail/ai-guess.ts
+var pQe = "/api/item-ai-guess", mQe = "/api/item-ai-guess/rollback", hQe = (e) => ["item-ai-guess", e], gQe = (e, t) => W(`${pQe}?id=${e}`, t), _Qe = (e, t) => G(mQe, {
+	id: e,
+	guess_id: t
+}), vQe = (e) => {
+	switch (e) {
+		case "auto": return R("catalog:detailAiGuess.routeAuto");
+		case "review": return R("catalog:detailAiGuess.routeReview");
+		case "unrecognized": return R("catalog:detailAiGuess.routeUnrecognized");
+		case "failed": return R("catalog:detailAiGuess.routeFailed");
+		default: return R("catalog:detailAiGuess.unknown");
+	}
+}, yQe = (e) => {
+	switch (e) {
+		case "pending": return R("catalog:detailAiGuess.statusPending");
+		case "accepted": return R("catalog:detailAiGuess.statusAccepted");
+		case "modified_accepted": return R("catalog:detailAiGuess.statusModifiedAccepted");
+		case "rejected": return R("catalog:detailAiGuess.statusRejected");
+		case "rolled_back": return R("catalog:detailAiGuess.statusRolledBack");
+		default: return R("catalog:detailAiGuess.unknown");
+	}
+}, bQe = (e) => typeof e.route.tier == "string" ? e.route.tier : "", xQe = (e) => e.confidence == null ? R("catalog:detailAiGuess.unknown") : R("catalog:detailAiGuess.confidenceValue", { percent: Math.round(e.confidence * 100) });
+function SQe({ record: e, busy: t, onRollback: n }) {
+	return /* @__PURE__ */ (0, B.jsxs)("article", {
+		"data-ai-guess-record": e.id,
+		children: [
+			/* @__PURE__ */ (0, B.jsxs)("div", {
+				"data-ai-guess-meta": "",
+				children: [
+					/* @__PURE__ */ (0, B.jsx)("span", {
+						"data-ai-guess-time": "",
+						children: no(e.created_at)
+					}),
+					/* @__PURE__ */ (0, B.jsxs)("span", {
+						"data-ai-guess-provider": "",
+						children: [
+							e.provider,
+							" / ",
+							e.model
+						]
+					}),
+					/* @__PURE__ */ (0, B.jsxs)("span", { children: [R("catalog:detailAiGuess.confidence"), /* @__PURE__ */ (0, B.jsx)("b", { children: xQe(e) })] }),
+					/* @__PURE__ */ (0, B.jsxs)("span", { children: [R("catalog:detailAiGuess.route"), /* @__PURE__ */ (0, B.jsx)("b", { children: vQe(bQe(e)) })] }),
+					/* @__PURE__ */ (0, B.jsxs)("span", { children: [R("catalog:detailAiGuess.decision"), /* @__PURE__ */ (0, B.jsx)("b", { children: e.review ? yQe(e.review.status) : R("catalog:detailAiGuess.noDecision") })] })
+				]
+			}),
+			/* @__PURE__ */ (0, B.jsxs)("p", {
+				"data-ai-guess-basis": "",
+				children: [/* @__PURE__ */ (0, B.jsx)("b", { children: R("catalog:detailAiGuess.basis") }), /* @__PURE__ */ (0, B.jsx)("span", { children: e.basis || R("catalog:detailAiGuess.unknown") })]
+			}),
+			/* @__PURE__ */ (0, B.jsxs)("div", {
+				"data-ai-guess-details": "",
+				children: [/* @__PURE__ */ (0, B.jsxs)("details", { children: [/* @__PURE__ */ (0, B.jsx)("summary", { children: R("catalog:detailAiGuess.parsedResult") }), /* @__PURE__ */ (0, B.jsx)("pre", { children: JSON.stringify(e.parsed_result, null, 2) })] }), /* @__PURE__ */ (0, B.jsxs)("details", { children: [/* @__PURE__ */ (0, B.jsx)("summary", { children: R("catalog:detailAiGuess.rawResponse") }), /* @__PURE__ */ (0, B.jsx)("pre", { children: e.raw_response || R("catalog:detailAiGuess.unknown") })] })]
+			}),
+			e.can_rollback ? /* @__PURE__ */ (0, B.jsxs)(X, {
+				variant: "secondary",
+				size: "small",
+				disabled: t,
+				onClick: () => n(e),
+				children: [/* @__PURE__ */ (0, B.jsx)(NU, { "aria-hidden": !0 }), R("catalog:detailAiGuess.rollback")]
+			}) : null
+		]
+	});
+}
+function CQe({ id: e, summary: t, actions: n }) {
+	let [r, i] = (0, z.useState)(!1), [a, o] = (0, z.useState)(!1), s = !!t?.auto_ingest, c = Number(t?.count || 0), l = _r({
+		queryKey: hQe(e),
+		queryFn: ({ signal: t }) => gQe(e, t),
+		enabled: a
+	});
+	if (!s && !c) return null;
+	let u = l.data, d = Array.isArray(u?.records) ? u.records : [], f = (t) => {
+		r || Xd({
+			title: R("catalog:detailAiGuess.rollbackTitle"),
+			body: R("catalog:detailAiGuess.rollbackBody"),
+			confirmLabel: R("catalog:detailAiGuess.rollbackConfirm"),
+			danger: !0,
+			onConfirm: async () => {
+				i(!0);
+				try {
+					await _Qe(e, t.id), await Promise.all([K.invalidateQueries({ queryKey: hQe(e) }), K.invalidateQueries({ queryKey: uL(e) })]), n.toast(R("catalog:detailAiGuess.rollbackDone"));
+				} finally {
+					i(!1);
+				}
+			}
+		});
+	};
+	return /* @__PURE__ */ (0, B.jsxs)("details", {
+		"data-item-ai-guess": s ? "auto" : "",
+		onToggle: (e) => o(e.currentTarget.open),
+		children: [/* @__PURE__ */ (0, B.jsxs)("summary", { children: [
+			/* @__PURE__ */ (0, B.jsx)("span", {
+				"data-ai-guess-title": "",
+				children: R("catalog:detailAiGuess.title")
+			}),
+			s ? /* @__PURE__ */ (0, B.jsx)("span", {
+				"data-ai-guess-badge": "",
+				children: R("catalog:detailAiGuess.autoIngested")
+			}) : null,
+			/* @__PURE__ */ (0, B.jsx)("span", {
+				"data-ai-guess-count": "",
+				children: R("catalog:detailAiGuess.count", { count: c || d.length })
+			}),
+			/* @__PURE__ */ (0, B.jsx)("svg", {
+				"data-ai-guess-chevron": "",
+				viewBox: "0 0 24 24",
+				fill: "none",
+				stroke: "currentColor",
+				strokeWidth: 2,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				"aria-hidden": !0,
+				children: /* @__PURE__ */ (0, B.jsx)("use", { href: "#i-chevron-down" })
+			})
+		] }), /* @__PURE__ */ (0, B.jsx)("div", {
+			"data-ai-guess-body": "",
+			children: u ? d.map((e) => /* @__PURE__ */ (0, B.jsx)(SQe, {
+				record: e,
+				busy: r,
+				onRollback: f
+			}, e.id)) : l.isError ? /* @__PURE__ */ (0, B.jsx)("p", {
+				"data-ai-guess-error": "",
+				children: Aa(l.error)
+			}) : /* @__PURE__ */ (0, B.jsx)("p", {
+				"data-ai-guess-loading": "",
+				children: R("catalog:detailAiGuess.loading")
+			})
+		})]
+	});
+}
 // src/react/jav-detail/jav-detail.ts
-var L6 = (e) => ["jav-detail", e], R6 = (e, t, n = !1) => W(`/api/jav/detail?code=${encodeURIComponent(e)}${n ? "&refresh=1" : ""}`, t), pQe = (e, t, n, r = !1) => W(`/api/jav/reviews?code=${encodeURIComponent(e)}&page=${t}${r ? "&refresh=1" : ""}`, n), mQe = (e, t) => K.ensureQueryData({
+var L6 = (e) => ["jav-detail", e], R6 = (e, t, n = !1) => W(`/api/jav/detail?code=${encodeURIComponent(e)}${n ? "&refresh=1" : ""}`, t), wQe = (e, t, n, r = !1) => W(`/api/jav/reviews?code=${encodeURIComponent(e)}&page=${t}${r ? "&refresh=1" : ""}`, n), TQe = (e, t) => K.ensureQueryData({
 	queryKey: L6(e.code),
 	queryFn: () => R6(e.code, t),
 	staleTime: 216e5,
 	revalidateIfStale: !0
 });
-function hQe(e, t) {
+function EQe(e, t) {
 	if (!e.ok || !e.more) return;
 	let n = new Set(t.slice(0, -1).flatMap((e) => e.items.map((e) => e.id)));
 	return e.items.some((e) => !n.has(e.id)) ? e.page + 1 : void 0;
 }
 // src/player/external-schemes.ts
-function gQe(e = navigator.userAgent, t = navigator.maxTouchPoints || 0) {
+function DQe(e = navigator.userAgent, t = navigator.maxTouchPoints || 0) {
 	return /Android/.test(e) ? "android" : /iPhone|iPad|iPod/.test(e) || /Macintosh/.test(e) && t > 1 ? "ios" : /Macintosh|Mac OS X/.test(e) ? "mac" : /Windows NT/.test(e) ? "windows" : /Linux|X11/.test(e) ? "linux" : "other";
 }
 function z6(e, t = "") {
@@ -109428,11 +109617,11 @@ var B6 = (e) => encodeURIComponent(e), V6 = {
 	id: "vlc",
 	label: "VLC",
 	link: (e) => `vlc://${e}`
-}, _Qe = {
+}, OQe = {
 	id: "infuse",
 	label: "Infuse",
 	link: (e) => `infuse://x-callback-url/play?url=${B6(e)}`
-}, vQe = {
+}, kQe = {
 	windows: [{
 		id: "potplayer",
 		label: "PotPlayer",
@@ -109445,7 +109634,7 @@ var B6 = (e) => encodeURIComponent(e), V6 = {
 			link: (e) => `iina://weblink?url=${B6(e)}`
 		},
 		V6,
-		_Qe
+		OQe
 	],
 	ios: [
 		{
@@ -109453,7 +109642,7 @@ var B6 = (e) => encodeURIComponent(e), V6 = {
 			label: "VLC",
 			link: (e) => `vlc-x-callback://x-callback-url/stream?url=${B6(e)}`
 		},
-		_Qe,
+		OQe,
 		{
 			id: "nplayer",
 			label: "nPlayer",
@@ -109480,20 +109669,20 @@ var B6 = (e) => encodeURIComponent(e), V6 = {
 	linux: [V6],
 	other: []
 };
-function yQe(e = gQe(), t = []) {
-	return vQe[e].filter((e) => !t.includes(e.id));
+function AQe(e = DQe(), t = []) {
+	return kQe[e].filter((e) => !t.includes(e.id));
 }
 // src/react/item-detail/external-playback.tsx
-var bQe = "peach.playback-target.v1", H6 = [["m3u", R("catalog:externalPlayback.m3uPlaylist")], ["url", R("catalog:externalPlayback.streamUrlVr")]], xQe = (e) => [`local:${e.id}`, vi(e.label_code ?? "", e.label)], SQe = (e) => e.label || R("catalog:externalPlayback.androidChooser"), U6 = (e) => yQe(void 0, (e || []).map((e) => e.id)).map((e) => [`scheme:${e.id}`, e]);
-function CQe() {
+var jQe = "peach.playback-target.v1", H6 = [["m3u", R("catalog:externalPlayback.m3uPlaylist")], ["url", R("catalog:externalPlayback.streamUrlVr")]], MQe = (e) => [`local:${e.id}`, vi(e.label_code ?? "", e.label)], NQe = (e) => e.label || R("catalog:externalPlayback.androidChooser"), U6 = (e) => AQe(void 0, (e || []).map((e) => e.id)).map((e) => [`scheme:${e.id}`, e]);
+function PQe() {
 	try {
-		return localStorage.getItem(bQe) || `local:${localStorage.getItem("peach.local-player.v1") || "default"}`;
+		return localStorage.getItem(jQe) || `local:${localStorage.getItem("peach.local-player.v1") || "default"}`;
 	} catch {
 		return "local:default";
 	}
 }
-function wQe({ id: e, onOpened: t }) {
-	let [n, r] = (0, z.useState)(null), [i, a] = (0, z.useState)(CQe), [o, s] = (0, z.useState)(null), [c, l] = (0, z.useState)(""), [u, d] = (0, z.useState)(0), f = nK();
+function FQe({ id: e, onOpened: t }) {
+	let [n, r] = (0, z.useState)(null), [i, a] = (0, z.useState)(PQe), [o, s] = (0, z.useState)(null), [c, l] = (0, z.useState)(""), [u, d] = (0, z.useState)(0), f = nK();
 	(0, z.useEffect)(() => {
 		let e = new AbortController();
 		return W("/api/local-players", e.signal).then((t) => {
@@ -109531,10 +109720,10 @@ function wQe({ id: e, onOpened: t }) {
 					id: `external-player-${e}`,
 					label: R("catalog:externalPlayback.externalPlayer"),
 					options: [
-						...(n || []).filter((e) => e.id !== "custom").map(xQe),
-						...U6(n).map(([e, t]) => [e, SQe(t)]),
+						...(n || []).filter((e) => e.id !== "custom").map(MQe),
+						...U6(n).map(([e, t]) => [e, NQe(t)]),
 						...H6,
-						...m ? [xQe(m)] : []
+						...m ? [MQe(m)] : []
 					],
 					value: i,
 					disabled: n === null || !!f.busy,
@@ -109542,7 +109731,7 @@ function wQe({ id: e, onOpened: t }) {
 					onPick: (e) => {
 						a(e), s(null), f.setError("");
 						try {
-							localStorage.setItem(bQe, e);
+							localStorage.setItem(jQe, e);
 						} catch {}
 					}
 				}), /* @__PURE__ */ (0, B.jsx)(X, {
@@ -109572,7 +109761,7 @@ function wQe({ id: e, onOpened: t }) {
 	});
 }
 // src/react/boardui/components/base/switch/switch.tsx
-var TQe = VM({
+var IQe = VM({
 	sm: {
 		track: "h-4 w-7",
 		trackRadius: {
@@ -109634,8 +109823,8 @@ var TQe = VM({
 		}
 	}
 });
-function EQe({ state: e, size: t = "md", shape: n = "pill" }) {
-	let r = TQe[t];
+function LQe({ state: e, size: t = "md", shape: n = "pill" }) {
+	let r = IQe[t];
 	return /* @__PURE__ */ (0, B.jsx)("span", {
 		"aria-hidden": !0,
 		className: Y("relative shrink-0 transition-colors duration-200 ease", r.track, r.trackRadius[n], e.isSelected ? Y("bg-linear-to-b from-accent-500 to-accent-600", r.onShadow) : "bg-background-tertiary-default", e.isDisabled && "opacity-50", e.isFocusVisible && "ring-2 ring-border-focus-ring ring-offset-2"),
@@ -109645,12 +109834,12 @@ function EQe({ state: e, size: t = "md", shape: n = "pill" }) {
 		})
 	});
 }
-function DQe({ className: e, children: t, size: n = "md", shape: r = "pill", ref: i, ...a }) {
+function RQe({ className: e, children: t, size: n = "md", shape: r = "pill", ref: i, ...a }) {
 	return /* @__PURE__ */ (0, B.jsx)(_Se, {
 		ref: i,
 		...a,
 		className: (t) => Y("group inline-flex items-center gap-2 select-none", t.isDisabled ? "cursor-not-allowed" : "cursor-pointer", typeof e == "function" ? e(t) : e),
-		children: (e) => /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [/* @__PURE__ */ (0, B.jsx)(EQe, {
+		children: (e) => /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [/* @__PURE__ */ (0, B.jsx)(LQe, {
 			state: e,
 			size: n,
 			shape: r
@@ -109661,12 +109850,12 @@ function DQe({ className: e, children: t, size: n = "md", shape: r = "pill", ref
 	});
 }
 // src/react/cover-crop/cover-crop.ts
-var OQe = "/api/cover-crop", kQe = (e, t) => G(OQe, {
+var zQe = "/api/cover-crop", BQe = (e, t) => G(zQe, {
 	code: e,
 	box: t
 });
 // src/react/cover-crop/cover-crop-page.tsx
-function AQe({ className: e }) {
+function VQe({ className: e }) {
 	return /* @__PURE__ */ (0, B.jsx)("svg", {
 		"aria-hidden": !0,
 		viewBox: "0 0 24 24",
@@ -109679,7 +109868,7 @@ function AQe({ className: e }) {
 		children: /* @__PURE__ */ (0, B.jsx)("use", { href: "#i-crop" })
 	});
 }
-function jQe({ code: e, coverUrl: t, box: n, onSaved: r }) {
+function HQe({ code: e, coverUrl: t, box: n, onSaved: r }) {
 	let [i, a] = (0, z.useState)(!1);
 	return /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [/* @__PURE__ */ (0, B.jsx)("button", {
 		type: "button",
@@ -109689,13 +109878,13 @@ function jQe({ code: e, coverUrl: t, box: n, onSaved: r }) {
 		title: R("catalog:coverCrop.buttonTip"),
 		onClick: () => a(!0),
 		className: "flex size-7 cursor-pointer items-center justify-center rounded-lg text-foreground-icon-secondary outline-none transition-colors hover:bg-background-primary-hover hover:text-foreground-icon-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-		children: /* @__PURE__ */ (0, B.jsx)(AQe, { className: "size-3.75" })
+		children: /* @__PURE__ */ (0, B.jsx)(VQe, { className: "size-3.75" })
 	}), /* @__PURE__ */ (0, B.jsx)(YK, {
 		isOpen: i,
 		onOpenChange: a,
 		width: "cover-crop",
 		label: R("catalog:coverCrop.title"),
-		children: /* @__PURE__ */ (0, B.jsx)(MQe, {
+		children: /* @__PURE__ */ (0, B.jsx)(UQe, {
 			code: e,
 			coverUrl: t,
 			box: n,
@@ -109704,9 +109893,9 @@ function jQe({ code: e, coverUrl: t, box: n, onSaved: r }) {
 		})
 	})] });
 }
-function MQe({ code: e, coverUrl: t, box: n, onSaved: r, close: i }) {
+function UQe({ code: e, coverUrl: t, box: n, onSaved: r, close: i }) {
 	let [a, o] = (0, z.useState)(null), [s, c] = (0, z.useState)(null), [l, u] = (0, z.useState)(!0), d = yK(), f = br({
-		mutationFn: (t) => kQe(e, t),
+		mutationFn: (t) => BQe(e, t),
 		onSuccess: (e) => {
 			i(), r(e.poster_box);
 		}
@@ -109726,7 +109915,7 @@ function MQe({ code: e, coverUrl: t, box: n, onSaved: r, close: i }) {
 		/* @__PURE__ */ (0, B.jsxs)("div", {
 			className: "flex shrink-0 items-start gap-4 p-5",
 			children: [
-				/* @__PURE__ */ (0, B.jsx)(XK, { children: /* @__PURE__ */ (0, B.jsx)(AQe, { className: "size-6" }) }),
+				/* @__PURE__ */ (0, B.jsx)(XK, { children: /* @__PURE__ */ (0, B.jsx)(VQe, { className: "size-6" }) }),
 				/* @__PURE__ */ (0, B.jsxs)("div", {
 					className: "flex min-w-0 flex-1 flex-col gap-2",
 					children: [
@@ -109770,7 +109959,7 @@ function MQe({ code: e, coverUrl: t, box: n, onSaved: r, close: i }) {
 		}),
 		/* @__PURE__ */ (0, B.jsxs)("div", {
 			className: "flex shrink-0 flex-wrap items-center gap-3 border-t border-separator-border p-5",
-			children: [/* @__PURE__ */ (0, B.jsx)(DQe, {
+			children: [/* @__PURE__ */ (0, B.jsx)(RQe, {
 				isSelected: l,
 				onChange: (e) => {
 					u(e), e && s && a && c(x4(s, a, zc));
@@ -109807,8 +109996,8 @@ var W6 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("span", {
 }), G6 = ({ html: e }) => /* @__PURE__ */ (0, B.jsx)("span", {
 	className: "contents",
 	dangerouslySetInnerHTML: { __html: e }
-}), NQe = (e) => Number(e) > 0 ? va(Number(e)) : R("catalog:shared.unknownSize");
-function PQe(e) {
+}), WQe = (e) => Number(e) > 0 ? va(Number(e)) : R("catalog:shared.unknownSize");
+function GQe(e) {
 	let { queue: t, actions: n } = e, r = _r({
 		queryKey: t ? dL(t) : ["item-queue", "none"],
 		queryFn: ({ signal: n }) => yL(t, e.helpers, n),
@@ -109844,7 +110033,7 @@ function PQe(e) {
 			})
 		});
 	}
-	return /* @__PURE__ */ (0, B.jsx)(FQe, {
+	return /* @__PURE__ */ (0, B.jsx)(KQe, {
 		...e,
 		item: wye(o.data, i),
 		queue: i
@@ -109859,8 +110048,8 @@ var K6 = ({ onClose: e }) => /* @__PURE__ */ (0, B.jsx)("button", {
 	onClick: e,
 	dangerouslySetInnerHTML: { __html: H("x") }
 });
-function FQe(e) {
-	let { item: t, queue: n, actions: r, helpers: i } = e, a = XQe(t, r), o = (0, z.useRef)(t);
+function KQe(e) {
+	let { item: t, queue: n, actions: r, helpers: i } = e, a = s$e(t, r), o = (0, z.useRef)(t);
 	(0, z.useLayoutEffect)(() => {
 		r.present(o.current, n);
 	}, [r]), (0, z.useEffect)(() => {
@@ -109875,7 +110064,7 @@ function FQe(e) {
 		"data-stage-grid": "",
 		"data-with-queue": n ? "" : void 0,
 		"data-item-detail": "",
-		children: [/* @__PURE__ */ (0, B.jsx)(IQe, {
+		children: [/* @__PURE__ */ (0, B.jsx)(qQe, {
 			item: t,
 			gate: s,
 			helpers: i,
@@ -109891,7 +110080,7 @@ function FQe(e) {
 					autoplay: !0
 				}, i.id));
 			}
-		}), /* @__PURE__ */ (0, B.jsx)(VQe, {
+		}), /* @__PURE__ */ (0, B.jsx)(QQe, {
 			item: t,
 			queue: n,
 			write: a,
@@ -109900,13 +110089,13 @@ function FQe(e) {
 		})]
 	}), /* @__PURE__ */ (0, B.jsx)(VZe, {
 		queueCards: n?.kind === "parts" || n?.kind === "editions" ? n.items.length : void 0,
-		queue: n ? /* @__PURE__ */ (0, B.jsx)(RQe, {
+		queue: n ? /* @__PURE__ */ (0, B.jsx)(YQe, {
 			queue: n,
 			itemId: t.id,
 			helpers: i,
 			actions: r
 		}) : null,
-		children: e.relatedLimit > 0 && (!n || n.kind === "parts" || n.kind === "editions") ? /* @__PURE__ */ (0, B.jsx)(YQe, {
+		children: e.relatedLimit > 0 && (!n || n.kind === "parts" || n.kind === "editions") ? /* @__PURE__ */ (0, B.jsx)(o$e, {
 			...e,
 			item: n ? {
 				...t,
@@ -109915,7 +110104,7 @@ function FQe(e) {
 		}) : null
 	})] });
 }
-function IQe({ item: e, gate: t, helpers: n, actions: r, autoplay: i, onEnded: a }) {
+function qQe({ item: e, gate: t, helpers: n, actions: r, autoplay: i, onEnded: a }) {
 	let [o, s] = (0, z.useState)(t ? "" : "auto"), c = (0, z.useRef)(null), [l, u] = (0, z.useState)(-2), d = (0, z.useRef)(!1), f = _r({
 		queryKey: L6(e.code || ""),
 		queryFn: ({ signal: t }) => {
@@ -110016,7 +110205,7 @@ function IQe({ item: e, gate: t, helpers: n, actions: r, autoplay: i, onEnded: a
 					children: R("catalog:shared.retryNow")
 				})
 			}) : null,
-			t === "offline" ? /* @__PURE__ */ (0, B.jsx)(LQe, {
+			t === "offline" ? /* @__PURE__ */ (0, B.jsx)(JQe, {
 				item: e,
 				badge: y,
 				helpers: n,
@@ -110027,7 +110216,7 @@ function IQe({ item: e, gate: t, helpers: n, actions: r, autoplay: i, onEnded: a
 				children: [
 					/* @__PURE__ */ (0, B.jsx)("b", { children: R("catalog:detailGate.isoDisc") }),
 					/* @__PURE__ */ (0, B.jsx)("span", { children: R("catalog:detailGate.isoHint") }),
-					/* @__PURE__ */ (0, B.jsx)(wQe, {
+					/* @__PURE__ */ (0, B.jsx)(FQe, {
 						id: e.id,
 						onOpened: () => r.toast(R("catalog:detailGate.externalPlayerRequested"))
 					}, e.id)
@@ -110053,12 +110242,12 @@ function IQe({ item: e, gate: t, helpers: n, actions: r, autoplay: i, onEnded: a
 				type: "button",
 				"data-item-gate": "metered",
 				onClick: () => s("clicked"),
-				children: [/* @__PURE__ */ (0, B.jsx)(G6, { html: y }), /* @__PURE__ */ (0, B.jsx)("span", { children: R("catalog:detailGate.startStreaming", { size: NQe(e.size) }) })]
+				children: [/* @__PURE__ */ (0, B.jsx)(G6, { html: y }), /* @__PURE__ */ (0, B.jsx)("span", { children: R("catalog:detailGate.startStreaming", { size: WQe(e.size) }) })]
 			}) : null
 		]
 	});
 }
-function LQe({ item: e, badge: t, helpers: n, actions: r }) {
+function JQe({ item: e, badge: t, helpers: n, actions: r }) {
 	let [i, a] = (0, z.useState)(!1), [o, s] = (0, z.useState)(!1), c = String(e.root_id || e.location || ""), l = async () => {
 		a(!0);
 		let e = await r.checkSource(c).catch(() => !1);
@@ -110083,14 +110272,14 @@ function LQe({ item: e, badge: t, helpers: n, actions: r }) {
 		]
 	});
 }
-function RQe({ queue: e, itemId: t, helpers: n, actions: r }) {
+function YQe({ queue: e, itemId: t, helpers: n, actions: r }) {
 	let i = jye(e), [a, o] = (0, z.useState)(!1), s = (0, z.useRef)(null), c = () => {
 		o(!1), requestAnimationFrame(() => s.current?.focus({ preventScroll: !0 }));
-	}, l = (0, z.useRef)(null), u = BQe(e, t, r), d = e.kind === "playlist", f = pz(l, e.items.map((e) => String(e.id)), (e) => {
+	}, l = (0, z.useRef)(null), u = ZQe(e, t, r), d = e.kind === "playlist", f = pz(l, e.items.map((e) => String(e.id)), (e) => {
 		u.save(e.map(Number)).catch(() => {});
 	}, () => {}, "x", "tab", [], "row"), p = (0, z.useCallback)((e) => {
 		l.current = e, e && n.wireDrag(e);
-	}, [n]), m = zQe(e, r), h = e.kind === "mix" ? /* @__PURE__ */ (0, B.jsx)("button", {
+	}, [n]), m = XQe(e, r), h = e.kind === "mix" ? /* @__PURE__ */ (0, B.jsx)("button", {
 		type: "button",
 		"data-save-mix": "",
 		title: R("catalog:detailQueue.saveAsPlaylist"),
@@ -110218,7 +110407,7 @@ function RQe({ queue: e, itemId: t, helpers: n, actions: r }) {
 		]
 	});
 }
-function zQe(e, t) {
+function XQe(e, t) {
 	let n = br({ mutationFn: (t) => G(fL, {
 		action: "create",
 		name: t,
@@ -110232,7 +110421,7 @@ function zQe(e, t) {
 		save: (e) => n.mutateAsync(e)
 	});
 }
-function BQe(e, t, n) {
+function ZQe(e, t, n) {
 	let r = dL({
 		kind: "playlist",
 		playlistId: e.playlistId
@@ -110291,7 +110480,7 @@ function BQe(e, t, n) {
 		}
 	};
 }
-function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
+function QQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 	let a = e.location === "online", o = n.busyAttrs, [s, c] = (0, z.useState)(!1);
 	return /* @__PURE__ */ (0, B.jsx)("div", {
 		"data-stage-side": "",
@@ -110299,7 +110488,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 		children: /* @__PURE__ */ (0, B.jsxs)("div", {
 			"data-stage-side-content": "",
 			children: [
-				/* @__PURE__ */ (0, B.jsx)(HQe, {
+				/* @__PURE__ */ (0, B.jsx)($Qe, {
 					item: e,
 					queue: t,
 					helpers: r,
@@ -110323,7 +110512,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 					children: n.sourceState
 				}),
 				/* @__PURE__ */ (0, B.jsx)(iBe, { work: e.pending_work }),
-				/* @__PURE__ */ (0, B.jsx)(WQe, {
+				/* @__PURE__ */ (0, B.jsx)(t$e, {
 					item: e,
 					write: n
 				}),
@@ -110342,7 +110531,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 						}) : null,
 						/* @__PURE__ */ (0, B.jsxs)("span", {
 							"data-spec-item": "",
-							children: [/* @__PURE__ */ (0, B.jsx)(W6, { name: "hard-drive" }), /* @__PURE__ */ (0, B.jsx)("span", { children: NQe(e.size) })]
+							children: [/* @__PURE__ */ (0, B.jsx)(W6, { name: "hard-drive" }), /* @__PURE__ */ (0, B.jsx)("span", { children: WQe(e.size) })]
 						}),
 						e.release_date ? /* @__PURE__ */ (0, B.jsxs)("span", {
 							"data-spec-item": "",
@@ -110358,18 +110547,23 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 						}) : null
 					]
 				}),
-				(e.medium || "video") === "video" && !a && !String(e.name || "").toLowerCase().endsWith(".iso") ? /* @__PURE__ */ (0, B.jsx)(wQe, {
+				(e.medium || "video") === "video" && !a && !String(e.name || "").toLowerCase().endsWith(".iso") ? /* @__PURE__ */ (0, B.jsx)(FQe, {
 					id: e.id,
 					onOpened: () => i.toast(R("catalog:detailGate.externalPlayerRequested"))
 				}, e.id) : null,
-				/* @__PURE__ */ (0, B.jsx)(GQe, {
+				/* @__PURE__ */ (0, B.jsx)(n$e, {
 					item: e,
 					helpers: r,
 					actions: i
 				}),
-				/* @__PURE__ */ (0, B.jsx)(KQe, {
+				/* @__PURE__ */ (0, B.jsx)(r$e, {
 					item: e,
 					helpers: r,
+					actions: i
+				}),
+				/* @__PURE__ */ (0, B.jsx)(CQe, {
+					id: e.id,
+					summary: e.ai_filename_guess,
 					actions: i
 				}),
 				/* @__PURE__ */ (0, B.jsx)(f2, {
@@ -110378,7 +110572,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 						K.invalidateQueries({ queryKey: uL(e.id) });
 					}
 				}),
-				/* @__PURE__ */ (0, B.jsx)(qQe, { item: e }),
+				/* @__PURE__ */ (0, B.jsx)(i$e, { item: e }),
 				/* @__PURE__ */ (0, B.jsxs)("div", {
 					"data-stage-actions": "",
 					"data-item-feedback": "",
@@ -110461,7 +110655,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 						})
 					]
 				}),
-				/* @__PURE__ */ (0, B.jsx)(JQe, {
+				/* @__PURE__ */ (0, B.jsx)(a$e, {
 					item: e,
 					open: s,
 					write: n
@@ -110485,7 +110679,7 @@ function VQe({ item: e, queue: t, write: n, helpers: r, actions: i }) {
 		})
 	});
 }
-function HQe({ item: e, queue: t, helpers: n, actions: r, onStatus: i, deleteAction: a }) {
+function $Qe({ item: e, queue: t, helpers: n, actions: r, onStatus: i, deleteAction: a }) {
 	let o = n.badgeHtml(e.location || "", e.cost || "", "srcbig") + n.titleHtml(e) + Mye(e, t);
 	return /* @__PURE__ */ (0, B.jsx)(zZe, {
 		textKey: String(e.title || e.name || ""),
@@ -110493,7 +110687,7 @@ function HQe({ item: e, queue: t, helpers: n, actions: r, onStatus: i, deleteAct
 		tools: /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [
 			e.has_cover && (e.cover_key || e.code) ? /* @__PURE__ */ (0, B.jsx)("span", {
 				"data-cover-crop-host": "",
-				children: /* @__PURE__ */ (0, B.jsx)(jQe, {
+				children: /* @__PURE__ */ (0, B.jsx)(HQe, {
 					code: e.cover_key || e.code || "",
 					coverUrl: qc(e),
 					box: e.poster_box || null,
@@ -110505,7 +110699,7 @@ function HQe({ item: e, queue: t, helpers: n, actions: r, onStatus: i, deleteAct
 					}
 				})
 			}) : null,
-			e.location === "online" ? null : /* @__PURE__ */ (0, B.jsx)(UQe, {
+			e.location === "online" ? null : /* @__PURE__ */ (0, B.jsx)(e$e, {
 				id: e.id,
 				code: e.code || "",
 				actions: r,
@@ -110522,7 +110716,7 @@ function HQe({ item: e, queue: t, helpers: n, actions: r, onStatus: i, deleteAct
 		] })
 	});
 }
-function UQe({ id: e, code: t, actions: n, onStatus: r }) {
+function e$e({ id: e, code: t, actions: n, onStatus: r }) {
 	let [i, a] = (0, z.useState)(""), o = async () => {
 		if (!i) {
 			a("recollect"), r("");
@@ -110584,7 +110778,7 @@ function UQe({ id: e, code: t, actions: n, onStatus: r }) {
 		}) : null
 	] });
 }
-function WQe({ item: e, write: t }) {
+function t$e({ item: e, write: t }) {
 	let n = cL(e.rating);
 	return /* @__PURE__ */ (0, B.jsxs)("div", {
 		id: "detailRating",
@@ -110610,7 +110804,7 @@ function WQe({ item: e, write: t }) {
 		})]
 	});
 }
-function GQe({ item: e, actions: t }) {
+function n$e({ item: e, actions: t }) {
 	let n = (0, z.useMemo)(() => Eye(e), [e]), [r, i] = (0, z.useState)(!1), a = Math.max(0, n.cast.length - 8), o = (e, n, i) => {
 		let a = e === "performer" && i >= 8 && !r;
 		return /* @__PURE__ */ (0, B.jsx)(uQe, {
@@ -110678,7 +110872,7 @@ function GQe({ item: e, actions: t }) {
 		})]
 	});
 }
-function KQe({ item: e, helpers: t, actions: n }) {
+function r$e({ item: e, helpers: t, actions: n }) {
 	return /* @__PURE__ */ (0, B.jsx)("div", {
 		"data-item-tags": "",
 		children: /* @__PURE__ */ (0, B.jsx)(L4, {
@@ -110690,7 +110884,7 @@ function KQe({ item: e, helpers: t, actions: n }) {
 		}, e.id)
 	});
 }
-function qQe({ item: e }) {
+function i$e({ item: e }) {
 	let t = Fye(e);
 	return /* @__PURE__ */ (0, B.jsxs)("div", {
 		"data-item-trace": e.id,
@@ -110725,7 +110919,7 @@ function qQe({ item: e }) {
 		})]
 	});
 }
-function JQe({ item: e, open: t, write: n }) {
+function a$e({ item: e, open: t, write: n }) {
 	let [r, i] = (0, z.useState)(e.like_reason || ""), a = (0, z.useRef)(null);
 	(0, z.useEffect)(() => {
 		t && a.current?.focus();
@@ -110764,7 +110958,7 @@ function JQe({ item: e, open: t, write: n }) {
 		})]
 	});
 }
-function YQe(e) {
+function o$e(e) {
 	let { item: t, relatedLimit: n, helpers: r, grid: i } = e, a = _r({
 		queryKey: xye(t.id, n),
 		queryFn: async ({ signal: e }) => (await W(Cye(t.id, n), e)).items || []
@@ -110793,7 +110987,7 @@ function YQe(e) {
 		}) : /* @__PURE__ */ (0, B.jsx)(G6, { html: o })
 	});
 }
-function XQe(e, t) {
+function s$e(e, t) {
 	let n = e.id, r = uL(n), [i, a] = (0, z.useState)(() => /* @__PURE__ */ new Set()), [o, s] = (0, z.useState)(""), [c, l] = (0, z.useState)(""), u = (e, t) => a((n) => {
 		let r = new Set(n);
 		return t ? r.add(e) : r.delete(e), r;
@@ -110903,11 +111097,11 @@ function XQe(e, t) {
 	};
 }
 // src/react/publication-cache.ts
-var ZQe = 864e5, QQe = (e) => {
+var c$e = 864e5, l$e = (e) => {
 	let t = new Date(e);
 	return Date.UTC(t.getFullYear(), t.getMonth(), t.getDate());
 };
-function $Qe(e) {
+function u$e(e) {
 	let t = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(e || "");
 	if (!t) return;
 	let n = Number(t[1]), r = Number(t[2]) - 1, i = Number(t[3]), a = new Date(Date.UTC(n, r, i));
@@ -110915,24 +111109,24 @@ function $Qe(e) {
 	let o = new Date(Date.UTC(n, r + 2, 0)).getUTCDate();
 	return Date.UTC(n, r + 1, Math.min(i, o));
 }
-function e$e(e, t = Date.now()) {
-	let n = $Qe(e);
-	return n !== void 0 && QQe(t) > n ? Infinity : ZQe;
+function d$e(e, t = Date.now()) {
+	let n = u$e(e);
+	return n !== void 0 && l$e(t) > n ? Infinity : c$e;
 }
 function q6(e, t, n = Date.now()) {
-	return !Number.isFinite(e) || e <= 0 || e > n ? !1 : e$e(t, n) === Infinity ? QQe(e) > $Qe(t) : n - e < ZQe;
+	return !Number.isFinite(e) || e <= 0 || e > n ? !1 : d$e(t, n) === Infinity ? l$e(e) > u$e(t) : n - e < c$e;
 }
 // src/react/wants/resource-cache.ts
-var t$e = "peach.want-resources.v3";
+var f$e = "peach.want-resources.v3";
 function J6(e) {
 	return !e.cache_stale && (e.complete === !0 || !e.warnings?.length);
 }
-function n$e(e, t, n) {
+function p$e(e, t, n) {
 	return !!e && !e.cache_stale && (e.state === "error" || !J6(e) ? Date.now() - t < 6e4 : q6(t, n));
 }
 function Y6() {
 	try {
-		let e = JSON.parse(localStorage.getItem(t$e) || "[]");
+		let e = JSON.parse(localStorage.getItem(f$e) || "[]");
 		return Array.isArray(e) ? e.filter((e) => typeof e?.code == "string" && Number.isFinite(e.saved) && e.result?.state === "ready" && Array.isArray(e.result.items) && J6(e.result) && e.result.items.every((e) => e && [
 			"magnet",
 			"ed2k",
@@ -110942,11 +111136,11 @@ function Y6() {
 		return [];
 	}
 }
-function r$e(e, t) {
+function m$e(e, t) {
 	let n = Y6().find((t) => t.code === e);
 	return n && q6(n.saved, t) ? n : void 0;
 }
-function i$e(e) {
+function h$e(e) {
 	let t = new Map(Y6().map((e) => [e.code, e])), n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		if (!r.code) continue;
@@ -110955,10 +111149,10 @@ function i$e(e) {
 	}
 	return n;
 }
-function a$e(e, t) {
+function g$e(e, t) {
 	if (t.state === "ready" && J6(t)) try {
 		let n = Y6().filter((t) => t.code !== e), r = Date.parse(t.checked_at || "");
-		localStorage.setItem(t$e, JSON.stringify([{
+		localStorage.setItem(f$e, JSON.stringify([{
 			code: e,
 			saved: Number.isFinite(r) ? r : Date.now(),
 			result: t
@@ -110966,7 +111160,7 @@ function a$e(e, t) {
 	} catch {}
 }
 // src/react/wants/want-magnets.tsx
-var o$e = Ka((e) => e?.state === "busy" && 3e3), s$e = "javdb-comments", c$e = "high-definition";
+var _$e = Ka((e) => e?.state === "busy" && 3e3), v$e = "javdb-comments", y$e = "high-definition";
 function X6({ icon: e, children: t, title: n }) {
 	return /* @__PURE__ */ (0, B.jsxs)("span", {
 		title: n,
@@ -110977,8 +111171,8 @@ function X6({ icon: e, children: t, title: n }) {
 		}), t]
 	});
 }
-function l$e({ want: e, readOnly: t, downloads: n, provider: r, toast: i, onSources: a, queryUrl: o, eager: s = !1 }) {
-	let c = (0, z.useRef)(null), [l, u] = (0, z.useState)(s || typeof IntersectionObserver > "u"), [d, f] = (0, z.useState)([]), p = nK(), m = nK(), h = qt(), g = (0, z.useRef)(!1), _ = o ? `comment-resources:${o}:${e.code}` : `all-sources:${e.code || ""}`, v = (0, z.useMemo)(() => r$e(_, e.release_date), [_, e.release_date]);
+function b$e({ want: e, readOnly: t, downloads: n, provider: r, toast: i, onSources: a, queryUrl: o, eager: s = !1 }) {
+	let c = (0, z.useRef)(null), [l, u] = (0, z.useState)(s || typeof IntersectionObserver > "u"), [d, f] = (0, z.useState)([]), p = nK(), m = nK(), h = qt(), g = (0, z.useRef)(!1), _ = o ? `comment-resources:${o}:${e.code}` : `all-sources:${e.code || ""}`, v = (0, z.useMemo)(() => m$e(_, e.release_date), [_, e.release_date]);
 	(0, z.useEffect)(() => {
 		if (!c.current || l) return;
 		let e = new IntersectionObserver((t) => {
@@ -110998,17 +111192,17 @@ function l$e({ want: e, readOnly: t, downloads: n, provider: r, toast: i, onSour
 		],
 		queryFn: async ({ signal: t }) => {
 			let n = g.current, r = o || `/api/wants/magnets?id=${e.id}`, i = await W(`${r}${n ? `${r.includes("?") ? "&" : "?"}refresh=1` : ""}`, t);
-			return g.current = n && i.state === "busy", a$e(_, i), i;
+			return g.current = n && i.state === "busy", g$e(_, i), i;
 		},
 		initialData: v?.result,
 		initialDataUpdatedAt: v?.saved,
 		enabled: l,
 		retry: !1,
-		staleTime: (t) => n$e(t.state.data, Date.parse(t.state.data?.checked_at || "") || t.state.dataUpdatedAt, e.release_date) ? Infinity : 0,
+		staleTime: (t) => p$e(t.state.data, Date.parse(t.state.data?.checked_at || "") || t.state.dataUpdatedAt, e.release_date) ? Infinity : 0,
 		gcTime: 864e5,
-		refetchOnMount: (t) => !n$e(t.state.data, Date.parse(t.state.data?.checked_at || "") || t.state.dataUpdatedAt, e.release_date) && "always",
+		refetchOnMount: (t) => !p$e(t.state.data, Date.parse(t.state.data?.checked_at || "") || t.state.dataUpdatedAt, e.release_date) && "always",
 		refetchOnWindowFocus: !1,
-		refetchInterval: o$e
+		refetchInterval: _$e
 	}), b = (0, z.useMemo)(() => {
 		let e = /* @__PURE__ */ new Map();
 		for (let t of y.data?.source_pages || []) {
@@ -111181,10 +111375,10 @@ function l$e({ want: e, readOnly: t, downloads: n, provider: r, toast: i, onSour
 									}) : null,
 									/* @__PURE__ */ (0, B.jsx)(X6, {
 										icon: zU,
-										title: e.source === s$e ? R("catalog:wantMagnets.commentDate") : R("catalog:wantMagnets.listedDate"),
+										title: e.source === v$e ? R("catalog:wantMagnets.commentDate") : R("catalog:wantMagnets.listedDate"),
 										children: e.date ? e.date.slice(0, 10) : R("catalog:wantMagnets.unknownDate")
 									}),
-									e.attributes.filter((e) => e !== c$e).map((e) => /* @__PURE__ */ (0, B.jsx)(X6, {
+									e.attributes.filter((e) => e !== y$e).map((e) => /* @__PURE__ */ (0, B.jsx)(X6, {
 										icon: gW,
 										children: cG(e)
 									}, e))
@@ -111241,10 +111435,10 @@ function l$e({ want: e, readOnly: t, downloads: n, provider: r, toast: i, onSour
 	});
 }
 // src/react/jav-detail/review-cache.ts
-var u$e = "peach.jav-reviews.v2";
-function d$e() {
+var x$e = "peach.jav-reviews.v2";
+function S$e() {
 	try {
-		let e = localStorage.getItem(u$e) || "[]";
+		let e = localStorage.getItem(x$e) || "[]";
 		if (e.length > 2e6) return [];
 		let t = JSON.parse(e);
 		return Array.isArray(t) ? t.filter((e) => typeof e?.code == "string" && Number.isFinite(e.saved) && e.result?.ok === !0 && !e.result.cache_stale && Number.isInteger(e.result.page) && e.result.page >= 1 && e.result.page <= 8 && Array.isArray(e.result.items) && e.result.items.length <= 10 && e.result.items.every((e) => typeof e?.id == "string" && typeof e.content == "string" && typeof e.username == "string" && typeof e.created_at == "string")) : [];
@@ -111252,18 +111446,18 @@ function d$e() {
 		return [];
 	}
 }
-function f$e(e, t) {
+function C$e(e, t) {
 	if (t.ok && !t.cache_stale) try {
 		let n = Date.parse(t.checked_at || ""), r = [{
 			code: e,
 			saved: Number.isFinite(n) ? n : Date.now(),
 			result: t
-		}, ...d$e().filter((n) => n.code !== e || n.result.page !== t.page)].slice(0, 128), i = JSON.stringify(r);
-		i.length <= 2e6 && localStorage.setItem(u$e, i);
+		}, ...S$e().filter((n) => n.code !== e || n.result.page !== t.page)].slice(0, 128), i = JSON.stringify(r);
+		i.length <= 2e6 && localStorage.setItem(x$e, i);
 	} catch {}
 }
-function p$e(e, t) {
-	let n = d$e(), r = [], i = Infinity;
+function w$e(e, t) {
+	let n = S$e(), r = [], i = Infinity;
 	for (let a = 1; a <= 8; a++) {
 		let o = n.find((t) => t.code === e && t.result.page === a);
 		if (!o || !q6(o.saved, t) || (r.push(o.result), i = Math.min(i, o.saved), !o.result.more)) break;
@@ -111274,11 +111468,11 @@ function p$e(e, t) {
 		saved: i
 	} : void 0;
 }
-function m$e(e, t, n) {
+function T$e(e, t, n) {
 	return e.length > 0 && e.every((e) => e.ok && !e.cache_stale && q6(Date.parse(e.checked_at || "") || t, n));
 }
 // src/react/jav-detail/jav-detail-page.tsx
-function h$e(e) {
+function E$e(e) {
 	let t = (0, z.useRef)(!1), n = _r({
 		queryKey: L6(e.code),
 		queryFn: ({ signal: n }) => {
@@ -111293,7 +111487,7 @@ function h$e(e) {
 		"data-jav-detail": "",
 		"data-item-detail": "",
 		"data-stage-grid": "",
-		children: n.data ? /* @__PURE__ */ (0, B.jsx)(_$e, {
+		children: n.data ? /* @__PURE__ */ (0, B.jsx)(O$e, {
 			...e,
 			item: n.data,
 			retry: r,
@@ -111301,7 +111495,7 @@ function h$e(e) {
 		}, e.code) : /* @__PURE__ */ (0, B.jsxs)("div", {
 			"data-jav-failure": "",
 			"data-detail-failure": "",
-			children: [/* @__PURE__ */ (0, B.jsx)(g$e, { close: e.actions.close }), n.error ? /* @__PURE__ */ (0, B.jsx)(j6, {
+			children: [/* @__PURE__ */ (0, B.jsx)(D$e, { close: e.actions.close }), n.error ? /* @__PURE__ */ (0, B.jsx)(j6, {
 				detail: `${e.code} · ${Aa(n.error)}`,
 				busy: n.isFetching,
 				onRetry: r
@@ -111309,7 +111503,7 @@ function h$e(e) {
 		})
 	});
 }
-var g$e = ({ close: e }) => /* @__PURE__ */ (0, B.jsx)("button", {
+var D$e = ({ close: e }) => /* @__PURE__ */ (0, B.jsx)("button", {
 	type: "button",
 	"data-stage-close": "",
 	id: "closeStage",
@@ -111318,7 +111512,7 @@ var g$e = ({ close: e }) => /* @__PURE__ */ (0, B.jsx)("button", {
 	onClick: e,
 	dangerouslySetInnerHTML: { __html: H("x") }
 });
-function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a }) {
+function O$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a }) {
 	(0, z.useEffect)(() => {
 		n.canonicalCode?.(t.code);
 	}, [n, t.code]), (0, z.useEffect)(() => {
@@ -111353,7 +111547,7 @@ function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a 
 			"data-jav-art": "",
 			"data-jav-playing": o === -2 ? "" : void 0,
 			children: [
-				/* @__PURE__ */ (0, B.jsx)(g$e, { close: n.close }),
+				/* @__PURE__ */ (0, B.jsx)(D$e, { close: n.close }),
 				t.preview_video_url ? /* @__PURE__ */ (0, B.jsxs)("button", {
 					type: "button",
 					"data-jav-preview-toggle": "",
@@ -111370,7 +111564,7 @@ function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a 
 					onClick: i,
 					children: [/* @__PURE__ */ (0, B.jsx)(Z6, { name: "play" }), R("catalog:javDetail.sampleVideoFailed")]
 				}) : null,
-				o === -2 && t.preview_video_url ? /* @__PURE__ */ (0, B.jsx)(x$e, { src: t.preview_video_url }, t.preview_video_url) : /* @__PURE__ */ (0, B.jsx)(sK, {
+				o === -2 && t.preview_video_url ? /* @__PURE__ */ (0, B.jsx)(M$e, { src: t.preview_video_url }, t.preview_video_url) : /* @__PURE__ */ (0, B.jsx)(sK, {
 					item: t,
 					image: o === -1 ? "cover" : String(o)
 				}, t.code),
@@ -111393,8 +111587,8 @@ function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a 
 				"data-stage-side-content": "",
 				"data-jav-info": "",
 				children: [
-					/* @__PURE__ */ (0, B.jsx)(v$e, { item: t }),
-					Number(t.score) > 0 ? /* @__PURE__ */ (0, B.jsx)(y$e, { score: Number(t.score) }) : null,
+					/* @__PURE__ */ (0, B.jsx)(k$e, { item: t }),
+					Number(t.score) > 0 ? /* @__PURE__ */ (0, B.jsx)(A$e, { score: Number(t.score) }) : null,
 					/* @__PURE__ */ (0, B.jsxs)("div", {
 						className: "mono",
 						"data-stage-meta": "",
@@ -111409,7 +111603,7 @@ function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a 
 							value: t.duration ? R("catalog:javDetail.minutes", { count: t.duration }) : void 0
 						})]
 					}),
-					/* @__PURE__ */ (0, B.jsx)(b$e, {
+					/* @__PURE__ */ (0, B.jsx)(j$e, {
 						item: t,
 						navigate: n.navigate
 					}),
@@ -111499,12 +111693,12 @@ function _$e({ code: e, item: t, actions: n, readOnly: r, retry: i, retrying: a 
 						tone: "error",
 						children: p.error
 					}) : null,
-					/* @__PURE__ */ (0, B.jsx)(S$e, {
+					/* @__PURE__ */ (0, B.jsx)(N$e, {
 						code: t.code,
 						count: t.comments_count,
 						released: t.release_date
 					}),
-					/* @__PURE__ */ (0, B.jsx)(C$e, {
+					/* @__PURE__ */ (0, B.jsx)(P$e, {
 						item: t,
 						actions: n,
 						readOnly: r
@@ -111528,7 +111722,7 @@ var Z6 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("span", {
 	title: t,
 	children: [/* @__PURE__ */ (0, B.jsx)(Z6, { name: e }), /* @__PURE__ */ (0, B.jsx)("span", { children: n })]
 }) : null;
-function v$e({ item: e }) {
+function k$e({ item: e }) {
 	let { text: t, expanded: n, foldable: r, toggle: i } = RZe(e.title), a = e.title === e.code ? "" : e.title;
 	return /* @__PURE__ */ (0, B.jsxs)("div", {
 		"data-item-title": "",
@@ -111564,7 +111758,7 @@ function v$e({ item: e }) {
 		})]
 	});
 }
-function y$e({ score: e, review: t = !1 }) {
+function A$e({ score: e, review: t = !1 }) {
 	return /* @__PURE__ */ (0, B.jsxs)("div", {
 		"data-item-rating": "",
 		"data-jav-rating": "",
@@ -111580,7 +111774,7 @@ function y$e({ score: e, review: t = !1 }) {
 		})]
 	});
 }
-function b$e({ item: e, navigate: t }) {
+function j$e({ item: e, navigate: t }) {
 	let n = (e, n) => t(na(e, n)), r = (t, r, i, a) => i.length ? /* @__PURE__ */ (0, B.jsxs)("section", {
 		"data-id-group": t,
 		"data-id-gender": a,
@@ -111622,7 +111816,7 @@ function b$e({ item: e, navigate: t }) {
 		})]
 	});
 }
-function x$e({ src: e }) {
+function M$e({ src: e }) {
 	let t = (0, z.useRef)(null), [n, r] = (0, z.useState)(!1);
 	return (0, z.useLayoutEffect)(() => {
 		if (n) return;
@@ -111645,8 +111839,8 @@ function x$e({ src: e }) {
 		}) : null
 	});
 }
-function S$e({ code: e, count: t, released: n }) {
-	let r = qt(), [i, a] = (0, z.useState)(!1), o = (0, z.useMemo)(() => p$e(e, n), [e, n]), s = (0, z.useRef)(!1), c = xr({
+function N$e({ code: e, count: t, released: n }) {
+	let r = qt(), [i, a] = (0, z.useState)(!1), o = (0, z.useMemo)(() => w$e(e, n), [e, n]), s = (0, z.useRef)(!1), c = xr({
 		queryKey: ["jav-reviews", e],
 		enabled: i,
 		initialPageParam: 1,
@@ -111655,12 +111849,12 @@ function S$e({ code: e, count: t, released: n }) {
 			pageParams: o.pageParams
 		} : void 0,
 		initialDataUpdatedAt: o?.saved,
-		staleTime: (e) => m$e(e.state.data?.pages || [], e.state.dataUpdatedAt, n) ? Infinity : 0,
+		staleTime: (e) => T$e(e.state.data?.pages || [], e.state.dataUpdatedAt, n) ? Infinity : 0,
 		gcTime: 864e5,
 		refetchOnWindowFocus: !1,
 		queryFn: async ({ signal: t, pageParam: n }) => {
-			let i = await pQe(e, n, t, s.current);
-			if (f$e(e, i), !i.ok || i.cache_stale) {
+			let i = await wQe(e, n, t, s.current);
+			if (C$e(e, i), !i.ok || i.cache_stale) {
 				let t = r.getQueryData(["jav-reviews", e])?.pages.find((e) => e.page === n);
 				if (t?.ok) return {
 					...t,
@@ -111670,7 +111864,7 @@ function S$e({ code: e, count: t, released: n }) {
 			}
 			return i;
 		},
-		getNextPageParam: hQe
+		getNextPageParam: EQe
 	});
 	(0, z.useEffect)(() => {
 		c.isFetching || (s.current = !1);
@@ -111718,7 +111912,7 @@ function S$e({ code: e, count: t, released: n }) {
 						"data-jav-review-meta": "",
 						children: [
 							/* @__PURE__ */ (0, B.jsx)("b", { children: vi(e.username_code ?? "", e.username) }),
-							Number(e.score) > 0 ? /* @__PURE__ */ (0, B.jsx)(y$e, {
+							Number(e.score) > 0 ? /* @__PURE__ */ (0, B.jsx)(A$e, {
 								score: Number(e.score),
 								review: !0
 							}) : null,
@@ -111773,7 +111967,7 @@ function S$e({ code: e, count: t, released: n }) {
 		})
 	});
 }
-function C$e({ item: e, actions: t, readOnly: n }) {
+function P$e({ item: e, actions: t, readOnly: n }) {
 	let [r, i] = (0, z.useState)(!1), a = _r({
 		queryKey: _$,
 		enabled: r,
@@ -111787,7 +111981,7 @@ function C$e({ item: e, actions: t, readOnly: n }) {
 			onOpenChange: (e) => {
 				i(e), e && c(!0);
 			},
-			children: s ? /* @__PURE__ */ (0, B.jsx)(l$e, {
+			children: s ? /* @__PURE__ */ (0, B.jsx)(b$e, {
 				want: {
 					id: 0,
 					code: e.code,
@@ -111804,8 +111998,8 @@ function C$e({ item: e, actions: t, readOnly: n }) {
 	});
 }
 // src/react/stage/stage-player.ts
-var $6 = null, e8 = null, t8 = null, n8 = null, r8 = null, i8 = !1, a8 = 0, o8 = null, s8 = null, c8 = () => !1, w$e = (e, t, n) => `${e}:${t}:${n ?? ""}`;
-function T$e(e, t) {
+var $6 = null, e8 = null, t8 = null, n8 = null, r8 = null, i8 = !1, a8 = 0, o8 = null, s8 = null, c8 = () => !1, F$e = (e, t, n) => `${e}:${t}:${n ?? ""}`;
+function I$e(e, t) {
 	$6 = e, c8 = () => t.isOpen(), s8 = () => t.requestClose(), q_e({
 		...e.player,
 		stage: () => document.getElementById("stage")
@@ -111813,10 +112007,10 @@ function T$e(e, t) {
 		inMiniplayer: (e) => e8?.player === e,
 		kind: (e) => e8?.player === e ? e8.kind : t8?.kind ?? n8?.kind ?? "item",
 		expand: () => v8(),
-		toMiniplayer: () => U$e()
-	}), E$e || (E$e = !0, addEventListener("pagehide", () => SI()));
+		toMiniplayer: () => e1e()
+	}), L$e || (L$e = !0, addEventListener("pagehide", () => SI()));
 }
-var E$e = !1;
+var L$e = !1;
 function l8() {
 	if (!$6) throw Error(R("catalog:stagePlayer.hostMissing"));
 	return $6;
@@ -111824,10 +112018,10 @@ function l8() {
 function u8(e) {
 	n8 = e;
 }
-var D$e = () => n8;
+var R$e = () => n8;
 function d8(e, t) {
-	let { kind: n, item: r, media: i = null } = t, a = w$e(n, r.id, i?.index ?? null);
-	if (e8 && e8.key === a) return k$e(e, e8);
+	let { kind: n, item: r, media: i = null } = t, a = F$e(n, r.id, i?.index ?? null);
+	if (e8 && e8.key === a) return B$e(e, e8);
 	e8 && _8();
 	let o = {
 		player: null,
@@ -111855,7 +112049,7 @@ function d8(e, t) {
 		t8 === o && (t8 = null), c(), e || (o.player || (s.pause(), s.removeAttribute("src"), s.load()), SI());
 	};
 }
-async function O$e(e, t, n) {
+async function z$e(e, t, n) {
 	let r = await qi(`/api/item?id=${e.id}`, { signal: n });
 	if (n.throwIfAborted(), !r || r.error) throw Error(r?.error || R("catalog:stagePlayer.videoNotFound"));
 	if (r.medium && r.medium !== "video") throw Error(R("catalog:stagePlayer.notPlayable"));
@@ -111876,10 +112070,10 @@ async function O$e(e, t, n) {
 		autoplay: !0
 	}), s = !1;
 	return (e = !1) => {
-		s || (s = !0, e && n8 === a && A$e(!0), o(), n8 === a && u8(null));
+		s || (s = !0, e && n8 === a && V$e(!0), o(), n8 === a && u8(null));
 	};
 }
-function k$e(e, t) {
+function B$e(e, t) {
 	let { player: n } = t;
 	h8(t), e8 = null, g8(), n.el().classList.remove("vjs-peach-mini"), RI(e), e.append(n.el()), tF(n);
 	let r = {
@@ -111899,13 +112093,13 @@ var f8 = () => {
 	let e = t8?.player;
 	return e && !e.isDisposed() ? e : null;
 };
-function A$e(e) {
+function V$e(e) {
 	let t = i8;
 	i8 = !1, e8?.pending && _8();
 	let n = t8, r = n?.player, i = n8;
 	if (!n || !r || r.isDisposed() || !i || !r8) return;
 	let a = l8().player.settings();
-	(t || e && a.miniplayer && !r.paused() && !r.ended() && !r.error()) && H$e({
+	(t || e && a.miniplayer && !r.paused() && !r.ended() && !r.error()) && $$e({
 		player: r,
 		kind: n.kind,
 		item: n.item,
@@ -111913,20 +112107,20 @@ function A$e(e) {
 		key: n.key
 	}, i);
 }
-function j$e(e, t) {
+function H$e(e, t) {
 	i8 = !1, e8 && (e8.kind === e && e8.item.id === t ? (e8.pending = !0, g8()) : _8());
 }
-function M$e(e) {
-	r8 = e, r8 && z$e();
+function U$e(e) {
+	r8 = e, r8 && X$e();
 }
 var p8 = () => !!e8 && !e8.pending && !e8.player.isDisposed();
-function N$e() {
+function W$e() {
 	return p8() ? r8?.frame.querySelector("video") ?? null : null;
 }
-function P$e() {
-	return c8() ? document.getElementById("stage")?.querySelector("video") ?? null : f8()?.el().querySelector("video") ?? N$e();
+function G$e() {
+	return c8() ? document.getElementById("stage")?.querySelector("video") ?? null : f8()?.el().querySelector("video") ?? W$e();
 }
-function F$e(e) {
+function K$e(e) {
 	r8 && (r8.title.textContent = e.title || "", r8.sub.textContent = e.sub || "", r8.info.setAttribute("aria-label", e.title ? R("catalog:miniplayer.expandTitle", { title: e.title }) : R("catalog:miniplayer.expand")));
 }
 function m8(e = e8?.item) {
@@ -111934,25 +112128,25 @@ function m8(e = e8?.item) {
 	let t = r8.frame.querySelector("video"), n = t?.videoWidth || Number(e?.width) || 16, r = t?.videoHeight || Number(e?.height) || 9;
 	r8.frame.style.setProperty("--miniplayer-aspect", `${Math.max(n, r)}/${r}`);
 }
-function I$e() {
+function q$e() {
 	let e = e8?.player;
 	if (!e || e.isDisposed() || !r8) return;
 	let t = e.paused();
 	r8.play.setAttribute("aria-label", R(t ? "catalog:shared.play" : "catalog:shared.pause")), r8.play.querySelector("[data-icon-swap]") || (r8.play.innerHTML = Ou("player-pause", "player-play", t ? "b" : "a")), ku(r8.play, t ? "b" : "a");
 }
-function L$e() {
+function J$e() {
 	let e = e8?.player;
 	if (!e || e.isDisposed() || !r8) return;
 	let t = ha(e8?.item.duration) || ha(e.duration());
 	r8.time.textContent = `${_a(e.currentTime())} / ${t ? _a(t) : "0:00"}`;
 }
-var R$e = () => Math.max(1, Number(l8().player.settings().seekSeconds) || 10);
-function z$e() {
+var Y$e = () => Math.max(1, Number(l8().player.settings().seekSeconds) || 10);
+function X$e() {
 	if (!r8 || !$6) return;
-	let e = R$e();
+	let e = Y$e();
 	for (let [t, n] of [[r8.back, R("catalog:stagePlayer.seekBack", { count: e })], [r8.ahead, R("catalog:stagePlayer.seekForward", { count: e })]]) t.setAttribute("aria-label", n), t.title = n;
 }
-function B$e(e) {
+function Z$e(e) {
 	let t = (t, n) => {
 		e.player.on(t, n), e.off.push(() => {
 			try {
@@ -111964,16 +112158,16 @@ function B$e(e) {
 		"play",
 		"pause",
 		"ended"
-	], I$e), t([
+	], q$e), t([
 		"timeupdate",
 		"durationchange",
 		"loadedmetadata"
-	], L$e), t("loadedmetadata", () => m8()), I$e(), L$e(), m8(), z$e();
+	], J$e), t("loadedmetadata", () => m8()), q$e(), J$e(), m8(), X$e();
 }
 function h8(e) {
 	e.off.forEach((e) => e()), e.off = [];
 }
-function V$e() {
+function Q$e() {
 	let e = r8?.root;
 	if (!e) return;
 	let t = e.hidden;
@@ -111994,7 +112188,7 @@ function g8() {
 		e.style.transform = "";
 	}
 }
-function H$e(e, t) {
+function $$e(e, t) {
 	if (!r8) return;
 	let n = {
 		...e,
@@ -112002,7 +112196,7 @@ function H$e(e, t) {
 		off: [],
 		pending: !1
 	};
-	e8 = n, a8++, e.player.el().classList.add("vjs-peach-mini"), r8.frame.prepend(e.player.el()), F$e(t), B$e(n), V$e(), nF(e.player);
+	e8 = n, a8++, e.player.el().classList.add("vjs-peach-mini"), r8.frame.prepend(e.player.el()), K$e(t), Z$e(n), Q$e(), nF(e.player);
 }
 function _8() {
 	let e = e8;
@@ -112015,29 +112209,29 @@ function v8() {
 	let { kind: e, item: t, mediaIndex: n } = e8;
 	l8().expand(e, t.id, n);
 }
-function U$e() {
+function e1e() {
 	p8() && !c8() ? v8() : c8() && f8() && s8 && (i8 = !0, s8());
 }
-function W$e() {
+function t1e() {
 	let e = e8?.player;
 	e && !e.isDisposed() && (e.paused() ? e.play()?.catch(() => {}) : e.pause());
 }
-function G$e(e) {
+function n1e(e) {
 	let t = e8?.player;
 	if (!t || t.isDisposed()) return;
-	let n = ha(t.duration()) || ha(e8?.item.duration) || 0, r = Math.max(0, (Number(t.currentTime()) || 0) + R$e() * e);
+	let n = ha(t.duration()) || ha(e8?.item.duration) || 0, r = Math.max(0, (Number(t.currentTime()) || 0) + Y$e() * e);
 	t.currentTime(n ? Math.min(n, r) : r);
 }
-function K$e(e) {
+function r1e(e) {
 	return !(!p8() || !e || e.part_group || e.edition_group || e.medium && e.medium !== "video" || e.cost === "metered" && e.location !== "online" || e.location === "online" && !e.follow_item_id || l8().sourceOffline(String(e.root_id || e.location || "")));
 }
-async function q$e(e) {
+async function i1e(e) {
 	if (!p8() || !e8 || !r8) return;
 	let t = ++a8;
 	o8?.(), o8 = null;
 	let n = await qi(`/api/item?id=${e}`).catch(() => null);
 	if (t !== a8 || !p8() || !e8 || !r8 || !n || n.error) return;
-	if (!K$e(n)) {
+	if (!r1e(n)) {
 		l8().openItem(e);
 		return;
 	}
@@ -112051,7 +112245,7 @@ async function q$e(e) {
 		title: String(n.title || n.name || ""),
 		sub: String(n.performers?.[0] || n.creator || R("catalog:shared.uncredited"))
 	};
-	F$e(a), o8 = BI(i, {
+	K$e(a), o8 = BI(i, {
 		kind: "item",
 		item: n,
 		autoplay: !0,
@@ -112071,12 +112265,12 @@ async function q$e(e) {
 				kind: "item",
 				item: n,
 				mediaIndex: null,
-				key: w$e("item", n.id, null),
+				key: F$e("item", n.id, null),
 				meta: a,
 				off: [],
 				pending: !1
 			};
-			e8 = i, B$e(i);
+			e8 = i, Z$e(i);
 		}
 	}), m8(n);
 }
@@ -112085,11 +112279,11 @@ var y8 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("svg", {
 	viewBox: "0 0 24 24",
 	"aria-hidden": "true",
 	children: /* @__PURE__ */ (0, B.jsx)("use", { href: `#i-${e}` })
-}), J$e = { __html: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-player-pause\"/></svg>" }, b8 = (e) => (t) => {
+}), a1e = { __html: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#i-player-pause\"/></svg>" }, b8 = (e) => (t) => {
 	t.stopPropagation(), e();
-}, Y$e = (0, z.memo)(function() {
+}, o1e = (0, z.memo)(function() {
 	let e = (0, z.useRef)(null), t = (0, z.useRef)(null), n = (0, z.useRef)(null), r = (0, z.useRef)(null), i = (0, z.useRef)(null), a = (0, z.useRef)(null), o = (0, z.useRef)(null), s = (0, z.useRef)(null), c = (0, z.useRef)(null), l = (0, z.useRef)(null);
-	return (0, z.useLayoutEffect)(() => (M$e({
+	return (0, z.useLayoutEffect)(() => (U$e({
 		root: e.current,
 		frame: n.current,
 		play: r.current,
@@ -112099,7 +112293,7 @@ var y8 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("svg", {
 		title: s.current,
 		sub: c.current,
 		info: l.current
-	}), () => M$e(null)), []), (0, z.useEffect)(() => Q$e(e.current, t.current), []), (0, z.useEffect)(() => X$e(e.current), []), /* @__PURE__ */ (0, B.jsx)("aside", {
+	}), () => U$e(null)), []), (0, z.useEffect)(() => l1e(e.current, t.current), []), (0, z.useEffect)(() => s1e(e.current), []), /* @__PURE__ */ (0, B.jsx)("aside", {
 		ref: e,
 		"data-miniplayer": "",
 		id: "miniplayer",
@@ -112139,7 +112333,7 @@ var y8 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("svg", {
 							type: "button",
 							"data-miniplayer-seek": "",
 							id: "miniplayerBack",
-							onClick: b8(() => G$e(-1)),
+							onClick: b8(() => n1e(-1)),
 							children: /* @__PURE__ */ (0, B.jsx)(y8, { name: "rotate-ccw" })
 						}),
 						/* @__PURE__ */ (0, B.jsx)("button", {
@@ -112149,15 +112343,15 @@ var y8 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("svg", {
 							id: "miniplayerPlay",
 							"aria-label": R("catalog:shared.pause"),
 							"aria-keyshortcuts": "k",
-							onClick: b8(W$e),
-							dangerouslySetInnerHTML: J$e
+							onClick: b8(t1e),
+							dangerouslySetInnerHTML: a1e
 						}),
 						/* @__PURE__ */ (0, B.jsx)("button", {
 							ref: o,
 							type: "button",
 							"data-miniplayer-seek": "",
 							id: "miniplayerAhead",
-							onClick: b8(() => G$e(1)),
+							onClick: b8(() => n1e(1)),
 							children: /* @__PURE__ */ (0, B.jsx)(y8, { name: "rotate-cw" })
 						}),
 						/* @__PURE__ */ (0, B.jsx)("span", {
@@ -112189,7 +112383,7 @@ var y8 = ({ name: e }) => /* @__PURE__ */ (0, B.jsx)("svg", {
 		})
 	});
 });
-function X$e(e) {
+function s1e(e) {
 	let t = () => {
 		let t = e.dataset.corner || "";
 		!e.hidden && t.startsWith("b") && (t === "br" || innerWidth <= 600) ? document.documentElement.style.setProperty("--miniplayer-space", `${Math.ceil(e.offsetHeight + 16 + 12)}px`) : document.documentElement.style.removeProperty("--miniplayer-space");
@@ -112203,7 +112397,7 @@ function X$e(e) {
 		n.disconnect(), r.disconnect(), window.removeEventListener("resize", t), document.documentElement.style.removeProperty("--miniplayer-space");
 	};
 }
-function Z$e(e, t, n) {
+function c1e(e, t, n) {
 	let r = e.getBoundingClientRect(), i = (r.top + r.height / 2 < innerHeight / 2 ? "t" : "b") + (r.left + r.width / 2 < innerWidth / 2 ? "l" : "r"), a = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--topH")) || 56, o = {
 		left: r.left - t,
 		top: r.top - n
@@ -112225,7 +112419,7 @@ function Z$e(e, t, n) {
 	};
 	e.addEventListener("transitionend", u), setTimeout(u, 600);
 }
-function Q$e(e, t) {
+function l1e(e, t) {
 	let n = null, r = (e) => {
 		if (!(e.button !== 0 || e.target.closest("[data-miniplayer-button],[data-miniplayer-play],[data-miniplayer-seek],.vjs-control-bar"))) {
 			n = {
@@ -112251,7 +112445,7 @@ function Q$e(e, t) {
 		} catch {}
 		i.moved && (e.dataset.dragged = "1", setTimeout(() => {
 			delete e.dataset.dragged;
-		}, 0), Z$e(e, i.dx, i.dy));
+		}, 0), c1e(e, i.dx, i.dy));
 	}, o = (t) => {
 		e.dataset.dragged && (t.stopPropagation(), t.preventDefault());
 	}, s = (e) => {
@@ -112270,27 +112464,27 @@ function A8() {
 	if (!x8) throw Error(R("catalog:stagePlayer.stageHostMissing"));
 	return x8;
 }
-function $$e(e) {
+function u1e(e) {
 	return w8.add(e), () => {
 		w8.delete(e);
 	};
 }
-function e1e() {
+function d1e() {
 	for (let e of [...w8]) e();
 }
 function j8() {
-	(0, Sr.flushSync)(e1e);
+	(0, Sr.flushSync)(d1e);
 }
-function t1e({ view: e }) {
-	return /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [e ? /* @__PURE__ */ (0, B.jsx)(i1e, { view: e }, e.generation) : null, /* @__PURE__ */ (0, B.jsx)(Y$e, {})] });
+function f1e({ view: e }) {
+	return /* @__PURE__ */ (0, B.jsxs)(B.Fragment, { children: [e ? /* @__PURE__ */ (0, B.jsx)(h1e, { view: e }, e.generation) : null, /* @__PURE__ */ (0, B.jsx)(o1e, {})] });
 }
-var n1e = () => /* @__PURE__ */ (0, B.jsx)("div", {
+var p1e = () => /* @__PURE__ */ (0, B.jsx)("div", {
 	"data-skeleton": "detail",
 	role: "status",
 	"aria-label": R("catalog:stagePlayer.loadingDetails"),
 	dangerouslySetInnerHTML: { __html: GXe() }
 });
-function r1e(e) {
+function m1e(e) {
 	let t = e.currentTarget;
 	if (e.target !== t) return !1;
 	let n = t.getBoundingClientRect();
@@ -112304,7 +112498,7 @@ function M8() {
 		cancelable: !0
 	}))) : N8();
 }
-function i1e({ view: e }) {
+function h1e({ view: e }) {
 	let t = (0, z.useRef)(null);
 	(0, z.useLayoutEffect)(() => {
 		let e = t.current, n = (t) => {
@@ -112312,7 +112506,7 @@ function i1e({ view: e }) {
 		};
 		return e.addEventListener("cancel", n), () => e.removeEventListener("cancel", n);
 	}, []);
-	let { phase: n, content: r } = e, i = r.kind === "item" ? /* @__PURE__ */ (0, B.jsx)(PQe, { ...r.props }) : r.kind === "jav" ? /* @__PURE__ */ (0, B.jsx)(h$e, { ...r.props }, r.props.code) : /* @__PURE__ */ (0, B.jsx)(XZe, { ...r.props }, r.props.id);
+	let { phase: n, content: r } = e, i = r.kind === "item" ? /* @__PURE__ */ (0, B.jsx)(GQe, { ...r.props }) : r.kind === "jav" ? /* @__PURE__ */ (0, B.jsx)(E$e, { ...r.props }, r.props.code) : /* @__PURE__ */ (0, B.jsx)(XZe, { ...r.props }, r.props.id);
 	return /* @__PURE__ */ (0, B.jsxs)("dialog", {
 		ref: t,
 		id: "stage",
@@ -112323,17 +112517,17 @@ function i1e({ view: e }) {
 			e.key !== "Escape" || e.defaultPrevented || e.currentTarget.contains(e.target) && (e.preventDefault(), M8());
 		},
 		onPointerDown: (e) => {
-			O8 = r1e(e);
+			O8 = m1e(e);
 		},
 		onClick: (e) => {
-			O8 && r1e(e) && N8();
+			O8 && m1e(e) && N8();
 		},
 		children: [
-			n === "skeleton" ? /* @__PURE__ */ (0, B.jsx)(n1e, {}, "skeleton") : null,
+			n === "skeleton" ? /* @__PURE__ */ (0, B.jsx)(p1e, {}, "skeleton") : null,
 			n === "reveal" ? /* @__PURE__ */ (0, B.jsx)("div", {
 				"data-stage-fade": "",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, B.jsx)(n1e, {})
+				children: /* @__PURE__ */ (0, B.jsx)(p1e, {})
 			}, "fade") : null,
 			n === "skeleton" ? null : /* @__PURE__ */ (0, B.jsx)("div", {
 				"data-stage-scroll": "",
@@ -112351,11 +112545,11 @@ function i1e({ view: e }) {
 function N8() {
 	S8 && !D8 && (D8 = !0, S8.request.actions.close());
 }
-function a1e(e, t) {
+function g1e(e, t) {
 	let n = k8();
 	n?.toggleAttribute("data-ambient", e), n?.toggleAttribute("data-theater", t);
 }
-function o1e(e) {
+function _1e(e) {
 	if (e.kind === "jav") return {
 		kind: "jav",
 		props: {
@@ -112382,7 +112576,7 @@ function o1e(e) {
 					item: e,
 					title: String(e.title || e.name || ""),
 					sub: String(n?.[0] || e.creator || R("catalog:shared.uncredited"))
-				}), a1e(r().ambientMode, r().theaterMode), queueMicrotask(() => {
+				}), g1e(r().ambientMode, r().theaterMode), queueMicrotask(() => {
 					i() && o.present(e, t);
 				});
 			},
@@ -112411,7 +112605,7 @@ function o1e(e) {
 				item: e,
 				title: e.title || "",
 				sub: e.author || e.source_label || ""
-			}), a1e(t === "video" && r().ambientMode, t === "video" && r().theaterMode), queueMicrotask(() => {
+			}), g1e(t === "video" && r().ambientMode, t === "video" && r().theaterMode), queueMicrotask(() => {
 				i() && s.present(e, t);
 			});
 		},
@@ -112432,7 +112626,7 @@ function o1e(e) {
 		}
 	};
 }
-function s1e(e, t) {
+function v1e(e, t) {
 	let n = e.querySelector(":scope > [data-stage-fade]");
 	e.setAttribute("data-stage-reveal", ""), e.getBoundingClientRect(), e.setAttribute("data-stage-revealing", "");
 	let r = 0, i = () => {
@@ -112449,7 +112643,7 @@ function P8(e) {
 	let t = k8();
 	return !S8 || S8.content.kind !== e || D8 || !t?.open || t.hasAttribute("data-closing") ? null : t;
 }
-async function c1e(e, t) {
+async function y1e(e, t) {
 	C8 ??= t ?? null, !C8 && document.activeElement instanceof HTMLElement && document.activeElement !== document.body && (C8 = {
 		left: window.scrollX,
 		top: window.scrollY,
@@ -112457,25 +112651,25 @@ async function c1e(e, t) {
 	});
 	let n = P8(e.kind);
 	if (n) {
-		await u1e(e, n);
+		await x1e(e, n);
 		return;
 	}
-	S8 && f1e({ miniplayer: !1 });
+	S8 && C1e({ miniplayer: !1 });
 	let r = ++T8, i = new AbortController();
-	E8 = i, D8 = !1, O8 = !1, e.kind === "jav" ? _8() : j$e(e.kind, e.id ?? NaN);
-	let a = o1e(e);
+	E8 = i, D8 = !1, O8 = !1, e.kind === "jav" ? _8() : H$e(e.kind, e.id ?? NaN);
+	let a = _1e(e);
 	S8 = {
 		generation: r,
 		request: e,
 		content: a,
 		phase: "skeleton"
 	};
-	let o = a.kind === "item" ? wL(a.props, i.signal) : a.kind === "jav" ? mQe(a.props, i.signal) : $Xe(a.props, i.signal);
+	let o = a.kind === "item" ? wL(a.props, i.signal) : a.kind === "jav" ? TQe(a.props, i.signal) : $Xe(a.props, i.signal);
 	if (r !== T8 || S8?.request !== e) {
 		await o.catch(() => {});
 		return;
 	}
-	let s = l1e(a);
+	let s = b1e(a);
 	S8 = {
 		...S8,
 		phase: s ? "content" : "skeleton"
@@ -112496,11 +112690,11 @@ async function c1e(e, t) {
 	S8 = {
 		...S8,
 		phase: l ? "content" : "reveal"
-	}, j8(), l || s1e(c, r), Lu(c, ":scope>:not([data-stage-fade]) [data-reveal-line]");
+	}, j8(), l || v1e(c, r), Lu(c, ":scope>:not([data-stage-fade]) [data-reveal-line]");
 	let u = document.activeElement;
 	u !== c && c.contains(u) || c.querySelector("#closeStage")?.focus();
 }
-function l1e(e) {
+function b1e(e) {
 	if (e.kind === "jav") return !!K.getQueryData(L6(e.props.code));
 	if (e.kind === "follow") return !!K.getQueryData(x6(e.props.id));
 	let { queue: t, id: n } = e.props, r = t ? K.getQueryData(dL(t)) : null;
@@ -112508,19 +112702,19 @@ function l1e(e) {
 	let i = r ? SL(r, n) : n;
 	return i != null && !!K.getQueryData(uL(i));
 }
-async function u1e(e, t) {
+async function x1e(e, t) {
 	let n = ++T8;
 	E8?.abort();
 	let r = new AbortController();
 	E8 = r, O8 = !1;
-	let i = o1e(e);
+	let i = _1e(e);
 	try {
-		i.kind === "item" ? await wL(i.props, r.signal) : i.kind === "jav" ? await mQe(i.props, r.signal) : await $Xe(i.props, r.signal);
+		i.kind === "item" ? await wL(i.props, r.signal) : i.kind === "jav" ? await TQe(i.props, r.signal) : await $Xe(i.props, r.signal);
 	} catch {
 		if (r.signal.aborted) return;
 	}
 	if (n !== T8 || !S8 || P8(e.kind) !== t) return;
-	e.kind === "jav" ? _8() : j$e(e.kind, e.id ?? NaN), kf(t), QP(), S8 = {
+	e.kind === "jav" ? _8() : H$e(e.kind, e.id ?? NaN), kf(t), QP(), S8 = {
 		...S8,
 		request: e,
 		content: i,
@@ -112529,7 +112723,7 @@ async function u1e(e, t) {
 	let a = document.activeElement;
 	a !== t && t.contains(a) || (t.querySelector("[data-mix-item][aria-current=\"true\"]") || t.querySelector("#closeStage"))?.focus({ preventScroll: !0 });
 }
-function d1e() {
+function S1e() {
 	R1(null);
 	let e = k8();
 	return !e?.open || e.hasAttribute("data-closing") || matchMedia("(prefers-reduced-motion: reduce)").matches ? Promise.resolve() : (e.setAttribute("data-closing", ""), new Promise((t) => {
@@ -112541,8 +112735,8 @@ function d1e() {
 		e.addEventListener("animationend", i), n = window.setTimeout(r, 380);
 	}));
 }
-function f1e({ miniplayer: e = !0 } = {}) {
-	if (T8++, E8?.abort(), E8 = null, A$e(e), !S8) return;
+function C1e({ miniplayer: e = !0 } = {}) {
+	if (T8++, E8?.abort(), E8 = null, V$e(e), !S8) return;
 	let t = k8();
 	t && kf(t), QP(), R1(null), t?.open && t.close(), S8 = null, D8 = !1, O8 = !1, j8(), u8(null), document.body.removeAttribute("data-detail-open");
 	let n = C8;
@@ -112556,7 +112750,7 @@ function f1e({ miniplayer: e = !0 } = {}) {
 	};
 	r(), requestAnimationFrame(r);
 }
-function p1e(e) {
+function w1e(e) {
 	S8 && (S8 = {
 		...S8,
 		content: S8.content.kind === "item" ? {
@@ -112574,62 +112768,62 @@ function p1e(e) {
 		}
 	}, j8());
 }
-function m1e() {
-	let e = D$e(), t = e?.kind === "item" ? e.item : null, n = t ? pl(t, A8().player.settings().javImage) : "";
+function T1e() {
+	let e = R$e(), t = e?.kind === "item" ? e.item : null, n = t ? pl(t, A8().player.settings().javImage) : "";
 	if (!n) return;
 	let r = f8();
 	r ? r.poster(n) : document.getElementById("vid")?.setAttribute("poster", n);
 }
-var h1e = {
-	open: c1e,
-	update: p1e,
-	exit: d1e,
-	dispose: f1e,
+var E1e = {
+	open: y1e,
+	update: w1e,
+	exit: S1e,
+	dispose: C1e,
 	requestClose: N8,
 	requestEscape: M8,
-	repaintPoster: m1e,
+	repaintPoster: T1e,
 	isOpen: () => !!S8,
 	showing: () => S8 && P8(S8.content.kind) ? S8.content.kind : null,
-	activeVideo: () => P$e(),
-	mountWallPlayer: O$e,
+	activeVideo: () => G$e(),
+	mountWallPlayer: z$e,
 	toggleTheater: () => {
 		S8 && LF(!A8().player.settings().theaterMode);
 	},
-	toggleMiniplayer: () => U$e(),
+	toggleMiniplayer: () => e1e(),
 	closeMiniplayer: () => _8(),
 	miniplayerActive: () => p8(),
-	miniplayerTakesCard: (e) => K$e(e),
+	miniplayerTakesCard: (e) => r1e(e),
 	miniplayerPlay: (e) => {
-		q$e(e);
+		i1e(e);
 	}
 };
-function g1e(e) {
-	return x8 = e, T$e(e, {
+function D1e(e) {
+	return x8 = e, I$e(e, {
 		isOpen: () => !!S8,
 		requestClose: N8
-	}), h1e;
+	}), E1e;
 }
-function _1e() {
-	let e = (0, z.useSyncExternalStore)($$e, () => S8);
-	return x8 ? /* @__PURE__ */ (0, B.jsx)(t1e, { view: e }) : null;
+function O1e() {
+	let e = (0, z.useSyncExternalStore)(u1e, () => S8);
+	return x8 ? /* @__PURE__ */ (0, B.jsx)(f1e, { view: e }) : null;
 }
 // src/react/stats/stats.ts
-var v1e = "/api/stats", y1e = ["stats"], b1e = (e) => W(v1e, e);
-async function x1e(e) {
+var k1e = "/api/stats", A1e = ["stats"], j1e = (e) => W(k1e, e);
+async function M1e(e) {
 	await K.fetchQuery({
-		queryKey: y1e,
-		queryFn: () => b1e(e)
+		queryKey: A1e,
+		queryFn: () => j1e(e)
 	});
 }
-var F8 = (e) => e != null && Number.isFinite(e), S1e = (e) => F8(e) ? e.toLocaleString() : R("manage:shared.notFound"), C1e = (e, t) => F8(e) && F8(t) && t > 0 ? Math.min(100, Math.max(0, Math.round(e / t * 100))) : 0, w1e = (e, t) => {
-	let n = C1e(e, t);
+var F8 = (e) => e != null && Number.isFinite(e), N1e = (e) => F8(e) ? e.toLocaleString() : R("manage:shared.notFound"), P1e = (e, t) => F8(e) && F8(t) && t > 0 ? Math.min(100, Math.max(0, Math.round(e / t * 100))) : 0, F1e = (e, t) => {
+	let n = P1e(e, t);
 	return !n && F8(e) && e > 0 && F8(t) && t > 0 ? "<1%" : `${n}%`;
-}, T1e = (e) => {
+}, I1e = (e) => {
 	if (!F8(e)) return R("manage:shared.notFound");
 	let t = Math.max(0, e);
 	return t >= 172800 ? R("manage:stats.durationDays", { count: t / 86400 }) : t >= 3600 ? R("manage:stats.durationHours", { count: t / 3600 }) : R("manage:stats.durationMinutes", { count: Math.round(t / 60) });
-}, E1e = (e) => e.duration ? Math.min(e.play_seconds / e.duration, 1) * 100 : 0, D1e = (e) => (e.max_reached || 0) * 100, O1e = (e) => e.kind === "online" ? R("manage:stats.watchedOnline") : E1e(e) < D1e(e) - 25 ? R("manage:stats.skimmed") : e.o_count ? R("manage:stats.climaxNote", { count: e.o_count }) : R("manage:stats.watchedNormally"), k1e = (e) => `${e.kind === "online" ? "/posts/" : "/assets/"}${e.id}`;
-function A1e(e, t = 6) {
+}, L1e = (e) => e.duration ? Math.min(e.play_seconds / e.duration, 1) * 100 : 0, R1e = (e) => (e.max_reached || 0) * 100, z1e = (e) => e.kind === "online" ? R("manage:stats.watchedOnline") : L1e(e) < R1e(e) - 25 ? R("manage:stats.skimmed") : e.o_count ? R("manage:stats.climaxNote", { count: e.o_count }) : R("manage:stats.watchedNormally"), B1e = (e) => `${e.kind === "online" ? "/posts/" : "/assets/"}${e.id}`;
+function V1e(e, t = 6) {
 	let n = e.filter((e) => Number.isFinite(e.value) && e.value >= 0);
 	if (n.length <= t) return n;
 	let r = [...n].sort((e, t) => t.value - e.value), i = r.slice(t - 1);
@@ -112639,7 +112833,7 @@ function A1e(e, t = 6) {
 		bytes: i.reduce((e, t) => e + (t.bytes ?? 0), 0)
 	}];
 }
-var j1e = (e) => Math.max(1, ...e) * 1.1, M1e = (e, t) => e > 0 ? Math.max(e, t * .02) : 0, N1e = (e) => Math.max(4, Math.min(14, Math.round(90 / Math.max(1, e)))), P1e = {
+var H1e = (e) => Math.max(1, ...e) * 1.1, U1e = (e, t) => e > 0 ? Math.max(e, t * .02) : 0, W1e = (e) => Math.max(4, Math.min(14, Math.round(90 / Math.max(1, e)))), G1e = {
 	video: R("manage:processingTraffic.sourceVideos"),
 	image: R("manage:stats.mediumImage"),
 	illustration: R("manage:stats.mediumIllustration"),
@@ -112647,18 +112841,18 @@ var j1e = (e) => Math.max(1, ...e) * 1.1, M1e = (e, t) => e > 0 ? Math.max(e, t 
 	audio: R("manage:stats.mediumAudio"),
 	account: R("manage:stats.mediumAccount"),
 	other: R("manage:stats.mediumOther")
-}, F1e = (e) => e.map((e) => ({
-	name: P1e[e.k] ?? e.k,
+}, K1e = (e) => e.map((e) => ({
+	name: G1e[e.k] ?? e.k,
 	value: e.n
-})).sort((e, t) => t.value - e.value), I1e = {
+})).sort((e, t) => t.value - e.value), q1e = {
 	quick: R("manage:stats.lengthUnder5"),
 	short: R("manage:stats.length5to15"),
 	medium: R("manage:stats.length15to40"),
 	long: R("manage:stats.lengthOver40")
-}, L1e = (e, t = {}) => e.map((e) => ({
+}, J1e = (e, t = {}) => e.map((e) => ({
 	name: t[e.k] ?? vi(e.label_code ?? "", e.k),
 	value: e.n
-})), R1e = (e) => L1e(e, I1e), z1e = [
+})), Y1e = (e) => J1e(e, q1e), X1e = [
 	[
 		1,
 		1,
@@ -112694,7 +112888,7 @@ var j1e = (e) => Math.max(1, ...e) * 1.1, M1e = (e, t) => e > 0 ? Math.max(e, t 
 		Infinity,
 		"≥10"
 	]
-], B1e = (e) => z1e.map(([t, n, r]) => ({
+], Z1e = (e) => X1e.map(([t, n, r]) => ({
 	name: r,
 	value: e.filter((e) => e.k >= t && e.k <= n).reduce((e, t) => e + t.n, 0)
 }));
@@ -112709,7 +112903,7 @@ function I8(e, t) {
 	return n;
 }
 // node_modules/d3-array/src/min.js
-function V1e(e, t) {
+function Q1e(e, t) {
 	let n;
 	if (t === void 0) for (let t of e) t != null && (n > t || n === void 0 && t >= t) && (n = t);
 	else {
@@ -112729,7 +112923,7 @@ function L8(e, t) {
 	return n;
 }
 // node_modules/d3-sankey/src/align.js
-function H1e(e, t) {
+function $1e(e, t) {
 	return e.sourceLinks.length ? e.depth : t - 1;
 }
 // node_modules/d3-sankey/src/constant.js
@@ -112739,10 +112933,10 @@ function R8(e) {
 	};
 }
 // node_modules/d3-sankey/src/sankey.js
-function U1e(e, t) {
+function e0e(e, t) {
 	return z8(e.source, t.source) || e.index - t.index;
 }
-function W1e(e, t) {
+function t0e(e, t) {
 	return z8(e.target, t.target) || e.index - t.index;
 }
 function z8(e, t) {
@@ -112751,38 +112945,38 @@ function z8(e, t) {
 function B8(e) {
 	return e.value;
 }
-function G1e(e) {
+function n0e(e) {
 	return e.index;
 }
-function K1e(e) {
+function r0e(e) {
 	return e.nodes;
 }
-function q1e(e) {
+function i0e(e) {
 	return e.links;
 }
-function J1e(e, t) {
+function a0e(e, t) {
 	let n = e.get(t);
 	if (!n) throw Error("missing: " + t);
 	return n;
 }
-function Y1e({ nodes: e }) {
+function o0e({ nodes: e }) {
 	for (let t of e) {
 		let e = t.y0, n = e;
 		for (let n of t.sourceLinks) n.y0 = e + n.width / 2, e += n.width;
 		for (let e of t.targetLinks) e.y1 = n + e.width / 2, n += e.width;
 	}
 }
-function X1e() {
-	let e = 0, t = 0, n = 1, r = 1, i = 24, a = 8, o, s = G1e, c = H1e, l, u, d = K1e, f = q1e, p = 6;
+function s0e() {
+	let e = 0, t = 0, n = 1, r = 1, i = 24, a = 8, o, s = n0e, c = $1e, l, u, d = r0e, f = i0e, p = 6;
 	function m() {
 		let e = {
 			nodes: d.apply(null, arguments),
 			links: f.apply(null, arguments)
 		};
-		return h(e), g(e), _(e), v(e), x(e), Y1e(e), e;
+		return h(e), g(e), _(e), v(e), x(e), o0e(e), e;
 	}
 	m.update = function(e) {
-		return Y1e(e), e;
+		return o0e(e), e;
 	}, m.nodeId = function(e) {
 		return arguments.length ? (s = typeof e == "function" ? e : R8(e), m) : s;
 	}, m.nodeAlign = function(e) {
@@ -112812,7 +113006,7 @@ function X1e() {
 		for (let [e, r] of t.entries()) {
 			r.index = e;
 			let { source: t, target: i } = r;
-			typeof t != "object" && (t = r.source = J1e(n, t)), typeof i != "object" && (i = r.target = J1e(n, i)), t.sourceLinks.push(r), i.targetLinks.push(r);
+			typeof t != "object" && (t = r.source = a0e(n, t)), typeof i != "object" && (i = r.target = a0e(n, i)), t.sourceLinks.push(r), i.targetLinks.push(r);
 		}
 		if (u != null) for (let { sourceLinks: t, targetLinks: n } of e) t.sort(u), n.sort(u);
 	}
@@ -112851,7 +113045,7 @@ function X1e() {
 		return o;
 	}
 	function b(e) {
-		let n = V1e(e, (e) => (r - t - (e.length - 1) * o) / L8(e, B8));
+		let n = Q1e(e, (e) => (r - t - (e.length - 1) * o) / L8(e, B8));
 		for (let i of e) {
 			let e = t;
 			for (let t of i) {
@@ -112924,12 +113118,12 @@ function X1e() {
 	}
 	function D({ sourceLinks: e, targetLinks: t }) {
 		if (u === void 0) {
-			for (let { source: { sourceLinks: e } } of t) e.sort(W1e);
-			for (let { target: { targetLinks: t } } of e) t.sort(U1e);
+			for (let { source: { sourceLinks: e } } of t) e.sort(t0e);
+			for (let { target: { targetLinks: t } } of e) t.sort(e0e);
 		}
 	}
 	function O(e) {
-		if (u === void 0) for (let { sourceLinks: t, targetLinks: n } of e) t.sort(W1e), n.sort(U1e);
+		if (u === void 0) for (let { sourceLinks: t, targetLinks: n } of e) t.sort(t0e), n.sort(e0e);
 	}
 	function k(e, t) {
 		let n = e.y0 - (e.sourceLinks.length - 1) * o / 2;
@@ -112958,14 +113152,14 @@ function X1e() {
 	return m;
 }
 // node_modules/d3-path/src/path.js
-var V8 = Math.PI, H8 = 2 * V8, U8 = 1e-6, Z1e = H8 - U8;
+var V8 = Math.PI, H8 = 2 * V8, U8 = 1e-6, c0e = H8 - U8;
 function W8() {
 	this._x0 = this._y0 = this._x1 = this._y1 = null, this._ = "";
 }
-function Q1e() {
+function l0e() {
 	return new W8();
 }
-W8.prototype = Q1e.prototype = {
+W8.prototype = l0e.prototype = {
 	constructor: W8,
 	moveTo: function(e, t) {
 		this._ += "M" + (this._x0 = this._x1 = +e) + "," + (this._y0 = this._y1 = +t);
@@ -112999,7 +113193,7 @@ W8.prototype = Q1e.prototype = {
 		e = +e, t = +t, n = +n, a = !!a;
 		var o = n * Math.cos(r), s = n * Math.sin(r), c = e + o, l = t + s, u = 1 ^ a, d = a ? r - i : i - r;
 		if (n < 0) throw Error("negative radius: " + n);
-		this._x1 === null ? this._ += "M" + c + "," + l : (Math.abs(this._x1 - c) > U8 || Math.abs(this._y1 - l) > U8) && (this._ += "L" + c + "," + l), n && (d < 0 && (d = d % H8 + H8), d > Z1e ? this._ += "A" + n + "," + n + ",0,1," + u + "," + (e - o) + "," + (t - s) + "A" + n + "," + n + ",0,1," + u + "," + (this._x1 = c) + "," + (this._y1 = l) : d > U8 && (this._ += "A" + n + "," + n + ",0," + +(d >= V8) + "," + u + "," + (this._x1 = e + n * Math.cos(i)) + "," + (this._y1 = t + n * Math.sin(i))));
+		this._x1 === null ? this._ += "M" + c + "," + l : (Math.abs(this._x1 - c) > U8 || Math.abs(this._y1 - l) > U8) && (this._ += "L" + c + "," + l), n && (d < 0 && (d = d % H8 + H8), d > c0e ? this._ += "A" + n + "," + n + ",0,1," + u + "," + (e - o) + "," + (t - s) + "A" + n + "," + n + ",0,1," + u + "," + (this._x1 = c) + "," + (this._y1 = l) : d > U8 && (this._ += "A" + n + "," + n + ",0," + +(d >= V8) + "," + u + "," + (this._x1 = e + n * Math.cos(i)) + "," + (this._y1 = t + n * Math.sin(i))));
 	},
 	rect: function(e, t, n, r) {
 		this._ += "M" + (this._x0 = this._x1 = +e) + "," + (this._y0 = this._y1 = +t) + "h" + +n + "v" + +r + "h" + -n + "Z";
@@ -113009,102 +113203,102 @@ W8.prototype = Q1e.prototype = {
 	}
 };
 // node_modules/d3-shape/src/constant.js
-function $1e(e) {
+function u0e(e) {
 	return function() {
 		return e;
 	};
 }
 // node_modules/d3-shape/src/point.js
-function e0e(e) {
+function d0e(e) {
 	return e[0];
 }
-function t0e(e) {
+function f0e(e) {
 	return e[1];
 }
 // node_modules/d3-shape/src/array.js
-var n0e = Array.prototype.slice;
+var p0e = Array.prototype.slice;
 // node_modules/d3-shape/src/link/index.js
-function r0e(e) {
+function m0e(e) {
 	return e.source;
 }
-function i0e(e) {
+function h0e(e) {
 	return e.target;
 }
-function a0e(e) {
-	var t = r0e, n = i0e, r = e0e, i = t0e, a = null;
+function g0e(e) {
+	var t = m0e, n = h0e, r = d0e, i = f0e, a = null;
 	function o() {
-		var o, s = n0e.call(arguments), c = t.apply(this, s), l = n.apply(this, s);
-		if (a ||= o = Q1e(), e(a, +r.apply(this, (s[0] = c, s)), +i.apply(this, s), +r.apply(this, (s[0] = l, s)), +i.apply(this, s)), o) return a = null, o + "" || null;
+		var o, s = p0e.call(arguments), c = t.apply(this, s), l = n.apply(this, s);
+		if (a ||= o = l0e(), e(a, +r.apply(this, (s[0] = c, s)), +i.apply(this, s), +r.apply(this, (s[0] = l, s)), +i.apply(this, s)), o) return a = null, o + "" || null;
 	}
 	return o.source = function(e) {
 		return arguments.length ? (t = e, o) : t;
 	}, o.target = function(e) {
 		return arguments.length ? (n = e, o) : n;
 	}, o.x = function(e) {
-		return arguments.length ? (r = typeof e == "function" ? e : $1e(+e), o) : r;
+		return arguments.length ? (r = typeof e == "function" ? e : u0e(+e), o) : r;
 	}, o.y = function(e) {
-		return arguments.length ? (i = typeof e == "function" ? e : $1e(+e), o) : i;
+		return arguments.length ? (i = typeof e == "function" ? e : u0e(+e), o) : i;
 	}, o.context = function(e) {
 		return arguments.length ? (a = e ?? null, o) : a;
 	}, o;
 }
-function o0e(e, t, n, r, i) {
+function _0e(e, t, n, r, i) {
 	e.moveTo(t, n), e.bezierCurveTo(t = (t + r) / 2, n, t, i, r, i);
 }
-function s0e() {
-	return a0e(o0e);
+function v0e() {
+	return g0e(_0e);
 }
 // node_modules/d3-sankey/src/sankeyLinkHorizontal.js
-function c0e(e) {
+function y0e(e) {
 	return [e.source.x1, e.y0];
 }
-function l0e(e) {
+function b0e(e) {
 	return [e.target.x0, e.y1];
 }
-function u0e() {
-	return s0e().source(c0e).target(l0e);
+function x0e() {
+	return v0e().source(y0e).target(b0e);
 }
 // src/react/taste/taste.ts
-var d0e = "/api/taste", f0e = "/api/taste/refresh", p0e = "/api/taste/import", m0e = "/api/taste/source", h0e = (e) => ["taste", e], g0e = ["taste", "refresh"], _0e = [
+var S0e = "/api/taste", C0e = "/api/taste/refresh", w0e = "/api/taste/import", T0e = "/api/taste/source", E0e = (e) => ["taste", e], D0e = ["taste", "refresh"], O0e = [
 	["7d", R("manage:taste.last7Days")],
 	["30d", R("manage:taste.last30Days")],
 	["90d", R("manage:taste.last90Days")],
 	["365d", R("manage:taste.lastYear")],
 	["all", R("manage:taste.allTime")]
-], v0e = 2e3, G8 = /* @__PURE__ */ new WeakMap();
-function y0e(e) {
+], k0e = 2e3, G8 = /* @__PURE__ */ new WeakMap();
+function A0e(e) {
 	let t = e.state.data;
 	if (!t?.stale || t.error) return G8.delete(e), !1;
 	let n = Ga(e);
 	if (n) return Ua(n);
 	let r = e.state.dataUpdateCount ?? 0;
-	return G8.has(e) || G8.set(e, r), Math.min(v0e * 2 ** (r - (G8.get(e) ?? r)), Ha);
+	return G8.has(e) || G8.set(e, r), Math.min(k0e * 2 ** (r - (G8.get(e) ?? r)), Ha);
 }
-var b0e = (e) => e ? new Date(e).toLocaleString(Ct, {
+var j0e = (e) => e ? new Date(e).toLocaleString(Ct, {
 	month: "numeric",
 	day: "numeric",
 	hour: "2-digit",
 	minute: "2-digit"
-}) : "—", x0e = (e, t) => G(m0e, {
+}) : "—", M0e = (e, t) => G(T0e, {
 	...e,
 	window: t
-}), S0e = (e, t, n = !1) => W(`${d0e}?window=${e}${n ? "&retry=1" : ""}`, t), C0e = (e) => W(f0e, e);
-async function w0e(e, t) {
+}), N0e = (e, t, n = !1) => W(`${S0e}?window=${e}${n ? "&retry=1" : ""}`, t), P0e = (e) => W(C0e, e);
+async function F0e(e, t) {
 	await K.fetchQuery({
-		queryKey: h0e(e),
-		queryFn: () => S0e(e, t)
+		queryKey: E0e(e),
+		queryFn: () => N0e(e, t)
 	});
 }
-var T0e = (e) => G(f0e, {
+var I0e = (e) => G(C0e, {
 	window: e,
 	background: !0
-}), E0e = (e, t) => G(m0e, {
+}), L0e = (e, t) => G(T0e, {
 	operation: "remove",
 	source_key: e,
 	window: t
 });
-async function D0e(e) {
-	let t = await fetch(p0e, {
+async function R0e(e) {
+	let t = await fetch(w0e, {
 		method: "POST",
 		credentials: "same-origin",
 		headers: {
@@ -113122,59 +113316,59 @@ async function D0e(e) {
 	}
 	return n;
 }
-var O0e = "taste-refresh", k0e = (e) => e ? new Date(e).toLocaleDateString(Ct) : "—";
-function A0e(e) {
+var z0e = "taste-refresh", B0e = (e) => e ? new Date(e).toLocaleDateString(Ct) : "—";
+function V0e(e) {
 	let t = R("manage:taste.sourceCount", { count: Number(e.history_sources || 0) });
 	if (!e.range_start && !e.range_end) return t;
 	let n = e.range_start?.slice(0, 4) === e.range_end?.slice(0, 4), r = (e) => e && n ? new Date(e).toLocaleDateString(Ct, {
 		month: "numeric",
 		day: "numeric"
-	}) : k0e(e);
+	}) : B0e(e);
 	return `${t} · ${r(e.range_start)}–${r(e.range_end)}`;
 }
-var j0e = T1e, M0e = (e) => e.filter((e) => Number.isFinite(Number(e.score)) && Number(e.score) > 0).map((e) => ({
+var H0e = I1e, U0e = (e) => e.filter((e) => Number.isFinite(Number(e.score)) && Number(e.score) > 0).map((e) => ({
 	...e,
 	name: Ti(e, "name")
-})).sort((e, t) => Number(t.score) - Number(e.score)), N0e = (e) => Number(e.web_visits ?? e.score ?? e.visits ?? e.peach_items ?? 0);
-function P0e(e) {
+})).sort((e, t) => Number(t.score) - Number(e.score)), W0e = (e) => Number(e.web_visits ?? e.score ?? e.visits ?? e.peach_items ?? 0);
+function G0e(e) {
 	if (e.web_visits == null && !e.web_bookmarks) return Number(e.score || e.visits || 0).toLocaleString();
 	let t = [], n = Number(e.web_bookmarks || 0), r = Number(e.web_visits ?? e.visits ?? 0) - n;
 	return r > 0 && t.push(R("manage:taste.visitCount", { count: r })), n && t.push(R("manage:taste.bookmarkCount", { count: n })), e.peach_items && t.push(`Peach ${Number(e.peach_items).toLocaleString()}`), t.join(" · ");
 }
-function F0e(e) {
-	let t = e.map(N0e), n = Math.max(1, ...t);
+function K0e(e) {
+	let t = e.map(W0e), n = Math.max(1, ...t);
 	return t.map((e) => Math.max(0, Math.min(100, e / n * 100)));
 }
-var I0e = (e, t) => e.filter((e) => Number.isFinite(Number(e.score)) && Number(e.score) > 0).map((e) => ({
+var q0e = (e, t) => e.filter((e) => Number.isFinite(Number(e.score)) && Number(e.score) > 0).map((e) => ({
 	name: e.name,
 	value: Number(e.score)
 })).sort((e, t) => t.value - e.value).slice(0, t);
-function L0e(e) {
-	let t = I0e(e, 6);
+function J0e(e) {
+	let t = q0e(e, 6);
 	return t.length < 3 ? [] : t;
 }
-var R0e = {
+var Y0e = {
 	width: 720,
 	height: 435
-}, z0e = {
+}, X0e = {
 	source: 145,
 	target: 545
-}, B0e = 30, V0e = 240;
-function H0e(e, t, n) {
+}, Z0e = 30, Q0e = 240;
+function $0e(e, t, n) {
 	let r = /* @__PURE__ */ new Map();
 	for (let n of e) r.set(n[t], (r.get(n[t]) ?? 0) + n.value);
 	if (r.size <= 12) return (e) => e;
 	let i = [...r].sort((e, t) => t[1] - e[1]).map(([e]) => e), a = new Set(i.slice(0, 11)), o = n(i.length - a.size);
 	return (e) => a.has(e) ? e : o;
 }
-function U0e(e = []) {
+function e2e(e = []) {
 	let t = e.filter((e) => e.source && e.target && Number.isFinite(e.value) && e.value > 0).map((e) => ({
 		source: Ti(e, "source"),
 		target: Ti(e, "target"),
 		value: e.value
 	}));
 	if (!t.length) return null;
-	let n = H0e(t, "source", (e) => R("manage:taste.otherSites", { count: e })), r = H0e(t, "target", (e) => R("manage:taste.otherCreators", { count: e })), i = /* @__PURE__ */ new Map();
+	let n = $0e(t, "source", (e) => R("manage:taste.otherSites", { count: e })), r = $0e(t, "target", (e) => R("manage:taste.otherCreators", { count: e })), i = /* @__PURE__ */ new Map();
 	for (let e of t) {
 		let t = n(e.source), a = r(e.target), o = JSON.stringify([t, a]), s = i.get(o);
 		s ? s.value += e.value : i.set(o, {
@@ -113183,7 +113377,7 @@ function U0e(e = []) {
 			value: e.value
 		});
 	}
-	let a = [...i.values()], o = [...new Set(a.map((e) => e.source))], s = [...new Set(a.map((e) => e.target))], c = Math.max(o.length, s.length), l = Math.max(404, 16 + (c - 1) * B0e + V0e), u = X1e().nodeId((e) => e.id).nodeWidth(10).nodePadding(B0e).extent([[155, 16], [535, l]])({
+	let a = [...i.values()], o = [...new Set(a.map((e) => e.source))], s = [...new Set(a.map((e) => e.target))], c = Math.max(o.length, s.length), l = Math.max(404, 16 + (c - 1) * Z0e + Q0e), u = s0e().nodeId((e) => e.id).nodeWidth(10).nodePadding(Z0e).extent([[155, 16], [535, l]])({
 		nodes: [...o.map((e) => ({
 			id: `source:${e}`,
 			name: e,
@@ -113198,7 +113392,7 @@ function U0e(e = []) {
 			target: `target:${e.target}`,
 			value: e.value
 		}))
-	}), d = a.reduce((e, t) => e + t.value, 0), f = u0e();
+	}), d = a.reduce((e, t) => e + t.value, 0), f = x0e();
 	return {
 		nodes: u.nodes.map((e) => ({
 			id: e.id,
@@ -113226,12 +113420,12 @@ function U0e(e = []) {
 			};
 		}),
 		total: d,
-		height: l + R0e.height - 404
+		height: l + Y0e.height - 404
 	};
 }
-var W0e = (e) => Ca(e, 17), G0e = () => up, K0e = () => Yf, K8 = () => document.getElementById("index");
+var t2e = (e) => Ca(e, 17), n2e = () => up, r2e = () => Yf, K8 = () => document.getElementById("index");
 function q8(e, t, n = {}) {
-	let r = (0, z.useSyncExternalStore)(xp, G0e);
+	let r = (0, z.useSyncExternalStore)(xp, n2e);
 	Zm();
 	let i = Vh(Dg.navigation.location.pathname), a = (0, z.useRef)({
 		mounted: !0,
@@ -113279,7 +113473,7 @@ function q8(e, t, n = {}) {
 		i
 	]);
 }
-async function q0e(e, t, n, r) {
+async function i2e(e, t, n, r) {
 	let i = K8();
 	if (!i) return;
 	let a = `/${t}`, o = KWe(t, n), s = GWe(lP().value.peopleLayout), c = !!i.querySelector("[data-index-page]") && !i.hidden;
@@ -113294,23 +113488,23 @@ async function q0e(e, t, n, r) {
 		reuse: c
 	}) && r() && (e.surfaceShown?.("index", a), f_(r, i));
 }
-function J0e(e) {
+function a2e(e) {
 	let t = K8(), n = t ? fg(t) : null;
 	return !!t && !t.hidden && !!n && n.path === e && n.host.isConnected;
 }
-function Y0e({ epoch: e }) {
+function o2e({ epoch: e }) {
 	let t = (0, z.useContext)(t0), n = Zm(), r = n.pathname.split("/").filter(Boolean)[0];
 	return q8(e, (e, i) => {
-		t && q0e(t, r, n.search, i);
-	}, { shown: () => J0e(`/${r}`) }), null;
+		t && i2e(t, r, n.search, i);
+	}, { shown: () => a2e(`/${r}`) }), null;
 }
-function X0e() {
-	let e = e0(), t = (0, z.useSyncExternalStore)(xp, K0e), n = (0, z.useRef)(t);
+function s2e() {
+	let e = e0(), t = (0, z.useSyncExternalStore)(xp, r2e), n = (0, z.useRef)(t);
 	return (0, z.useEffect)(() => {
 		n.current !== t && (n.current = t, _g(K8(), { selectMode: t }));
-	}, [t]), /* @__PURE__ */ (0, B.jsx)(Y0e, { epoch: e }, e);
+	}, [t]), /* @__PURE__ */ (0, B.jsx)(o2e, { epoch: e }, e);
 }
-function Z0e(e) {
+function c2e(e) {
 	let t;
 	try {
 		t = decodeURIComponent(e);
@@ -113324,9 +113518,9 @@ function Z0e(e) {
 		name: a
 	} : null;
 }
-var Q0e = /* @__PURE__ */ new WeakMap();
-function $0e(e) {
-	let t = Q0e.get(e);
+var l2e = /* @__PURE__ */ new WeakMap();
+function u2e(e) {
+	let t = l2e.get(e);
 	return t || (t = {
 		helpers: {
 			...e.grid.helpers,
@@ -113336,13 +113530,13 @@ function $0e(e) {
 			...e.grid.actions,
 			revealSource: e.revealSource
 		}
-	}, Q0e.set(e, t)), t;
+	}, l2e.set(e, t)), t;
 }
 function J8() {
 	let e = K8(), t = e ? fg(e) : null;
 	return !!t && t.path.endsWith("/*") && t.host.isConnected;
 }
-async function e2e(e, t, n, r, i, a, o) {
+async function d2e(e, t, n, r, i, a, o) {
 	let s = K8();
 	if (!s) return;
 	let { segment: c, kind: l, name: u } = n;
@@ -113369,7 +113563,7 @@ async function e2e(e, t, n, r, i, a, o) {
 	let _ = {
 		...g,
 		hosts: h,
-		card: $0e(e),
+		card: u2e(e),
 		resolvedEntity: o,
 		restoreNavigation: u_(),
 		actions: {
@@ -113386,7 +113580,7 @@ async function e2e(e, t, n, r, i, a, o) {
 		place: (e) => (e.replaceChildren(...p), m.firstElementChild)
 	}) && a() && J8() && (e.surfaceShown?.("entity", r), f_(a, h.filter));
 }
-function t2e({ target: e }) {
+function f2e({ target: e }) {
 	let t = (0, z.useContext)(t0), n = e0(), r = Zm();
 	return q8(n, (n, i) => {
 		let a = t?.entity;
@@ -113419,7 +113613,7 @@ function t2e({ target: e }) {
 				return;
 			}
 			let c = String(s.canonical_name || e.name), l = na(e.kind, c, Number(s.id));
-			l === r.pathname ? !n && a.refresh(e.kind, c, r.search) ? f_(i, K8()?.querySelector("[data-entity-filter]")) : e2e(t, a, {
+			l === r.pathname ? !n && a.refresh(e.kind, c, r.search) ? f_(i, K8()?.querySelector("[data-entity-filter]")) : d2e(t, a, {
 				...e,
 				name: c
 			}, r.pathname, r.search, i, s) : Og(l + r.search + r.hash, {
@@ -113429,13 +113623,13 @@ function t2e({ target: e }) {
 		})();
 	}, { shown: () => J8() && !K8()?.hidden }), null;
 }
-function n2e() {
-	let e = Z0e(Zm().pathname);
-	return e ? /* @__PURE__ */ (0, B.jsx)(t2e, { target: e }, JSON.stringify([e.kind, e.name])) : null;
+function p2e() {
+	let e = c2e(Zm().pathname);
+	return e ? /* @__PURE__ */ (0, B.jsx)(f2e, { target: e }, JSON.stringify([e.kind, e.name])) : null;
 }
 // src/react/router/pages/follow.tsx
-var Y8 = () => document.getElementById("stats"), r2e = () => gp;
-async function i2e(e, t) {
+var Y8 = () => document.getElementById("stats"), m2e = () => gp;
+async function h2e(e, t) {
 	let n = Y8(), r = e.follow;
 	if (!n || !r) return;
 	let i = l_("follow"), a = r.refresh(i), o = r.props();
@@ -113457,26 +113651,26 @@ async function i2e(e, t) {
 		}), f_(t, n.querySelector("[data-filter-frame]"));
 	}
 }
-function a2e() {
+function g2e() {
 	let e = Y8(), t = e ? fg(e) : null;
 	return !!e && !e.hidden && !!t && t.path === "/follow" && t.host.isConnected;
 }
-function o2e() {
+function _2e() {
 	let e = (0, z.useContext)(t0);
 	return q8(e0(), (t, n) => {
-		e && i2e(e, n);
+		e && h2e(e, n);
 	}, {
-		shown: a2e,
+		shown: g2e,
 		onCovered: () => {
 			Dg.navigation.location.pathname.startsWith("/posts/") && e?.follow?.ground();
 		}
 	}), null;
 }
-function s2e(e) {
+function v2e(e) {
 	let t = e ? fg(e) : null;
 	return !!t && t.path === "/playlists" && t.host.isConnected;
 }
-async function c2e(e, t) {
+async function y2e(e, t) {
 	let n = Y8();
 	n && (e.surfaceChanged("playlists", "/playlists"), A6(n, k6("/playlists", {
 		followLayout: "",
@@ -113487,50 +113681,50 @@ async function c2e(e, t) {
 		isCurrent: t
 	}), t() && f_(t));
 }
-function l2e() {
-	let e = (0, z.useContext)(t0), t = (0, z.useSyncExternalStore)(xp, r2e), n = (0, z.useRef)(t);
+function b2e() {
+	let e = (0, z.useContext)(t0), t = (0, z.useSyncExternalStore)(xp, m2e), n = (0, z.useRef)(t);
 	return (0, z.useEffect)(() => {
 		if (n.current === t) return;
 		n.current = t;
 		let e = Y8();
-		s2e(e) && _g(e, { revision: t });
+		v2e(e) && _g(e, { revision: t });
 	}, [t]), q8(e0(), (t, n) => {
-		e && c2e(e, n);
+		e && y2e(e, n);
 	}, { shown: () => {
 		let e = Y8();
-		return s2e(e) && !e.hidden;
+		return v2e(e) && !e.hidden;
 	} }), null;
 }
 // src/react/router/pages/immerse.tsx
-function u2e() {
+function x2e() {
 	let e = new URLSearchParams(Dg.navigation.location.search).get("id");
 	return /^\d+$/.test(e || "") ? Number(e) : void 0;
 }
-function d2e() {
+function S2e() {
 	let e = (0, z.useContext)(t0);
 	return Q1(() => {
-		e?.openImmerse(u2e());
+		e?.openImmerse(x2e());
 	}, !0), null;
 }
-function f2e() {
-	return /* @__PURE__ */ (0, B.jsx)(d2e, {}, e0());
+function C2e() {
+	return /* @__PURE__ */ (0, B.jsx)(S2e, {}, e0());
 }
 // src/react/router/pages/managed.tsx
-var p2e = () => up > 0, m2e = () => (0, z.useSyncExternalStore)(xp, p2e), h2e = () => lP().value.followLayout === "table" ? "table" : "default", X8 = () => new URLSearchParams(window.location.search);
+var w2e = () => up > 0, T2e = () => (0, z.useSyncExternalStore)(xp, w2e), E2e = () => lP().value.followLayout === "table" ? "table" : "default", X8 = () => new URLSearchParams(window.location.search);
 function Z8(e) {
 	return qi("/healthz", { signal: e.controller.signal }).catch((e) => {
 		if (Ji(e)) return null;
 		throw e;
 	});
 }
-function g2e(e, t) {
+function D2e(e, t) {
 	return {
 		readOnly: !!e?.ledger_read_only,
 		readOnlyMessage: vi(e?.ledger_read_only_message_code ?? "", e?.ledger_read_only_message ?? "", e?.ledger_read_only_message_params) || R("shell:managedPage.readOnly"),
 		writerUrl: e?.ledger_writer_origin ? new URL(t, e.ledger_writer_origin).href : ""
 	};
 }
-async function _2e(e, t) {
+async function O2e(e, t) {
 	if (e === "/jav") {
 		let e = await Z8(t);
 		return t.live ? {
@@ -113553,7 +113747,7 @@ async function _2e(e, t) {
 		return t.live ? {
 			category: PLe(e) ? e : "",
 			queue: RLe(X8().get("queue")),
-			...g2e(n, "/review")
+			...D2e(n, "/review")
 		} : null;
 	}
 	if (e === "/subscriptions") {
@@ -113563,13 +113757,13 @@ async function _2e(e, t) {
 		return {
 			...e,
 			pageSize: Number(r.followPageSize) || 20,
-			layout: h2e(),
-			...g2e(n, "/subscriptions")
+			layout: E2e(),
+			...D2e(n, "/subscriptions")
 		};
 	}
 	return {};
 }
-async function v2e(e, t, n) {
+async function k2e(e, t, n) {
 	let r = Dg.navigation.seq, i = () => n.live && Dg.navigation.seq === r;
 	if (e === "/jav" && wZ(X8().get("tab")) === "library") {
 		Dg.replace(qAe(window.location.search));
@@ -113590,7 +113784,7 @@ async function v2e(e, t, n) {
 	let a = document.getElementById("stats");
 	if (!a) return;
 	t.surfaceChanged("management", e), A6(a, k6(e, {
-		followLayout: h2e(),
+		followLayout: E2e(),
 		followSort: X8().get("sort") || "",
 		followDir: X8().get("dir") || ""
 	})), f_(i, a, { pending: !0 }), e === "/taste" && (yp({ state: {
@@ -113608,7 +113802,7 @@ async function v2e(e, t, n) {
 		q: "",
 		jav: ""
 	} }), t.clearSearch());
-	let o = await _2e(e, n);
+	let o = await O2e(e, n);
 	if (!o) return;
 	let s = await gg(e, o, {
 		container: a,
@@ -113640,13 +113834,13 @@ function Q8({ path: e }) {
 		a,
 		o,
 		n
-	]), /* @__PURE__ */ (0, B.jsx)(y2e, {
+	]), /* @__PURE__ */ (0, B.jsx)(A2e, {
 		path: e,
 		covered: r.current === null
 	}, a);
 }
-function y2e({ path: e, covered: t }) {
-	let n = (0, z.useContext)(t0), r = m2e(), i = (0, z.useRef)(null);
+function A2e({ path: e, covered: t }) {
+	let n = (0, z.useContext)(t0), r = T2e(), i = (0, z.useRef)(null);
 	return (0, z.useEffect)(() => {
 		Ah(e) && _g(document.getElementById("stats"), { section: jh(e) });
 	}, [e]), (0, z.useEffect)(() => {
@@ -113657,15 +113851,15 @@ function y2e({ path: e, covered: t }) {
 			controller: new AbortController()
 		};
 		i.current = a, queueMicrotask(() => {
-			a.live && v2e(e, n, a);
+			a.live && k2e(e, n, a);
 		});
 	}, [r]), (0, z.useEffect)(() => () => {
 		let e = i.current;
 		e && (e.live = !1, e.controller.abort());
 	}, []), null;
 }
-function b2e() {
-	let e = m2e(), t = (0, z.useRef)(!1);
+function j2e() {
+	let e = T2e(), t = (0, z.useRef)(!1);
 	return (0, z.useEffect)(() => {
 		if (!e || t.current || Vh(Dg.navigation.location.pathname)) return;
 		t.current = !0;
@@ -113678,24 +113872,24 @@ function b2e() {
 	}, [e]), null;
 }
 // src/react/router/route-chunk.ts
-var x2e = [], S2e = "peach.chunkReloadAt", C2e = 3e4;
-async function w2e() {
+var M2e = [], N2e = "peach.chunkReloadAt", P2e = 3e4;
+async function F2e() {
 	try {
-		let e = Number(sessionStorage.getItem(S2e) || 0);
-		if (Date.now() - e < C2e || !(await fetch("/healthz", {
+		let e = Number(sessionStorage.getItem(N2e) || 0);
+		if (Date.now() - e < P2e || !(await fetch("/healthz", {
 			cache: "no-store",
 			credentials: "same-origin"
 		})).ok) return;
-		sessionStorage.setItem(S2e, String(Date.now())), location.reload();
+		sessionStorage.setItem(N2e, String(Date.now())), location.reload();
 	} catch {}
 }
 function $8(e) {
 	let t = null, n = null, r = () => n ??= e().then((e) => (t = { module: e }, e), (e) => {
 		throw n = null, e;
 	});
-	return x2e.push(r), {
+	return M2e.push(r), {
 		preload: () => r().catch(async (e) => {
-			throw await w2e(), e;
+			throw await F2e(), e;
 		}),
 		get: () => {
 			if (!t) throw Error(R("shell:router.chunkNotLoaded"));
@@ -113703,10 +113897,10 @@ function $8(e) {
 		}
 	};
 }
-function T2e() {
+function I2e() {
 	let e = globalThis.requestIdleCallback;
 	if (typeof e != "function") return;
-	let t = [...x2e], n = () => {
+	let t = [...M2e], n = () => {
 		let r = t.shift();
 		r && e(() => {
 			r().catch(() => {}).finally(n);
@@ -113720,14 +113914,14 @@ async function e5(e, t) {
 	if (r.status === "rejected") throw r.reason;
 	if (n.status === "rejected") throw n.reason;
 }
-var E2e = $8(() => import("./peach-app.jav-page-k1d23u1S.js")), D2e = $8(() => import("./peach-app.stats-page-CHxqY2rd.js")), O2e = $8(() => import("./peach-app.taste-page-CCqfmwcJ.js")), k2e = $8(() => import("./peach-app.photo-filter-page-BAK_WZod.js")), A2e = $8(() => import("./peach-app.review-page-uc0qP-z5.js")), t5 = $8(() => import("./peach-app.data-cleanup-page-BwCetk-T.js")), j2e = $8(() => import("./peach-app.duplicates-page-C_I5gA1f.js")), M2e = $8(() => import("./peach-app.quality-goals-page-CCNdtSmK.js")), N2e = $8(() => import("./peach-app.scraping-page-gPftYUtN.js")), P2e = $8(async () => {
+var L2e = $8(() => import("./peach-app.jav-page-k1d23u1S.js")), R2e = $8(() => import("./peach-app.stats-page-CHxqY2rd.js")), z2e = $8(() => import("./peach-app.taste-page-CCqfmwcJ.js")), B2e = $8(() => import("./peach-app.photo-filter-page-BAK_WZod.js")), V2e = $8(() => import("./peach-app.review-page-uc0qP-z5.js")), t5 = $8(() => import("./peach-app.data-cleanup-page-BwCetk-T.js")), H2e = $8(() => import("./peach-app.duplicates-page-C_I5gA1f.js")), U2e = $8(() => import("./peach-app.quality-goals-page-CCNdtSmK.js")), W2e = $8(() => import("./peach-app.scraping-page-gPftYUtN.js")), G2e = $8(async () => {
 	let [{ ConfigurationPage: e }, { DiagnosticsPage: t }] = await Promise.all([import("./peach-app.configuration-page-D6l0XedY.js"), import("./peach-app.diagnostics-page-CbXfseZ4.js")]);
 	return {
 		ConfigurationPage: e,
 		DiagnosticsPage: t
 	};
-}), F2e = $8(() => import("./peach-app.activity-page-BmYgGJ2O.js")), I2e = $8(() => import("./peach-app.follow-manage-page-DrnCM2DZ.js")), L2e = $8(() => import("./peach-app.playlists-page-Ba0Ze5i9.js")), R2e = $8(() => import("./peach-app.repair-center-B16kNiVT.js"));
-function z2e(e, t, n) {
+}), K2e = $8(() => import("./peach-app.activity-page-BmYgGJ2O.js")), q2e = $8(() => import("./peach-app.follow-manage-page-DrnCM2DZ.js")), J2e = $8(() => import("./peach-app.playlists-page-Ba0Ze5i9.js")), Y2e = $8(() => import("./peach-app.repair-center-B16kNiVT.js"));
+function X2e(e, t, n) {
 	if (e === "duplicates") {
 		n("/duplicates");
 		return;
@@ -113737,9 +113931,9 @@ function z2e(e, t, n) {
 }
 var n5 = (e) => ({
 	element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: e }),
-	prefetch: (t, n) => (e === "/settings/diagnostics" && FWe(n).catch(() => {}), e5(P2e, lJe(n))),
+	prefetch: (t, n) => (e === "/settings/diagnostics" && FWe(n).catch(() => {}), e5(G2e, lJe(n))),
 	page: (t, n) => {
-		let { ConfigurationPage: r, DiagnosticsPage: i } = P2e.get();
+		let { ConfigurationPage: r, DiagnosticsPage: i } = G2e.get();
 		return /* @__PURE__ */ (0, B.jsx)(r, {
 			receipt: (e) => n.receipt(e),
 			reopenTutorial: n.reopenTutorial,
@@ -113765,9 +113959,9 @@ var n5 = (e) => ({
 	}, e), {}),
 	"/jav": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/jav" }),
-		prefetch: (e, t) => e5(E2e, $Me(e.tab, t)),
+		prefetch: (e, t) => e5(L2e, $Me(e.tab, t)),
 		page: (e, t) => {
-			let { JavPage: n } = E2e.get();
+			let { JavPage: n } = L2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				...e,
 				navigate: t.navigate,
@@ -113777,9 +113971,9 @@ var n5 = (e) => ({
 	},
 	"/stats": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/stats" }),
-		prefetch: (e, t) => e5(D2e, x1e(t)),
+		prefetch: (e, t) => e5(R2e, M1e(t)),
 		page: (e, t) => {
-			let { StatsPage: n } = D2e.get();
+			let { StatsPage: n } = R2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				tagLabel: Nf,
 				onTag: t.openTag
@@ -113788,9 +113982,9 @@ var n5 = (e) => ({
 	},
 	"/taste": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/taste" }),
-		prefetch: (e, t) => e5(O2e, w0e("all", t)),
+		prefetch: (e, t) => e5(z2e, F0e("all", t)),
 		page: (e, t, n) => {
-			let { TastePage: r } = O2e.get();
+			let { TastePage: r } = z2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(r, {
 				onSignal: t.openTasteSignal,
 				navigate: n,
@@ -113801,17 +113995,17 @@ var n5 = (e) => ({
 	},
 	"/photo-filter": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/photo-filter" }),
-		prefetch: (e, t) => e5(k2e, nqe(t)),
+		prefetch: (e, t) => e5(B2e, nqe(t)),
 		page: (e, t) => {
-			let { PhotoFilterPage: n } = k2e.get();
+			let { PhotoFilterPage: n } = B2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, { toast: (e) => t.receipt(e) });
 		}
 	},
 	"/review": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/review" }),
-		prefetch: (e, t) => e5(A2e, cRe(t)),
+		prefetch: (e, t) => e5(V2e, cRe(t)),
 		page: (e, t) => {
-			let { ReviewPage: n } = A2e.get();
+			let { ReviewPage: n } = V2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				...e,
 				route: t.routeReview,
@@ -113830,16 +114024,16 @@ var n5 = (e) => ({
 			return /* @__PURE__ */ (0, B.jsx)(r, {
 				navigate: n,
 				failure: t.failure,
-				open: (e) => z2e(e, t, n),
+				open: (e) => X2e(e, t, n),
 				toast: (e, { warning: n = !1, undo: r } = {}) => n ? t.toast({ text: e }, { sound: "warning" }) : t.receipt(e, r ? { undo: r } : {})
 			});
 		}
 	},
 	"/duplicates": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/duplicates" }),
-		prefetch: (e, t) => e5(j2e, cLe(t)),
+		prefetch: (e, t) => e5(H2e, cLe(t)),
 		page: (e, t) => {
-			let { DuplicatesPage: n } = j2e.get();
+			let { DuplicatesPage: n } = H2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				openItem: t.openItem,
 				failure: t.failure,
@@ -113849,9 +114043,9 @@ var n5 = (e) => ({
 	},
 	"/quality-goals": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/quality-goals" }),
-		prefetch: (e, t) => e5(M2e, DLe(t)),
+		prefetch: (e, t) => e5(U2e, DLe(t)),
 		page: (e, t) => {
-			let { QualityGoalsPage: n } = M2e.get();
+			let { QualityGoalsPage: n } = U2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				openItem: t.openItem,
 				javTitleHtml: dG,
@@ -113863,9 +114057,9 @@ var n5 = (e) => ({
 	},
 	"/sources": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/sources" }),
-		prefetch: (e, t) => e5(N2e, Bqe(t)),
+		prefetch: (e, t) => e5(W2e, Bqe(t)),
 		page: (e, t) => {
-			let { ScrapingPage: n } = N2e.get();
+			let { ScrapingPage: n } = W2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, { toast: (e) => t.toast(e) });
 		}
 	},
@@ -113878,25 +114072,25 @@ var n5 = (e) => ({
 	"/settings/diagnostics": n5("/settings/diagnostics"),
 	"/settings/maintenance/repairs": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/settings/maintenance/repairs" }),
-		prefetch: (e, t) => e5(R2e, jWe(t)),
+		prefetch: (e, t) => e5(Y2e, jWe(t)),
 		page: () => {
-			let { RepairCenterPage: e } = R2e.get();
+			let { RepairCenterPage: e } = Y2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(e, {});
 		}
 	},
 	"/tasks": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/tasks" }),
-		prefetch: (e, t) => e5(F2e, cEe(t)),
+		prefetch: (e, t) => e5(K2e, cEe(t)),
 		page: () => {
-			let { ActivityPage: e } = F2e.get();
+			let { ActivityPage: e } = K2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(e, {});
 		}
 	},
 	"/subscriptions": {
 		element: /* @__PURE__ */ (0, B.jsx)(Q8, { path: "/subscriptions" }),
-		prefetch: (e, t) => e5(I2e, see(t)),
+		prefetch: (e, t) => e5(q2e, see(t)),
 		page: (e, t) => {
-			let { FollowManagePage: n } = I2e.get();
+			let { FollowManagePage: n } = q2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				...e,
 				route: t.routeFollowManage,
@@ -113906,12 +114100,12 @@ var n5 = (e) => ({
 			});
 		}
 	}
-}, i5 = (e) => Object.hasOwn(r5, e), B2e = { "/resource-sync": { element: /* @__PURE__ */ (0, B.jsx)(b2e, {}) } }, V2e = { "/immerse": { element: /* @__PURE__ */ (0, B.jsx)(f2e, {}) } }, a5 = {
+}, i5 = (e) => Object.hasOwn(r5, e), Z2e = { "/resource-sync": { element: /* @__PURE__ */ (0, B.jsx)(j2e, {}) } }, Q2e = { "/immerse": { element: /* @__PURE__ */ (0, B.jsx)(C2e, {}) } }, a5 = {
 	"/playlists": {
-		element: /* @__PURE__ */ (0, B.jsx)(l2e, {}),
-		prefetch: (e, t) => e5(L2e, cqe(t)),
+		element: /* @__PURE__ */ (0, B.jsx)(b2e, {}),
+		prefetch: (e, t) => e5(J2e, cqe(t)),
 		page: (e, t) => {
-			let { PlaylistsPage: n } = L2e.get();
+			let { PlaylistsPage: n } = J2e.get();
 			return /* @__PURE__ */ (0, B.jsx)(n, {
 				revision: e.revision,
 				openPlaylist: t.openPlaylist,
@@ -113922,12 +114116,12 @@ var n5 = (e) => ({
 		}
 	},
 	"/follow": {
-		element: /* @__PURE__ */ (0, B.jsx)(o2e, {}),
+		element: /* @__PURE__ */ (0, B.jsx)(_2e, {}),
 		prefetch: (e, t) => Ws(e, t),
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(rHe, { ...e })
 	}
-}, H2e = (e) => Object.hasOwn(a5, e), o5 = {
-	element: /* @__PURE__ */ (0, B.jsx)(X0e, {}),
+}, $2e = (e) => Object.hasOwn(a5, e), o5 = {
+	element: /* @__PURE__ */ (0, B.jsx)(s2e, {}),
 	prefetch: (e, t) => NBe(e, t),
 	page: (e, t) => /* @__PURE__ */ (0, B.jsx)(vGe, {
 		...e,
@@ -113950,7 +114144,7 @@ var n5 = (e) => ({
 	"/tags": o5,
 	"/series": o5
 }, c5 = {
-	element: /* @__PURE__ */ (0, B.jsx)(n2e, {}),
+	element: /* @__PURE__ */ (0, B.jsx)(p2e, {}),
 	prefetch: (e) => fBe(e),
 	page: (e) => /* @__PURE__ */ (0, B.jsx)(xWe, { ...e })
 }, l5 = {
@@ -113971,7 +114165,7 @@ var n5 = (e) => ({
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(JGe, { ...e })
 	}
-}, U2e = (e) => Object.hasOwn(u5, e), W2e = (e) => e.mode === "notice" ? /* @__PURE__ */ (0, B.jsx)(IAe, { ...e }) : /* @__PURE__ */ (0, B.jsx)(PKe, { ...e }), G2e = {
+}, e4e = (e) => Object.hasOwn(u5, e), t4e = (e) => e.mode === "notice" ? /* @__PURE__ */ (0, B.jsx)(IAe, { ...e }) : /* @__PURE__ */ (0, B.jsx)(PKe, { ...e }), n4e = {
 	"catalog-filter": {
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(LPe, { ...e })
@@ -113982,13 +114176,13 @@ var n5 = (e) => ({
 	},
 	"library-processing": {
 		prefetch: (e, t) => OX(t),
-		page: (e) => /* @__PURE__ */ (0, B.jsx)(W2e, { ...e })
+		page: (e) => /* @__PURE__ */ (0, B.jsx)(t4e, { ...e })
 	},
 	search: {
 		prefetch: async () => {},
 		page: (e) => /* @__PURE__ */ (0, B.jsx)(Zqe, { ...e })
 	}
-}, K2e = (e) => Object.hasOwn(G2e, e), q2e = {
+}, r4e = (e) => Object.hasOwn(n4e, e), i4e = {
 	"batch-dock": {
 		prefetch: async () => {},
 		page: () => /* @__PURE__ */ (0, B.jsx)(r_e, {})
@@ -114015,9 +114209,9 @@ var n5 = (e) => ({
 	},
 	stage: {
 		prefetch: async () => {},
-		page: () => /* @__PURE__ */ (0, B.jsx)(_1e, {})
+		page: () => /* @__PURE__ */ (0, B.jsx)(O1e, {})
 	}
-}, J2e = (e) => Object.hasOwn(q2e, e), Y2e = [
+}, a4e = (e) => Object.hasOwn(i4e, e), o4e = [
 	"/",
 	"/wall",
 	"/unseen",
@@ -114031,31 +114225,31 @@ var n5 = (e) => ({
 	...Object.keys(a5),
 	...Object.keys(s5),
 	...Object.keys(l5),
-	...Y2e
+	...o4e
 ];
-var X2e = (e) => i5(e) || H2e(e) || Object.hasOwn(s5, e) || Object.hasOwn(l5, e) || U2e(e) || K2e(e) || J2e(e);
-function Z2e(e) {
-	return i5(e) ? r5[e] : H2e(e) ? a5[e] : U2e(e) ? u5[e] : K2e(e) ? G2e[e] : J2e(e) ? q2e[e] : Object.hasOwn(s5, e) ? s5[e] : l5[e];
+var s4e = (e) => i5(e) || $2e(e) || Object.hasOwn(s5, e) || Object.hasOwn(l5, e) || e4e(e) || r4e(e) || a4e(e);
+function c4e(e) {
+	return i5(e) ? r5[e] : $2e(e) ? a5[e] : e4e(e) ? u5[e] : r4e(e) ? n4e[e] : a4e(e) ? i4e[e] : Object.hasOwn(s5, e) ? s5[e] : l5[e];
 }
-function Q2e(e, t, n) {
-	return X2e(e) ? Z2e(e).prefetch(t, n) : Promise.reject(Error(R("shell:router.unknownRoute", { path: e })));
+function l4e(e, t, n) {
+	return s4e(e) ? c4e(e).prefetch(t, n) : Promise.reject(Error(R("shell:router.unknownRoute", { path: e })));
 }
-function $2e(e, t, n, r) {
-	return Z2e(e).page(t, n, r);
+function u4e(e, t, n, r) {
+	return c4e(e).page(t, n, r);
 }
 // src/react/application-residents.ts
 var d5 = null, f5 = null, p5 = 0, m5 = /* @__PURE__ */ new Set();
-function e4e(e) {
+function d4e(e) {
 	return d5 = e, f5 && e(f5), () => {
 		d5 === e && (d5 = null);
 	};
 }
-function t4e(e) {
+function f4e(e) {
 	if (!d5) return Promise.resolve();
 	f5 = e, d5(e);
 	let t = !1;
 	return hee(Promise.resolve(async (e, n, r) => {
-		await Q2e(e, n, r), !t && e.startsWith("/") && !r.aborted && (t = !0, T2e());
+		await l4e(e, n, r), !t && e.startsWith("/") && !r.aborted && (t = !0, I2e());
 	})), Promise.resolve();
 }
 async function h5(e, t, n = (e) => e) {
@@ -114067,7 +114261,7 @@ async function h5(e, t, n = (e) => e) {
 		place: () => n(t)
 	}) || r !== p5 || !d5) throw new DOMException(R("shell:errorReport.appUnmounted"), "AbortError");
 }
-function n4e() {
+function p4e() {
 	p5 += 1, d5 = null, f5 = null, g5 = null, _5 = null, b5 = null, x5 = null, C5 = null, w5 = null, E5 = null, D5 = null, k5 = null, A5 = null, j5 = null, M5 = null, N5 = null;
 	for (let e of m5) e.remove();
 	m5.clear(), cU();
@@ -114075,52 +114269,52 @@ function n4e() {
 var g5 = null, _5 = null;
 function v5(e) {
 	return g5 ??= (async () => {
-		let t = g1e(e), n = document.createElement("div");
+		let t = D1e(e), n = document.createElement("div");
 		return n.dataset.stageHost = "", await h5("stage", n, (e) => (document.body.append(e), e)), _5 = t, t;
 	})(), g5;
 }
 var y5 = () => _5, b5 = null, x5 = null;
-function r4e(e) {
+function m4e(e) {
 	return b5 ??= (async () => {
 		let t = wbe(e), n = document.createElement("div");
 		return n.dataset.immerseHost = "", await h5("immerse", n, (e) => (document.body.append(e), e)), x5 = t, t;
 	})(), b5;
 }
 var S5 = () => x5, C5 = null, w5 = null;
-function i4e(e) {
+function h4e(e) {
 	return C5 ??= (async () => {
 		let t = LJe(e), n = document.createElement("div");
 		return n.dataset.settingsHost = "", await h5("settings-panel", n, (e) => (document.body.append(e), e)), w5 = t, t;
 	})(), C5;
 }
 var T5 = () => w5, E5 = null, D5 = null;
-function a4e(e) {
+function g4e(e) {
 	return E5 ??= (async () => {
 		let t = _Ye(e);
 		return await h5("sidebar", e.scroll, (e) => (e.replaceChildren(), e)), e.attached(), D5 = t, t;
 	})(), E5;
 }
 var O5 = () => D5, k5 = null, A5 = null;
-function o4e(e) {
+function _4e(e) {
 	return k5 ??= (async () => {
 		let t = zTe(e);
 		return await h5("manage-header", e.root, (e) => (e.replaceChildren(), e)), A5 = t, t;
 	})(), k5;
 }
-var s4e = () => A5, j5 = null, M5 = null;
-function c4e(e) {
+var v4e = () => A5, j5 = null, M5 = null;
+function y4e(e) {
 	return j5 ??= (async () => {
 		let t = n_e(e);
 		return await h5("batch-dock", e.root), M5 = t, t;
 	})(), j5;
 }
-var l4e = () => M5, N5 = null;
-function u4e(e) {
+var b4e = () => M5, N5 = null;
+function x4e(e) {
 	return N5 ??= (async () => {
 		W_e(e), await h5("glow-picker", e.root);
 	})(), N5;
 }
-function d4e(e, t, n, r) {
+function S4e(e, t, n, r) {
 	lU(e, t), uU(n, r);
 }
 // src/application/receipts.js
@@ -114133,13 +114327,13 @@ var P5 = {
 	rollSeed: void 0,
 	seededSample: void 0
 };
-function f4e() {
+function C4e() {
 	lU(V("#toasts"), {
 		success: H("check"),
 		error: H("circle-alert")
 	}), P5.toastBody = (e) => e && typeof e == "object" && "html" in e ? String(e.html) : U(e && typeof e == "object" ? e.text ?? "" : e ?? ""), P5.toastSeq = 0, P5.toast = (e, { timeout: t = 6e3, warn: n = !1, action: r = null, sound: i = null } = {}) => {
 		let a = `toast-${++P5.toastSeq}`, o = (e, t, n, r) => {
-			Il(i || (t ? "error" : "success")), d4e(V("#toasts"), {
+			Il(i || (t ? "error" : "success")), S4e(V("#toasts"), {
 				success: H("check"),
 				error: H("circle-alert")
 			}, a, {
@@ -114180,7 +114374,7 @@ function f4e() {
 	};
 }
 // src/react/catalog-grid/catalog-state.ts
-var p4e = [
+var w4e = [
 	"loc",
 	"creator",
 	"performer",
@@ -114201,11 +114395,11 @@ var p4e = [
 	"browse",
 	"folder",
 	"folder_recursive"
-], m4e = (e) => e.homePreviewOnly ? "1" : "0";
-function h4e(e, t, n, r = n.defaultSort) {
+], T4e = (e) => e.homePreviewOnly ? "1" : "0";
+function E4e(e, t, n, r = n.defaultSort) {
 	return TN(e, t, n.defaultSort, n.defaultSortDirection, r);
 }
-function g4e(e, t, n) {
+function D4e(e, t, n) {
 	let r = decodeURIComponent(e.pathname), i = new URLSearchParams(e.search), a = $i(r) || r === "/trash", o = (e) => a ? i.get(e) : null;
 	return {
 		loc: i.get("loc") ?? "local,115",
@@ -114222,28 +114416,28 @@ function g4e(e, t, n) {
 		region: o("region") || "",
 		year: o("year") || "",
 		state: Zi[r] || o("state") || "",
-		...h4e(o("sort"), o("dir"), t),
+		...E4e(o("sort"), o("dir"), t),
 		seed: o("seed") || n(),
 		q: o("q") || "",
 		jav: o("jav") || "",
-		thumb: o("thumb") || m4e(t),
+		thumb: o("thumb") || T4e(t),
 		browse: o("browse") === "folders" || o("folder") ? "folders" : "",
 		folder: o("folder") || "",
 		folder_recursive: o("folder_recursive") === "0" ? "0" : ""
 	};
 }
-function _4e(e, t) {
+function O4e(e, t) {
 	return e.split(",").filter(Boolean).filter((e) => t[e] !== !1).join(",") || e;
 }
-function v4e(e) {
+function k4e(e) {
 	let t = Xi[e.state ?? ""] || "/", n = new URLSearchParams();
-	for (let t of p4e) {
+	for (let t of w4e) {
 		let r = e[t];
 		!r || t === "tag_match" && r === "all" || t === "dir" && r === SN(e.sort ?? "") || n.set(t, r);
 	}
 	return !Xi[e.state ?? ""] && e.state && n.set("state", e.state), t + (n.size ? `?${n}` : "");
 }
-function y4e(e, t, n) {
+function A4e(e, t, n) {
 	return {
 		loc: e.loc ?? "",
 		creator: "",
@@ -114264,13 +114458,13 @@ function y4e(e, t, n) {
 		seed: n(),
 		q: "",
 		jav: "",
-		thumb: m4e(t),
+		thumb: T4e(t),
 		browse: "",
 		folder: "",
 		folder_recursive: ""
 	};
 }
-function b4e(e) {
+function j4e(e) {
 	return {
 		state: e,
 		barsContext: {
@@ -114280,7 +114474,7 @@ function b4e(e) {
 		detailReturnBarsContext: null
 	};
 }
-function x4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
+function M4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
 	let i = r > 0;
 	return {
 		excludeVertical: e && i || t,
@@ -114289,7 +114483,7 @@ function x4e({ homeDefault: e, javOnly: t, stripAllowed: n, shortsLimit: r }) {
 	};
 }
 // src/react/catalog-grid/catalog-controller.ts
-var S4e = class {
+var N4e = class {
 	currentRevision = 0;
 	currentPage = "";
 	painting = null;
@@ -114334,39 +114528,39 @@ var S4e = class {
 		let e = [...this.waiters.values()];
 		this.waiters.clear(), e.forEach((e) => e());
 	}
-}, F5 = Infinity, I5 = 0, C4e = (e, t = I5) => [
+}, F5 = Infinity, I5 = 0, P4e = (e, t = I5) => [
 	"facets",
 	e,
 	t
-], w4e = (e, t, n = I5) => [
+], F4e = (e, t, n = I5) => [
 	"tops",
 	e,
 	t,
 	n
-], T4e = (e, t = I5) => [
+], I4e = (e, t = I5) => [
 	"tops",
 	e,
 	t
 ];
-async function E4e(e) {
+async function L4e(e) {
 	let t = String(e), n = await qi(`/api/tops?${t}`), r = new URLSearchParams(t);
 	return n.performers.length || n.studios.length || !r.has("state") ? n : (r.delete("state"), await qi(`/api/tops?${r}`));
 }
-function D4e(e, t) {
+function R4e(e, t) {
 	return Promise.all([K.fetchQuery({
-		queryKey: C4e(e),
+		queryKey: P4e(e),
 		queryFn: () => qi(`/api/facets${e ? `?${e}` : ""}`),
 		staleTime: F5
 	}), K.fetchQuery({
-		queryKey: w4e(t, e),
-		queryFn: () => E4e(t),
+		queryKey: F4e(t, e),
+		queryFn: () => L4e(t),
 		staleTime: F5
 	})]);
 }
-function O4e(e) {
+function z4e(e) {
 	return K.fetchQuery({
-		queryKey: T4e(e),
-		queryFn: () => E4e(e),
+		queryKey: I4e(e),
+		queryFn: () => L4e(e),
 		staleTime: F5
 	});
 }
@@ -114382,8 +114576,8 @@ function L5() {
 	});
 }
 // src/jav-controls.ts
-var k4e = "peach:jav-selection", R5 = "", z5 = (e) => new URLSearchParams(e).get("tab") || "";
-function A4e(e, t = !1) {
+var B4e = "peach:jav-selection", R5 = "", z5 = (e) => new URLSearchParams(e).get("tab") || "";
+function V4e(e, t = !1) {
 	let n = z5(e);
 	window.dispatchEvent(new CustomEvent("peach:jav-selection", {
 		cancelable: !0,
@@ -114393,14 +114587,14 @@ function A4e(e, t = !1) {
 		}
 	})) && (R5 = !t && R5 === n ? "" : n);
 }
-function j4e(e) {
+function H4e(e) {
 	let t = !!R5 && R5 === z5(e);
 	return R5 = "", t;
 }
-function M4e(e, t) {
+function U4e(e, t) {
 	(e !== "/jav" || R5 !== z5(t)) && (R5 = "");
 }
-function N4e(e, t) {
+function W4e(e, t) {
 	return e === "/jav" && ["releases", "discover"].includes(z5(t));
 }
 function B5(e, t) {
@@ -114412,18 +114606,18 @@ function B5(e, t) {
 	].includes(z5(t));
 }
 // src/application/initial-follow-ranges.ts
-var P4e = [
+var G4e = [
 	["0", R("shell:followRange.anyTime")],
 	["7", R("shell:followRange.last7Days")],
 	["30", R("shell:followRange.last30Days")],
 	["90", R("shell:followRange.last90Days")]
 ];
 // src/react/index/index-controller.ts
-function F4e({ kind: e, q: t, scope: n, view: r, category: i }) {
+function K4e({ kind: e, q: t, scope: n, view: r, category: i }) {
 	let a = new URLSearchParams();
 	return t && a.set("q", t), e === "tags" && (a.set("view", r), n === "online" && a.set("scope", n), i !== "all" && a.set("category", i)), e === "performers" && n === "online" && a.set("scope", n), e === "performers" && n !== "online" && i !== "all" && a.set("category", i), `/${e}` + (a.size ? `?${a}` : "");
 }
-function I4e(e, t, n) {
+function q4e(e, t, n) {
 	let r = e.entity_id || e.id, i = t === "studio" || t === "agency";
 	return {
 		html: tl(e.k, r ? {
@@ -114442,15 +114636,15 @@ function V5(e) {
 	let n = (t.match(/[A-Za-z0-9]/)?.[0] || Array.from(t)[0] || "?").toUpperCase(), r = e.avatar ? `<img src="${U(e.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer" ${wc({ fallbacks: [e.avatar_fallback || ""] })}>` : "";
 	return `<span class="ini">${U(n)}</span>${r}`;
 }
-function L4e(e) {
+function J4e(e) {
 	let t = (t) => {
 		e.adoptFollowView(t), e.hideIndex(), e.openPage(pc(t));
 	};
 	return {
 		route(t, { replace: n = !1 } = {}) {
-			e.route(F4e(t), n);
+			e.route(K4e(t), n);
 		},
-		personAvatar: I4e,
+		personAvatar: q4e,
 		authorAvatar: V5,
 		openFollowAuthor(n) {
 			t(mc(e.followView(), n));
@@ -114461,7 +114655,7 @@ function L4e(e) {
 	};
 }
 // src/application/effects.ts
-var R4e = class {
+var Y4e = class {
 	cleanups = /* @__PURE__ */ new Set();
 	active = !0;
 	disposed = !1;
@@ -114542,12 +114736,12 @@ var R4e = class {
 		}
 		if (e.length) throw AggregateError(e, R("shell:errorReport.cleanupIncomplete"));
 	}
-}, H5 = new R4e();
-function z4e() {
-	return H5.dispose(), H5 = new R4e(), H5;
+}, H5 = new Y4e();
+function X4e() {
+	return H5.dispose(), H5 = new Y4e(), H5;
 }
 // src/application/source-action.ts
-function B4e(e) {
+function Z4e(e) {
 	return async (t, n, { button: r = null } = {}) => {
 		if (r?.getAttribute("aria-busy") === "true") return;
 		let i = r?.innerHTML ?? "", a = r?.textContent?.trim() ?? "";
@@ -114564,7 +114758,7 @@ function B4e(e) {
 }
 // src/react/entity-page/entity-route.ts
 var U5 = () => Object.fromEntries(N2.map((e) => [e, e === "sort" ? "new" : e === "dir" ? "desc" : ""]));
-function V4e(e, t) {
+function Q4e(e, t) {
 	let n = new URLSearchParams(e), r = U5();
 	for (let e of N2) e !== "sort" && e !== "dir" && (r[e] = n.get(e) || "");
 	return {
@@ -114572,27 +114766,27 @@ function V4e(e, t) {
 		...TN(n.get("sort"), n.get("dir"), t.sort, t.dir, "new")
 	};
 }
-function H4e(e) {
+function $4e(e) {
 	let t = new URLSearchParams();
 	for (let n of N2) !e[n] || n === "sort" && e[n] === "new" || n === "dir" && e[n] === SN(e.sort || "") || t.set(n, e[n]);
 	return t.toString();
 }
-function U4e(e) {
+function e3e(e) {
 	let t = new URLSearchParams(e), n = t.get("set") || "", r = t.get("media");
 	return {
 		media: r === "photos" || r === "online" ? r : "videos",
 		set: r === "photos" && /^\d+$/.test(n) ? Number(n) : 0
 	};
 }
-function W4e(e, t) {
-	let n = new URLSearchParams(H4e(e));
+function t3e(e, t) {
+	let n = new URLSearchParams($4e(e));
 	return t?.media === "photos" ? (n.set("media", "photos"), t.set && n.set("set", String(t.set))) : t?.media === "online" && n.set("media", "online"), n.toString();
 }
-function G4e(e, t, n, r) {
-	let i = W4e(n, r);
+function n3e(e, t, n, r) {
+	let i = t3e(n, r);
 	return na(e, t) + (i ? `?${i}` : "");
 }
-function K4e() {
+function r3e() {
 	let e = "";
 	return {
 		fresh(t, n) {
@@ -114601,22 +114795,22 @@ function K4e() {
 		read(t, n, r, i) {
 			let a = e === na(t, n) && !r;
 			e = "";
-			let o = a ? U5() : { ...V4e(r, i) };
+			let o = a ? U5() : { ...Q4e(r, i) };
 			return t === "creator" && (o.creator = ""), {
 				filters: o,
 				media: a ? {
 					media: "videos",
 					set: 0
-				} : U4e(r)
+				} : e3e(r)
 			};
 		}
 	};
 }
 // src/react/entity-page/photo-surface.ts
-function q4e(e, t) {
+function i3e(e, t) {
 	return e.entityWall && e.entityCurrent && e.indexVisible || e.pathname === "/follow" && e.followMedia === "images" && e.statsVisible ? !0 : t();
 }
-function J4e(e) {
+function a3e(e) {
 	let t = () => {
 		let t = e.preferences();
 		for (let n of e.walls()) n.dataset.size = t.size, n.dataset.layout = "fixed", n.dataset.imagesOnly = String(t.imagesOnly);
@@ -114638,12 +114832,12 @@ function J4e(e) {
 	};
 }
 // src/react/entity-page/entity-controller.ts
-function Y4e(e, t, n) {
+function o3e(e, t, n) {
 	let r = (t, n, r, i = {
 		media: "videos",
 		set: 0
 	}, { push: a = !0 } = {}) => {
-		if (a && e.route(G4e(t, n, r, i)), e.restoreHomeContext(), !e.live(t, n)) return !1;
+		if (a && e.route(n3e(t, n, r, i)), e.restoreHomeContext(), !e.live(t, n)) return !1;
 		e.releaseBodyPreviews();
 		let o = e.state();
 		return e.push({
@@ -114720,7 +114914,7 @@ function Y4e(e, t, n) {
 	};
 }
 // src/react/entity-page/entity-loading.ts
-function X4e(e) {
+function s3e(e) {
 	return async (t, n, r) => {
 		e.paintSkeleton(t, n), e.resetView(), e.shapesReady(t, n) || e.waitShapes().then(() => {
 			r() && e.syncParts(t, n);
@@ -114730,7 +114924,7 @@ function X4e(e) {
 	};
 }
 // src/react/entity-page/entity-portrait.ts
-function Z4e(e, t) {
+function c3e(e, t) {
 	let n = e === "studio" || e === "agency", r = t.id ? el({
 		kind: e,
 		id: t.id,
@@ -114752,11 +114946,11 @@ function Z4e(e, t) {
 	return r || (i?.avatar ? `<img src="${U(i.avatar)}" alt="${U(t.canonical_name)}" referrerpolicy="no-referrer" ${wc({ fallbacks: [i.avatar_fallback || ""] })}>` : "");
 }
 // src/react/entity-page/entity-application.ts
-function Q4e(e) {
-	let t = K4e(), n = {
+function l3e(e) {
+	let t = r3e(), n = {
 		...e.helpers,
-		portraitImg: Z4e
-	}, r = Y4e(e.controller, n, e.actions);
+		portraitImg: c3e
+	}, r = o3e(e.controller, n, e.actions);
 	return {
 		...r,
 		helpers: n,
@@ -114765,12 +114959,12 @@ function Q4e(e) {
 			let { filters: o, media: s } = t.read(n, i, a, e.sortPreference());
 			return r.props(n, i, o, s);
 		},
-		loading: X4e(e.loading),
-		photos: J4e(e.photos)
+		loading: s3e(e.loading),
+		photos: a3e(e.photos)
 	};
 }
 // src/card-art/feed-identity.ts
-function $4e(e) {
+function u3e(e) {
 	let t = e.performer_refs || [], n = [...new Set((e.performers || "").split(/[,，、;/]/).map((e) => e.trim()).filter(Boolean))], r = t.length ? t : n.map((e) => ({ name: e })), i = r.slice(0, 3).map((t, n) => {
 		let r = e.code && t.source_actor_id && t.source_avatar && !t.has_image && !t.has_avatar, i = ` style="--media-avatar-index:${n}"` + (r ? ` data-feed-source-avatar data-code="${U(e.code)}" data-actor="${U(t.source_actor_id)}" data-name="${U(t.name)}"` : ""), a = r ? "" : tl(t.name, t, null);
 		return "id" in t && t.id ? `<a class="mav"${i} href="${U(na("performer", t.name, t.id))}" aria-label="${R("catalog:javDiscovery.openActress", { name: U(t.name) })}">${a}</a>` : `<span class="mav"${i} title="${U(t.name)}">${a}</span>`;
@@ -114794,11 +114988,11 @@ var W5 = {
 	feedNewActions: void 0,
 	HERO_WIDE_PX: void 0
 };
-function e3e(e) {
+function d3e(e) {
 	return e.has_cover ? ol(e, "big") : !e.cover_url || !e.code ? Cf(e) : ol(e, "big").replace(/ src="[^"]*"/, ` src="${U(Xc(e))}" data-panel-prior="1"`).replace("data-drop=\"self\"", `data-drop="initial" data-initial="${U(R("shell:artworkGap.coverNotFound"))}" data-drop-class="nopic"`);
 }
-function t3e(e) {
-	let t = [e.performers && `<span class="feednewperformers" title="${U(e.performers)}">${U(e.performers)}</span>`, e.release_date && `<time class="feednewdate" datetime="${U(e.release_date)}">${U(e.release_date)}</time>`].filter(Boolean).join(""), n = e3e(e), r = e.code || String(e.title || "").trim() || R("shell:feedNew.untitled"), i = e.code ? dG({
+function f3e(e) {
+	let t = [e.performers && `<span class="feednewperformers" title="${U(e.performers)}">${U(e.performers)}</span>`, e.release_date && `<time class="feednewdate" datetime="${U(e.release_date)}">${U(e.release_date)}</time>`].filter(Boolean).join(""), n = d3e(e), r = e.code || String(e.title || "").trim() || R("shell:feedNew.untitled"), i = e.code ? dG({
 		is_jav: !0,
 		code: e.code,
 		name: e.code,
@@ -114810,10 +115004,10 @@ function t3e(e) {
         <button type="button" data-feed-action="${e.wanted ? "unwant" : "want"}" aria-pressed="${!!e.wanted}" title="${U(e.wanted ? R("catalog:javWant.remove") : R("catalog:javWant.want"))}" aria-label="${U(R("shell:feedNew.wantNamed", { name: r }))}">${H("star")}</button>
         <button type="button" data-feed-action="ignore" title="${U(R("shell:feedNew.ignore"))}" aria-label="${U(R("shell:feedNew.ignoreNamed", { name: r }))}">${H("x")}</button>
         <button type="button" data-feed-action="read" title="${U(R("shell:feedNew.markRead"))}" aria-label="${U(R("shell:feedNew.markReadNamed", { name: r }))}">${H("check")}</button></div></div>
-    <div class="meta">${$4e(e)}<div class="mtext"><span class="t">${i}</span>
+    <div class="meta">${u3e(e)}<div class="mtext"><span class="t">${i}</span>
       <div class="s mono">${t || (e.title ? "" : R("shell:feedNew.metadataPending"))}</div></div></div></article>`;
 }
-function n3e() {
+function p3e() {
 	let e = document.getElementById("peach-entity-shape");
 	if (e) try {
 		let t = JSON.parse(e.textContent || "null");
@@ -114823,27 +115017,27 @@ function n3e() {
 }
 async function G5() {
 	let e = H5, t = await qi("/api/entity/shapes", { signal: e.signal }).catch(() => null);
-	return e.isActive && t && !t.error && (W5.entityShapesComplete = !0, W5.entityShapes = new Map((t.entities || []).flatMap((e) => [String(e.id), ...e.names].map((t) => [`${e.kind}/${da(t)}`, e.parts]))), typeof t.home?.feed == "boolean" && i3e(t.home.feed), J5(location.pathname) && K5(V("#feedNew"))), W5.entityShapes;
+	return e.isActive && t && !t.error && (W5.entityShapesComplete = !0, W5.entityShapes = new Map((t.entities || []).flatMap((e) => [String(e.id), ...e.names].map((t) => [`${e.kind}/${da(t)}`, e.parts]))), typeof t.home?.feed == "boolean" && h3e(t.home.feed), q5(location.pathname) && K5(V("#feedNew"))), W5.entityShapes;
 }
-var r3e = "peach.home-feed.v1";
-function i3e(e) {
+var m3e = "peach.home-feed.v1";
+function h3e(e) {
 	Z.homeHasFeed = e;
 	try {
-		localStorage.setItem(r3e, e ? "1" : "0");
+		localStorage.setItem(m3e, e ? "1" : "0");
 	} catch {}
 }
-function a3e() {
+function g3e() {
 	try {
-		let e = localStorage.getItem(r3e);
+		let e = localStorage.getItem(m3e);
 		return e === "1" || e !== "0" && null;
 	} catch {
 		return null;
 	}
 }
 function K5(e) {
-	Y5() && e && !pg(e) && !e.querySelector("[data-feed-id]") && (e.hidden = Z.homeHasFeed !== !0, Z.homeHasFeed === !0 && (e.setAttribute("aria-busy", "true"), e.querySelector(".feednewskeleton") || (e.innerHTML = W5.feedNewSkeletonHtml())));
+	J5() && e && !pg(e) && !e.querySelector("[data-feed-id]") && (e.hidden = Z.homeHasFeed !== !0, Z.homeHasFeed === !0 && (e.setAttribute("aria-busy", "true"), e.querySelector(".feednewskeleton") || (e.innerHTML = W5.feedNewSkeletonHtml())));
 }
-function o3e(e, t) {
+function _3e(e, t) {
 	return !(e > 0) || !t.some((e) => !e.has_cover) ? "" : mu(R("shell:feedNew.dmmUnreachable", { count: e }), {
 		variant: "warning",
 		className: "feednetwork",
@@ -114851,25 +115045,25 @@ function o3e(e, t) {
 		actionHref: "/sources"
 	});
 }
-function s3e(e, t = "") {
+function v3e(e, t = "") {
 	let n = e && !e.error && e.items || [], r = t && n.length ? `<a class="feednewall" href="${U(t)}" style="--card-ratio:${vP}"><span>${R("shell:feedNew.viewAll")}</span>${H("chevron-right")}</a>` : "";
-	return o3e(e?.cover_network, n) + `<div class="feednewrow srow">${n.map(t3e).join("")}${r}</div>`;
+	return _3e(e?.cover_network, n) + `<div class="feednewrow srow">${n.map(f3e).join("")}${r}</div>`;
 }
-function q5(e) {
+function y3e(e) {
 	e && (fd(e, {
 		drag: !0,
 		dragIgnore: "[data-rectangle-select] .feednewrow",
 		selectionScope: "[data-rectangle-area] .feednewrow"
-	}), u3e(e));
+	}), x3e(e));
 }
-function J5(e) {
+function q5(e) {
 	return lP().value.feedNewRows !== !1 && $i(e) && e !== "/junk-files";
 }
-function Y5() {
-	return J5(location.pathname) && q.browse !== "folders";
+function J5() {
+	return q5(location.pathname) && q.browse !== "folders";
 }
-function c3e() {
-	if (!Y5()) {
+function Y5() {
+	if (!J5()) {
 		X5();
 		return;
 	}
@@ -114881,43 +115075,43 @@ function c3e() {
 		actions: W5.feedNewActions
 	}, {
 		container: e,
-		isCurrent: Y5
+		isCurrent: J5
 	}));
 }
 function X5() {
 	let e = V("#feedNew");
 	e.querySelectorAll(".feednewrow").forEach(Ed), vg(e), e.replaceChildren(), e.removeAttribute("aria-busy"), e.hidden = !0;
 }
-function l3e(e) {
-	lP().value.feedNewRows === !1 ? X5() : J5(location.pathname) && !e && c3e();
+function b3e(e) {
+	lP().value.feedNewRows === !1 ? X5() : q5(location.pathname) && !e && Y5();
 }
 function Z5() {
 	W5.feedRevision += 1, _g(V("#feedNew"), { revision: W5.feedRevision }), l7({ feedRevision: W5.feedRevision });
 }
-function u3e(e) {
+function x3e(e) {
 	Q.appSettings.feedAutoScroll && !e.closest("[data-rectangle-select]") ? Td(e) : Ed(e);
 }
-function d3e() {
-	document.querySelectorAll(".feednewrow").forEach(u3e);
+function S3e() {
+	document.querySelectorAll(".feednewrow").forEach(x3e);
 }
 var Q5 = 0;
-function f3e([e]) {
+function C3e([e]) {
 	let t = e.contentRect.width >= W5.HERO_WIDE_PX;
 	cancelAnimationFrame(Q5), Q5 = requestAnimationFrame(() => {
 		Q5 = 0, V("#index")?.toggleAttribute("data-hero-wide", t);
 	});
 }
-function p3e() {
+function w3e() {
 	W5.FEED_SKELETON_CARDS = 8, W5.feedNewSkeletonHtml = () => pUe(W5.FEED_SKELETON_CARDS), W5.entityShapes = null, W5.entityShapesComplete = !1, W5.hasEntityShape = (e, t) => W5.entityShapesComplete || !!W5.entityShapes?.has(`${e}/${da(t)}`), W5.hasEntityPart = (e, t, n) => !!t && !!W5.entityShapes?.get(`${e}/${da(t)}`)?.includes(n), W5.feedNewSkeletonSection = () => `<section class="feednew">${W5.feedNewSkeletonHtml()}</section>`, W5.COSTAR_SKELETON_PEOPLE = 12, W5.costarSkeletonFoot = () => `<div class="entityfoot" data-entity-foot><div class="relatedpeople" data-related-people>${"<button type=\"button\" disabled tabindex=\"-1\"><span class=\"skeleton\" data-hero-ring></span><span class=\"skeleton\" data-hero-costar-name>&#8203;</span></button>".repeat(W5.COSTAR_SKELETON_PEOPLE)}</div></div>`, W5.factsSkeleton = () => `<dl class="entityfacts" data-entity-facts>${"<dt><span class=\"skeleton\"></span></dt><dd><span class=\"skeleton\"></span></dd>".repeat(5)}</dl>`, W5.feedRevision = 0, W5.feedNewHelpers = {
-		feedRowHtml: s3e,
-		wireFeedRow: (e) => q5(e)
-	}, W5.feedNewActions = { settled: (e) => i3e(e) }, W5.HERO_WIDE_PX = 900, H5.resize(f3e).observe(V("#index"));
+		feedRowHtml: v3e,
+		wireFeedRow: (e) => y3e(e)
+	}, W5.feedNewActions = { settled: (e) => h3e(e) }, W5.HERO_WIDE_PX = 900, H5.resize(C3e).observe(V("#index"));
 }
 // src/react/catalog-grid/selection-controller.ts
 function $5(e, t = "") {
 	return e === "/follow" || new URLSearchParams(t).get("media") === "online" ? "follow" : e === "/junk-files" ? "junk" : "catalog";
 }
-function m3e(e, t, n, r, i = !1) {
+function T3e(e, t, n, r, i = !1) {
 	return i && (e.selected.clear(), e.followSelected.clear()), {
 		selectMode: r,
 		selectSurface: r ? t.selectMode ? t.selectSurface : n : "",
@@ -114925,14 +115119,14 @@ function m3e(e, t, n, r, i = !1) {
 		followLastSelectedId: i ? null : t.followLastSelectedId
 	};
 }
-function h3e(e, t, n, r, i, a = !1) {
+function E3e(e, t, n, r, i, a = !1) {
 	let o = n === "follow", s = pY(o ? e.followSelected : e.selected, r, o ? t.followLastSelectedId : t.lastSelectedId, i, a);
 	return {
-		...m3e(e, t, n, !0),
+		...T3e(e, t, n, !0),
 		...o ? { followLastSelectedId: s } : { lastSelectedId: s }
 	};
 }
-function g3e(e, t, n, r) {
+function D3e(e, t, n, r) {
 	let i = $5(t, n);
 	return {
 		count: (i === "follow" ? e.followSelected : e.selected).size,
@@ -114960,22 +115154,22 @@ function t7() {
 	}), N9({
 		selected: new Set(Jf),
 		selectMode: Yf
-	}), e7.batchDockProps = O3e(), l4e() && (l4e().render(e7.batchDockProps), Q.syncGlassOptics());
+	}), e7.batchDockProps = z3e(), b4e() && (b4e().render(e7.batchDockProps), Q.syncGlassOptics());
 }
 function n7(e, t = !1) {
-	yp(m3e({
+	yp(T3e({
 		selected: qf,
 		followSelected: Jf
 	}, o7(), $5(location.pathname, location.search), !!e, t)), document.body.classList.toggle("select-mode", Yf), Yf && kf(), V("#selectMode").setAttribute("aria-pressed", String(Yf)), t7();
 }
-function _3e() {
+function O3e() {
 	return [...x7.gridCards()].map((e) => +e.dataset.id);
 }
-function v3e(e, t = !1) {
-	yp(h3e({
+function k3e(e, t = !1) {
+	yp(E3e({
 		selected: qf,
 		followSelected: Jf
-	}, o7(), $5(location.pathname, location.search), _3e(), e, t)), n7(!0);
+	}, o7(), $5(location.pathname, location.search), O3e(), e, t)), n7(!0);
 }
 function r7(e, t) {
 	if (!Yf && !e.length) return;
@@ -114985,14 +115179,14 @@ function r7(e, t) {
 	let i = e.at(-1) ?? null;
 	yp(n ? { followLastSelectedId: i } : { lastSelectedId: i }), Yf ? t7() : n7(!0);
 }
-function y3e() {
+function A3e() {
 	return [...document.querySelectorAll("[data-follow-list] > [data-follow-item]")].map((e) => +e.dataset.followItem);
 }
-function b3e(e, t = !1) {
-	yp(h3e({
+function j3e(e, t = !1) {
+	yp(E3e({
 		selected: qf,
 		followSelected: Jf
-	}, o7(), "follow", y3e(), e, t)), n7(!0);
+	}, o7(), "follow", A3e(), e, t)), n7(!0);
 }
 function i7(e) {
 	let { context: t, junkDismissed: n } = e7.batchDockProps, r = tN(t, e, n);
@@ -115008,10 +115202,10 @@ function a7(e, t) {
 		body: KM(e.confirm.body(t), e.reversal, e.confirm.recovery)
 	};
 }
-async function x3e(e, t) {
-	if (qf.size) return S3e(e, [...qf], t, i7(e), () => n7(!1, !0));
+async function M3e(e, t) {
+	if (qf.size) return N3e(e, [...qf], t, i7(e), () => n7(!1, !0));
 }
-async function S3e(e, t, n, r = tN("catalog", e), i = () => {}) {
+async function N3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 	let a = {
 		like: "shell:batchCatalog.doneLike",
 		seen: "shell:batchCatalog.doneSeen",
@@ -115081,7 +115275,7 @@ async function S3e(e, t, n, r = tN("catalog", e), i = () => {}) {
 		}
 	});
 }
-async function C3e() {
+async function P3e() {
 	let e = [...qf];
 	if (!e.length) return;
 	let { body: t } = a7(i7("region"), e.length), n = Jd({
@@ -115116,7 +115310,7 @@ async function C3e() {
 		count: e.length
 	})));
 }
-async function w3e(e, t) {
+async function F3e(e, t) {
 	let n = [...Jf];
 	if (!n.length) return;
 	let r = {
@@ -115155,7 +115349,7 @@ async function w3e(e, t) {
 		}
 	});
 }
-async function T3e(e, t) {
+async function I3e(e, t) {
 	let n = [...qf];
 	if (!n.length) return;
 	let r = {
@@ -115194,8 +115388,8 @@ async function T3e(e, t) {
 		}
 	});
 }
-function E3e() {
-	c4e({
+function L3e() {
+	y4e({
 		root: V("[data-batch-dock]"),
 		run: (e, t, n) => {
 			e7.BATCH_RUNNERS[e]?.(t, n);
@@ -115204,15 +115398,15 @@ function E3e() {
 		e.render(e7.batchDockProps), Q.syncGlassOptics();
 	}).catch(() => {});
 }
-function D3e() {
+function R3e() {
 	e7.batchDockProps = {
 		count: 0,
 		context: "catalog",
 		junkDismissed: !1
 	}, e7.trashCount = null, e7.currentSelectSurface = () => $5(location.pathname, location.search), H5.handler(V("#selectMode"), "onclick", () => {
-		B5(location.pathname, location.search) ? A4e(location.search) : AY(location.pathname) ? Pke() : n7(!Yf, !!Yf);
+		B5(location.pathname, location.search) ? V4e(location.search) : AY(location.pathname) ? Pke() : n7(!Yf, !!Yf);
 	}), H5.listen(window, dY, () => {
-		B5(location.pathname, location.search) ? A4e(location.search, !0) : AY(location.pathname) ? MY() : Yf || n7(!0);
+		B5(location.pathname, location.search) ? V4e(location.search, !0) : AY(location.pathname) ? MY() : Yf || n7(!0);
 	}), V("#selectMode").disabled = !1, e7.REGION_CHOICES = [
 		["jp", R("shell:region.japan")],
 		["kr", R("shell:region.korea")],
@@ -115221,13 +115415,13 @@ function D3e() {
 		["other", R("shell:region.other")],
 		["none", R("shell:region.clear")]
 	], e7.BATCH_RUNNERS = {
-		batch: x3e,
-		region: C3e,
-		follow: w3e,
-		junk: T3e,
+		batch: M3e,
+		region: P3e,
+		follow: F3e,
+		junk: I3e,
 		clear: () => n7(!1, !0)
 	}, H5.handler(V("#density"), "onclick", () => {
-		p7() ? j3e(wP() === "big" ? "small" : "big") : F_e();
+		p7() ? H3e(wP() === "big" ? "small" : "big") : F_e();
 	}), LP(), Df({
 		selecting: () => Yf,
 		censored: () => h9(),
@@ -115249,14 +115443,14 @@ function o7() {
 		followLastSelectedId: Zf
 	};
 }
-function O3e() {
-	return g3e({
+function z3e() {
+	return D3e({
 		selected: qf,
 		followSelected: Jf
 	}, location.pathname, location.search, q.state);
 }
 // src/entity-skeleton.ts
-function k3e(e, t, n, r = "") {
+function B3e(e, t, n, r = "") {
 	let i = e === "studio" || e === "agency", a = new URLSearchParams(location.search), o = a.get("browse") === "folders" || a.get("folder") ? `<div class="peach-react entity-folder-workspace" data-folder-workspace data-folder-browse><aside data-folder-tree-host><div class="flex flex-col gap-3"><span class="skeleton ui-configuration-skeleton-input"></span>${"<span class=\"skeleton\" style=\"width:75%;height:32px\"></span>".repeat(8)}</div></aside><div class="min-w-0"><div data-folder-header-host><span class="skeleton" style="width:160px;height:32px"></span></div>${n}</div></div>` : n, s = R("catalog:entityPageSkeleton.loading");
 	return `<section data-skeleton="entity/${e}" role="status" aria-label="${s}">
     <span class="sr-only">${s}</span><div aria-hidden="true" inert><div class="peach-react contents">
@@ -115321,7 +115515,7 @@ function u7() {
 	return Gf;
 }
 function d7(e, t, n = z7()) {
-	return O6e(n).map(([n, r]) => {
+	return z6e(n).map(([n, r]) => {
 		let i = e === n, a = CN(n, e, t);
 		return {
 			key: n,
@@ -115339,7 +115533,7 @@ function f7(e, t, n, r = s7.EMPTY_ENTITY_MEDIA, i = {}) {
 	return s7.application.route(e, t, n, r, i);
 }
 function p7() {
-	return q4e({
+	return i3e({
 		entityWall: s7.entityPageWall,
 		entityCurrent: s7.entityPageCurrent(),
 		indexVisible: !V("#index").hidden,
@@ -115351,13 +115545,13 @@ function p7() {
 function m7() {
 	s7.photos.sync();
 }
-function A3e() {
+function V3e() {
 	p7() ? I_e(wP()) : LP();
 }
-function j3e(e) {
+function H3e(e) {
 	s7.photos.setSize(e);
 }
-var M3e = B4e({
+var U3e = Z4e({
 	request: (e) => qi("/api/reveal", {
 		method: "POST",
 		body: JSON.stringify({ id: e })
@@ -115366,20 +115560,20 @@ var M3e = B4e({
 	complete: PRe,
 	failureText: (e) => s7.sourceHint(e instanceof Error ? e.message : String(e))
 });
-async function N3e(e) {
+async function W3e(e) {
 	let t = { textContent: "" };
-	return await M3e(e, t), t.textContent;
+	return await U3e(e, t), t.textContent;
 }
-async function P3e(e) {
+async function G3e(e) {
 	let t = { textContent: "" }, n = [];
-	return await F3e(e, t, (e) => {
+	return await K3e(e, t, (e) => {
 		e.items && (n = e.items.map((e) => e.id));
 	}), {
 		text: t.textContent,
 		removed: n
 	};
 }
-async function F3e(e, t, n) {
+async function K3e(e, t, n) {
 	t.textContent = R("shell:sourceTools.checking");
 	try {
 		let r = await qi("/api/purge-missing", {
@@ -115416,17 +115610,17 @@ async function F3e(e, t, n) {
 		t.textContent = s7.sourceHint(e.message), P5.actionFailure(R("shell:sourceTools.checkAction"), e);
 	}
 }
-function I3e(e) {
+function q3e(e) {
 	return `<div class="srctools">${s7.sourceToolButtons(e)}
     <span class="srcstate" aria-live="polite"></span></div>`;
 }
-function L3e(e, t) {
+function J3e(e, t) {
 	let n = e.querySelector(".srcstate");
 	if (!n) return;
 	let r = e.querySelector("[data-reveal]"), i = e.querySelector("[data-sync]");
-	r && H5.handler(r, "onclick", () => M3e(Number(r.dataset.reveal), n, { button: r })), i && H5.handler(i, "onclick", () => F3e(Number(i.dataset.sync), n, t));
+	r && H5.handler(r, "onclick", () => U3e(Number(r.dataset.reveal), n, { button: r })), i && H5.handler(i, "onclick", () => K3e(Number(i.dataset.sync), n, t));
 }
-async function R3e(e, t) {
+async function Y3e(e, t) {
 	let n = Jd({
 		title: R("shell:entityAlias.add"),
 		description: R("shell:entityAlias.hint"),
@@ -115466,13 +115660,13 @@ async function R3e(e, t) {
 		});
 	} }) : a?.conflict || P5.actionReceipt(R("shell:entityAlias.exists", { alias: a?.alias })), a;
 }
-function z3e(e, t) {
+function X3e(e, t) {
 	let n = ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav"), r = `<div data-filter-row="bottom" class="flex min-w-0 items-center gap-3 px-3 py-2 min-h-12"><h3 data-entity-readout><span data-skeleton="count" class="relative inline-block h-3.5 w-24 rounded-md align-middle skeleton-sheen"></span></h3>${ou()}${e === "agency" ? "" : xQ(d7(q.sort, q.dir, n), n ? {
 		name: "jav-layout",
 		label: R("shell:cardLayout.jav"),
 		value: bP(),
 		options: hP
-	} : null)}</div>`, i = e === "agency" ? "" : `<div data-entity-media><button type="button" data-media-view="videos" aria-label="${R("catalog:shared.videos")}" aria-pressed="true" ${gQ}>${H("play")}</button><button type="button" data-media-view="photos" data-media-icon="image" aria-label="${R("catalog:entityFilter.photos")}" ${gQ}>${H("pics")}</button></div><span data-entity-sep></span><div data-entity-scroll><div data-entity-states>${Z.catalogViews().map((e) => `<button type="button" data-entity-state="${U(e.k)}" aria-pressed="${q.state === e.k}" ${gQ}>${U(e.label)}</button>`).join("")}<span data-entity-sep></span></div>`, a = k3e(e, r, e === "agency" ? Hu({
+	} : null)}</div>`, i = e === "agency" ? "" : `<div data-entity-media><button type="button" data-media-view="videos" aria-label="${R("catalog:shared.videos")}" aria-pressed="true" ${gQ}>${H("play")}</button><button type="button" data-media-view="photos" data-media-icon="image" aria-label="${R("catalog:entityFilter.photos")}" ${gQ}>${H("pics")}</button></div><span data-entity-sep></span><div data-entity-scroll><div data-entity-states>${Z.catalogViews().map((e) => `<button type="button" data-entity-state="${U(e.k)}" aria-pressed="${q.state === e.k}" ${gQ}>${U(e.label)}</button>`).join("")}<span data-entity-sep></span></div>`, a = B3e(e, r, e === "agency" ? Hu({
 		kind: "performers",
 		layout: y7.peopleIndexLayout()
 	}) : jQ(R("shell:skeleton.loadingVideos"), OP(DP({
@@ -115490,7 +115684,7 @@ function h7(e, t) {
 	};
 	r(n.querySelector(".entityfoot"), e !== "agency" && W5.hasEntityPart(e, t, "costars"), () => n.querySelector(".entityhero")?.insertAdjacentHTML("beforeend", W5.costarSkeletonFoot())), r(n.querySelector(".feednew"), Q.appSettings.feedNewRows !== !1 && W5.hasEntityPart(e, t, "feed"), () => n.querySelector(".entitysection")?.insertAdjacentHTML("beforebegin", W5.feedNewSkeletonSection())), r(n.querySelector(".entityfacts"), e === "performer" && W5.hasEntityPart(e, t, "facts"), () => n.querySelector(".entityprofile")?.insertAdjacentHTML("beforeend", W5.factsSkeleton()));
 }
-var B3e = {
+var Z3e = {
 	performers: "shell:entityMissing.performer",
 	creators: "shell:entityMissing.seller",
 	studios: "shell:entityMissing.studio",
@@ -115498,14 +115692,14 @@ var B3e = {
 	series: "shell:entityMissing.series",
 	tags: "shell:entityMissing.tag"
 };
-function V3e(e) {
+function Q3e(e) {
 	let t = ea[e] || e, n = LWe[t], r = n ? `<a class="geist-button primary" href="/${t}">${U(R("shell:entityMissing.backToList", { title: n }))}</a>` : "";
-	V("#index").innerHTML = Q.emptyState("search-x", R(B3e[t] || "shell:entityMissing.item"), R("shell:entityMissing.hint"), { actions: r });
+	V("#index").innerHTML = Q.emptyState("search-x", R(Z3e[t] || "shell:entityMissing.item"), R("shell:entityMissing.hint"), { actions: r });
 }
 function g7(e, t) {
 	D9(s7.application.fresh(e, t));
 }
-function H3e() {
+function $3e() {
 	s7.ENTITY_FILTER_KEYS = [
 		"loc",
 		"creator",
@@ -115517,10 +115711,10 @@ function H3e() {
 		"year",
 		"sort",
 		"dir"
-	], s7.emptyEntityFilters = U5, s7.parseEntityFilters = (e) => V4e(e, {
+	], s7.emptyEntityFilters = U5, s7.parseEntityFilters = (e) => Q4e(e, {
 		sort: Q.appSettings.defaultSort,
 		dir: Q.appSettings.defaultSortDirection
-	}), s7.entityFilterSearch = H4e, s7.cloneBarsContext = (e) => e && e.type === "entity" ? {
+	}), s7.entityFilterSearch = $4e, s7.cloneBarsContext = (e) => e && e.type === "entity" ? {
 		...e,
 		filters: { ...e.filters }
 	} : e, s7.activeFilterState = () => {
@@ -115528,35 +115722,35 @@ function H3e() {
 		return e.type === "home" ? q : e.filters;
 	}, V("#q").value = q.q, Z.rememberSearchValue();
 }
-function U3e() {
+function e6e() {
 	s7.entityPageView = "", s7.entityPageWall = !1, s7.entityPageRevision = 0, s7.entityPageCurrent = () => !!c7(), s7.entityPageLive = (e, t) => {
 		let n = c7();
 		return !!n && !V("#index").hidden && n.props.kind === e && n.props.name === t;
 	}, s7.EMPTY_ENTITY_MEDIA = {
 		media: "videos",
 		set: 0
-	}, s7.parseMediaView = U4e, s7.entityViewSearch = W4e, s7.entityBodyCanLoadMore = () => !V("#index").hidden && V("#stats").hidden, s7.entityBodySkeleton = () => u9(), s7.entityPageHelpers = {
+	}, s7.parseMediaView = e3e, s7.entityViewSearch = t3e, s7.entityBodyCanLoadMore = () => !V("#index").hidden && V("#stats").hidden, s7.entityBodySkeleton = () => u9(), s7.entityPageHelpers = {
 		wireDrag: (e) => {
 			e && g9(e);
 		},
 		wireScroller: (e) => {
 			e && fd(e);
 		},
-		wireFeedRow: (e) => q5(e),
-		feedRowHtml: s3e,
+		wireFeedRow: (e) => y3e(e),
+		feedRowHtml: v3e,
 		receipt: (e, t) => P5.actionReceipt(e, t),
 		failure: (e, t) => P5.actionFailure(e, t),
-		aliasForm: (e, t) => R3e(e, t),
-		sourceToolsHtml: (e) => I3e(e),
-		wireSourceTools: (e, t) => L3e(e, t),
-		comboItems: (e) => s8e(e),
+		aliasForm: (e, t) => Y3e(e, t),
+		sourceToolsHtml: (e) => q3e(e),
+		wireSourceTools: (e, t) => J3e(e, t),
+		comboItems: (e) => v8e(e),
 		sortKeys: (e, t, n) => d7(e, t, n)
 	}, s7.entityFollowActions = {
 		...O9.followFeedActions,
 		route: () => {},
 		shuffle: () => {},
 		loaded: () => {},
-		toggleSelection: (e, t) => b3e(e, t),
+		toggleSelection: (e, t) => j3e(e, t),
 		selectRectangle: r7
 	}, s7.SOURCE_HINTS = {
 		"source offline": R("shell:sourceTools.libraryOffline"),
@@ -115574,8 +115768,8 @@ function U3e() {
     <button type="button" data-sync="${e}" title="${U(R("catalog:detailSource.syncDeletionsTip"))}"
       aria-label="${U(R("catalog:detailSource.syncDeletions"))}">${H("folder-sync")}</button>`;
 }
-function W3e() {
-	s7.application = Q4e({
+function t6e() {
+	s7.application = l3e({
 		controller: {
 			context: () => {
 				let e = u7();
@@ -115624,7 +115818,7 @@ function W3e() {
 			writeSeed: (e) => {
 				q.seed = e, bp();
 			},
-			setJavLayout: A6e,
+			setJavLayout: V6e,
 			javLayout: bP,
 			setPhotoLayout: AP,
 			syncPhotoWalls: m7,
@@ -115634,16 +115828,16 @@ function W3e() {
 				let n = e !== s7.entityPageView;
 				s7.entityPageView = e, s7.entityPageWall = t, n && G7();
 			},
-			syncDensity: A3e,
+			syncDensity: V3e,
 			scheduleSticky: K7,
 			releasePage: () => vg(V("#index")),
-			showMissing: V3e,
+			showMissing: Q3e,
 			dropBars: L5
 		},
 		loading: {
 			shapesReady: (e, t) => W5.hasEntityShape(e, t),
-			waitShapes: u6e,
-			paintSkeleton: z3e,
+			waitShapes: x6e,
+			paintSkeleton: X3e,
 			resetView: () => {
 				yp({ detailReturnBarsContext: null }), s7.entityPageView = "", s7.entityPageWall = !1;
 			},
@@ -115659,13 +115853,13 @@ function W3e() {
 			walls: () => document.querySelectorAll(".followphotowall"),
 			pushEntity: l7,
 			pushFollow: N9,
-			syncDensity: A3e,
+			syncDensity: V3e,
 			storeSize: P_e
 		},
 		helpers: s7.entityPageHelpers,
 		actions: {
 			toggleTag: n9,
-			openFollowAuthor: o6e,
+			openFollowAuthor: _6e,
 			javContext: (e) => yp({ entityJavLayout: !!e })
 		},
 		sortPreference: () => ({
@@ -115676,7 +115870,7 @@ function W3e() {
 }
 // src/application/playlists.js
 var _7 = { playlistWrite: void 0 };
-function G3e(e, t) {
+function n6e(e, t) {
 	e === "tag" ? (yp({ state: {
 		...q,
 		tag: t,
@@ -115688,15 +115882,15 @@ function G3e(e, t) {
 		orient: ""
 	} }), Z.clearSearchField(), $.route(q7()), O7(), t9()) : g7(e, t);
 }
-function K3e(e = "") {
+function r6e(e = "") {
 	return `<label class="modalfield"><span>${R("shell:playlistDialog.nameLabel")}</span><input class="geist-input" name="name"
     maxlength="80" placeholder="${U(R("catalog:playlistsPage.enterName"))}" value="${U(e)}"></label>`;
 }
-async function q3e({ title: e, count: t, save: n }) {
+async function i6e({ title: e, count: t, save: n }) {
 	let r = Jd({
 		title: R("shell:playlistDialog.saveAsTitle"),
 		description: R("shell:playlistDialog.saveMixHint", { count: t }),
-		body: K3e(e),
+		body: r6e(e),
 		confirmLabel: R("shell:playlistDialog.saveAsTitle"),
 		onConfirm: () => {
 			let e = r.dialog.querySelector("[name=\"name\"]").value.trim();
@@ -115706,19 +115900,19 @@ async function q3e({ title: e, count: t, save: n }) {
 	});
 	r.dialog.querySelector("[name=\"name\"]").select();
 	let { confirmed: i, result: a } = await r.done;
-	i && (await V8e(a.id, a.current_asset_id, !0), P5.actionReceipt(R("shell:playlistDialog.saved"), { undo: async () => {
+	i && (await Q8e(a.id, a.current_asset_id, !0), P5.actionReceipt(R("shell:playlistDialog.saved"), { undo: async () => {
 		await _7.playlistWrite({
 			action: "delete",
 			id: a.id
 		}), D9("/playlists");
 	} }));
 }
-async function J3e(e) {
+async function a6e(e) {
 	let t = ((await qi("/api/playlists")).items || []).map((e) => `<label class="pickrow">${yu(`data-pick-playlist="${e.id}"`)}
     <span class="pickrowtext"><b>${U(e.name)}</b><small>${R("shell:mixCard.videoCount", { count: e.item_count })}</small></span></label>`).join(""), n = Jd({
 		title: R("shell:playlistDialog.addTitle"),
 		description: R("shell:playlistDialog.addHint"),
-		body: K3e() + (t ? `<div class="picklist" role="group" aria-label="${R("shell:playlistDialog.existingLists")}">${t}</div>` : mu(R("shell:playlistDialog.emptyHint"), { size: "small" })),
+		body: r6e() + (t ? `<div class="picklist" role="group" aria-label="${R("shell:playlistDialog.existingLists")}">${t}</div>` : mu(R("shell:playlistDialog.emptyHint"), { size: "small" })),
 		confirmLabel: R("shell:shared.save"),
 		confirmDisabled: !0,
 		onConfirm: async () => {
@@ -115762,15 +115956,15 @@ function v7() {
 	let e = fg(V("#stats"));
 	e?.path !== "/playlists" || !e.host.isConnected ? yp({ pageOpens: up + 1 }) : (E7({ manage: !1 }), yp({ playlistsRevision: gp + 1 }));
 }
-function Y3e(e) {
+function o6e(e) {
 	let t = new URLSearchParams(location.search);
 	for (let n of ["category", "queue"]) e[n] ? t.set(n, e[n]) : t.delete(n);
 	$.route("/review" + (t.size ? "?" + t : ""));
 }
-function X3e(e) {
+function s6e(e) {
 	yp({ configurationRequestedSection: e }), $.navigatePath(Fh(e));
 }
-function Z3e() {
+function c6e() {
 	_7.playlistWrite = (e) => qi("/api/playlist", {
 		method: "POST",
 		body: JSON.stringify(e)
@@ -115781,31 +115975,31 @@ var y7 = {
 	peopleIndexLayout: void 0,
 	personAvatar: void 0
 };
-function Q3e() {
+function l6e() {
 	return Q.appSettings.followLayout === "table" ? "table" : "default";
 }
-function $3e() {
+function u6e() {
 	return h4(location.search);
 }
-function e6e(e) {
+function d6e(e) {
 	return JVe(e);
 }
-function t6e(e) {
-	$.route(e6e(e));
+function f6e(e) {
+	$.route(d6e(e));
 }
-function n6e(e = "") {
+function p6e(e = "") {
 	return YVe(location.search, e);
 }
-function r6e(e) {
+function m6e(e) {
 	return V5(e);
 }
-function i6e(e) {
-	return F4e(e);
+function h6e(e) {
+	return K4e(e);
 }
 function b7() {
 	V("#stats").hidden = !0, V("#index").hidden = !1, a9(), Z.hideCatalogCombo(), V("#count").textContent = "", V("#loadSentinel").hidden = !0;
 }
-function a6e(e, t) {
+function g6e(e, t) {
 	yp({ state: {
 		...q,
 		state: "",
@@ -115813,19 +116007,19 @@ function a6e(e, t) {
 		tag_match: t
 	} }), n7(!1, !1), $.route(q7()), O7(), C9(), t9();
 }
-function o6e(e) {
+function _6e(e) {
 	y7.controller.openFollowAuthor(e);
 }
-function s6e(e) {
+function v6e(e) {
 	y7.controller.openFollowTag(e);
 }
-function c6e() {
+function y6e() {
 	O9.FOLLOW_MANAGE_TABS = qVe, H5.listen(document, "click", (e) => {
-		e.target.closest?.("[data-empty-settings]") && X3e("library");
-	}), y7.peopleIndexLayout = () => GWe(Q.appSettings.peopleLayout), y7.personAvatar = I4e;
+		e.target.closest?.("[data-empty-settings]") && s6e("library");
+	}), y7.peopleIndexLayout = () => GWe(Q.appSettings.peopleLayout), y7.personAvatar = q4e;
 }
-function l6e() {
-	y7.controller = L4e({
+function b6e() {
+	y7.controller = J4e({
 		route: $.route,
 		followView: A9,
 		adoptFollowView: j9,
@@ -115851,7 +116045,7 @@ function S7(e = R("shell:skeleton.loadingVideos")) {
 	}
 	let t = V("#count"), n = decodeURIComponent(location.pathname) === "/junk-files";
 	if (t.classList.toggle("manage-static", n), t.classList.toggle("junkcount", n), n ? (t.setAttribute("aria-busy", "true"), t.setAttribute("aria-label", e), t.innerHTML = fMe(u$(location.search)), Yu(t)) : (t.removeAttribute("aria-busy"), t.removeAttribute("aria-label"), t.textContent = "", q && $7({
-		count: a8e(),
+		count: g8e(),
 		...e9()
 	})), V("#loadSentinel").hidden = !0, s9()) return;
 	let r = V("#grid"), i = u9(e), a = r.querySelector(".catalog-skeleton");
@@ -115860,7 +116054,7 @@ function S7(e = R("shell:skeleton.loadingVideos")) {
 function C7() {
 	V("#catalogFilter").style.display = "none", Q7();
 }
-function u6e() {
+function x6e() {
 	let e = new Promise((e) => {
 		let t = x7.ENTITY_SHAPES_WAIT, n = performance.now(), r = () => {
 			let i = performance.now();
@@ -115870,7 +116064,7 @@ function u6e() {
 	});
 	return Promise.race([x7.entityShapesReady ||= G5(), e]);
 }
-function d6e() {
+function S6e() {
 	let e = decodeURIComponent(location.pathname);
 	if (document.body.dataset.surface = location.pathname, e === "/wall") document.body.setAttribute("data-wall-open", ""), C7(), CNe();
 	else if (/^\/assets\/\d+$/.test(e)) C7();
@@ -115885,12 +116079,12 @@ function d6e() {
 	else if (/^\/(?:performers|creators|studios|agencies|series|tags)\//.test(e)) {
 		C7(), V("#index").hidden = !1, a9();
 		let t = ta[e.split("/")[1]], n = e.split("/").slice(2).join("/");
-		(W5.hasEntityShape(t, n) ? Promise.resolve() : u6e()).then(() => {
-			V("#index").firstElementChild || decodeURIComponent(location.pathname) !== e || (z3e(t, n), Yu(V("#index")));
+		(W5.hasEntityShape(t, n) ? Promise.resolve() : x6e()).then(() => {
+			V("#index").firstElementChild || decodeURIComponent(location.pathname) !== e || (X3e(t, n), Yu(V("#index")));
 		});
 	} else $.routeMeta(e) ? S7() : (a9(), V("#count").textContent = "", V("#loadSentinel").hidden = !0);
 }
-function f6e() {
+function C6e() {
 	O9.followContentSkeletonHtml = (e = new URLSearchParams(location.search).get("media") === "images" ? "images" : "videos", t = R("shell:skeleton.loadingFollowing")) => O6(t, {
 		cards: !0,
 		className: "follow-content-skeleton postercard-skeleton",
@@ -115906,18 +116100,18 @@ function f6e() {
   ${O9.followContentSkeletonHtml(void 0, e)}</div></div>`, V("#loadSentinel").innerHTML = Du("linear-dots", gu), x7.setGridCards = (e) => Bu(V("#grid"), () => {
 		V("#grid").innerHTML = `<div class="grid">${e}</div>`;
 	}), x7.gridCards = () => document.querySelectorAll(":is(#grid,#index [data-entity-grid]) :is([data-media-grid] > [data-media-card][data-id],[data-catalog-row][data-id])"), x7.managementPlaceholder = (e) => k6(e, {
-		followLayout: Q3e(),
+		followLayout: l6e(),
 		...(({ sort: e, dir: t, tab: n }) => ({
 			followSort: e,
 			followDir: t,
 			followTab: n
-		}))($3e())
+		}))(u6e())
 	}), x7.entityShapesReady = null, x7.ENTITY_SHAPES_WAIT = 400, x7.syncPageTitle = (e) => {
-		let t = p6e(e);
-		document.body.dataset.surface = t.pathname, q8e();
-	}, Fr(() => p6e(location.href));
+		let t = w6e(e);
+		document.body.dataset.surface = t.pathname, i5e();
+	}, Fr(() => w6e(location.href));
 }
-function p6e(e) {
+function w6e(e) {
 	let t = new URL(e, location.origin), n = decodeURIComponent(t.pathname), r = Cee(n, ap) || See(n) || bee(n, t.search) || tg(n)?.title;
 	return document.title = r ? `${r} · Peach` : R("shell:documentTitle.fallback"), t;
 }
@@ -115929,7 +116123,7 @@ var w7 = (e) => e.replace(/[&<>"']/g, (e) => ({
 	"\"": "&quot;",
 	"'": "&#39;"
 })[e]);
-function m6e(e, t, n) {
+function T6e(e, t, n) {
 	let r = new Map(t.map((e) => [e[0], e])), i = e.map((e) => r.get(e)).filter((e) => e !== void 0).map(([e, t, r]) => {
 		let i = e === "" ? "<img data-sidebar-home-logo=\"\" src=\"/peach-logo-64.png\" srcset=\"/peach-logo-64.png 64w, /peach-logo-128.png 128w\" sizes=\"24px\" width=\"24\" height=\"24\" alt=\"\" decoding=\"async\">" : `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${w7(r)}"/></svg>`;
 		return `<button type="button" data-nav="${w7(e)}" aria-pressed="${n(e)}" aria-label="${w7(t)}">${i}<span>${w7(t)}</span></button>`;
@@ -115937,7 +116131,7 @@ function m6e(e, t, n) {
 	return `<div data-sidebar-head=""></div><div data-sidebar-nav="">${i.join("")}${a}</div>`;
 }
 // src/application/filter-scroll.js
-function h6e(e, t, n, r = !1) {
+function E6e(e, t, n, r = !1) {
 	if (t = Math.max(0, t), !e || !n || r || t <= 8) return {
 		y: t,
 		origin: t,
@@ -115984,12 +116178,12 @@ function D7() {
 	V("#javLibraryHeader").hidden = !0, Z.hideCatalogCombo(), C7(), document.body.classList.remove("entity-open", "index-open");
 }
 function O7() {
-	V("#javLibraryHeader").hidden = !$i(location.pathname) || !z7(), document.body.classList.remove("entity-open", "index-open"), vg(V("#index")), V("#stats").hidden = !0, V("#index").hidden = !0, J5(location.pathname) || X5(), V("#catalogFilter").style.display = "", Q7(), P7(), I7();
+	V("#javLibraryHeader").hidden = !$i(location.pathname) || !z7(), document.body.classList.remove("entity-open", "index-open"), vg(V("#index")), V("#stats").hidden = !0, V("#index").hidden = !0, q5(location.pathname) || X5(), V("#catalogFilter").style.display = "", Q7(), P7(), I7();
 }
-function g6e() {
+function D6e() {
 	$.route("/"), O7();
 }
-function _6e({ tags: e = [], providers: t = [], duration: n = !1 }) {
+function O6e({ tags: e = [], providers: t = [], duration: n = !1 }) {
 	S9({
 		content: e.length || t.length || n ? {
 			kind: "follow",
@@ -116013,8 +116207,8 @@ function _6e({ tags: e = [], providers: t = [], duration: n = !1 }) {
 		filters: O9.followSidebarFilters()
 	});
 }
-function v6e(e) {
-	n5e({
+function k6e(e) {
+	p5e({
 		...A9(),
 		...e
 	}), S9({ filters: O9.followSidebarFilters() });
@@ -116029,7 +116223,7 @@ function A7(e) {
 function j7() {
 	k7() && A7(!1);
 }
-function y6e() {
+function A6e() {
 	cp === null && (yp({ runtimeConfigurable: !1 }), qi("/healthz").then((e) => {
 		yp({ runtimeConfigurable: !!e.configurable }), cp && N7() && P7();
 	}).catch(() => {}));
@@ -116047,18 +116241,18 @@ function M7(e = "", t = !1) {
 		replace: !0,
 		state: Dg.navigation.location.state
 	});
-	return e ||= Ph(location.pathname), i4e(T7.settingsHost()).then((t) => (t.open(e), t));
+	return e ||= Ph(location.pathname), h4e(T7.settingsHost()).then((t) => (t.open(e), t));
 }
-function b6e() {
+function j6e() {
 	Nh(location.pathname) && (Ih(Dg.navigation.location.state) ? Dg.go(-1) : $.navigatePath("/", !0));
 }
-function x6e() {
+function M6e() {
 	return {
 		scroll: V("#drawerScroll"),
 		store: Q.settingsStore,
 		navCatalog: T7.NAV_CATALOG,
 		navOn: W7,
-		navTo: N6e,
+		navTo: W6e,
 		navToTop: () => {
 			j7(), Eee();
 		},
@@ -116078,8 +116272,8 @@ function x6e() {
 		selectFollowTag: (e) => {
 			O9.followTags = /* @__PURE__ */ new Set([e]), A7(!1), D9(k9());
 		},
-		selectFollowProvider: (e) => v6e({ provider: O9.followProviders.has(e) ? "" : e }),
-		setFollowDuration: (e, t) => v6e({
+		selectFollowProvider: (e) => k6e({ provider: O9.followProviders.has(e) ? "" : e }),
+		setFollowDuration: (e, t) => k6e({
 			durMin: Math.round(e * 60),
 			durMax: t === null ? 0 : Math.round(t * 60)
 		}),
@@ -116088,15 +116282,15 @@ function x6e() {
 		}
 	};
 }
-function S6e() {
+function N6e() {
 	let e = V("#drawerScroll"), t = [...e.querySelector("[data-sidebar-head]")?.children || []];
-	e.innerHTML = m6e(Q.appSettings.sidebarOrder, T7.NAV_CATALOG, W7), e.querySelector("[data-sidebar-head]").append(...t), H5.listen(e, "click", (e) => {
+	e.innerHTML = T6e(Q.appSettings.sidebarOrder, T7.NAV_CATALOG, W7), e.querySelector("[data-sidebar-head]").append(...t), H5.listen(e, "click", (e) => {
 		if (O5()) return;
 		let t = e.target.closest?.("[data-nav]");
-		t && N6e(t.dataset.nav);
-	}), a4e(x6e()).then((e) => e.render(T7.sidebarProps)).catch(() => {});
+		t && W6e(t.dataset.nav);
+	}), g4e(M6e()).then((e) => e.render(T7.sidebarProps)).catch(() => {});
 }
-async function C6e() {
+async function P6e() {
 	let e = H5, t = null;
 	try {
 		t = await K.fetchQuery({
@@ -116113,11 +116307,11 @@ function N7() {
 }
 function P7() {
 	let e = N7();
-	y6e(), e && C7();
+	A6e(), e && C7();
 	let t = V("#trashFilter");
 	t.hidden = e !== "trash", e === "trash" && !t.firstChild && (t.innerHTML = Xje(e9())), V("#count").classList.toggle("no-tagbar", !!e), C9(), e !== "trash" && (e7.trashCount = null), F7(e);
 }
-function w6e(e) {
+function F6e(e) {
 	return {
 		section: e,
 		path: decodeURIComponent(location.pathname),
@@ -116127,7 +116321,7 @@ function w6e(e) {
 }
 function F7(e = N7()) {
 	I7();
-	let t = w6e(e), n = s4e();
+	let t = F6e(e), n = v4e();
 	if (n) n.render(t);
 	else {
 		let e = Abe(t);
@@ -116136,17 +116330,17 @@ function F7(e = N7()) {
 	let r = BR(t)?.title || "";
 	r !== T7.lastManagePageLabel && (T7.lastManagePageLabel = r, r && Lu(T7.manageHeaderRoot(), "[data-manage-title],[data-manage-lede]"));
 }
-function T6e() {
+function I6e() {
 	let e = T7.manageHeaderRoot();
 	H5.listen(e, "click", (e) => {
-		if (s4e()) return;
+		if (v4e()) return;
 		let t = e.target.closest?.("[data-manage]");
 		if (t) R7(t.dataset.manage);
 		else if (e.target.closest?.("[data-manage-crumb] a[href]")) {
 			if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
 			e.preventDefault(), $.navigatePath("/data-cleanup");
 		}
-	}), o4e({
+	}), _4e({
 		root: e,
 		store: Q.settingsStore,
 		openManage: R7,
@@ -116159,9 +116353,9 @@ function I7() {
 	let t = decodeURIComponent(location.pathname), n = !N7() && $i(t) && Qi[q.state] || "";
 	e.hidden = !n, n && (e.textContent = n);
 	let r = V("#catalogPageHeading");
-	r.hidden = !!N7() || !$i(t) || !!n || q.jav === "1", E6e(r, q.q);
+	r.hidden = !!N7() || !$i(t) || !!n || q.jav === "1", L6e(r, q.q);
 }
-function E6e(e, t) {
+function L6e(e, t) {
 	let n = e?.querySelector("[data-page-title]");
 	if (!n) return;
 	let r = String(t || "").trim(), i = r ? R("shell:searchTitle.results", { query: r }) : R("shell:shared.home");
@@ -116174,9 +116368,9 @@ function E6e(e, t) {
 		let n = document.createElement("span");
 		return n.textContent = e, t !== void 0 && (n.dataset.titleWords = t), n;
 	}, [o = "", s = ""] = R("shell:searchTitle.results", { query: "\0" }).split("\0");
-	n.replaceChildren(a(o), a(r, r), a(s)), n.title = i, L7(n), D6e ??= new ResizeObserver((e) => e.forEach((e) => L7(e.target))), D6e.observe(n), document.fonts?.ready.then(() => L7(n));
+	n.replaceChildren(a(o), a(r, r), a(s)), n.title = i, L7(n), R6e ??= new ResizeObserver((e) => e.forEach((e) => L7(e.target))), R6e.observe(n), document.fonts?.ready.then(() => L7(n));
 }
-var D6e = null;
+var R6e = null;
 function L7(e) {
 	let t = e.querySelector("[data-title-words]");
 	if (!t || !e.clientWidth) return;
@@ -116197,7 +116391,7 @@ function z7() {
 	let e = decodeURIComponent(location.pathname);
 	return e === "/" ? q.jav === "1" : e.startsWith("/performers/") || e.startsWith("/studios/") ? q.jav === "1" || fp : !1;
 }
-function O6e(e = z7()) {
+function z6e(e = z7()) {
 	let t = gN.filter(([e]) => e !== "seed");
 	return e ? [_N, ...t] : [...t, _N];
 }
@@ -116207,24 +116401,24 @@ function B7() {
 function V7() {
 	return xP(B7());
 }
-function k6e(e) {
+function B6e(e) {
 	M_e(e), H7(), V("#grid").hidden || f9();
 }
-function A6e(e) {
+function V6e(e) {
 	kP(e), H7(), f9();
 }
 function H7() {
 	document.querySelectorAll("[data-video-layout]").forEach((e) => {
 		e.checked = e.value === V7();
-	}), Z.catalogFilterProps && $7({ layout: Q6e() });
+	}), Z.catalogFilterProps && $7({ layout: l8e() });
 }
-function j6e(e) {
+function H6e(e) {
 	N_e(e), H7(), f9();
 }
 async function U7() {
-	L5(), Z.mixRelatedCache.clear(), await Promise.all([M6e(), t9()]);
+	L5(), Z.mixRelatedCache.clear(), await Promise.all([U6e(), t9()]);
 }
-async function M6e() {
+async function U6e() {
 	if (s7.entityPageCurrent() && !V("#index").hidden) {
 		l7({ revision: ++s7.entityPageRevision });
 		return;
@@ -116246,7 +116440,7 @@ function W7(e) {
 	}
 	return e === "jav" ? t === "/jav" || z7() : e === "shorts" ? q.orient === Ri : e === "" ? t === "/" && !N7() && !q.state && !z7() && q.orient !== "portrait" : Xi[e] ? n === e && q.orient !== "portrait" : n ? n === e : t === "/" && q.state === e && q.orient !== "portrait";
 }
-function N6e(e) {
+function W6e(e) {
 	let t = Tee(e);
 	if (t === location.pathname + location.search + location.hash) return;
 	if (j7(), t) {
@@ -116272,7 +116466,7 @@ function N6e(e) {
 	let n = Xi[e] ? null : $.routePathOf("nav", e);
 	n ? $.openRoutePath(n) : (e === "shorts" ? (q.orient = Ri, q.state = "") : (q.orient = "", q.state = e), bp(), $.route(q7()), C9(), t9());
 }
-var P6e = /* @__PURE__ */ new Set([
+var G6e = /* @__PURE__ */ new Set([
 	"/performers",
 	"/creators",
 	"/studios",
@@ -116282,9 +116476,9 @@ var P6e = /* @__PURE__ */ new Set([
 function G7() {
 	let e = decodeURIComponent(location.pathname), t = e.split("/").filter(Boolean);
 	Yf && Qf !== e7.currentSelectSurface() && n7(!1, !0);
-	let n = t.length > 1 && Object.prototype.hasOwnProperty.call(ta, t[0]), r = new URLSearchParams(location.search), i = r.get("media") || "", a = n ? s7.entityPageView || (i === "photos" || i === "online" ? i : "videos") : "", o = $i(e) || e === "/trash", s = N4e(e, location.search);
-	M4e(e, location.search), (e === "/jav" || EY(e)) && Yf && n7(!1, !0);
-	let c = e === "/tags", l = P6e.has(e) && (e !== "/performers" || r.get("scope") !== "online"), u = o || [
+	let n = t.length > 1 && Object.prototype.hasOwnProperty.call(ta, t[0]), r = new URLSearchParams(location.search), i = r.get("media") || "", a = n ? s7.entityPageView || (i === "photos" || i === "online" ? i : "videos") : "", o = $i(e) || e === "/trash", s = W4e(e, location.search);
+	U4e(e, location.search), (e === "/jav" || EY(e)) && Yf && n7(!1, !0);
+	let c = e === "/tags", l = G6e.has(e) && (e !== "/performers" || r.get("scope") !== "online"), u = o || [
 		"people",
 		"videos",
 		"photos",
@@ -116292,11 +116486,11 @@ function G7() {
 	].includes(a) || c || l || e === "/follow" || B5(e, location.search) || EY(e), d = o || n || e === "/follow" || s;
 	V("#selectMode").hidden = !u, V("#density").hidden = !d, m7(), !u && Yf && n7(!1, !0);
 }
-function F6e() {
+function K6e() {
 	let e = [...document.querySelectorAll("[data-filter-frame]")], t = e.find((e) => e.offsetParent !== null);
 	(t !== T7.mobileFilterHost || location.pathname !== T7.mobileFilterPath) && (T7.mobileFilterScroll = null), T7.mobileFilterHost = t, T7.mobileFilterPath = location.pathname;
 	let n = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)), r = !!t?.querySelector(":focus-visible,input:focus,select:focus,textarea:focus,[aria-expanded=\"true\"]");
-	T7.mobileFilterScroll = h6e(T7.mobileFilterScroll, n, innerWidth <= 760, r);
+	T7.mobileFilterScroll = E6e(T7.mobileFilterScroll, n, innerWidth <= 760, r);
 	for (let n of e) {
 		let e = n === t && T7.mobileFilterScroll.free;
 		if (e && n.style.setProperty("--filter-free-top", `${-n.offsetHeight - 12}px`), e === n.hasAttribute("data-filter-free")) continue;
@@ -116310,18 +116504,18 @@ function F6e() {
 		});
 	}
 }
-function I6e() {
-	F6e(), [".board-filter-frame", "#count"].forEach((e) => {
+function q6e() {
+	K6e(), [".board-filter-frame", "#count"].forEach((e) => {
 		let t = V(e), n = t && getComputedStyle(t), r = n ? parseFloat(n.top) : NaN, i = !!t && n.position === "sticky" && t.offsetParent !== null && window.scrollY > 0 && Number.isFinite(r) && t.getBoundingClientRect().top - (parseFloat(n.translate.split(" ")[1]) || 0) <= r + 1;
 		t && t.classList.toggle("is-stuck", i), t?.matches(".board-filter-frame") && t.classList.toggle("board-is-stuck", i);
 	});
 }
 function K7() {
 	T7.stickyFrame ||= H5.frame(() => {
-		T7.stickyFrame = 0, I6e();
+		T7.stickyFrame = 0, q6e();
 	});
 }
-function L6e() {
+function J6e() {
 	O9.followSidebarFilters = () => ({
 		provider: [...O9.followProviders][0] || "",
 		dur_min: O9.followDurMin || "",
@@ -116331,22 +116525,22 @@ function L6e() {
 			replace: !0,
 			state: Dg.navigation.location.state
 		}),
-		closed: b6e,
+		closed: j6e,
 		store: Q.settingsStore,
 		changed: (e) => Q.settingsEffects[e]?.(),
 		sound: (e) => Il(e),
 		navCatalog: T7.NAV_CATALOG,
 		themeOptions: D_e,
 		videoLayouts: hP,
-		followInitialRanges: P4e,
+		followInitialRanges: G4e,
 		videoLayout: () => V7(),
-		setVideoLayout: j6e,
+		setVideoLayout: H6e,
 		censored: h9,
-		setCensored: D8e,
-		sfwShortcut: O8e,
-		setSfwShortcut: k8e,
+		setCensored: R8e,
+		sfwShortcut: z8e,
+		setSfwShortcut: B8e,
 		highContrast: () => document.documentElement.classList.contains("board-high-contrast"),
-		setHighContrast: A8e,
+		setHighContrast: V8e,
 		receipt: (e) => P5.actionReceipt(e),
 		failure: P5.actionFailure,
 		syncRemote: (e) => uP(e, (e, t) => Q.settingsEffects[e]?.(t)),
@@ -116397,43 +116591,43 @@ var Z = {
 	junkQueueHelpers: void 0,
 	junkQueueActions: void 0
 };
-function R6e() {
-	Z.initialParams.has("loc") || (q.loc = z6e(q.loc), bp());
+function Y6e() {
+	Z.initialParams.has("loc") || (q.loc = X6e(q.loc), bp());
 }
-function z6e(e) {
-	return _4e(e, Q.sourceOnline);
+function X6e(e) {
+	return O4e(e, Q.sourceOnline);
 }
 function q7(e = q) {
-	return v4e(e);
+	return k4e(e);
 }
-function B6e() {
-	yp(b4e(y4e(q, Q.appSettings, P5.rollSeed)));
+function Z6e() {
+	yp(j4e(A4e(q, Q.appSettings, P5.rollSeed)));
 }
 function J7(e = null) {
-	B6e(), e && (Object.assign(q, e), bp()), $.route(e ? q7() : "/"), Z.clearSearchField(), v9(!1), C9(), t9();
+	Z6e(), e && (Object.assign(q, e), bp()), $.route(e ? q7() : "/"), Z.clearSearchField(), v9(!1), C9(), t9();
 }
-function V6e(e, t = null) {
+function Q6e(e, t = null) {
 	let n = e.id;
-	!e.medium || e.medium === "video" ? b9(n, !0, null, t) : e.medium === "image" && e.location !== "online" ? window.open("/photo?id=" + n, "_blank", "noopener") : H6e(e).catch((e) => P5.actionFailure(R("shell:receipt.genericAction"), Error(s7.sourceHint(e.message))));
+	!e.medium || e.medium === "video" ? b9(n, !0, null, t) : e.medium === "image" && e.location !== "online" ? window.open("/photo?id=" + n, "_blank", "noopener") : $6e(e).catch((e) => P5.actionFailure(R("shell:receipt.genericAction"), Error(s7.sourceHint(e.message))));
 }
-async function H6e(e) {
+async function $6e(e) {
 	await PRe(await qi("/api/reveal", {
 		method: "POST",
 		body: JSON.stringify({ id: e.id })
 	}), () => P5.toast({ text: R("shell:sourceTools.revealed") }));
 }
-function U6e(e) {
+function e8e(e) {
 	return Z.mixRelatedCache.has(e) || Z.mixRelatedCache.set(e, qi("/api/related?id=" + e + "&limit=28").then((t) => (t.items || []).filter((t) => t.id !== e)).catch((t) => {
 		throw Z.mixRelatedCache.delete(e), t;
 	})), Z.mixRelatedCache.get(e);
 }
-function W6e(e, t) {
-	y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : G6e(e, t);
+function t8e(e, t) {
+	y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : n8e(e, t);
 }
-function G6e(e, t) {
-	e.edition_group ? z8e(e.edition_group.seed_id, e.id, !0, t) : e.part_group ? B8e(e.part_group.seed_id, e.id, !0, t) : b9(e.id, !0, null, t);
+function n8e(e, t) {
+	e.edition_group ? X8e(e.edition_group.seed_id, e.id, !0, t) : e.part_group ? Z8e(e.part_group.seed_id, e.id, !0, t) : b9(e.id, !0, null, t);
 }
-async function K6e(e, t) {
+async function r8e(e, t) {
 	try {
 		let n = await qi("/api/watch-later", {
 			method: "POST",
@@ -116450,7 +116644,7 @@ async function K6e(e, t) {
 		P5.actionFailure(R("shell:watchLater.updateAction"), e);
 	}
 }
-async function q6e(e, t) {
+async function i8e(e, t) {
 	try {
 		await qi("/api/batch", {
 			method: "POST",
@@ -116474,7 +116668,7 @@ async function q6e(e, t) {
 		throw P5.actionFailure(R("shell:receipt.genericAction"), e), e;
 	}
 }
-async function J6e(e, t, n, r) {
+async function a8e(e, t, n, r) {
 	let i = Number(e.rating) || 0, a = lL(i, t), o = async (t, r) => {
 		let i = (await qi("/api/feedback", {
 			method: "POST",
@@ -116494,7 +116688,7 @@ async function J6e(e, t, n, r) {
 		throw r?.aborted || P5.actionFailure(R("shell:ratingAction.label"), e), e;
 	}
 }
-async function Y6e(e) {
+async function o8e(e) {
 	let t = new URLSearchParams();
 	if (z7() && t.set("jav", "1"), e.type === "entity" ? (t.set("scope_kind", e.kind), t.set("scope_name", e.name)) : e.type === "item" && t.set("id", String(e.id)), e.type === "home" && q.state && t.set("state", q.state), e.type !== "item") {
 		let e = s7.activeFilterState();
@@ -116519,14 +116713,14 @@ async function Y6e(e) {
 			e[n] && t.set(n, e[n]);
 		});
 	}
-	return D4e(t.toString(), Z.topsQueryParams(e).toString());
+	return R4e(t.toString(), Z.topsQueryParams(e).toString());
 }
 function Y7(e) {
-	u7().type !== "entity" && $7({ tags: $6e(e) }), S9({ filters: { ...e } }), r9();
+	u7().type !== "entity" && $7({ tags: u8e(e) }), S9({ filters: { ...e } }), r9();
 }
 async function X7(e) {
-	let t = ++Z.facetCountsSeq, [n] = await Y6e(e);
-	t === Z.facetCountsSeq && (e.type === "home" && (_9.facets = n), S9({ latest: w8e(n, e) }));
+	let t = ++Z.facetCountsSeq, [n] = await o8e(e);
+	t === Z.facetCountsSeq && (e.type === "home" && (_9.facets = n), S9({ latest: F8e(n, e) }));
 }
 function Z7(e) {
 	let t = u7();
@@ -116545,7 +116739,7 @@ function Z7(e) {
 		} }), $.route(q7()), O7(), t9();
 	} else e(q), bp(), $.route(q7()), Y7(q), X7(Gf);
 }
-function X6e() {
+function s8e() {
 	return {
 		tiers: null,
 		tiersPending: !1,
@@ -116563,7 +116757,7 @@ function X6e() {
 		combo: [],
 		comboHidden: !0,
 		comboHost: V("#combo"),
-		actions: Z6e(),
+		actions: c8e(),
 		helpers: {
 			wireDrag: g9,
 			wireScroller: (e) => {
@@ -116586,7 +116780,7 @@ function $7(e) {
 			revision: Z.controller.revision
 		}
 	}, Z.catalogFilterProps = {
-		...Z.catalogFilterProps || X6e(),
+		...Z.catalogFilterProps || s8e(),
 		...e
 	}, Z.catalogFilterMounting || (pg(t) ? _g(t, e) : (!t.firstChild && !n && (t.innerHTML = Yje(Z.catalogViews(), Z.catalogFilterProps.state, e9(), !r), Yu(t)), Z.catalogFilterMounting = gg("catalog-filter", Z.catalogFilterProps, {
 		container: t,
@@ -116595,7 +116789,7 @@ function $7(e) {
 		Z.catalogFilterMounting = null;
 	})));
 }
-function Z6e() {
+function c8e() {
 	return {
 		currentHref: () => {
 			let e = new URL(q7(), location.origin);
@@ -116618,25 +116812,25 @@ function Z6e() {
 		setSort: (e, t) => {
 			q.sort = e, q.dir = t, bp(), m9();
 		},
-		reshuffle: () => T8e(),
+		reshuffle: () => I8e(),
 		showAll: () => {
 			q.thumb = "0", bp(), $7({ previewOnly: !1 }), m9();
 		},
 		setLayout: (e) => {
-			z7() ? A6e(e) : k6e(e);
+			z7() ? V6e(e) : B6e(e);
 		},
 		moreTops: async (e) => {
 			let t = Z.catalogTopsPages;
 			if (!t) return [];
-			let n = (await O4e(Z.topsQueryParams(t.context, ++t[e]).toString()))[e] || [];
-			return e === "performers" ? n.map(e8e) : n.map(t8e);
+			let n = (await z4e(Z.topsQueryParams(t.context, ++t[e]).toString()))[e] || [];
+			return e === "performers" ? n.map(d8e) : n.map(f8e);
 		},
 		emptyTrash: () => {
-			o8e();
+			_8e();
 		}
 	};
 }
-function Q6e() {
+function l8e() {
 	return z7() ? {
 		name: "jav-layout",
 		label: R("shell:cardLayout.jav"),
@@ -116652,26 +116846,26 @@ function Q6e() {
 function e9() {
 	return {
 		sorts: d7(q.sort, q.dir),
-		layout: Q6e(),
+		layout: l8e(),
 		state: q.state || "",
 		trash: q.state === "trash",
 		previewOnly: q.thumb === "1" && q.state !== "trash"
 	};
 }
-function $6e(e) {
+function u8e(e) {
 	return Z.catalogTagRows.map((t) => ({
 		...t,
 		selected: Z.tagPressed(e.tag, t.k)
 	}));
 }
-function e8e(e) {
+function d8e(e) {
 	return {
 		...e,
 		name: e.k,
 		ringHtml: tl(e.k, e, null)
 	};
 }
-function t8e(e) {
+function f8e(e) {
 	return {
 		name: e.k,
 		has_logo: e.has_logo,
@@ -116680,7 +116874,7 @@ function t8e(e) {
 		logo: e.has_logo ? Zc(e.k, "icon", e.logo_version) : ""
 	};
 }
-function n8e(e, t) {
+function p8e(e, t) {
 	Z.barsPendingSeq = t, Z.catalogFilterProps?.tiers ? $7({
 		tiersPending: !0,
 		state: e.state || ""
@@ -116690,7 +116884,7 @@ function n8e(e, t) {
 		state: e.state || ""
 	}));
 }
-function r8e(e) {
+function m8e(e) {
 	Z.barsPendingSeq === e && (Z.barsPendingSeq = 0, $7({ tiersPending: !1 }));
 }
 async function t9() {
@@ -116703,16 +116897,16 @@ async function t9() {
 		q.seed || "",
 		z7()
 	]);
-	n8e(n, e);
+	p8e(n, e);
 	let i;
 	try {
-		i = await Y6e(t);
+		i = await o8e(t);
 	} catch (t) {
-		throw r8e(e), t;
+		throw m8e(e), t;
 	}
 	let [a, o] = i;
 	if (e !== Z.barsRequestSeq) {
-		r8e(e);
+		m8e(e);
 		return;
 	}
 	let s = r + "\n" + JSON.stringify([a, o]);
@@ -116740,25 +116934,25 @@ async function t9() {
 	})), Z.barsPendingSeq = 0, $7({
 		tiers: {
 			key: String(Z.barsRequestSeq),
-			performers: o.performers.map(e8e),
-			studios: o.studios.map(t8e)
+			performers: o.performers.map(d8e),
+			studios: o.studios.map(f8e)
 		},
 		tiersPending: !1,
 		empty: l,
-		tags: $6e(n),
+		tags: u8e(n),
 		views: Z.catalogViews(),
 		state: n.state || ""
 	}), r9(), T7.sidebarCatalog = {
 		kind: "catalog",
 		key: String(++T7.sidebarContentSeq),
-		facets: w8e(a, t)
+		facets: F8e(a, t)
 	}, S9({
 		content: T7.sidebarCatalog,
 		filters: { ...n },
 		latest: null
 	});
 }
-function i8e(e, t) {
+function h8e(e, t) {
 	_9.total = e, q.state === "trash" && (e7.trashCount = {
 		total: _9.total,
 		shown: t
@@ -116771,14 +116965,14 @@ function i8e(e, t) {
 		shown: t
 	} });
 }
-function a8e() {
+function g8e() {
 	let e = Z.lastCount;
 	return e && e.at === location.pathname + location.search ? {
 		total: e.total,
 		shown: e.shown
 	} : null;
 }
-function o8e() {
+function _8e() {
 	let e = e7.trashCount?.total ?? 0;
 	return Xd({
 		title: R("shell:trash.empty"),
@@ -116808,7 +117002,7 @@ function n9(e) {
 		t.tag = e ? Z.withTagToggled(t.tag, e) : "";
 	});
 }
-function s8e(e) {
+function v8e(e) {
 	let t = [];
 	return e.creator && t.push({
 		kind: "clear",
@@ -116840,7 +117034,7 @@ function s8e(e) {
 }
 function r9() {
 	$7({
-		combo: s8e(q),
+		combo: v8e(q),
 		comboHidden: !Z.catalogOnScreen()
 	});
 }
@@ -116852,23 +117046,23 @@ async function i9() {
 			filters: q
 		},
 		detailReturnBarsContext: null
-	}), v9(!1), q.state === "ads") return p8e(e);
+	}), v9(!1), q.state === "ads") return w8e(e);
 	Z.controller.page === "/junk-files" && a9(), S7(), O7();
-	let t = l8e(e);
-	return J5(location.pathname) && q.browse !== "folders" ? c3e() : X5(), r9(), V("#count").classList.remove("manage-static", "junkcount"), t;
+	let t = b8e(e);
+	return q5(location.pathname) && q.browse !== "folders" ? Y5() : X5(), r9(), V("#count").classList.remove("manage-static", "junkcount"), t;
 }
-function c8e(e) {
+function y8e(e) {
 	Z.controller.settle(e);
 }
 function a9() {
 	let e = V("#grid");
 	kf(e), vg(e), Z.controller.clear(), e.innerHTML = "";
 }
-function l8e(e) {
-	return d8e("/", f8e, e, { place: i5e });
+function b8e(e) {
+	return S8e("/", C8e, e, { place: h5e });
 }
-function u8e(e) {
-	return d8e("/junk-files", v8e, e);
+function x8e(e) {
+	return S8e("/junk-files", k8e, e);
 }
 function o9() {
 	return !!fg(V("#grid"));
@@ -116879,7 +117073,7 @@ function s9() {
 function c9(e) {
 	_g(V("#grid"), e);
 }
-function d8e(e, t, n, r = {}) {
+function S8e(e, t, n, r = {}) {
 	let i = V("#grid");
 	Z.controller.page && Z.controller.page !== e && a9();
 	let a = Z.controller.begin(e, o9()), o = t();
@@ -116918,7 +117112,7 @@ function f9() {
 		seekSeconds: Q.appSettings.seekSeconds
 	}));
 }
-function f8e() {
+function C8e() {
 	let e = decodeURIComponent(location.pathname), t = $i(e), n = q.state === "trash";
 	return {
 		mode: "catalog",
@@ -116932,12 +117126,12 @@ function f8e() {
 		seekSeconds: Q.appSettings.seekSeconds,
 		revision: Z.controller.revision,
 		wireDrag: g9,
-		settled: c8e,
+		settled: y8e,
 		skeletonHtml: () => u9(),
 		filters: { ...q },
 		batchSize: Q.appSettings.batchSize,
 		groupCollapse: Q.appSettings.groupCollapse,
-		...x4e({
+		...M4e({
 			homeDefault: t && e !== "/wall" && !q.q && !q.orient && q.browse !== "folders",
 			javOnly: q.jav === "1",
 			stripAllowed: t && e !== "/wall" && !z7() && q.orient !== "portrait" && !n && q.browse !== "folders",
@@ -116945,7 +117139,7 @@ function f8e() {
 		}),
 		mix: t && e !== "/wall" && !n && q.browse !== "folders",
 		countRow: V("#count"),
-		onCount: i8e,
+		onCount: h8e,
 		onCountFailed: () => $7({ count: !1 }),
 		emptyHtml: ({ trash: e, libraryEmpty: t }) => e ? Q.emptyState("trash", R("shell:trash.emptyTitle"), R("shell:trash.emptyHint")) : DIe({
 			jav: z7() && !t,
@@ -116955,12 +117149,12 @@ function f8e() {
 		canLoadMore: () => V("#stats").hidden && V("#index").hidden
 	};
 }
-function p8e(e) {
+function w8e(e) {
 	let t = V("#count");
-	return Z.controller.page === "/junk-files" && o9() && !Z.controller.pending && t.querySelector(":scope > .peach-react:not([data-junk-count-skeleton])") || (a9(), S7(R("shell:skeleton.loadingJunkFiles"))), O7(), r9(), t.classList.add("manage-static", "junkcount"), t.classList.remove("is-stuck"), u8e(e);
+	return Z.controller.page === "/junk-files" && o9() && !Z.controller.pending && t.querySelector(":scope > .peach-react:not([data-junk-count-skeleton])") || (a9(), S7(R("shell:skeleton.loadingJunkFiles"))), O7(), r9(), t.classList.add("manage-static", "junkcount"), t.classList.remove("is-stuck"), x8e(e);
 }
-var m8e = "/api/ads/dispose-all", h8e = "/api/ads/restore-all";
-function g8e(e, t, n) {
+var T8e = "/api/ads/dispose-all", E8e = "/api/ads/restore-all";
+function D8e(e, t, n) {
 	return Xd({
 		title: R("shell:batchJunk.disposeAll"),
 		body: KM(R("shell:batchJunk.confirmDisposeAll", { count: t }), "undo"),
@@ -116970,7 +117164,7 @@ function g8e(e, t, n) {
 		onConfirm: async () => {
 			let r;
 			try {
-				r = await qi(m8e, {
+				r = await qi(T8e, {
 					method: "POST",
 					body: JSON.stringify({
 						kind: e,
@@ -116983,7 +117177,7 @@ function g8e(e, t, n) {
 				throw e?.status === 400 ? (await i9(), Error(R("shell:batchJunk.queueChanged"))) : e;
 			}
 			await i9(), P5.actionReceipt(R("shell:batchJunk.doneDispose", { count: r.changed }), { undo: async () => {
-				await qi(h8e, {
+				await qi(E8e, {
 					method: "POST",
 					body: JSON.stringify({ ids: r.ids })
 				}), await i9();
@@ -116991,7 +117185,7 @@ function g8e(e, t, n) {
 		}
 	});
 }
-async function _8e(e, t) {
+async function O8e(e, t) {
 	let n = [e.id], r = t === "dispose", i = t === "reconsider-junk";
 	try {
 		await qi("/api/batch", {
@@ -117016,7 +117210,7 @@ async function _8e(e, t) {
 		throw P5.actionFailure(R("shell:receipt.genericAction"), e), e;
 	}
 }
-function v8e() {
+function k8e() {
 	return {
 		...u$(location.search),
 		helpers: Z.junkQueueHelpers,
@@ -117026,13 +117220,13 @@ function v8e() {
 		selectMode: Yf,
 		selected: new Set(qf),
 		countRow: V("#count"),
-		settled: c8e,
+		settled: y8e,
 		skeletonHtml: () => c$(R("shell:skeleton.loadingJunkFiles")),
 		canLoadMore: () => V("#stats").hidden && V("#index").hidden
 	};
 }
-function y8e() {
-	Z.initialParams = new URLSearchParams(location.search), Z.resolveSort = (e, t, n = Q.appSettings.defaultSort) => h4e(e, t, Q.appSettings, n), yp(b4e(g4e(location, Q.appSettings, P5.rollSeed))), Z.searchValueSnapshot = {
+function A8e() {
+	Z.initialParams = new URLSearchParams(location.search), Z.resolveSort = (e, t, n = Q.appSettings.defaultSort) => E4e(e, t, Q.appSettings, n), yp(j4e(D4e(location, Q.appSettings, P5.rollSeed))), Z.searchValueSnapshot = {
 		text: "",
 		scrollLeft: 0
 	}, Z.cancelSearchDissolve = () => {}, Z.rememberSearchValue = (e = V("#q")) => {
@@ -117053,16 +117247,16 @@ function y8e() {
 		};
 	};
 }
-function b8e() {
+function j8e() {
 	let e = u7(), t = {
 		...s7.activeFilterState(),
 		jav: z7() ? "1" : ""
 	};
 	return e.type === "entity" && e.kind !== "tag" && (t[e.kind] = e.name), t;
 }
-function x8e() {
+function M8e() {
 	H5.handler(V("#wallBtn"), "onclick", () => {
-		n7(!1, !0), $.navigatePath(yIe(void 0, b8e()));
+		n7(!1, !0), $.navigatePath(yIe(void 0, j8e()));
 	}), Z.mixRelatedCache = /* @__PURE__ */ new Map(), Z.reduceMotion = () => matchMedia("(prefers-reduced-motion:reduce)").matches, Z.tagList = (e = q.tag) => String(e || "").split(",").filter(Boolean), Z.tagPressed = (e, t) => Z.tagList(e).includes(String(t)), Z.withTagToggled = (e, t) => {
 		let n = Z.tagList(e), r = n.indexOf(t);
 		return r >= 0 ? n.splice(r, 1) : n.push(t), n.join(",");
@@ -117076,12 +117270,12 @@ function x8e() {
 			let r = await v5(_9.stageHost);
 			return n.throwIfAborted(), r.mountWallPlayer(e, t, n);
 		},
-		wallDetails: G6e,
-		open: (e, t) => W6e(e, t),
-		openResource: (e, t) => y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : V6e(e, t),
+		wallDetails: n8e,
+		open: (e, t) => t8e(e, t),
+		openResource: (e, t) => y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : Q6e(e, t),
 		openShort: (e) => y5()?.miniplayerTakesCard(e) ? y5().miniplayerPlay(e.id) : x9(e.id),
 		openShorts: () => x9(),
-		openMix: (e, t) => R8e(e, e, !0, t),
+		openMix: (e, t) => Y8e(e, e, !0, t),
 		openEntity: (e, t) => g7(e, t),
 		openUnowned: () => J7({ owner: "none" }),
 		toggleTag: (e) => {
@@ -117089,12 +117283,12 @@ function x8e() {
 				t.tag = Z.tagPressed(t.tag, e) ? "" : e;
 			});
 		},
-		toggleSelection: (e, t) => v3e(e, t),
+		toggleSelection: (e, t) => k3e(e, t),
 		selectCardRectangle: r7,
-		watchLater: (e, t) => K6e(e, t),
-		rate: (e, t, n, r) => J6e(e, t, n, r),
-		resourceOperation: (e, t) => q6e(e, t),
-		mixRelated: (e) => U6e(e),
+		watchLater: (e, t) => r8e(e, t),
+		rate: (e, t, n, r) => a8e(e, t, n, r),
+		resourceOperation: (e, t) => i8e(e, t),
+		mixRelated: (e) => e8e(e),
 		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion()
 	}, Z.topsQueryParams = (e, t = 0) => {
 		let n = new URLSearchParams({
@@ -117124,7 +117318,7 @@ function x8e() {
 		href: e.k ? Xi[e.k] : "/"
 	})), Z.TAGS_FIRST = 26, H5.listen(V("#catalogFilter"), "click", (e) => {
 		let t = e.target.closest?.("[data-catalog-view]");
-		t && !e.defaultPrevented && (e.preventDefault(), Z6e().setView(t.dataset.catalogView));
+		t && !e.defaultPrevented && (e.preventDefault(), c8e().setView(t.dataset.catalogView));
 	}), Z.catalogOnScreen = () => V("#index").hidden && V("#stats").hidden, Z.COMBO_LABELS = {
 		creator: R("shell:shared.creators"),
 		studio: R("shell:shared.studios"),
@@ -117133,31 +117327,31 @@ function x8e() {
 		Z.catalogFilterProps && $7({ comboHidden: !0 });
 	};
 }
-function S8e() {
+function N8e() {
 	Z.junkQueueHelpers = { badgeHtml: (e, t) => Q.srcBadge(e, t) }, Z.junkQueueActions = {
 		selectRectangle: r7,
 		navigate: (e) => {
 			Yf && n7(!1, !0), $.route(e);
 		},
-		toggleSelection: (e, t) => v3e(e, t),
+		toggleSelection: (e, t) => k3e(e, t),
 		selectAll: (e, t) => {
 			e.forEach((e) => t ? qf.add(e) : qf.delete(e)), n7(qf.size > 0);
 		},
 		open: (e, t) => e.junk_kind === "image" ? window.open("/photo?id=" + e.id, "_blank", "noopener") : b9(e.id, !0, null, t),
 		reveal: async (e) => {
 			try {
-				return await H6e(e), "";
+				return await $6e(e), "";
 			} catch (e) {
 				return s7.sourceHint(e.message);
 			}
 		},
-		operate: (e, t) => _8e(e, t),
+		operate: (e, t) => O8e(e, t),
 		disposeAll: (e, t, n) => {
-			g8e(e, t, n);
+			D8e(e, t, n);
 		}
 	};
 }
-Z.controller = new S4e();
+Z.controller = new N4e();
 // src/application/preferences.js
 var Q = {
 	sourceOnline: void 0,
@@ -117191,7 +117385,7 @@ async function p9() {
 		if (!e.isActive) return Q.sourceOnline;
 		Q.sourceOnline = {}, Q.sourceProblems = {};
 	}
-	return document.body.classList.toggle("offline-source", Object.values(Q.sourceOnline).includes(!1)), R6e(), Q.sourceOnline;
+	return document.body.classList.toggle("offline-source", Object.values(Q.sourceOnline).includes(!1)), Y6e(), Q.sourceOnline;
 }
 function m9() {
 	let e = $.surfacePath();
@@ -117202,7 +117396,7 @@ function m9() {
 		state: Dg.navigation.location.state
 	}), t;
 }
-function C8e(e) {
+function P8e(e) {
 	if (e === "local") return {
 		kind: "glyph",
 		name: "hard-drive"
@@ -117223,7 +117417,7 @@ function C8e(e) {
 		cost: "free"
 	};
 }
-function w8e(e, t) {
+function F8e(e, t) {
 	let n = (e, t = (e) => Ti(e, "label") || Nf(e.k)) => (e || []).map((e) => ({
 		value: String(e.k),
 		label: t(e),
@@ -117234,7 +117428,7 @@ function w8e(e, t) {
 			value: e.k,
 			label: wa[e.k] || e.k,
 			n: e.n ?? null,
-			dot: C8e(e.k),
+			dot: P8e(e.k),
 			...Q.sourceOffline(e.k) ? { offline: Q.OFFLINE_HINT } : {}
 		})),
 		regions: n(e.regions),
@@ -117247,7 +117441,7 @@ function w8e(e, t) {
 		duration: !!e.stats?.duration
 	};
 }
-async function T8e(e = !1) {
+async function I8e(e = !1) {
 	if (e && (document.hidden || !$i(decodeURIComponent(location.pathname)) || _9.stageOpen() || _9.immerseOpen() || Yf || qf.size || document.activeElement === V("#q"))) return !1;
 	if (!V("#stats").hidden) {
 		let e = decodeURIComponent(location.pathname), t = $.routeMeta(e)?.route.refresh;
@@ -117276,32 +117470,32 @@ async function T8e(e = !1) {
 function h9() {
 	return document.body.classList.contains("censor");
 }
-function E8e(e) {
+function L8e(e) {
 	document.body.classList.toggle("censor", e), Q.settingsStore.notify();
 }
-function D8e(e) {
-	localStorage.setItem(Q.CENSOR_KEY, e ? "1" : "0"), E8e(e), e && kf();
+function R8e(e) {
+	localStorage.setItem(Q.CENSOR_KEY, e ? "1" : "0"), L8e(e), e && kf();
 }
-function O8e() {
+function z8e() {
 	return iY(localStorage.getItem("peach.sfw-shortcut")) || iY("Shift+KeyS");
 }
-function k8e(e) {
+function B8e(e) {
 	e ? localStorage.setItem(nY, aY(e)) : localStorage.removeItem(nY), Q.settingsStore.notify();
 }
-function A8e(e) {
+function V8e(e) {
 	localStorage.setItem("peach.high-contrast", String(e)), document.documentElement.classList.toggle("board-high-contrast", e), Q.settingsStore.notify();
 }
 function g9(e) {
 	return fd(e, { drag: !0 });
 }
-function j8e() {
+function H8e() {
 	["#nrow", "#count"].forEach((e) => g9(V(e))), document.querySelectorAll(".tier,.srow").forEach(g9);
 }
-function M8e() {
+function U8e() {
 	let e = new URLSearchParams(location.search).get("id");
 	return /^\d+$/.test(e || "") ? Number(e) : void 0;
 }
-function N8e() {
+function W8e() {
 	Q.sourceOnline = {}, Q.sourceProblems = {}, Q.sourceOffline = (e) => Q.sourceOnline[e] === !1, Q.OFFLINE_HINT = R("shell:storageOffline.hint"), Q.OFFLINE_REASON = {
 		local: R("shell:storageOffline.localLabel"),
 		115: R("shell:storageOffline.drive115"),
@@ -117309,7 +117503,7 @@ function N8e() {
 	}, Q.offlineReason = (e) => Q.sourceProblems[e] || Q.OFFLINE_REASON[e] || R("shell:storageOffline.other"), Q.settingsStore = lP(), Q.appSettings = Q.settingsStore.value, T_e(Q.settingsStore), Lr(Ct), Rr(Q.appSettings.performerNameLanguage), Q.saveSettings = () => Q.settingsStore.save(), H5.listen(window, "peach:preferences-save-failed", (e) => P5.toast(e.detail, { warn: !0 })), document.documentElement.style.setProperty("--hover-delay", `${Q.appSettings.hoverDelaySeconds}s`), Fl(Q.appSettings.uiSounds), Vl(), pP(), A_e(), RP(), VP(), H5.own(Dg.listen(L_e(() => location.pathname === "/", H5.signal))), HP(), Q.catalogLoadWaiters = [], Q.nextCatalogLoad = () => new Promise((e) => Q.catalogLoadWaiters.push(e)), Q.handOff = (e) => (Q.catalogLoadWaiters.splice(0).forEach((t) => t(e)), e), Q.settingsEffects = {
 		browsePreferences: (e) => {
 			let t = (t) => e.includes(t);
-			t("theme") && pP(), t("accent") && HP(), t("homeGlow") && (BP(), VP()), t("photoLayout") && m7(), t("homeTiers") && Q7(), t("feedNewRows") ? l3e(q.browse === "folders") : t("feedLimit") && Z5(), t("homePreviewOnly") && Q.settingsEffects.homePreviewOnly(), (t("defaultSort") || t("defaultSortDirection")) && !new URLSearchParams(location.search).has("sort") && location.pathname === "/" ? Q.settingsEffects.defaultSort() : (t("homeShortsLimit") || t("batchSize")) && $i(location.pathname) && i9(), (t("followLayout") || t("followPageSize") || t("queueSort")) && bp();
+			t("theme") && pP(), t("accent") && HP(), t("homeGlow") && (BP(), VP()), t("photoLayout") && m7(), t("homeTiers") && Q7(), t("feedNewRows") ? b3e(q.browse === "folders") : t("feedLimit") && Z5(), t("homePreviewOnly") && Q.settingsEffects.homePreviewOnly(), (t("defaultSort") || t("defaultSortDirection")) && !new URLSearchParams(location.search).has("sort") && location.pathname === "/" ? Q.settingsEffects.defaultSort() : (t("homeShortsLimit") || t("batchSize")) && $i(location.pathname) && i9(), (t("followLayout") || t("followPageSize") || t("queueSort")) && bp();
 		},
 		performerNameLanguage: () => {
 			Rr(Q.appSettings.performerNameLanguage), x7.syncPageTitle(location.href), Z.barsRendered = "", t9();
@@ -117343,19 +117537,19 @@ function N8e() {
 			}), document.documentElement.style.setProperty("--hover-delay", `${Q.appSettings.hoverDelaySeconds}s`);
 		},
 		seekSeconds: () => f9(),
-		groupCollapse: () => M6e(),
-		feedAutoScroll: () => d3e(),
+		groupCollapse: () => U6e(),
+		feedAutoScroll: () => S3e(),
 		feedLimit: () => Z5(),
 		feedCompilations: () => Z5(),
 		miniplayer: () => {
 			Q.appSettings.miniplayer || y5()?.closeMiniplayer();
 		},
 		javImage: () => {
-			Hc(document, Q.appSettings.javImage), f9(), document.querySelectorAll("img[data-jav-image].cover").forEach($d), L8e();
+			Hc(document, Q.appSettings.javImage), f9(), document.querySelectorAll("img[data-jav-image].cover").forEach($d), J8e();
 		},
 		searchHistoryLimit: () => _g(V("#searchMenu"), { historyLimit: Q.appSettings.searchHistoryLimit }),
 		searchRecommendations: () => _g(V("#searchMenu"), { recommend: Q.appSettings.searchRecommendations }),
-		feedNewRows: () => l3e(q.browse === "folders"),
+		feedNewRows: () => b3e(q.browse === "folders"),
 		homeShorts: () => {
 			$i(location.pathname) && i9();
 		},
@@ -117372,8 +117566,8 @@ function N8e() {
 		return `<span class="${n || "src"} ${t === "metered" ? "metered" : "free"}" title="${U(r)}" aria-label="${U(r)}">` + (Q.SRCICON[e] || "") + "</span>";
 	}, Q.emptyState = vu;
 }
-function P8e() {
-	Q.CENSOR_KEY = "peach-censor", E8e(localStorage.getItem(Q.CENSOR_KEY) === "1");
+function G8e() {
+	Q.CENSOR_KEY = "peach-censor", L8e(localStorage.getItem(Q.CENSOR_KEY) === "1");
 }
 // src/application/media.js
 var _9 = {
@@ -117389,14 +117583,14 @@ var _9 = {
 	immerseScope: null,
 	immerseReturn: null
 };
-function F8e() {
+function K8e() {
 	let e = Number(new URLSearchParams(location.search).get("t"));
 	return Number.isFinite(e) && e > 0 ? {
 		time: e,
 		autoplay: !1
 	} : null;
 }
-function I8e() {
+function q8e() {
 	return y5()?.exit() || Promise.resolve();
 }
 function v9(e = !1, t = !1, { miniplayer: n = !0, preserveQueueRequest: r = null } = {}) {
@@ -117410,7 +117604,7 @@ function v9(e = !1, t = !1, { miniplayer: n = !0, preserveQueueRequest: r = null
 		detailReturnNeedsRestore: !1
 	}), K7(), e && $.route($f || "/");
 }
-function L8e() {
+function J8e() {
 	y5()?.repaintPoster();
 }
 function y9(e, t, n, r, i = null, a = {}) {
@@ -117439,19 +117633,19 @@ function y9(e, t, n, r, i = null, a = {}) {
 		$.requestedQueue = () => b9(n == null ? null : +n, !1, s, i, !0, e), yp({ queueOpens: dp + 1 });
 	} else return b9(n == null ? null : +n, !1, s, i, r);
 }
-function R8e(e, t = e, n = !0, r = null) {
+function Y8e(e, t = e, n = !0, r = null) {
 	return y9("mix", e, t, n, r);
 }
-function z8e(e, t = e, n = !0, r = null) {
+function X8e(e, t = e, n = !0, r = null) {
 	return y9("editions", e, t, n, r);
 }
-function B8e(e, t = e, n = !0, r = null) {
+function Z8e(e, t = e, n = !0, r = null) {
 	return y9("parts", e, t, n, r);
 }
-function V8e(e, t = null, n = !0) {
+function Q8e(e, t = null, n = !0) {
 	return y9("playlist", e, t, n);
 }
-function H8e() {
+function $8e() {
 	return !!V("#grid").querySelector("[data-id],[data-mix-seed]") || !!document.querySelector("[data-video-wall]") || !V("#index").hidden || !V("#stats").hidden;
 }
 async function b9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
@@ -117466,7 +117660,7 @@ async function b9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
 		return;
 	}
 	kf(), e = e == null ? null : +e;
-	let s = r?.isConnected ? r : ep?.isConnected ? ep : null, c = r?.isConnected ? r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2 > window.innerHeight / 2 : tp, l = H8e(), u = np || !t && !l, d = Gf.type === "item" ? Kf : s7.cloneBarsContext(u7());
+	let s = r?.isConnected ? r : ep?.isConnected ? ep : null, c = r?.isConnected ? r.getBoundingClientRect().top + r.getBoundingClientRect().height / 2 > window.innerHeight / 2 : tp, l = $8e(), u = np || !t && !l, d = Gf.type === "item" ? Kf : s7.cloneBarsContext(u7());
 	t ? yp({ detailReturnPath: location.pathname + location.search }) : i || yp({ detailReturnPath: qh() || $f }), t && Gh(), y5()?.showing() !== "item" && v9(!1, !0, {
 		miniplayer: !1,
 		preserveQueueRequest: a
@@ -117506,22 +117700,22 @@ async function b9(e, t = !0, n = null, r = null, i = !1, a = null, o = null) {
 		selectMode: Yf,
 		selected: new Set(qf),
 		seekSeconds: Q.appSettings.seekSeconds,
-		resume: t || e == null ? null : F8e()
+		resume: t || e == null ? null : K8e()
 	}, o), K7();
 }
-async function U8e() {
+async function e5e() {
 	let e = s7.cloneBarsContext(Kf), t = $f || "/", n = np;
-	await I8e(), v9(!1, !1, { miniplayer: !1 }), yp({ detailReturnBarsContext: null }), Kh(), yp({ barsContext: e || {
+	await q8e(), v9(!1, !1, { miniplayer: !1 }), yp({ detailReturnBarsContext: null }), Kh(), yp({ barsContext: e || {
 		type: "home",
 		filters: q
 	} }), n && $.managedPagePath(new URL(t, location.href).pathname) ? $.navigatePath(t) : ($.route(t), n ? yp({ pageOpens: up + 1 }) : (t9(), location.pathname === "/playlists" && v7()));
 }
-async function W8e(e, t = !0) {
+async function t5e(e, t = !0) {
 	if (t) {
-		yp({ detailReturnPath: location.pathname + location.search }), T9("/works/" + encodeURIComponent(e), "jav", () => W8e(e, !1));
+		yp({ detailReturnPath: location.pathname + location.search }), T9("/works/" + encodeURIComponent(e), "jav", () => t5e(e, !1));
 		return;
 	}
-	let n = Dg.navigation.seq, r = s7.cloneBarsContext(u7()), i = !H8e(), a = qh() || (i ? "/jav?tab=discover" : $f) || "/jav?tab=discover";
+	let n = Dg.navigation.seq, r = s7.cloneBarsContext(u7()), i = !$8e(), a = qh() || (i ? "/jav?tab=discover" : $f) || "/jav?tab=discover";
 	y5()?.showing() !== "jav" && v9(!1, !0, { miniplayer: !1 }), yp({
 		detailReturnPath: a,
 		detailReturnBarsContext: r,
@@ -117533,7 +117727,7 @@ async function W8e(e, t = !0) {
 		code: e,
 		readOnly: !!s.ledger_read_only,
 		actions: {
-			close: () => void U8e(),
+			close: () => void e5e(),
 			navigate: (e) => $.navigatePath(e),
 			canonicalCode: (t) => {
 				Dg.navigation.seq === n && t && t !== e && (Og("/works/" + encodeURIComponent(t) + location.search + location.hash, {
@@ -117549,9 +117743,9 @@ async function W8e(e, t = !0) {
 	}), K7());
 }
 async function x9(e = null, t = !0) {
-	t ? (location.pathname !== "/immerse" && (_9.immerseScope = Object.fromEntries(vIe(void 0, b8e())), _9.immerseReturn = location.pathname + location.search), _9.requestedImmerseId = e, $.route("/immerse")) : (y5()?.closeMiniplayer(), await (await r4e(_9.immerseHost)).open(e));
+	t ? (location.pathname !== "/immerse" && (_9.immerseScope = Object.fromEntries(vIe(void 0, j8e())), _9.immerseReturn = location.pathname + location.search), _9.requestedImmerseId = e, $.route("/immerse")) : (y5()?.closeMiniplayer(), await (await m4e(_9.immerseHost)).open(e));
 }
-function G8e() {
+function n5e() {
 	_9.total = 0, _9.facets = null, _9.stageHost = {
 		player: {
 			settings: () => Q.appSettings,
@@ -117567,7 +117761,7 @@ function G8e() {
 		openItem: (e) => void b9(e)
 	}, _9.stageOpen = () => !!y5()?.isOpen();
 }
-function K8e() {
+function r5e() {
 	_9.itemDetailHelpers = {
 		badgeHtml: (e, t, n) => Q.srcBadge(e, t, n),
 		titleHtml: (e) => dG(e),
@@ -117582,10 +117776,10 @@ function K8e() {
 			cards: !0,
 			className: "related-skeleton"
 		}),
-		mixRelated: (e) => U6e(e),
+		mixRelated: (e) => e8e(e),
 		wireDrag: (e) => g9(e)
 	}, _9.itemDetailActions = {
-		close: () => U8e(),
+		close: () => e5e(),
 		present: (e) => {
 			yp({ presentedItem: e });
 			let t = Kf;
@@ -117619,11 +117813,11 @@ function K8e() {
 		openTag: (e) => Z7((t) => {
 			t.tag = e;
 		}),
-		addToPlaylist: (e) => J3e(e),
-		saveMix: (e) => q3e(e),
+		addToPlaylist: (e) => a6e(e),
+		saveMix: (e) => i6e(e),
 		openPlaylists: () => D9("/playlists"),
-		reveal: (e) => N3e(e),
-		sync: (e) => P3e(e),
+		reveal: (e) => W3e(e),
+		sync: (e) => G3e(e),
 		trashChanged: async (e, t) => {
 			q.state === "ads" && (t || e === "trash") && (t || (Kh(), v9(!0, !1, { miniplayer: !1 })), await i9());
 		},
@@ -117668,7 +117862,7 @@ var $ = {
 	queueOpenRequest: void 0,
 	initialOverlayOpened: void 0
 };
-function q8e() {
+function i5e() {
 	let e = O5();
 	e ? e.navChanged() : V("#drawerScroll")?.querySelectorAll("[data-nav]").forEach((e) => e.setAttribute("aria-pressed", String(W7(e.dataset.nav))));
 }
@@ -117684,7 +117878,7 @@ function S9(e = {}) {
 	}, O5()?.render(T7.sidebarProps);
 }
 function C9() {
-	S9(), q8e(), G7();
+	S9(), i5e(), G7();
 }
 function w9() {
 	$.queueOpenRequest && ($.queueOpenRequest.cancelled = !0), $.queueOpenRequest = null, $.requestedQueue = null, yp({ pendingQueueRoute: null });
@@ -117701,7 +117895,7 @@ function E9() {
 function D9(e) {
 	$.route(e), yp({ pageOpens: up + 1 });
 }
-function J8e() {
+function a5e() {
 	$.routeMeta = (e) => {
 		let t = tg(e);
 		return t ? { route: t } : null;
@@ -117709,7 +117903,7 @@ function J8e() {
 		let t = tg(e);
 		return !!t && t.reload !== "reopen" && !$.catalogPage(e) && !Vh(e) && e !== "/immerse";
 	}, $.openRoutePath = (e) => {
-		e === "/immerse" ? x9(M8e()) : e === "/follow" ? P9() : e === "/playlists" || $.catalogPage(e) ? D9(e) : $.managedPagePath(e) ? $.navigatePath(e === "/subscriptions" ? n6e() : e) : (n7(!1, !0), D9(i6e({
+		e === "/immerse" ? x9(U8e()) : e === "/follow" ? P9() : e === "/playlists" || $.catalogPage(e) ? D9(e) : $.managedPagePath(e) ? $.navigatePath(e === "/subscriptions" ? p6e() : e) : (n7(!1, !0), D9(h6e({
 			kind: e.slice(1),
 			q: "",
 			scope: "local",
@@ -117718,12 +117912,12 @@ function J8e() {
 		})));
 	};
 }
-function Y8e() {
+function o5e() {
 	$.surfaceEpoch = 0, $.surfacePath = () => decodeURIComponent(location.pathname), $.surfaceRequests = null, $.surfaceToken = (e) => ({
 		epoch: $.surfaceEpoch,
 		path: e,
 		signal: $.surfaceRequests?.signal
-	}), $.surfaceCurrent = (e) => e.epoch === $.surfaceEpoch && $.surfacePath() === e.path, $.claimSurface = (e) => (J5(e) || X5(), vg(V("#stats"), V("#index")), !$i(e) && e !== "/trash" && a9(), $.surfaceRequests?.abort(), $.surfaceRequests = new AbortController(), $.surfaceEpoch++, $.surfaceToken(e)), $.route = (e, t = !1, n) => {
+	}), $.surfaceCurrent = (e) => e.epoch === $.surfaceEpoch && $.surfacePath() === e.path, $.claimSurface = (e) => (q5(e) || X5(), vg(V("#stats"), V("#index")), !$i(e) && e !== "/trash" && a9(), $.surfaceRequests?.abort(), $.surfaceRequests = new AbortController(), $.surfaceEpoch++, $.surfaceToken(e)), $.route = (e, t = !1, n) => {
 		$.surfaceEpoch++, Z.barsRequestSeq++, Og(e, {
 			replace: t,
 			state: n
@@ -117737,8 +117931,8 @@ function Y8e() {
 	}, $.requestedOverlay = null, $.requestedQueue = null, $.queueOpenRequest = null, $.initialOverlayOpened = !1;
 }
 // src/jobs.ts
-var X8e = 2e3;
-async function Z8e(e) {
+var s5e = 2e3;
+async function c5e(e) {
 	let t = e.pause || ((e) => Ja(e)), n = (t) => typeof e.keepWatching == "function" ? e.keepWatching(t) : !!e.keepWatching, r = 0;
 	for (; e.active();) {
 		let i;
@@ -117750,12 +117944,12 @@ async function Z8e(e) {
 			continue;
 		}
 		if (!e.active() || (r = 0, e.render(i), e.once) || i.status !== "running" && !n(i)) return;
-		await t(X8e);
+		await t(s5e);
 	}
 }
-function Q8e(e) {
+function l5e(e) {
 	let t = e.storageKey || "peach-follow-job", n = sessionStorage.getItem(t) || void 0, r = !1, i = !1, a = e.taskKey || "follow-check", o = () => !r && e.active(), s = () => {
-		!i && o() && (i = !0, Z8e({
+		!i && o() && (i = !0, c5e({
 			read: e.read,
 			active: o,
 			render: d,
@@ -117847,7 +118041,7 @@ var O9 = {
 	FOLLOW_MANAGE_TABS: void 0,
 	followSidebarFilters: void 0
 };
-function $8e(e) {
+function u5e(e) {
 	let t = (e.results || []).filter((e) => !e.ok).length;
 	P5.toast({ text: Es(e) }, {
 		warn: !!t,
@@ -117862,7 +118056,7 @@ function $8e(e) {
 function k9() {
 	return pc(A9());
 }
-function e5e() {
+function d5e() {
 	return O9.controller.read();
 }
 function A9() {
@@ -117883,17 +118077,17 @@ function A9() {
 function j9(e) {
 	O9.followFilter = e.status, O9.followMediaView = e.media, O9.followAuthors = new Set(e.author ? [e.author] : []), O9.followProviders = new Set(e.provider ? [e.provider] : []), O9.followWorks = new Set(e.work ? [e.work] : []), O9.followTags = new Set(e.tags), O9.followDurMin = e.durMin || 0, O9.followDurMax = e.durMax || 0, O9.followSort = e.sort, O9.followDir = e.dir, O9.followSeed = e.seed;
 }
-function t5e() {
+function f5e() {
 	let e = fg(V("#stats"));
 	return e && e.path === "/follow" && e.host.isConnected ? e : null;
 }
 function M9() {
-	return !!t5e();
+	return !!f5e();
 }
 function N9(e) {
 	M9() && _g(V("#stats"), e);
 }
-function n5e(e, t = {}) {
+function p5e(e, t = {}) {
 	return O9.controller.route(e, t);
 }
 function P9(e = !1) {
@@ -117914,19 +118108,19 @@ async function F9(e, t = !0, n = null, r = !1) {
 		relatedLimit: Q.appSettings.relatedLimit > 0 ? +Q.appSettings.relatedLimit : 0,
 		helpers: O9.followFeedHelpers,
 		actions: O9.followDetailActions,
-		resume: t ? null : F8e()
+		resume: t ? null : K8e()
 	}), K7();
 }
-async function r5e() {
-	await I8e(), v9(!1, !1, { miniplayer: !1 }), Kh(), $.route(op || "/follow"), s7.entityPageView && s7.entityPageCurrent() && !V("#index").hidden || (location.pathname === "/follow" && M9() ? (e5e(), N9({ view: A9() })) : yp({ pageOpens: up + 1 }));
+async function m5e() {
+	await q8e(), v9(!1, !1, { miniplayer: !1 }), Kh(), $.route(op || "/follow"), s7.entityPageView && s7.entityPageCurrent() && !V("#index").hidden || (location.pathname === "/follow" && M9() ? (d5e(), N9({ view: A9() })) : yp({ pageOpens: up + 1 }));
 }
-function i5e(e) {
+function h5e(e) {
 	let t = document.createElement("div");
 	return t.className = "peach-react", Bu(e, () => {
 		e.textContent = "", e.append(t);
 	}), t;
 }
-function a5e() {
+function g5e() {
 	O9.followFeedHelpers = Ff({
 		wireDrag: (e) => {
 			e && g9(e);
@@ -117935,12 +118129,12 @@ function a5e() {
 			e && fd(e);
 		},
 		listSkeletonHtml: (e) => O9.followContentSkeletonHtml(e),
-		jobProgress: Q8e
+		jobProgress: l5e
 	}), O9.followFeedActions = {
-		loaded: (e) => _6e(e),
+		loaded: (e) => O6e(e),
 		openDetail: (e) => F9(e),
 		openAuthor: (e) => $.navigatePath(na("creator", e)),
-		toggleSelection: (e, t) => b3e(e, t),
+		toggleSelection: (e, t) => j3e(e, t),
 		selectRectangle: r7,
 		setImagesOnly: (e) => {
 			Q.appSettings.followImagesOnly = !!e, Q.saveSettings(), m7();
@@ -117951,7 +118145,7 @@ function a5e() {
 		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion(),
 		toast: (e, { undo: t } = {}) => P5.actionReceipt(e, { undo: t }),
 		failure: (e, t) => P5.actionFailure(e, t),
-		checkReport: (e) => $8e(e)
+		checkReport: (e) => u5e(e)
 	}, O9.followFeedShell = {
 		skeleton: () => O9.followSkeletonHtml(R("shell:skeleton.loadingFollowing")),
 		ground: () => {
@@ -117961,9 +118155,9 @@ function a5e() {
 		view: A9,
 		adoptView: j9,
 		rememberReturn: (e) => yp({ followDetailReturnPath: e }),
-		close: () => void r5e(),
+		close: () => void m5e(),
 		open: (e, t, n) => void F9(e, !0, t, n),
-		drawer: _6e,
+		drawer: O6e,
 		openAuthor: (e) => $.navigatePath(na("creator", e)),
 		presented: (e) => {
 			xee(e.id, e.title, e.author), x7.syncPageTitle(location.href);
@@ -117974,7 +118168,7 @@ function a5e() {
 		canFlip: O9.followFeedActions.canFlip
 	});
 }
-function o5e() {
+function _5e() {
 	O9.controller = gc({
 		location: () => location,
 		view: A9,
@@ -118018,8 +118212,8 @@ function o5e() {
 	}, O9.followFeedHelpers, O9.followFeedActions), O9.followFeedActions = O9.controller.actions, O9.followFeedProps = O9.controller.props, O9.followFeedShell.refresh = O9.controller.refresh, O9.followFeedShell.props = O9.controller.props;
 }
 // src/application/lifecycle.js
-function s5e() {
-	uVe(), Rd(document), Sl(document.documentElement, { variant: "page" }), Sl(V("#drawerScroll")), H5.own(Fd()), Dc(document.body), Z.homeHasFeed = a3e(), Z.barsRequestSeq = 0, Z.barsPendingSeq = 0, Z.barsRendered = "", Z.catalogFilterProps = null, Z.catalogFilterMounting = null, Z.catalogTagRows = [], Z.catalogTopsPages = null, T7.sidebarProps = {
+function v5e() {
+	uVe(), Rd(document), Sl(document.documentElement, { variant: "page" }), Sl(V("#drawerScroll")), H5.own(Fd()), Dc(document.body), Z.homeHasFeed = g3e(), Z.barsRequestSeq = 0, Z.barsPendingSeq = 0, Z.barsRendered = "", Z.catalogFilterProps = null, Z.catalogFilterMounting = null, Z.catalogTagRows = [], Z.catalogTopsPages = null, T7.sidebarProps = {
 		content: null,
 		filters: {},
 		latest: null
@@ -118030,10 +118224,10 @@ function s5e() {
 	], O9.FOLLOW_RANDOM_SORT = "rand", O9.followSort = "new", O9.followDir = "desc", O9.followSeed = 0, O9.followDurMin = 0, O9.followDurMax = 0;
 }
 // src/application/tutorial.js
-async function c5e() {
+async function y5e() {
 	RZ({ reopen: !0 });
 }
-function l5e() {
+function b5e() {
 	let e = new URL(location.href), t = e.searchParams.get("onboarding") === "1";
 	yp({ cameFromSetup: t }), H5.handler(document.getElementById("tutorialBtn"), "onclick", () => RZ()), RZ({ invitation: !0 }), t && e.searchParams.delete("onboarding");
 	let n = e.searchParams.get("agentation");
@@ -118046,7 +118240,7 @@ function l5e() {
 	}), n === "on" && import("/dev/agentation.js").catch(() => {});
 }
 // src/player/hold-speed.ts
-function u5e(e) {
+function x5e(e) {
 	let t = new AbortController(), n = null, r = (e) => e.composedPath().some((e) => e instanceof HTMLElement && (e.isContentEditable || e.matches("input,textarea,select,[role=\"textbox\"],[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.getAttribute("role") === "slider" && !e.closest("media-time-slider"))), i = (e) => {
 		e.preventDefault(), e.stopImmediatePropagation();
 	}, a = () => {
@@ -118118,7 +118312,7 @@ function u5e(e) {
 	};
 }
 // src/react/search/recommendations.ts
-var d5e = [
+var S5e = [
 	{
 		kind: "performer",
 		label: R("catalog:searchSuggest.performersReleases"),
@@ -118169,18 +118363,18 @@ var d5e = [
 		size: 5
 	}
 ];
-function f5e() {
-	return d5e.map((e) => ({
+function C5e() {
+	return S5e.map((e) => ({
 		...e,
 		items: [],
 		pending: !0
 	}));
 }
-var p5e = (e) => e.startsWith(String((/* @__PURE__ */ new Date()).getFullYear())) ? e.slice(5, 10) : e.slice(0, 10), m5e = (e, t = e.length) => t > 1 ? R("catalog:searchSuggest.byline", {
+var w5e = (e) => e.startsWith(String((/* @__PURE__ */ new Date()).getFullYear())) ? e.slice(5, 10) : e.slice(0, 10), T5e = (e, t = e.length) => t > 1 ? R("catalog:searchSuggest.byline", {
 	name: e[0],
 	count: t
 }) : e[0] || "";
-async function h5e(e) {
+async function E5e(e) {
 	let t = await e("/api/search/recommendations"), n = (e, t, n, r = "") => ({
 		value: String(e.code || e.display_title || e.title || e.name || R("catalog:catalogList.untitled")),
 		id: e.id,
@@ -118194,10 +118388,10 @@ async function h5e(e) {
 		let { kind: t, name: r, coStarred: i, refs: a, total: o } = ml(e);
 		if (!t) return n(e, void 0, "");
 		let s = t === "performer" ? a[0] : e.creator_entity, c = Kr(t, r, s?.id);
-		return n(e, void 0, i ? m5e([c], o) : c, nl(r, s ?? null, t));
+		return n(e, void 0, i ? T5e([c], o) : c, nl(r, s ?? null, t));
 	}, i = (e, t) => {
 		let r = e.performer_refs || [], i = r.length ? r.map((e) => e.name) : String(e.performers || "").split(/[,，、;/]/).map((e) => e.trim()).filter(Boolean), a = i[0] ? nl(i[0], r[0] ?? null, "performer") : "";
-		return n(e, t, m5e(i), a);
+		return n(e, t, T5e(i), a);
 	}, a = {};
 	a.asset = t.items ? (t.items.items || []).map(r) : null;
 	let o = t.jav ? t.jav.items || [] : null;
@@ -118217,7 +118411,7 @@ async function h5e(e) {
 			works: [e],
 			subtitle: r ? R("catalog:searchSuggest.latestRelease", {
 				code: r.code || R("catalog:searchSuggest.noCode"),
-				date: p5e(r.release_date)
+				date: w5e(r.release_date)
 			}) : R("catalog:searchSuggest.latestNotFound")
 		});
 	}
@@ -118260,7 +118454,7 @@ async function h5e(e) {
 		avatarHtml: V5(e),
 		subtitle: e.latest ? R("catalog:searchSuggest.lastUpdated", { time: yPe({ published_at: e.latest }) }) : R("catalog:searchSuggest.updateTimeNotFound")
 	})) : null, {
-		groups: d5e.map((e) => {
+		groups: S5e.map((e) => {
 			let t = a[e.kind] ?? [];
 			return {
 				...e,
@@ -118273,7 +118467,7 @@ async function h5e(e) {
 	};
 }
 // src/application/search-morph.js
-function g5e(e, t, n, r, i, a, o) {
+function D5e(e, t, n, r, i, a, o) {
 	let s = a.startsWith("linear(") ? a.slice(7, -1).split(",").map(Number) : [0, 1];
 	return s.map((a, c) => {
 		let l = c / (s.length - 1), u = (e, t) => e + (t - e) * a, d = Math.max(8, Math.min(o - 44, u(e.left, t.left))), f = Math.max(36, Math.min(o - 8 - d, u(e.width, t.width))), p = u(e.height, t.height) + Math.sin(Math.PI * l) * t.height * .12, m = u(e.top + e.height / 2, t.top + t.height / 2);
@@ -118298,7 +118492,7 @@ var I9 = {
 function L9() {
 	I9.searchControl?.close();
 }
-function _5e(e) {
+function O5e(e) {
 	let t = e ? Rc({
 		...e,
 		is_jav: !!e.code
@@ -118317,7 +118511,7 @@ function z9(e) {
 	if (t.classList.toggle("open", e), V("#searchBtn").setAttribute("aria-expanded", String(e)), innerWidth > 760 || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
 	let s = t.getBoundingClientRect(), c = getComputedStyle(t), l = parseFloat(c.paddingLeft), u = t.querySelector("svg").getBoundingClientRect().width, d = Math.max(0, (o.width - u) / 2 - parseFloat(c.borderLeftWidth)), f = r ? i : e ? o : s, p = e ? s : o, m = Od();
 	t.classList.add("search-morphing");
-	let h = t.animate(g5e(f, p, s, r ? a : e ? d : l, e ? l : d, m.easing, innerWidth), {
+	let h = t.animate(D5e(f, p, s, r ? a : e ? d : l, e ? l : d, m.easing, innerWidth), {
 		duration: m.duration,
 		easing: "linear",
 		fill: "both"
@@ -118326,16 +118520,16 @@ function z9(e) {
 		I9.searchMorph === h && R9();
 	});
 }
-function v5e() {
+function k5e() {
 	return !!document.querySelector("[data-modal-kind=\"cover-crop\"]:not([data-exiting]),[data-modal-kind=\"avatar-picker\"]:not([data-exiting]):has([data-crop-box])");
 }
-function y5e() {
+function A5e() {
 	return _9.immerseOpen() ? S5().activeVideo() : y5()?.activeVideo() || null;
 }
-function b5e(e) {
+function j5e(e) {
 	return !!e && (e.tagName === "INPUT" || e.tagName === "TEXTAREA" || e.isContentEditable);
 }
-function x5e() {
+function M5e() {
 	I9.searchControl = null, I9.searchActions = {
 		search: (e) => {
 			Z.rememberSearchValue(), v9(!1), q.q = e, bp(), $.route(q.jav === "1" ? q7() : q.q ? "/?q=" + encodeURIComponent(q.q) : "/", !0);
@@ -118348,10 +118542,10 @@ function x5e() {
 		}
 	}, I9.searchHelpers = {
 		pool: () => EIe(q, qi),
-		recommendations: () => h5e(qi),
-		pendingRecommendations: f5e,
+		recommendations: () => E5e(qi),
+		pendingRecommendations: C5e,
 		rollPlaceholder: (e, t) => Pu(e, t),
-		coverHtml: (e) => `<span class="pic">${e?.thumb_url ? `<img src="${U(e.thumb_url)}" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-drop="self">` : e?.sourceWork ? e3e(e) : _5e(e)}</span>`,
+		coverHtml: (e) => `<span class="pic">${e?.thumb_url ? `<img src="${U(e.thumb_url)}" width="640" height="360" alt="" loading="lazy" referrerpolicy="no-referrer" data-drop="self">` : e?.sourceWork ? d3e(e) : O5e(e)}</span>`,
 		present: (e) => Kl(e),
 		dismiss: (e) => ql(e),
 		wireScroller: (e) => fd(e),
@@ -118386,9 +118580,9 @@ function x5e() {
 		e.currentTarget.value && Z.rememberSearchValue(e.currentTarget);
 	});
 }
-function S5e() {
-	H5.own(u5e({
-		activeVideo: () => !H5.isActive || T5()?.isOpen() || v5e() || document.querySelector("#stage[open] [data-media-carousel]:not([data-carousel-video-active])") ? null : y5e(),
+function N5e() {
+	H5.own(x5e({
+		activeVideo: () => !H5.isActive || T5()?.isOpen() || k5e() || document.querySelector("#stage[open] [data-media-carousel]:not([data-carousel-video-active])") ? null : A5e(),
 		seek: (e) => HI(e, Q.appSettings.seekSeconds)
 	})), I9.searchMorph = null, I9.searchMorphViewport = innerWidth, H5.listen.bind(H5, window)("resize", () => {
 		innerWidth !== I9.searchMorphViewport && (I9.searchMorphViewport = innerWidth, R9());
@@ -118434,12 +118628,12 @@ function S5e() {
 			}
 			return;
 		}
-		if (b5e(e.target)) return;
-		if (!e.defaultPrevented && Tke(e, O8e())) {
-			e.preventDefault(), D8e(!h9());
+		if (j5e(e.target)) return;
+		if (!e.defaultPrevented && Tke(e, z8e())) {
+			e.preventDefault(), R8e(!h9());
 			return;
 		}
-		if (e.defaultPrevented || e.target.closest?.("select,[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.ctrlKey || e.metaKey || e.altKey || v5e()) return;
+		if (e.defaultPrevented || e.target.closest?.("select,[role=\"menu\"],.vjs-peach-settings-menu,media-volume-slider,[data-player-stats]") || e.ctrlKey || e.metaKey || e.altKey || k5e()) return;
 		if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
 			let t = document.querySelector(`#stage[open] [data-media-carousel]:not([data-carousel-video-active]) [data-follow-image-step="${e.key === "ArrowRight" ? 1 : -1}"]`);
 			if (t) {
@@ -118447,7 +118641,7 @@ function S5e() {
 				return;
 			}
 		}
-		let t = y5e();
+		let t = A5e();
 		if (t) {
 			if (e.key === "t" || e.key === "T") {
 				e.preventDefault(), y5()?.toggleTheater();
@@ -118477,7 +118671,7 @@ function S5e() {
 	});
 }
 // src/history/links.ts
-function C5e(e) {
+function P5e(e) {
 	if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return null;
 	let t = e.target instanceof Element ? e.target.closest("a[href]") : null;
 	if (!t || t.hasAttribute("download") || t.target && t.target.toLowerCase() !== "_self") return null;
@@ -118500,24 +118694,24 @@ var B9 = {
 	shellActions: void 0,
 	routing: void 0
 };
-function w5e() {
+function F5e() {
 	let e = H5, t = (e) => {
-		e.kind === "item" ? b9(e.id, !1) : e.kind === "jav" ? W8e(e.code, !1) : e.kind === "follow" ? F9(e.id, !1) : y9(e.queue, e.key, e.item, !1);
+		e.kind === "item" ? b9(e.id, !1) : e.kind === "jav" ? t5e(e.code, !1) : e.kind === "follow" ? F9(e.id, !1) : y9(e.queue, e.key, e.item, !1);
 	};
-	if (n3e(), d6e(), location.pathname === "/") {
+	if (p3e(), S6e(), location.pathname === "/") {
 		let e = new URLSearchParams(location.search);
-		!e.has("state") && e.get("jav") !== "1" && (V("#catalogPageHeading").hidden = !1, E6e(V("#catalogPageHeading"), e.get("q")));
+		!e.has("state") && e.get("jav") !== "1" && (V("#catalogPageHeading").hidden = !1, L6e(V("#catalogPageHeading"), e.get("q")));
 	}
-	J5(decodeURIComponent(location.pathname)) && (Z.homeHasFeed === null && (x7.entityShapesReady = G5()), K5(V("#feedNew"))), S6e(), B9.shellActions = {
+	q5(decodeURIComponent(location.pathname)) && (Z.homeHasFeed === null && (x7.entityShapesReady = G5()), K5(V("#feedNew"))), N6e(), B9.shellActions = {
 		openSettings: (e) => M7(e, !0),
 		closeSettings: () => T5()?.close(!1),
 		openItem: (e) => void b9(e),
-		catalogFileAction: (e, t, n) => S3e(e, t, n),
+		catalogFileAction: (e, t, n) => N3e(e, t, n),
 		openEntity: (e, t) => void g7(e, t),
 		openTag: (e) => {
-			g6e(), n9(e);
+			D6e(), n9(e);
 		},
-		openTasteSignal: G3e,
+		openTasteSignal: n6e,
 		navigate: (e) => {
 			let n = new URL(e, location.href), r = Bh(n.pathname, n.search);
 			if (r) {
@@ -118535,26 +118729,26 @@ function w5e() {
 		receipt: (e, t) => P5.actionReceipt(e, t),
 		toast: (e, t) => P5.toast(e, t),
 		failure: P5.actionFailure,
-		revealSource: N3e,
-		reopenTutorial: c5e,
-		routeReview: Y3e,
-		routeFollowManage: t6e,
+		revealSource: W3e,
+		reopenTutorial: y5e,
+		routeReview: o6e,
+		routeFollowManage: f6e,
 		saveFollowPreference: (e) => {
 			e.pageSize !== void 0 && (Q.appSettings.followPageSize = e.pageSize), e.layout !== void 0 && (Q.appSettings.followLayout = e.layout), Q.saveSettings();
 		},
 		srcBadge: (e, t) => Q.srcBadge(e, t),
-		routeIndex: (e, { replace: t = !1 } = {}) => $.route(i6e(e), t),
+		routeIndex: (e, { replace: t = !1 } = {}) => $.route(h6e(e), t),
 		savePeopleLayout: ({ layout: e }) => {
 			Q.appSettings.peopleLayout = e, Q.saveSettings();
 		},
 		exitSelectMode: () => n7(!1, !1),
 		clearMediaSelection: () => r7([], !1),
 		personAvatar: (e, t, n) => y7.personAvatar(e, t, n),
-		authorAvatar: (e) => r6e(e),
-		showIndexTags: a6e,
-		openFollowAuthor: o6e,
-		openFollowTag: s6e,
-		openPlaylist: (e, t) => void V8e(e, t, !0),
+		authorAvatar: (e) => m6e(e),
+		showIndexTags: g6e,
+		openFollowAuthor: _6e,
+		openFollowTag: v6e,
+		openPlaylist: (e, t) => void Q8e(e, t, !0),
 		playSavedFilter: (e) => void y9("filter", e, null, !0, null, { autoplay: !0 }),
 		canFlip: () => !Yf && !h9() && !window.__scrolling && !Z.reduceMotion(),
 		surfaceChanged: (e, t) => {
@@ -118589,7 +118783,7 @@ function w5e() {
 		},
 		entity: {
 			missing: (e) => {
-				B9.shellActions.surfaceChanged("entity", location.pathname), V3e(e);
+				B9.shellActions.surfaceChanged("entity", location.pathname), Q3e(e);
 			},
 			loading: (e, t, n) => s7.application.loading(e, t, n),
 			props: (e, t, n) => (yp({ entityJavLayout: ["performer", "studio"].includes(e) && W5.hasEntityPart(e, t, "jav") }), s7.application.addressProps(e, t, n)),
@@ -118602,7 +118796,7 @@ function w5e() {
 		},
 		follow: O9.followFeedShell,
 		catalog: {
-			defaultLoc: () => z6e("local,115"),
+			defaultLoc: () => X6e("local,115"),
 			open: (t, { entering: n = !1, retitle: r = !1 } = {}) => {
 				r && (E9(), G7(), I7()), n && L5(), t === "/trash" ? Z.clearSearchField() : (V("#q").value = q.q, Z.rememberSearchValue()), C9();
 				let i = i9();
@@ -118620,26 +118814,26 @@ function w5e() {
 			fill: () => {
 				if (s9() || !kg() && !V("#grid").querySelector(".catalog-skeleton")) return;
 				let e = V("#count");
-				e.removeAttribute("aria-busy"), e.removeAttribute("aria-label"), l8e($.surfaceToken($.surfacePath()));
+				e.removeAttribute("aria-busy"), e.removeAttribute("aria-label"), b8e($.surfaceToken($.surfacePath()));
 			},
 			release: () => {
 				a9(), X5();
 			}
 		}
 	}, B9.routing = !1, e.listen(document, "click", (e) => {
-		let t = C5e(e);
+		let t = P5e(e);
 		t && (e.preventDefault(), B9.shellActions.navigate(t));
 	}), H5.own(Dg.listen((e) => {
 		$.queueOpenRequest && e.seq !== $.queueOpenRequest.seq && !Vh(e.location.pathname) && v9(!1), B9.routing && !e.claimed && E9();
-	})), t4e(B9.shellActions).catch((e) => console.error("客户端导航装载失败", e)), T6e(), E3e(), P7(), Promise.all([p9(), C6e()]).then(() => {
-		e.isActive && (C9(), j8e(), B9.routing = !0, yp({ pageOpens: 1 }), E9(), K7());
+	})), f4e(B9.shellActions).catch((e) => console.error("客户端导航装载失败", e)), I6e(), L3e(), P7(), Promise.all([p9(), P6e()]).then(() => {
+		e.isActive && (C9(), H8e(), B9.routing = !0, yp({ pageOpens: 1 }), E9(), K7());
 	}).catch((t) => {
 		e.isActive && console.error("应用启动失败", t);
 	});
 }
 // src/theme-transition.ts
 var V9 = !1;
-async function T5e(e, t) {
+async function I5e(e, t) {
 	if (V9) return;
 	if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
 		t();
@@ -118661,7 +118855,7 @@ async function T5e(e, t) {
 	}
 }
 // src/application/chrome.js
-function E5e() {
+function L5e() {
 	(() => {
 		let e = H5, t = [
 			"#brandHome",
@@ -118744,7 +118938,7 @@ function E5e() {
 			s.className = "mark", s.setAttribute("aria-hidden", "true"), s.innerHTML = o(n.find((e) => e[0] === i)?.[2] || "database"), c.querySelector(".mark").replaceWith(s), l.innerHTML = `<p>${R("shell:shared.library")}</p><div class="board-library-rows">${n.map(([e, t, n]) => `<button type="button" data-library="${U(e)}" aria-pressed="${e === i}"><span class="board-library-avatar">${o(n)}</span><span>${U(t)}</span></button>`).join("")}</div><footer><button type="button" class="geist-button primary" data-library-manage>${R("manage:syncMenu.manageLibraries")}</button></footer>`, l.querySelectorAll("[data-library]").forEach((t) => e.handler(t, "onclick", () => {
 				sessionStorage.setItem("peach.library", t.dataset.library), sessionStorage.setItem("peach.library-label", n.find((e) => e[0] === t.dataset.library)?.[1] || R("shell:libraryPicker.allLibraries")), location.assign("/");
 			})), e.handler(l.querySelector("[data-library-manage]"), "onclick", () => {
-				u.setOpen(!1), A7(!1), X3e("library");
+				u.setOpen(!1), A7(!1), s6e("library");
 			});
 			let d = l.querySelector(".board-library-rows"), f = [...d.querySelectorAll("[data-library]")], m = lP(), h = () => {
 				vU(f, ["", ...m.value.libraryOrder], (e) => e.dataset.library).forEach((e) => d.append(e)), p(!1);
@@ -118763,14 +118957,14 @@ function E5e() {
 		(document.querySelector(".top") || m.closest("header")).prepend(h), e.own(() => h.remove());
 		let g = document.createElement("div");
 		g.className = "board-sidebar-foot", e.own(() => g.remove()), g.innerHTML = `<div class="board-theme-toggle" role="group" aria-label="${R("shell:themeToggle.group")}"><span class="board-theme-thumb" aria-hidden="true"></span><button type="button" data-board-theme="light" aria-label="${R("shell:themeToggle.light")}">${H("sun")}</button><button type="button" data-board-theme="dark" aria-label="${R("shell:themeToggle.dark")}">${H("moon")}</button></div>`, g.insertAdjacentHTML("beforeend", `<div class="board-foot-actions"><button type="button" class="board-glow-toggle" id="boardGlowBtn" aria-label="${R("settings:sidebarGlow.palette")}" aria-haspopup="dialog" aria-expanded="false" aria-controls="boardGlowMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ri-palette-line"/></svg><span class="board-glow-mark" aria-hidden="true"><span class="board-glow-mark-glow"></span><span class="board-glow-mark-accent"></span></span></button></div>`), g.querySelector(".board-foot-actions").append(document.querySelector("#settingsBtn")), document.querySelector("#drawer").append(g), g.querySelectorAll("[data-board-theme]").forEach((t) => e.handler(t, "onclick", () => {
-			t.getAttribute("aria-pressed") !== "true" && T5e(t, () => {
+			t.getAttribute("aria-pressed") !== "true" && I5e(t, () => {
 				Q.appSettings.theme = t.dataset.boardTheme, Q.saveSettings(), pP();
 			});
 		})), pP();
 		let _ = document.createElement("div");
 		_.className = "popmenu board-glow-menu", _.id = "boardGlowMenu", _.hidden = !0, _.setAttribute("popover", "manual"), _.setAttribute("role", "dialog"), _.setAttribute("aria-label", R("shell:glowPicker.title")), document.body.append(_), e.own(() => _.remove());
 		let v = g.querySelector("#boardGlowBtn"), y = Xl(g, v, _);
-		e.own(y.dispose), e.own(U_e(v)), u4e({
+		e.own(y.dispose), e.own(U_e(v)), x4e({
 			root: _,
 			store: Q.settingsStore,
 			openDetails: () => {
@@ -118918,8 +119112,8 @@ function E5e() {
 	})(), A7(!k7() && sessionStorage.getItem("board.sidebar") !== "closed");
 }
 // src/navigation-progress.ts
-var D5e = 200, O5e = 400, k5e = 240;
-function A5e() {
+var R5e = 200, z5e = 400, B5e = 240;
+function V5e() {
 	let e = document.createElement("div");
 	e.className = "navprogress", e.setAttribute("aria-hidden", "true"), e.append(document.createElement("i")), document.body.append(e);
 	let t = /* @__PURE__ */ new Set(), n = 0, r = 0, i = 0, a = !1, o = () => pee() || t.size > 0, s = () => {
@@ -118930,12 +119124,12 @@ function A5e() {
 			}
 			n ||= window.setTimeout(() => {
 				n = 0, i = performance.now(), e.dataset.state = "running";
-			}, D5e);
+			}, R5e);
 		} else clearTimeout(n), n = 0, e.dataset.state !== "running" || r || (r = window.setTimeout(() => {
 			e.dataset.state = "done", r = window.setTimeout(() => {
 				r = 0, delete e.dataset.state;
-			}, k5e);
-		}, Math.max(0, O5e - (performance.now() - i))));
+			}, B5e);
+		}, Math.max(0, z5e - (performance.now() - i))));
 	}, c = () => {
 		a || (a = !0, queueMicrotask(() => {
 			a = !1, s();
@@ -118952,15 +119146,15 @@ function A5e() {
 	};
 }
 // src/application/initialize.js
-function j5e() {
-	s5e(), J8e(), f6e(), Y8e(), N8e(), f4e(), y8e(), l5e(), H3e(), G8e(), D3e(), x8e(), p3e(), Z3e(), a5e(), c6e(), U3e(), o5e(), l6e(), W3e(), L6e(), S8e(), x5e(), K8e(), S5e(), P8e(), w5e(), E5e(), H5.own(A5e()), H5.own(a9), H5.own(w9);
+function H5e() {
+	v5e(), a5e(), C6e(), o5e(), W8e(), C4e(), A8e(), b5e(), $3e(), n5e(), R3e(), M8e(), w3e(), c6e(), g5e(), y6e(), e6e(), _5e(), b6e(), t6e(), J6e(), N8e(), M5e(), r5e(), N5e(), G8e(), F5e(), L5e(), H5.own(V5e()), H5.own(a9), H5.own(w9);
 }
 // src/ui-kit/middle-truncate.ts
-var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null, H9 = /* @__PURE__ */ new WeakMap(), U9 = /* @__PURE__ */ new Set(), W9 = 0, G9 = /* @__PURE__ */ new WeakSet(), K9 = null, q9 = null, P5e = (e) => N5e ? [...N5e.segment(String(e ?? ""))].map((e) => e.segment) : Array.from(String(e ?? "")), J9 = (e, t) => {
+var U5e = "…", W5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(void 0, { granularity: "grapheme" }) : null, H9 = /* @__PURE__ */ new WeakMap(), U9 = /* @__PURE__ */ new Set(), W9 = 0, G9 = /* @__PURE__ */ new WeakSet(), K9 = null, q9 = null, G5e = (e) => W5e ? [...W5e.segment(String(e ?? ""))].map((e) => e.segment) : Array.from(String(e ?? "")), J9 = (e, t) => {
 	if (t >= e.length) return e.join("");
 	let n = Math.ceil(t / 2), r = Math.floor(t / 2);
-	return e.slice(0, n).join("") + M5e + (r ? e.slice(-r).join("") : "");
-}, F5e = (e, t) => {
+	return e.slice(0, n).join("") + U5e + (r ? e.slice(-r).join("") : "");
+}, K5e = (e, t) => {
 	if (!e.length || t(e.join(""))) return e.length;
 	let n = 0, r = e.length - 1, i = 0;
 	for (; n <= r;) {
@@ -118968,23 +119162,23 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		t(J9(e, a)) ? (i = a, n = a + 1) : r = a - 1;
 	}
 	return i;
-}, I5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u, L5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, R5e = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Nd}]/u, z5e = /[＀-￯]/u, B5e = (e) => L5e.test(e) ? 1 : R5e.test(e) && !z5e.test(e) ? 2 : 0, V5e = (e) => {
+}, q5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}　-〿＀-￯]/u, J5e = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, Y5e = /[\p{Script=Latin}\p{Script=Greek}\p{Script=Cyrillic}\p{Nd}]/u, X5e = /[＀-￯]/u, Z5e = (e) => J5e.test(e) ? 1 : Y5e.test(e) && !X5e.test(e) ? 2 : 0, Q5e = (e) => {
 	let t = 0, n = 0;
 	for (let r of e) {
-		let e = B5e(r);
+		let e = Z5e(r);
 		n && e && n !== e && t++, n = e;
 	}
 	return t;
-}, H5e = null, U5e = (e, t) => {
-	let n = getComputedStyle(e), r = (H5e ||= document.createElement("canvas")).getContext("2d");
+}, $5e = null, e7e = (e, t) => {
+	let n = getComputedStyle(e), r = ($5e ||= document.createElement("canvas")).getContext("2d");
 	if (!r) return () => Infinity;
 	r.font = n.font || `${n.fontStyle} ${n.fontWeight} ${n.fontSize} ${n.fontFamily}`;
 	let i = parseFloat(n.letterSpacing), a = parseFloat(n.wordSpacing), o = n.getPropertyValue("text-autospace"), s = t && o && o !== "no-autospace" ? (parseFloat(n.fontSize) || 0) / 8 : 0;
 	return (e) => {
 		let t = r.measureText(e).width;
-		return Number.isFinite(i) && (t += Math.max(0, P5e(e).length - 1) * i), Number.isFinite(a) && (t += (e.match(/\s/g) || []).length * a), s && (t += V5e(e) * s), t;
+		return Number.isFinite(i) && (t += Math.max(0, G5e(e).length - 1) * i), Number.isFinite(a) && (t += (e.match(/\s/g) || []).length * a), s && (t += Q5e(e) * s), t;
 	};
-}, W5e = [
+}, t7e = [
 	"font-family",
 	"font-size",
 	"font-weight",
@@ -119009,7 +119203,7 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 	"text-autospace",
 	"text-spacing-trim",
 	"white-space-collapse"
-], Y9 = null, G5e = (e) => {
+], Y9 = null, n7e = (e) => {
 	if (!Y9) {
 		let e = document.createElement("div");
 		e.setAttribute("aria-hidden", "true"), e.dataset.middleTruncateProbe = "", e.style.cssText = "position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none;contain:strict", Y9 = {
@@ -119018,10 +119212,10 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		};
 	}
 	Y9.box.isConnected || document.documentElement.append(Y9.box);
-	let t = getComputedStyle(e), n = W5e.map((e) => t.getPropertyValue(e)), r = e.closest("[lang]")?.getAttribute("lang") || "", i = n.join("\n") + "\n" + r, a = Y9.groups.get(i);
-	return a || (a = document.createElement("div"), n.forEach((e, t) => a.style.setProperty(W5e[t], e)), a.lang = r, Y9.box.append(a), Y9.groups.set(i, a)), a;
-}, K5e = 8, q5e = (e) => {
-	for (let t = 0; e.length && t < K5e; t++) {
+	let t = getComputedStyle(e), n = t7e.map((e) => t.getPropertyValue(e)), r = e.closest("[lang]")?.getAttribute("lang") || "", i = n.join("\n") + "\n" + r, a = Y9.groups.get(i);
+	return a || (a = document.createElement("div"), n.forEach((e, t) => a.style.setProperty(t7e[t], e)), a.lang = r, Y9.box.append(a), Y9.groups.set(i, a)), a;
+}, r7e = 8, i7e = (e) => {
+	for (let t = 0; e.length && t < r7e; t++) {
 		let t = e.map((e) => e.tries.map((t) => {
 			let n = document.createElement("span");
 			return n.style.cssText = "display:block;width:max-content;text-wrap-mode:nowrap", n.textContent = J9(e.fit.parts, t), e.group.append(n), n;
@@ -119039,28 +119233,28 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 			])].filter((t) => t > e.fits && t < e.fails), !0;
 		});
 	}
-}, J5e = (e) => {
+}, a7e = (e) => {
 	let t = [];
 	for (let n of e) {
-		let e = n.state.full, r = I5e.test(e), i = U5e(n.element, r);
-		if (n.kept = F5e(n.parts, (e) => i(e) <= n.available), !r) continue;
+		let e = n.state.full, r = q5e.test(e), i = e7e(n.element, r);
+		if (n.kept = K5e(n.parts, (e) => i(e) <= n.available), !r) continue;
 		let a = [n.kept, n.kept + 1].filter((e) => e > 0 && e <= n.parts.length);
 		t.push({
 			fit: n,
-			group: G5e(n.element),
+			group: n7e(n.element),
 			fits: 0,
 			fails: n.parts.length + 1,
 			tries: a
 		});
 	}
-	q5e(t);
-}, Y5e = (e) => {
+	i7e(t);
+}, o7e = (e) => {
 	let t = getComputedStyle(e), n = parseFloat(t.width);
 	if (!Number.isFinite(n)) return e.clientWidth;
 	let r = t.boxSizing === "border-box" ? n - (parseFloat(t.borderLeftWidth) || 0) - (parseFloat(t.borderRightWidth) || 0) : n + (parseFloat(t.paddingLeft) || 0) + (parseFloat(t.paddingRight) || 0);
 	return Math.max(e.clientWidth, r + 1 / 64);
-}, X5e = (e) => {
-	if (e.dataset.middleTruncateWithin === void 0) return Y5e(e);
+}, s7e = (e) => {
+	if (e.dataset.middleTruncateWithin === void 0) return o7e(e);
 	let t = e.parentElement;
 	if (!t) return e.clientWidth;
 	let n = getComputedStyle(t), r = parseFloat(n.columnGap) || 0, i = 0, a = 0;
@@ -119069,7 +119263,7 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		n === e ? a++ : t > 0 && (i += t, a++);
 	}
 	return t.getBoundingClientRect().width - (parseFloat(n.paddingLeft) || 0) - (parseFloat(n.paddingRight) || 0) - i - r * Math.max(0, a - 1);
-}, Z5e = () => {
+}, c7e = () => {
 	W9 = 0;
 	let e = [];
 	for (let t of U9) {
@@ -119077,12 +119271,12 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		n && t.isConnected && e.push({
 			element: t,
 			state: n,
-			available: X5e(t),
-			parts: P5e(n.full),
+			available: s7e(t),
+			parts: G5e(n.full),
 			kept: 0
 		});
 	}
-	U9.clear(), J5e(e.filter((e) => e.available > 0));
+	U9.clear(), a7e(e.filter((e) => e.available > 0));
 	for (let { element: t, state: n, available: r, parts: i, kept: a } of e) {
 		let e = r > 0 ? J9(i, a) : n.full;
 		n.rendered = e, t.textContent !== e && (t.textContent = e);
@@ -119090,28 +119284,28 @@ var M5e = "…", N5e = typeof Intl.Segmenter == "function" ? new Intl.Segmenter(
 		t.classList.toggle("middle-truncated", o), t.setAttribute("aria-label", n.full), t.hasAttribute("title") && t.dataset.middleTitle !== "true" || (t.title = n.full, t.dataset.middleTitle = "true");
 	}
 }, X9 = (e) => {
-	H9.has(e) && (U9.add(e), W9 ||= requestAnimationFrame(Z5e));
-}, Q5e = (e) => {
+	H9.has(e) && (U9.add(e), W9 ||= requestAnimationFrame(c7e));
+}, l7e = (e) => {
 	e instanceof HTMLElement && (H9.has(e) || H9.set(e, {
 		full: e.textContent || "",
 		rendered: e.textContent || ""
 	}), G9.has(e) || (G9.add(e), e.dataset.middleTruncateWithin !== void 0 && e.parentElement ? K9?.observe(e.parentElement) : K9?.observe(e)), X9(e));
-}, $5e = (e) => {
+}, u7e = (e) => {
 	if (e.nodeType !== Node.ELEMENT_NODE) return;
 	let t = e;
-	t.matches("[data-middle-truncate]") && Q5e(t), t.querySelectorAll("[data-middle-truncate]").forEach(Q5e);
+	t.matches("[data-middle-truncate]") && l7e(t), t.querySelectorAll("[data-middle-truncate]").forEach(l7e);
 };
-function e7e(e = document) {
+function d7e(e = document) {
 	q9?.(), G9 = /* @__PURE__ */ new WeakSet();
 	let t = !0;
 	K9 = new ResizeObserver((e) => e.forEach((e) => {
 		t && (X9(e.target), e.target.querySelectorAll?.(":scope>[data-middle-truncate-within]").forEach(X9));
 	}));
 	let n = K9;
-	$5e(e.documentElement || e);
+	u7e(e.documentElement || e);
 	let r = new MutationObserver((e) => e.forEach((e) => {
 		if (!t) return;
-		e.addedNodes.forEach($5e);
+		e.addedNodes.forEach(u7e);
 		let n = (e.target.nodeType === Node.TEXT_NODE ? e.target.parentElement : e.target)?.closest?.("[data-middle-truncate]");
 		if (!n) return;
 		let r = H9.get(n);
@@ -119137,7 +119331,7 @@ function e7e(e = document) {
 	return q9 = a, a;
 }
 // src/react/result-updates.tsx
-var t7e = [
+var f7e = [
 	"catalog-grid",
 	"catalog-folders",
 	"item",
@@ -119162,16 +119356,16 @@ var t7e = [
 	"follow",
 	"entity",
 	"index"
-], n7e = [
+], p7e = [
 	"feed-new",
 	"jav-discoveries",
 	"jav-releases",
 	"jav-detail",
 	"wants",
 	"index"
-], r7e = {
+], m7e = {
 	catalog: [
-		...t7e,
+		...f7e,
 		...Z9,
 		"review",
 		"taste"
@@ -119181,20 +119375,20 @@ var t7e = [
 		"stats",
 		"taste"
 	],
-	discoveries: n7e,
+	discoveries: p7e,
 	review: ["review"],
 	library_processing: ["library-processing"],
 	artwork: [
-		...t7e,
+		...f7e,
 		...Z9,
-		...n7e,
+		...p7e,
 		"avatar-choices"
 	]
 };
-function i7e() {
+function h7e() {
 	let e = /* @__PURE__ */ new Set(), t = null;
 	return (n, r) => {
-		for (let t of Object.keys(r)) if (r[t] !== n[t]) for (let n of r7e[t] || []) e.add(n);
+		for (let t of Object.keys(r)) if (r[t] !== n[t]) for (let n of m7e[t] || []) e.add(n);
 		return !t && e.size && (t = (async () => {
 			for (; e.size;) {
 				let t = new Set(e);
@@ -119207,11 +119401,11 @@ function i7e() {
 		})), t || Promise.resolve();
 	};
 }
-var a7e = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`), o7e = 3, s7e = (e) => {
-	let t = a7e(e.label || R("shell:ingestToast.fallbackName"));
+var g7e = (e) => e.replace(/[&<>"']/g, (e) => `&#${e.charCodeAt(0)};`), _7e = 3, v7e = (e) => {
+	let t = g7e(e.label || R("shell:ingestToast.fallbackName"));
 	return e.kind === "download" ? R("shell:ingestToast.downloadDone", { name: t }) : R("shell:ingestToast.newFile", { name: t });
 };
-function c7e(e, t, n, r = !0) {
+function y7e(e, t, n, r = !0) {
 	if (!t) return e;
 	let i = t.items.reduce((e, t) => Math.max(e, t.id), 0);
 	if (!e || e.epoch !== t.epoch) return {
@@ -119219,14 +119413,14 @@ function c7e(e, t, n, r = !0) {
 		last: i
 	};
 	let a = r ? t.items.filter((t) => t.id > e.last) : [];
-	if (a.length > o7e) uU(`ingest-${t.epoch}-${i}`, {
+	if (a.length > _7e) uU(`ingest-${t.epoch}-${i}`, {
 		html: R("shell:ingestToast.burst", { count: a.length }),
 		alert: !1,
 		timeout: 8e3,
 		action: null
 	});
 	else for (let e of a) uU(`ingest-${t.epoch}-${e.id}`, {
-		html: s7e(e),
+		html: v7e(e),
 		alert: !1,
 		timeout: 8e3,
 		action: {
@@ -119239,70 +119433,70 @@ function c7e(e, t, n, r = !0) {
 		last: Math.max(e.last, i)
 	};
 }
-var l7e = Ka((e) => e?.busy ? iEe : aEe);
-function u7e({ openItem: e }) {
+var b7e = Ka((e) => e?.busy ? iEe : aEe);
+function x7e({ openItem: e }) {
 	let t = _r({
 		queryKey: fG,
 		queryFn: ({ signal: e }) => $Te(e),
-		refetchInterval: l7e
-	}), n = (0, z.useRef)(void 0), r = (0, z.useRef)(null), [i] = (0, z.useState)(i7e), a = t.data?.result_versions, o = t.data?.ingest_notices;
+		refetchInterval: b7e
+	}), n = (0, z.useRef)(void 0), r = (0, z.useRef)(null), [i] = (0, z.useState)(h7e), a = t.data?.result_versions, o = t.data?.ingest_notices;
 	return (0, z.useEffect)(() => {
 		a && (n.current && i(n.current, a), n.current = a);
 	}, [a, i]), (0, z.useEffect)(() => {
-		r.current = c7e(r.current, o, e, lP().value.ingestNotices !== !1);
+		r.current = y7e(r.current, o, e, lP().value.ingestNotices !== !1);
 	}, [o, e]), null;
 }
 // src/react/application.tsx
 var Q9 = null;
-function d7e(e) {
+function S7e(e) {
 	Q9 !== e || e.owners || (Q9 = null, e.effects.dispose());
 }
-function f7e() {
+function C7e() {
 	if (!Q9) {
-		let e = z4e();
+		let e = X4e();
 		Q9 = {
 			effects: e,
 			owners: 0
-		}, e.own(e7e(document)), e.own(() => {
+		}, e.own(d7e(document)), e.own(() => {
 			kf(), K.cancelQueries();
-		}), e.own(n4e), e.own(vee), e.own(Wl);
+		}), e.own(p4e), e.own(vee), e.own(Wl);
 	}
 	return Q9.owners += 1, Q9.effects.resume(), Q9;
 }
-function p7e() {
+function w7e() {
 	let [e, t] = (0, z.useState)(null);
 	return (0, z.useLayoutEffect)(() => {
-		let e = Q9 === null, n = f7e(), r = e4e(t);
+		let e = Q9 === null, n = C7e(), r = d4e(t);
 		if (e) try {
-			j5e();
+			H5e();
 		} catch (e) {
 			throw r(), n.effects.dispose(), Q9 = null, e;
 		}
 		return () => {
-			r(), --n.owners, n.owners || (n.effects.pause(), queueMicrotask(() => d7e(n)));
+			r(), --n.owners, n.owners || (n.effects.pause(), queueMicrotask(() => S7e(n)));
 		};
 	}, []), /* @__PURE__ */ (0, B.jsx)(tPe, {
 		actions: e,
 		processing: !0,
-		background: e ? /* @__PURE__ */ (0, B.jsx)(u7e, { openItem: e.openItem }) : null
+		background: e ? /* @__PURE__ */ (0, B.jsx)(x7e, { openItem: e.openItem }) : null
 	});
 }
 var $9 = /* @__PURE__ */ new WeakMap();
-function m7e(e) {
+function T7e(e) {
 	let t = $9.get(e);
 	if (t) return t;
 	let n = (0, Cr.createRoot)(e, nPe);
 	$9.set(e, n);
 	let r = n.unmount.bind(n);
 	return n.unmount = () => {
-		$9.get(e) === n && ($9.delete(e), r(), Q9 && d7e(Q9));
-	}, (0, Sr.flushSync)(() => n.render(/* @__PURE__ */ (0, B.jsx)(rU, { children: /* @__PURE__ */ (0, B.jsx)(p7e, {}) }))), n;
+		$9.get(e) === n && ($9.delete(e), r(), Q9 && S7e(Q9));
+	}, (0, Sr.flushSync)(() => n.render(/* @__PURE__ */ (0, B.jsx)(rU, { children: /* @__PURE__ */ (0, B.jsx)(w7e, {}) }))), n;
 }
 // src/react/bootstrap.tsx
 Ft();
-var h7e = document.getElementById("appRoot");
-if (!h7e) throw Error(R("shell:errorReport.hostMissing"));
-m7e(h7e);
-export { zz as $2ec61d1d4f780267$export$a8a3e93435678ff9, sB as $3a442827418ebe87$export$eb2fcfdbd7ba97d4, kV as $542a13ca2fa5b484$export$5b6b19405a83ff9d, mA as $72abaeab4d80592f$export$78efe591171d7d45, wH as $76d00c5a4edb230a$export$76ccd210b9029917, xH as $76d00c5a4edb230a$export$816b5d811295e6bc, DH as $76d00c5a4edb230a$export$b59bdbef9ce70de2, kH as $76d00c5a4edb230a$export$f6f0c3fe4ec306ea, bH as $76d00c5a4edb230a$export$f850895b287ef28e, oCe as $b4f18e3395fe64d7$export$3d96ec278d3efce4, aCe as $b4f18e3395fe64d7$export$3e41faf802a29e71, nCe as $b4f18e3395fe64d7$export$b2539bed5023c21c, NH as $b4f18e3395fe64d7$export$e51a686c67fdaa2d, lCe as $bd263d78e9bf3c56$export$f5c9f3c2c4054eec, Kk as $ea3928288112382f$export$439d29a4e110a164, UV as $f2ff30fde7b014be$export$3ddf2d174ce01153, QV as $fe21c36db05242bb$export$a98f0dcb43a68a25, $V as $fe21c36db05242bb$export$d7b12c4107be0d61, iW as $l, IN as ACCENTS, kqe as AMANE_BRIDGE_CHECK_URL, Pqe as AMANE_BRIDGE_KEY, Aqe as AMANE_BRIDGE_REBUILD_URL, zK as ActivityMotion, BK as ActivityStatus, qX as AnimatedNumber, ka as ApiError, h$ as ArtSlot, CZe as BATCH_DELETE_TEXT, tW as BC, X as Button, UM as ButtonLink, yW as Bx, Nqe as CHECK_ALL_KEY, $4 as CLEANUP_ENTRY, Q4 as CLEANUP_ENTRY_GRID, Xh as CLEANUP_HASH_REDIRECTS, Qh as CLEANUP_TOOLS, oi as CLOUD_LOCATIONS, zYe as CLOUD_PROXY_HELP, Eo as COLUMN_SORT, aJe as CONFIGURATION_KEY, wh as CONFIGURATION_SECTIONS, ORe as CONFIGURATION_URL, Fqe as COOKIE_TEXT_LIMIT, Mqe as COVER_JOB_KEY, yf as COVER_STATE_TITLE, Ns as CREDENTIAL_STATE, bqe as CUSTOM_SOURCES_KEY, yqe as CUSTOM_SOURCES_URL, q0 as CardTags, YPe as CatalogColumnFilterChips, FPe as CatalogPerformerTile, IPe as CatalogStudioTile, h0 as CatalogViewToggle, CK as Checkbox, SK as CheckboxGlyph, UH as ChevronSortDown, cQ as Chip, T$ as CloudDownloadDialog, tZ as CollapseChevron, eZ as CollapseRegion, dK as ColumnFilterAvatar, W0 as ColumnFilterChips, UK as ColumnFilterPopover, uK as ColumnFilterStudioAvatar, z0 as Combo, vTe as CommandSteps, mUe as CoverQueue, XU as Ct, NLe as DEFAULT_CATEGORY, zKe as DEFAULT_HIT_THRESHOLD, Pa as DEFAULT_SORT, BKe as DEFAULT_TASTE_THRESHOLD, NWe as DIAGNOSTICS_KEY, JRe as DIRECTORY_TEMPLATE_ERROR, UMe as DISCOVERY_METADATA_KEY, MQ as DISCOVERY_SORTS, _$ as DOWNLOADS_KEY, g$ as DOWNLOADS_URL, _2 as DUPLICATES_KEY, hX as DataTable, TY as DataTableFooter, yY as DataTableFrame, wY as DataTableSort, zW as Disclosure, yMe as DownloadsPanel, xwe as E3, oG as EDITION_TONE, FLe as ENTITY_REVIEW_KINDS, LYe as ENTRY_LINKS_HELP, I3 as ENTRY_LINKS_HINT, uW as Ea, sAe as EmptyFocusButton, gX as EmptyState, IW as ErrorText, eTe as Eu, RW as ExternalLink, Co as FEEDS_KEY, X4 as FIELDSET_FOOT, z0e as FLOW_LABEL_X, R0e as FLOW_VIEWBOX, xo as FOLLOW_CHECK_KEY, pG as FOLLOW_CHECK_TASK, Hs as FOLLOW_CREDENTIALS_KEY, bo as FOLLOW_CREDENTIALS_KEY$1, P4e as FOLLOW_INITIAL_RANGE_OPTIONS, yo as FOLLOW_MANAGE_KEY, m4 as FOLLOW_MANAGE_NAV, So as FOLLOW_RESOLVE_KEY, xTe as Fact, bTe as FactList, LW as FieldLabel, bKe as Fieldset, yKe as FieldsetTitle, eK as FilterActionButton, qK as FilterChoiceList, JK as FilterDropdown, YG as FilterGlassRows, JG as FilterIconButton, bK as FilterMenuScroll, $G as FilterTagStrip, ZG as FilterToolbarControls, gTe as Footer, hW as Gg, HU as H7, wW as HN, FW as Help, pK as HintText, yLe as IDLE_REPAIR, G0 as Icon, WG as IconButton, LK as IndexSearch, vK as Input, _K as InputBase, SKe as IssueRow, ETe as ItemLibrary, Eqe as JAVDB_BROWSER_LOGIN_URL, hP as JAV_LAYOUTS, KQ as JAV_RECOMMENDATION_GRID, k4e as JAV_SELECTION_EVENT, Ize as JUNK_KEY, vW as JZ, q$ as JavHeader, lLe as KEEP_LABELS, aLe as KEPT_DUPLICATES_KEY, uwe as L1, wo as LAYOUTS, lK as LEGACY_AVATAR_IMG, IYe as LIBRARY_FOLDER_HELP, yX as LIBRARY_PROCESSING_KEY, hRe as LINKS_KEY, gRe as LINK_CHECK_KEY, vRe as LINK_KINDS, _Re as LINK_PRUNE_KEY, Zwe as LN, wa as LOC, fK as Label, YW as LibraryLabel, PKe as LibraryProcessingCard, p0 as LibraryShortcuts, PW as LinkButton, p2 as ListLibrary, Nwe as Lo, qU as M6, Mbe as MEDIA_PROCESSING_KEY, oz as MEDIA_PROCESSING_URL, _Le as MEDIA_REPAIR_KEY, gLe as MEDIA_REPAIR_URL, Za as MEDIA_SOURCES_KEY, Ql as MEDIA_SOURCE_ICONS, ii as MEDIA_SOURCE_OPTIONS, BH as MENU_ITEM, VH as MENU_ITEM_INTERACTIVE, RH as MENU_POPOVER_SURFACE, Fwe as Ma, HW as MarkImage, fU as MenuDialog, BFe as MixCard, YK as ModalFrame, ZS as MotionConfigContext, OW as NR, xKe as NameLink, $W as NavigationOrderRows, RK as Note, kW as OA, BQ as ONLINE_COLUMNS, VQ as ONLINE_SORTS, UQ as ONLINE_STATUS, tMe as ONLINE_TABLE_WIDTH, O2 as ORGANIZE_KEY, bZe as ORGANIZE_PARAMETER_HINT, yZe as ORGANIZE_SCOPE_HINT, vZe as ORGANIZE_TEXT, tze as ORPHAN_RECORDS_KEY, SZe as ORPHAN_RECORDS_TEXT, pW as OV, ZK as ObjectOrderDialog, UU as P7, kze as PERFORMER_DELETE_KEY, kMe as PHASES, FKe as PHOTO_FILTER_REFERENCES, IKe as PHOTO_FILTER_SETTINGS, LKe as PHOTO_FILTER_TASKS, kRe as PICK_FOLDER_URL, aKe as PLAIN_STAT_STRIP, r3 as PLAYLISTS_KEY, NYe as POLICY_COLUMNS, FYe as POLICY_COVER_NOTE, PYe as POLICY_MATRIX, MYe as POLICY_SUMMARY, xY as Pagination, TKe as PathLine, EW as Pf, _z as PillTabList, oKe as PlainStat, BX as ProcessingMode, YX as Progress, b2 as QUALITY_GOALS_KEY, NGe as QueueFilterChips, FGe as QueueIdentity, IGe as QueuePicture, PGe as QueueTable, TW as RB, nze as RECORD_LABELS, RQ as RELEASE_COLUMN_VISIBILITY_KEY, LQ as RELEASE_COLUMN_WIDTHS_KEY, uQ as RELEASE_NOTICE_EVENT, z$ as RELEASE_PAGE_SIZES, NQ as RELEASE_SORTS, $je as RELEASE_SORT_COLUMNS, OWe as REPAIRS_KEY, lKe as REPAIR_CARD_TEXT, kh as REPAIR_CENTER_PATH, vLe as REPAIR_LIBRARIES_KEY, pze as RESOURCE_APPLY_KEY, fze as RESOURCE_SCAN_KEY, xZe as RESOURCE_SYNC_TEXT, gKe as RESULT_PANEL, _Ke as RESULT_SECTION, MLe as REVIEW_CATEGORIES, Pze as REVIEW_COUNTS_KEY, LLe as REVIEW_DECISION_LABELS, S2 as REVIEW_KEY, C2 as REVIEW_LABELS, w2 as REVIEW_QUEUES, ILe as REVIEW_QUEUE_LABELS, xG as RUNNING_POLL_MS, H0 as RetryNote, oTe as Rf, AW as Rk, pTe as Rows, lz as SCHEDULES, Tqe as SCRAPING_CHECK_ALL_URL, wqe as SCRAPING_CHECK_URL, Dqe as SCRAPING_COVER_URL, jqe as SCRAPING_KEY, Cqe as SCRAPING_SETTINGS_URL, bZ as SEGMENT, yZ as SEGMENTED_TRACK, tz as SETTINGS_KEY, ZR as SETTINGS_URL, Fa as SORT_DEFAULT_DIR, Na as SORT_OPTIONS, si as SOURCE_LABELS, y1e as STATS_KEY, nKe as STAT_STRIP, rKe as STAT_STRIP_SIX, qW as ScrapeSourceLabel, fTe as Section, vKe as SectionHeading, hTe as SectionSkeleton, vZ as SegmentedRadioGroup, GAe as SegmentedTabList, B0 as Segments, bY as Select, GH as Select$1, tK as SelectAllButton, p3 as SelectField, KH as SelectItem, BY as SelectionActions, ZM as SelectionDock, VY as SelectionPopover, jW as SettingsCard, dTe as SettingsRow, t0 as ShellActionsContext, V0 as Shuffle, KW as SiteIcon, TTe as SiteLabel, UW as SiteMark, CY as SortDirectionIcon, S0 as SortKeys, tG as SortableBoardTabs, cK as SourceAvatar, JW as SourceLabel, BW as SourceMark, mTe as Stack, sKe as StatCard, lQ as StatusLabel, tTe as Su, DQe as Switch, bG as TASKS_KEY, g0e as TASTE_REFRESH_KEY, O0e as TASTE_REFRESH_TASK, _0e as TASTE_WINDOWS, az as THUMBNAIL_JOBS_KEY, Rze as TRASH_KEY, wG as TRIGGER_LABELS, $J as Table, UY as TableColumnControls, HK as TableColumnFilter, cX as TableColumnRange, WY as TableColumnResizer, lX as TableRangeFields, KY as TableSelectionHeader, yTe as TaskCenterLink, XX as TaskProgress, ZX as TaskStage, hK as TextField, mK as TextFieldContext, dW as Un, sTe as Uz, D$ as WANTS_KEY, l$e as WantMagnets, oy as WithPromise, QU as Wt, lW as Xc, DW as Xf, rW as Xl, $U as Xt, eW as Yt, GU as _8, o as __commonJSMin, s as __exportAll, l as __toESM, SW as _p, rTe as aB, GX as activityKind, os as addAlias, as as addSource, k$ as addWant, iqe as albumName, W as apiGet, G as apiSend, lP as appSettingsStore, Tze as applyConfirmText, Dze as applyLeftovers, wze as applyPlanText, Oze as applyText, pP as applyTheme, Xb as asNumber, ize as attachOrphan, Uo as authorAvatar, Go as authorGroups, Ho as authorInitial, Vo as authorName, Bo as authorPortrait, tl as avatarInner, NU as b1, L1e as bandRows, YRe as baseName, hLe as batchOperate, eye as beginPlayerGuidePreview, ki as bodyFieldErrors, aN as boundedPreference, fLe as bulkCloudPreferences, WM as busyProps, nTe as cB, i$e as cachedMagnetStates, ey as calcGeneratorVelocity, KLe as canApprove, Av as cancelFrame, $Ke as cancelTask, lze as candidateText, FY as cardClass, OP as cardRatio, kQ as catalogListSkeletonCellHtml, Cje as checkClientUpdates, ks as checkEvidenceGap, Os as checkFailures, ys as checkFeeds, DRe as checkLine, Es as checkReceipt, Ds as checkSummary, Vqe as checkText, MWe as checkText$1, As as checkedText, D6 as cleanupToolSkeletonHtml, eY as clickedBlank, j7 as closeDrawerAfterNav, uPe as cloudLocations, eXe as cloudProxySkeleton, uT as clsx, Rwe as cn, Ti as codedText, zne as collectMotionValues, Zq as columnOrderingFeature, TK as columnRangeKinds, oX as columnRangeSummary, jK as columnValueSelected, aJ as columnVisibilityFeature, WLe as commonReviewSources, IK as composingKey, jh as configurationSection, x0e as configureTasteBrowser, Xd as confirmModal, KMe as controlDiscoveryMetadata, ZMe as controlReleaseMetadata, oEe as controlTask, HMe as coverArrived, BMe as coverFetching, xf as coverFetchingHtml, vf as coverReason, bf as coverStateAction, qc as coverUrl, qq as createColumnHelper, XJ as createPaginatedRowModel, fqe as createPlaylist, JKe as createReference, ZJ as createSortedRowModel, QKe as createTask, GKe as createUpload, Ps as credentialDone, XYe as credentialsSkeleton, oRe as currentReviewRow, Y as cx, Cwe as d6, _W as dZ, nRe as decisionPayload, rRe as decisionReceipt, tRe as defaultChoice, Mze as deletePerformerVideos, mqe as deletePlaylist, XKe as deleteReference, KKe as deleteUpload, pXe as devicesSkeleton, x as diagnosticHeaders, jYe as diagnosticsSkeleton, QMe as discoveryArtwork, L$ as discoveryKey, Uje as discoveryScore, v9 as disposeStage, ws as dropSources, $we as du, pLe as duplicateVictims, sG as editionName, PG as elapsedText, MY as enterPageSelection, Kr as entityDisplayName, el as entityFaceImg, na as entityPath, Hr as entityWriting, Fo as errorHeadline, Aa as errorMessage, U as esc, NY as exitPageSelection, MU as f1, Po as feedIntervalText, zqe as fetchAmaneBridge, Rqe as fetchCheckAllJob, Qo as fetchCheckJob, cJe as fetchConfiguration, Lqe as fetchCoverJob, I$ as fetchCoverNow, Zo as fetchCredentials, xqe as fetchCustomSources, Aze as fetchDeletePerformers, jze as fetchDeletePlan, PWe as fetchDiagnostics, R$ as fetchDiscoveries, GMe as fetchDiscoveryMetadata, y2 as fetchDuplicates, gs as fetchFeeds, Xo as fetchFollow, Vze as fetchJunkSummary, oLe as fetchKeptDuplicates, DX as fetchLibraryProcessing, xRe as fetchLinkCheck, CRe as fetchLinkPrune, bRe as fetchLinkStats, Nbe as fetchMediaProcessing, bLe as fetchMediaRepair, Qa as fetchMediaSources, VRe as fetchOrganize, BRe as fetchOrganizeExample, rze as fetchOrphanRecords, hqe as fetchPlaylist, sqe as fetchPlaylists, x2 as fetchQualityGoals, VKe as fetchReferences, XMe as fetchReleaseColumn, K$ as fetchReleases, xLe as fetchRepairLibraries, AWe as fetchRepairs, $o as fetchResolveJob, gze as fetchResourceApply, mze as fetchResourceScan, iRe as fetchReview, Bze as fetchReviewCounts, HKe as fetchSettings, sz as fetchSettings$1, Iqe as fetchSources, b1e as fetchStats, es as fetchSuggestions, WKe as fetchTask, UKe as fetchTasks, CG as fetchTasks$1, S0e as fetchTaste, C0e as fetchTasteJob, Ibe as fetchThumbnailJobs, Hze as fetchTrashSummary, O$ as fetchWants, HLe as filterReviewRows, Sa as firstGrapheme, QK as flexRender, U0e as flowGraph, W0e as flowLabel, S1e as fmtCount, ga as fmtDur, va as fmtSize, nEe as foldByKind, vEe as foldRoutine, Ss as followFeedPages, SEe as followupDetail, tEe as followupTally, kv as frame, RU as g4, iTe as gB, DP as gridLayout, Wo as groupByAuthor, _Ee as groupFollowups, sLe as groupKey, VLe as groupReviewRows, bze as hasChanges, vze as hasResourceRoots, EG as hasResultProblems, fY as hasSelectionModifier, A0e as historySpan, PU as i2, D0e as importTasteExport, ZYe as indexersSkeleton, Ct as interfaceLanguage, Zv as interpolate, j$ as invalidateWants, OG as isActive, No as isBroken, Do as isLayout, Db as isMotionValue, PLe as isReviewCategory, yEe as isRoutine, rqe as isRunning, QYe as javBrowserSkeleton, qQ as javContentSkeleton, bP as javLayout, xHe as javSubscriptionPath, Ei as jobText, Dt as joinList, Gze as junkBreakdown, nLe as keepGroup, rLe as keepGroups, _qe as keepPlaylist, Cn as keepPreviousData, qo as keepSelected, F8 as known, Awe as ks, lwe as l1, _we as l7, RMe as lastSearchNote, gEe as latestOfKind, xa as leadingGraphemes, mXe as ledgerBackupsSkeleton, R1e as lengthRows, Ki as linkLabel, no as localTime, kWe as localizeRepairs, iJe as localizedFact, Zc as logoUrl, bs as lookupFeedActor, VU as m7, gW as mM, Yi as mapLimit, ms as markAllPending, I8 as max, F1e as mediumRows, WMe as metadataInterval, V1e as min, dRe as mirrorText, TLe as missingToolText, dLe as mixedCloudPreferences, RG as momentText, AC as motion, xb as motionValue, JU as oe, ZQ as onlineCatalogCardsHtml, XQ as onlineCatalogTagPlaceholdersHtml, YQ as onlineCatalogTiersHtml, HQ as onlineSorting, WQ as onlineStatus, QRe as organizeOutcome, sX as outsideTableDateBound, I1 as overlayHost, Oo as pageSizeOf, Ko as pageWindow, bi as partsLabel, Cs as patchSource, Dg as peachHistory, Dg as peachHistory$1, eRe as pendingGenres, aqe as percent, w1e as percentText, RKe as photoFilterTaskKey, tqe as pickAlbumRoot, WRe as pickOrganizeFolder, ARe as pickServerFolder, iKe as plainStatClass, ZRe as planSummary, T1e as playedFor, k1e as playedItemUrl, rEe as pollInterval, Ya as pollUntil, ju as popCount, dqe as posterUrl, owe as previewLibraryColor, URe as previewOrganize, OLe as previewUrl, mEe as problemDestination, SX as processingActive, MG as progressLabel, FG as progressText, GW as providerIcon, ERe as pruneText, A2 as purgeCount, aze as purgeOrphan, bW as pv, CW as qE, K as queryClient, s$ as queueContentSkeletonHtml, Ot as quoted, Kwe as qx, FU as r2, L0e as radarRows, M1e as radialArc, N1e as radialBarSize, j1e as radialCeiling, A1e as radialSlices, dI as randomId, P0e as rankDetail, F0e as rankShares, D1e as reachedShare, PK as readColumnFilters, IG as readableErrorHeadline, YKe as rebuildReference, Wje as recommendationScore, sRe as recordGenre, sze as recordsText, vqe as recreatePlaylist, lqe as refreshPlaylists, hf as relayoutCovers, H$ as releaseColumnSelection, qMe as releaseColumnValues, zQ as releaseColumns, YMe as releaseDateQuery, B$ as releaseFilters, U$ as releaseKey, Ts as reloadFollowManage, uRe as reloadReview, WI as rememberPageSize, HYe as rememberShape, KRe as rememberTemplates, UI as rememberedPageSize, ss as removeAlias, vs as removeFeed, is as removeSource, E0e as removeTasteSource, A$ as removeWants, cs as renameAliasGroup, pqe as renamePlaylist, gqe as reorderPlaylist, DXe as repairCenterPanelSkeleton, B1e as replayRows, Gt as require_jsx_runtime, Lt as require_react, Bt as require_react_dom, fq as require_with_selector, PMe as resetWants, La as resolveFollowSort, ry as resolveStartTime, C$ as resourceSourceKey, mAe as restartEffectText, FMe as restoreWants, uqe as resumeAssetId, eqe as revealResult, BLe as reviewGroupingOptions, T2 as reviewQueueData, RLe as reviewQueueOf, Wze as reviewSummary, ULe as reviewWindow, QLe as rowEvidence, XLe as rowFieldName, hJ as rowPaginationFeature, IJ as rowSelectionFeature, fX as rowSelectionOperation, YJ as rowSortingFeature, qLe as rowSubject, $Le as rowTags, ZLe as rowTitle, qM as runBulkAction, NG as runError, BU as s7, ls as saveCredential, ZKe as saveSettings, xze as scanLine, Vbe as schedulePollInterval, LMe as searchNote, Oh as sectionTitle, pY as selectRange, GLe as selectReviewRange, Jo as selectionState, Oke as selectionSummary, vi as serverLabel, wi as serverLabelList, Ai as serverText, _s as setFeedEnabled, JMe as setReleaseColumn, rs as setSourceEnabled, sEe as setTaskSpeed, Fh as settingsPath, lRe as settleReviewRows, Og as shellNavigate, d4e as showToast, ca as siteMarkUrl, Vu as skeletonHtml, VM as sortCx, Ao as sortLabel, ci as sourceDefaultCost, Ms as sourceIconUrl, Eze as sourceMeta, hu as spinnerHtml, Yv as spring, mU as spriteGlyph, yi as stageText, ts as startCheck, SRe as startLinkCheck, wRe as startLinkPrune, GRe as startOrganize, ns as startResolve, _ze as startResourceApply, hze as startResourceScan, T0e as startTasteRefresh, tKe as statCardClass, uEe as statusLabel, wLe as statusLine, Mo as statusText, kP as storeJavLayout, aRe as submitDecision, xs as suggestFeedActors, BG as summaryItems, tY as suppressShiftTextSelection, R as t, Jq as tableFeatures, oee as tableRows, j4e as takeJavSelection, pEe as taskIssues, kG as taskName, hEe as taskSubject, k0e as tasteDate, M0e as tasteDimensions, j0e as tasteHours, h0e as tasteKey, y0e as tasteRefetchInterval, b0e as tasteTime, aG as textLang, Vwe as th, IQ as tierPlaceholdersHtml, V_ as time, Ewe as tl, MK as toggleColumnValue, Yo as toggleGroup, I0e as topScores, _Te as translateWithNodes, zwe as um, hs as unmarkItems, Pwe as uo, qKe as uploadPhoto, nK as useAction, RVe as useBackgroundJob, mQ as useCatalogView, aQ as useClientUpdates, m_ as useConstant, J0 as useDense, VG as useEntityNames, XG as useFilterScope, hU as useHorizontalScroller, h_ as useIsomorphicLayoutEffect, _0 as useLibraryFilterOptions, jU as useLibraryTints, br as useMutation, yr as useMutationState, XW as useNavigationOrder, OKe as useOrderedLibraries, yK as useOverlayScrollbar, PY as usePageSelection, _r as useQuery, qt as useQueryClient, HGe as useQueueSort, gY as useRectangleSelection, kC as useReducedMotion, GI as useRememberedPageSize, KI as useRememberedPagination, mX as useRowWorkContext, Bbe as useRunSchedule, Rbe as useSaveSchedule, cz as useSaveSettings, Hbe as useSaveThumbnailMode, QJ as useTable, dX as useTableFilters, zY as useTablePreferences, LY as useTableSelection, qG as useViewGlide, pX as useWorkContextMenu, to as utcDate, mLe as victimBytes, Dwe as vl, IMe as wantName, AMe as wantsInterval, O1e as watchNote, E1e as watchedShare, wwe as we, fd as wireHorizontalScroller, Ka as withBackoff, qRe as withOrganizeJob, AK as withinColumnRange, FK as writeColumnFilters, zMe as writeJavQuery, sW as xs, Swe as z3 };
+var E7e = document.getElementById("appRoot");
+if (!E7e) throw Error(R("shell:errorReport.hostMissing"));
+T7e(E7e);
+export { zz as $2ec61d1d4f780267$export$a8a3e93435678ff9, sB as $3a442827418ebe87$export$eb2fcfdbd7ba97d4, kV as $542a13ca2fa5b484$export$5b6b19405a83ff9d, mA as $72abaeab4d80592f$export$78efe591171d7d45, wH as $76d00c5a4edb230a$export$76ccd210b9029917, xH as $76d00c5a4edb230a$export$816b5d811295e6bc, DH as $76d00c5a4edb230a$export$b59bdbef9ce70de2, kH as $76d00c5a4edb230a$export$f6f0c3fe4ec306ea, bH as $76d00c5a4edb230a$export$f850895b287ef28e, oCe as $b4f18e3395fe64d7$export$3d96ec278d3efce4, aCe as $b4f18e3395fe64d7$export$3e41faf802a29e71, nCe as $b4f18e3395fe64d7$export$b2539bed5023c21c, NH as $b4f18e3395fe64d7$export$e51a686c67fdaa2d, lCe as $bd263d78e9bf3c56$export$f5c9f3c2c4054eec, Kk as $ea3928288112382f$export$439d29a4e110a164, UV as $f2ff30fde7b014be$export$3ddf2d174ce01153, QV as $fe21c36db05242bb$export$a98f0dcb43a68a25, $V as $fe21c36db05242bb$export$d7b12c4107be0d61, iW as $l, IN as ACCENTS, kqe as AMANE_BRIDGE_CHECK_URL, Pqe as AMANE_BRIDGE_KEY, Aqe as AMANE_BRIDGE_REBUILD_URL, zK as ActivityMotion, BK as ActivityStatus, qX as AnimatedNumber, ka as ApiError, h$ as ArtSlot, CZe as BATCH_DELETE_TEXT, tW as BC, X as Button, UM as ButtonLink, yW as Bx, Nqe as CHECK_ALL_KEY, $4 as CLEANUP_ENTRY, Q4 as CLEANUP_ENTRY_GRID, Xh as CLEANUP_HASH_REDIRECTS, Qh as CLEANUP_TOOLS, oi as CLOUD_LOCATIONS, zYe as CLOUD_PROXY_HELP, Eo as COLUMN_SORT, aJe as CONFIGURATION_KEY, wh as CONFIGURATION_SECTIONS, ORe as CONFIGURATION_URL, Fqe as COOKIE_TEXT_LIMIT, Mqe as COVER_JOB_KEY, yf as COVER_STATE_TITLE, Ns as CREDENTIAL_STATE, bqe as CUSTOM_SOURCES_KEY, yqe as CUSTOM_SOURCES_URL, q0 as CardTags, YPe as CatalogColumnFilterChips, FPe as CatalogPerformerTile, IPe as CatalogStudioTile, h0 as CatalogViewToggle, CK as Checkbox, SK as CheckboxGlyph, UH as ChevronSortDown, cQ as Chip, T$ as CloudDownloadDialog, tZ as CollapseChevron, eZ as CollapseRegion, dK as ColumnFilterAvatar, W0 as ColumnFilterChips, UK as ColumnFilterPopover, uK as ColumnFilterStudioAvatar, z0 as Combo, vTe as CommandSteps, mUe as CoverQueue, XU as Ct, NLe as DEFAULT_CATEGORY, zKe as DEFAULT_HIT_THRESHOLD, Pa as DEFAULT_SORT, BKe as DEFAULT_TASTE_THRESHOLD, NWe as DIAGNOSTICS_KEY, JRe as DIRECTORY_TEMPLATE_ERROR, UMe as DISCOVERY_METADATA_KEY, MQ as DISCOVERY_SORTS, _$ as DOWNLOADS_KEY, g$ as DOWNLOADS_URL, _2 as DUPLICATES_KEY, hX as DataTable, TY as DataTableFooter, yY as DataTableFrame, wY as DataTableSort, zW as Disclosure, yMe as DownloadsPanel, xwe as E3, oG as EDITION_TONE, FLe as ENTITY_REVIEW_KINDS, LYe as ENTRY_LINKS_HELP, I3 as ENTRY_LINKS_HINT, uW as Ea, sAe as EmptyFocusButton, gX as EmptyState, IW as ErrorText, eTe as Eu, RW as ExternalLink, Co as FEEDS_KEY, X4 as FIELDSET_FOOT, X0e as FLOW_LABEL_X, Y0e as FLOW_VIEWBOX, xo as FOLLOW_CHECK_KEY, pG as FOLLOW_CHECK_TASK, Hs as FOLLOW_CREDENTIALS_KEY, bo as FOLLOW_CREDENTIALS_KEY$1, G4e as FOLLOW_INITIAL_RANGE_OPTIONS, yo as FOLLOW_MANAGE_KEY, m4 as FOLLOW_MANAGE_NAV, So as FOLLOW_RESOLVE_KEY, xTe as Fact, bTe as FactList, LW as FieldLabel, bKe as Fieldset, yKe as FieldsetTitle, eK as FilterActionButton, qK as FilterChoiceList, JK as FilterDropdown, YG as FilterGlassRows, JG as FilterIconButton, bK as FilterMenuScroll, $G as FilterTagStrip, ZG as FilterToolbarControls, gTe as Footer, hW as Gg, HU as H7, wW as HN, FW as Help, pK as HintText, yLe as IDLE_REPAIR, G0 as Icon, WG as IconButton, LK as IndexSearch, vK as Input, _K as InputBase, SKe as IssueRow, ETe as ItemLibrary, Eqe as JAVDB_BROWSER_LOGIN_URL, hP as JAV_LAYOUTS, KQ as JAV_RECOMMENDATION_GRID, B4e as JAV_SELECTION_EVENT, Ize as JUNK_KEY, vW as JZ, q$ as JavHeader, lLe as KEEP_LABELS, aLe as KEPT_DUPLICATES_KEY, uwe as L1, wo as LAYOUTS, lK as LEGACY_AVATAR_IMG, IYe as LIBRARY_FOLDER_HELP, yX as LIBRARY_PROCESSING_KEY, hRe as LINKS_KEY, gRe as LINK_CHECK_KEY, vRe as LINK_KINDS, _Re as LINK_PRUNE_KEY, Zwe as LN, wa as LOC, fK as Label, YW as LibraryLabel, PKe as LibraryProcessingCard, p0 as LibraryShortcuts, PW as LinkButton, p2 as ListLibrary, Nwe as Lo, qU as M6, Mbe as MEDIA_PROCESSING_KEY, oz as MEDIA_PROCESSING_URL, _Le as MEDIA_REPAIR_KEY, gLe as MEDIA_REPAIR_URL, Za as MEDIA_SOURCES_KEY, Ql as MEDIA_SOURCE_ICONS, ii as MEDIA_SOURCE_OPTIONS, BH as MENU_ITEM, VH as MENU_ITEM_INTERACTIVE, RH as MENU_POPOVER_SURFACE, Fwe as Ma, HW as MarkImage, fU as MenuDialog, BFe as MixCard, YK as ModalFrame, ZS as MotionConfigContext, OW as NR, xKe as NameLink, $W as NavigationOrderRows, RK as Note, kW as OA, BQ as ONLINE_COLUMNS, VQ as ONLINE_SORTS, UQ as ONLINE_STATUS, tMe as ONLINE_TABLE_WIDTH, O2 as ORGANIZE_KEY, bZe as ORGANIZE_PARAMETER_HINT, yZe as ORGANIZE_SCOPE_HINT, vZe as ORGANIZE_TEXT, tze as ORPHAN_RECORDS_KEY, SZe as ORPHAN_RECORDS_TEXT, pW as OV, ZK as ObjectOrderDialog, UU as P7, kze as PERFORMER_DELETE_KEY, kMe as PHASES, FKe as PHOTO_FILTER_REFERENCES, IKe as PHOTO_FILTER_SETTINGS, LKe as PHOTO_FILTER_TASKS, kRe as PICK_FOLDER_URL, aKe as PLAIN_STAT_STRIP, r3 as PLAYLISTS_KEY, NYe as POLICY_COLUMNS, FYe as POLICY_COVER_NOTE, PYe as POLICY_MATRIX, MYe as POLICY_SUMMARY, xY as Pagination, TKe as PathLine, EW as Pf, _z as PillTabList, oKe as PlainStat, BX as ProcessingMode, YX as Progress, b2 as QUALITY_GOALS_KEY, NGe as QueueFilterChips, FGe as QueueIdentity, IGe as QueuePicture, PGe as QueueTable, TW as RB, nze as RECORD_LABELS, RQ as RELEASE_COLUMN_VISIBILITY_KEY, LQ as RELEASE_COLUMN_WIDTHS_KEY, uQ as RELEASE_NOTICE_EVENT, z$ as RELEASE_PAGE_SIZES, NQ as RELEASE_SORTS, $je as RELEASE_SORT_COLUMNS, OWe as REPAIRS_KEY, lKe as REPAIR_CARD_TEXT, kh as REPAIR_CENTER_PATH, vLe as REPAIR_LIBRARIES_KEY, pze as RESOURCE_APPLY_KEY, fze as RESOURCE_SCAN_KEY, xZe as RESOURCE_SYNC_TEXT, gKe as RESULT_PANEL, _Ke as RESULT_SECTION, MLe as REVIEW_CATEGORIES, Pze as REVIEW_COUNTS_KEY, LLe as REVIEW_DECISION_LABELS, S2 as REVIEW_KEY, C2 as REVIEW_LABELS, w2 as REVIEW_QUEUES, ILe as REVIEW_QUEUE_LABELS, xG as RUNNING_POLL_MS, H0 as RetryNote, oTe as Rf, AW as Rk, pTe as Rows, lz as SCHEDULES, Tqe as SCRAPING_CHECK_ALL_URL, wqe as SCRAPING_CHECK_URL, Dqe as SCRAPING_COVER_URL, jqe as SCRAPING_KEY, Cqe as SCRAPING_SETTINGS_URL, bZ as SEGMENT, yZ as SEGMENTED_TRACK, tz as SETTINGS_KEY, ZR as SETTINGS_URL, Fa as SORT_DEFAULT_DIR, Na as SORT_OPTIONS, si as SOURCE_LABELS, A1e as STATS_KEY, nKe as STAT_STRIP, rKe as STAT_STRIP_SIX, qW as ScrapeSourceLabel, fTe as Section, vKe as SectionHeading, hTe as SectionSkeleton, vZ as SegmentedRadioGroup, GAe as SegmentedTabList, B0 as Segments, bY as Select, GH as Select$1, tK as SelectAllButton, p3 as SelectField, KH as SelectItem, BY as SelectionActions, ZM as SelectionDock, VY as SelectionPopover, jW as SettingsCard, dTe as SettingsRow, t0 as ShellActionsContext, V0 as Shuffle, KW as SiteIcon, TTe as SiteLabel, UW as SiteMark, CY as SortDirectionIcon, S0 as SortKeys, tG as SortableBoardTabs, cK as SourceAvatar, JW as SourceLabel, BW as SourceMark, mTe as Stack, sKe as StatCard, lQ as StatusLabel, tTe as Su, RQe as Switch, bG as TASKS_KEY, D0e as TASTE_REFRESH_KEY, z0e as TASTE_REFRESH_TASK, O0e as TASTE_WINDOWS, az as THUMBNAIL_JOBS_KEY, Rze as TRASH_KEY, wG as TRIGGER_LABELS, $J as Table, UY as TableColumnControls, HK as TableColumnFilter, cX as TableColumnRange, WY as TableColumnResizer, lX as TableRangeFields, KY as TableSelectionHeader, yTe as TaskCenterLink, XX as TaskProgress, ZX as TaskStage, hK as TextField, mK as TextFieldContext, dW as Un, sTe as Uz, D$ as WANTS_KEY, b$e as WantMagnets, oy as WithPromise, QU as Wt, lW as Xc, DW as Xf, rW as Xl, $U as Xt, eW as Yt, GU as _8, o as __commonJSMin, s as __exportAll, l as __toESM, SW as _p, rTe as aB, GX as activityKind, os as addAlias, as as addSource, k$ as addWant, iqe as albumName, W as apiGet, G as apiSend, lP as appSettingsStore, Tze as applyConfirmText, Dze as applyLeftovers, wze as applyPlanText, Oze as applyText, pP as applyTheme, Xb as asNumber, ize as attachOrphan, Uo as authorAvatar, Go as authorGroups, Ho as authorInitial, Vo as authorName, Bo as authorPortrait, tl as avatarInner, NU as b1, J1e as bandRows, YRe as baseName, hLe as batchOperate, eye as beginPlayerGuidePreview, ki as bodyFieldErrors, aN as boundedPreference, fLe as bulkCloudPreferences, WM as busyProps, nTe as cB, h$e as cachedMagnetStates, ey as calcGeneratorVelocity, KLe as canApprove, Av as cancelFrame, $Ke as cancelTask, lze as candidateText, FY as cardClass, OP as cardRatio, kQ as catalogListSkeletonCellHtml, Cje as checkClientUpdates, ks as checkEvidenceGap, Os as checkFailures, ys as checkFeeds, DRe as checkLine, Es as checkReceipt, Ds as checkSummary, Vqe as checkText, MWe as checkText$1, As as checkedText, D6 as cleanupToolSkeletonHtml, eY as clickedBlank, j7 as closeDrawerAfterNav, uPe as cloudLocations, eXe as cloudProxySkeleton, uT as clsx, Rwe as cn, Ti as codedText, zne as collectMotionValues, Zq as columnOrderingFeature, TK as columnRangeKinds, oX as columnRangeSummary, jK as columnValueSelected, aJ as columnVisibilityFeature, WLe as commonReviewSources, IK as composingKey, jh as configurationSection, M0e as configureTasteBrowser, Xd as confirmModal, KMe as controlDiscoveryMetadata, ZMe as controlReleaseMetadata, oEe as controlTask, HMe as coverArrived, BMe as coverFetching, xf as coverFetchingHtml, vf as coverReason, bf as coverStateAction, qc as coverUrl, qq as createColumnHelper, XJ as createPaginatedRowModel, fqe as createPlaylist, JKe as createReference, ZJ as createSortedRowModel, QKe as createTask, GKe as createUpload, Ps as credentialDone, XYe as credentialsSkeleton, oRe as currentReviewRow, Y as cx, Cwe as d6, _W as dZ, nRe as decisionPayload, rRe as decisionReceipt, tRe as defaultChoice, Mze as deletePerformerVideos, mqe as deletePlaylist, XKe as deleteReference, KKe as deleteUpload, pXe as devicesSkeleton, x as diagnosticHeaders, jYe as diagnosticsSkeleton, QMe as discoveryArtwork, L$ as discoveryKey, Uje as discoveryScore, v9 as disposeStage, ws as dropSources, $we as du, pLe as duplicateVictims, sG as editionName, PG as elapsedText, MY as enterPageSelection, Kr as entityDisplayName, el as entityFaceImg, na as entityPath, Hr as entityWriting, Fo as errorHeadline, Aa as errorMessage, U as esc, NY as exitPageSelection, MU as f1, Po as feedIntervalText, zqe as fetchAmaneBridge, Rqe as fetchCheckAllJob, Qo as fetchCheckJob, cJe as fetchConfiguration, Lqe as fetchCoverJob, I$ as fetchCoverNow, Zo as fetchCredentials, xqe as fetchCustomSources, Aze as fetchDeletePerformers, jze as fetchDeletePlan, PWe as fetchDiagnostics, R$ as fetchDiscoveries, GMe as fetchDiscoveryMetadata, y2 as fetchDuplicates, gs as fetchFeeds, Xo as fetchFollow, Vze as fetchJunkSummary, oLe as fetchKeptDuplicates, DX as fetchLibraryProcessing, xRe as fetchLinkCheck, CRe as fetchLinkPrune, bRe as fetchLinkStats, Nbe as fetchMediaProcessing, bLe as fetchMediaRepair, Qa as fetchMediaSources, VRe as fetchOrganize, BRe as fetchOrganizeExample, rze as fetchOrphanRecords, hqe as fetchPlaylist, sqe as fetchPlaylists, x2 as fetchQualityGoals, VKe as fetchReferences, XMe as fetchReleaseColumn, K$ as fetchReleases, xLe as fetchRepairLibraries, AWe as fetchRepairs, $o as fetchResolveJob, gze as fetchResourceApply, mze as fetchResourceScan, iRe as fetchReview, Bze as fetchReviewCounts, HKe as fetchSettings, sz as fetchSettings$1, Iqe as fetchSources, j1e as fetchStats, es as fetchSuggestions, WKe as fetchTask, UKe as fetchTasks, CG as fetchTasks$1, N0e as fetchTaste, P0e as fetchTasteJob, Ibe as fetchThumbnailJobs, Hze as fetchTrashSummary, O$ as fetchWants, HLe as filterReviewRows, Sa as firstGrapheme, QK as flexRender, e2e as flowGraph, t2e as flowLabel, N1e as fmtCount, ga as fmtDur, va as fmtSize, nEe as foldByKind, vEe as foldRoutine, Ss as followFeedPages, SEe as followupDetail, tEe as followupTally, kv as frame, RU as g4, iTe as gB, DP as gridLayout, Wo as groupByAuthor, _Ee as groupFollowups, sLe as groupKey, VLe as groupReviewRows, bze as hasChanges, vze as hasResourceRoots, EG as hasResultProblems, fY as hasSelectionModifier, V0e as historySpan, PU as i2, R0e as importTasteExport, ZYe as indexersSkeleton, Ct as interfaceLanguage, Zv as interpolate, j$ as invalidateWants, OG as isActive, No as isBroken, Do as isLayout, Db as isMotionValue, PLe as isReviewCategory, yEe as isRoutine, rqe as isRunning, QYe as javBrowserSkeleton, qQ as javContentSkeleton, bP as javLayout, xHe as javSubscriptionPath, Ei as jobText, Dt as joinList, Gze as junkBreakdown, nLe as keepGroup, rLe as keepGroups, _qe as keepPlaylist, Cn as keepPreviousData, qo as keepSelected, F8 as known, Awe as ks, lwe as l1, _we as l7, RMe as lastSearchNote, gEe as latestOfKind, xa as leadingGraphemes, mXe as ledgerBackupsSkeleton, Y1e as lengthRows, Ki as linkLabel, no as localTime, kWe as localizeRepairs, iJe as localizedFact, Zc as logoUrl, bs as lookupFeedActor, VU as m7, gW as mM, Yi as mapLimit, ms as markAllPending, I8 as max, K1e as mediumRows, WMe as metadataInterval, Q1e as min, dRe as mirrorText, TLe as missingToolText, dLe as mixedCloudPreferences, RG as momentText, AC as motion, xb as motionValue, JU as oe, ZQ as onlineCatalogCardsHtml, XQ as onlineCatalogTagPlaceholdersHtml, YQ as onlineCatalogTiersHtml, HQ as onlineSorting, WQ as onlineStatus, QRe as organizeOutcome, sX as outsideTableDateBound, I1 as overlayHost, Oo as pageSizeOf, Ko as pageWindow, bi as partsLabel, Cs as patchSource, Dg as peachHistory, Dg as peachHistory$1, eRe as pendingGenres, aqe as percent, F1e as percentText, RKe as photoFilterTaskKey, tqe as pickAlbumRoot, WRe as pickOrganizeFolder, ARe as pickServerFolder, iKe as plainStatClass, ZRe as planSummary, I1e as playedFor, B1e as playedItemUrl, rEe as pollInterval, Ya as pollUntil, ju as popCount, dqe as posterUrl, owe as previewLibraryColor, URe as previewOrganize, OLe as previewUrl, mEe as problemDestination, SX as processingActive, MG as progressLabel, FG as progressText, GW as providerIcon, ERe as pruneText, A2 as purgeCount, aze as purgeOrphan, bW as pv, CW as qE, K as queryClient, s$ as queueContentSkeletonHtml, Ot as quoted, Kwe as qx, FU as r2, J0e as radarRows, U1e as radialArc, W1e as radialBarSize, H1e as radialCeiling, V1e as radialSlices, dI as randomId, G0e as rankDetail, K0e as rankShares, R1e as reachedShare, PK as readColumnFilters, IG as readableErrorHeadline, YKe as rebuildReference, Wje as recommendationScore, sRe as recordGenre, sze as recordsText, vqe as recreatePlaylist, lqe as refreshPlaylists, hf as relayoutCovers, H$ as releaseColumnSelection, qMe as releaseColumnValues, zQ as releaseColumns, YMe as releaseDateQuery, B$ as releaseFilters, U$ as releaseKey, Ts as reloadFollowManage, uRe as reloadReview, WI as rememberPageSize, HYe as rememberShape, KRe as rememberTemplates, UI as rememberedPageSize, ss as removeAlias, vs as removeFeed, is as removeSource, L0e as removeTasteSource, A$ as removeWants, cs as renameAliasGroup, pqe as renamePlaylist, gqe as reorderPlaylist, DXe as repairCenterPanelSkeleton, Z1e as replayRows, Gt as require_jsx_runtime, Lt as require_react, Bt as require_react_dom, fq as require_with_selector, PMe as resetWants, La as resolveFollowSort, ry as resolveStartTime, C$ as resourceSourceKey, mAe as restartEffectText, FMe as restoreWants, uqe as resumeAssetId, eqe as revealResult, BLe as reviewGroupingOptions, T2 as reviewQueueData, RLe as reviewQueueOf, Wze as reviewSummary, ULe as reviewWindow, QLe as rowEvidence, XLe as rowFieldName, hJ as rowPaginationFeature, IJ as rowSelectionFeature, fX as rowSelectionOperation, YJ as rowSortingFeature, qLe as rowSubject, $Le as rowTags, ZLe as rowTitle, qM as runBulkAction, NG as runError, BU as s7, ls as saveCredential, ZKe as saveSettings, xze as scanLine, Vbe as schedulePollInterval, LMe as searchNote, Oh as sectionTitle, pY as selectRange, GLe as selectReviewRange, Jo as selectionState, Oke as selectionSummary, vi as serverLabel, wi as serverLabelList, Ai as serverText, _s as setFeedEnabled, JMe as setReleaseColumn, rs as setSourceEnabled, sEe as setTaskSpeed, Fh as settingsPath, lRe as settleReviewRows, Og as shellNavigate, S4e as showToast, ca as siteMarkUrl, Vu as skeletonHtml, VM as sortCx, Ao as sortLabel, ci as sourceDefaultCost, Ms as sourceIconUrl, Eze as sourceMeta, hu as spinnerHtml, Yv as spring, mU as spriteGlyph, yi as stageText, ts as startCheck, SRe as startLinkCheck, wRe as startLinkPrune, GRe as startOrganize, ns as startResolve, _ze as startResourceApply, hze as startResourceScan, I0e as startTasteRefresh, tKe as statCardClass, uEe as statusLabel, wLe as statusLine, Mo as statusText, kP as storeJavLayout, aRe as submitDecision, xs as suggestFeedActors, BG as summaryItems, tY as suppressShiftTextSelection, R as t, Jq as tableFeatures, oee as tableRows, H4e as takeJavSelection, pEe as taskIssues, kG as taskName, hEe as taskSubject, B0e as tasteDate, U0e as tasteDimensions, H0e as tasteHours, E0e as tasteKey, A0e as tasteRefetchInterval, j0e as tasteTime, aG as textLang, Vwe as th, IQ as tierPlaceholdersHtml, V_ as time, Ewe as tl, MK as toggleColumnValue, Yo as toggleGroup, q0e as topScores, _Te as translateWithNodes, zwe as um, hs as unmarkItems, Pwe as uo, qKe as uploadPhoto, nK as useAction, RVe as useBackgroundJob, mQ as useCatalogView, aQ as useClientUpdates, m_ as useConstant, J0 as useDense, VG as useEntityNames, XG as useFilterScope, hU as useHorizontalScroller, h_ as useIsomorphicLayoutEffect, _0 as useLibraryFilterOptions, jU as useLibraryTints, br as useMutation, yr as useMutationState, XW as useNavigationOrder, OKe as useOrderedLibraries, yK as useOverlayScrollbar, PY as usePageSelection, _r as useQuery, qt as useQueryClient, HGe as useQueueSort, gY as useRectangleSelection, kC as useReducedMotion, GI as useRememberedPageSize, KI as useRememberedPagination, mX as useRowWorkContext, Bbe as useRunSchedule, Rbe as useSaveSchedule, cz as useSaveSettings, Hbe as useSaveThumbnailMode, QJ as useTable, dX as useTableFilters, zY as useTablePreferences, LY as useTableSelection, qG as useViewGlide, pX as useWorkContextMenu, to as utcDate, mLe as victimBytes, Dwe as vl, IMe as wantName, AMe as wantsInterval, z1e as watchNote, L1e as watchedShare, wwe as we, fd as wireHorizontalScroller, Ka as withBackoff, qRe as withOrganizeJob, AK as withinColumnRange, FK as writeColumnFilters, zMe as writeJavQuery, sW as xs, Swe as z3 };
 
-//# debugId=3078a09e-d721-44b8-9f3d-2f3a32a7ad35
+//# debugId=2c03d955-7b0d-4526-999d-1298476bfc7d
