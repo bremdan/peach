@@ -1039,7 +1039,8 @@ def management_route_redirect(request: Request, args: dict[str, str] = Depends(r
 def settings_section_route(request: Request, section: str,
                            args: dict[str, str] = Depends(require_page_auth)):
     if section not in {"appearance", "playback", "jav", "search", "content", "library",
-                       "subscriptions", "downloads", "network", "maintenance", "diagnostics"}:
+                       "subscriptions", "downloads", "network", "ai_filename_guess",
+                       "maintenance", "diagnostics"}:
         raise HTTPException(404, "not found")
     return index(request, args)
 
@@ -1125,6 +1126,9 @@ def entity_route(request: Request, name: str,
 @router.api_route("/settings", methods=["GET", "HEAD"])
 # 「应用与维护」之下的子页「修复与迁移」，不在配置分区里。
 @router.api_route("/settings/maintenance/repairs", methods=["GET", "HEAD"])
+# 「AI 猜文件名」之下的复核队列与批量待办子页。
+@router.api_route("/settings/ai_filename_guess/review", methods=["GET", "HEAD"])
+@router.api_route("/settings/ai_filename_guess/pending", methods=["GET", "HEAD"])
 def client_route(request: Request, item_id: int | None = None,
                  args: dict[str, str] = Depends(require_page_auth)):
     return index(request, args)
