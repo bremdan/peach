@@ -2757,6 +2757,22 @@ class FastApiContractTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(response.status_code, 200, (section, method))
         self.assertEqual((await self.client.get('/settings/missing')).status_code, 404)
 
+    async def test_ai_filename_guess_settings_pages_serve_the_shell_and_require_login(self):
+        paths = ('/settings/ai_filename_guess', '/settings/ai_filename_guess/review',
+                 '/settings/ai_filename_guess/pending')
+        for path in paths:
+            response = await self.client.get(path, follow_redirects=False)
+            self.assertEqual(response.status_code, 303, path)
+            self.assertTrue(response.headers['location'].startswith('/login?next='), path)
+        await self.client.post('/login', content='token=secret&next=%2F',
+                               headers={'Content-Type': 'application/x-www-form-urlencoded'})
+        for path in paths:
+            for method in ('GET', 'HEAD'):
+                response = await self.client.request(method, path)
+                self.assertEqual(response.status_code, 200, (path, method))
+                if method == 'GET':
+                    self.assertIn('Peach test', response.text)
+
     async def test_entity_id_pages_validate_kind_and_follow_merge_ids(self):
         await self.client.post('/login', content='token=secret&next=%2F',
                                headers={'Content-Type': 'application/x-www-form-urlencoded'})
