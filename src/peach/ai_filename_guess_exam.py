@@ -27,7 +27,7 @@ def load_exam(path: Path | str) -> list[str]:
             raise ValueError("exam JSON object must carry an items, questions or filenames array")
     else:
         items = [line.strip() for line in text.splitlines()
-                 if line.strip() and not line.lstrip().startswith("#")]
+                 if line.strip() and not line.lstrip().startswith("# ")]
     return [name for name in items if name]
 
 

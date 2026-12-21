@@ -39,6 +39,10 @@ class ExamTests(unittest.TestCase):
         path = self.write("# 考卷\nABP-123.mp4\n\n  未知文件.mkv  \n")
         self.assertEqual(load_exam(path), ["ABP-123.mp4", "未知文件.mkv"])
 
+    def test_text_exam_keeps_hash_prefixed_filenames(self):
+        path = self.write("#Yunatamago #单人 #姐姐 #颜值.mp4\n# 考卷\nABP-123.mp4\n")
+        self.assertEqual(load_exam(path), ["#Yunatamago #单人 #姐姐 #颜值.mp4", "ABP-123.mp4"])
+
     def test_json_exam_accepts_strings_and_objects_with_filename(self):
         path = self.write(json.dumps(
             ["ABP-123.mp4", {"filename": "未知.mkv", "note": "ignored"}]), suffix=".json")
